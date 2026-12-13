@@ -59,7 +59,7 @@ Order dependence makes GPU parallel versions differ from CPU. Without a minimum 
 
 ## Performance notes
 
-Linear in droplets times lifetime. Sebastian Lague's video shows results at about 70,000 droplets.
+Linear in droplets times lifetime. No measured numbers yet.
 
 ## Test vectors
 
