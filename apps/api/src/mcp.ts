@@ -1,10 +1,12 @@
 // Stateless MCP server over streamable HTTP (JSON responses). Protocol: JSON-RPC 2.0.
-import { searchCards, getCard, getSvg, formatCard, listPacks, packExport, vote, reportOutcome, flagStale, propose, ApiError, type Env, type Auth } from "./index.ts";
+import { searchShaders, getShader, searchCards, getCard, getSvg, formatCard, listPacks, packExport, vote, reportOutcome, flagStale, propose, ApiError, type Env, type Auth } from "./index.ts";
 
 const str = (d: string) => ({ type: "string", description: d });
 export const TOOLS = [
   { name: "search_subsystems", description: "Search registry cards by keywords. Returns ids, titles and summaries in a stable order.", inputSchema: { type: "object", properties: { query: str("Keywords, e.g. 'voxel ray traversal'"), domain: str("Optional domain filter"), licence: str("Optional SPDX licence filter, e.g. MIT"), limit: { type: "integer", minimum: 1, maximum: 50 } }, required: ["query"] }, annotations: { readOnlyHint: true } },
   { name: "get_subsystem", description: "Read one card. format: brief, full, checklist or skill. full and brief include diagram {url, alt, description}, demo and animated; the SVG itself is the resource diagram://{id}.", inputSchema: { type: "object", properties: { id: str("Card id, e.g. voxels.dda-grid-traversal"), format: { type: "string", enum: ["brief", "full", "checklist", "skill"] } }, required: ["id"] }, annotations: { readOnlyHint: true } },
+  { name: "search_shaders", description: "Search the shader gallery by keywords or technique (e.g. sdf-raymarching, domain-warping). Every shader exists in Slang, WGSL, HLSL, MSL and GLSL.", inputSchema: { type: "object", properties: { query: str("Keywords, e.g. 'raymarch metaballs'"), technique: str("Optional technique filter"), limit: { type: "integer", minimum: 1, maximum: 200 } } }, annotations: { readOnlyHint: true } },
+  { name: "get_shader", description: "Read one shader: technique note, credit, licence, compile status per language, related cards and agent skills. Pass language to include source.", inputSchema: { type: "object", properties: { id: str("Shader id, e.g. shader.domain-warp-marble"), language: { type: "string", enum: ["slang", "wgsl", "hlsl", "msl", "glsl", "glsl-es"] } }, required: ["id"] }, annotations: { readOnlyHint: true } },
   { name: "list_packs", description: "List packs (named groups of cards with an order of work).", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } },
   { name: "get_pack", description: "Export a pack as an AGENTS.md section or a SKILL.md file.", inputSchema: { type: "object", properties: { id: str("Pack id"), as: { type: "string", enum: ["agents-md", "skill"] } }, required: ["id"] }, annotations: { readOnlyHint: true } },
   { name: "vote", description: "Vote on a card (needs the vote scope). direction 1, -1 or 0 to clear. A new vote replaces your old one.", inputSchema: { type: "object", properties: { id: str("Card id"), direction: { type: "integer", enum: [1, -1, 0] } }, required: ["id", "direction"] } },
@@ -17,6 +19,8 @@ async function callTool(env: Env, auth: Auth | null, name: string, a: any) {
   switch (name) {
     case "search_subsystems": return searchCards(env, { q: a.query, domain: a.domain, licence: a.licence, limit: a.limit ?? 10 });
     case "get_subsystem": return formatCard((await getCard(env, a.id)).card, a.format ?? "full");
+    case "search_shaders": return searchShaders(env, { q: a.query, technique: a.technique, limit: a.limit });
+    case "get_shader": return getShader(env, a.id, a.language);
     case "list_packs": return { items: await listPacks(env) };
     case "get_pack": return packExport(env, a.id, a.as ?? "agents-md");
     case "vote": return vote(env, auth, a.id, Number(a.direction));

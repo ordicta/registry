@@ -101,3 +101,17 @@ test("diagrams and covers are served as safe SVG and described in card JSON and 
   const res: any = await client.readResource({ uri: "diagram://water.fft-ocean" }); assert.equal(res.contents[0].mimeType, "image/svg+xml"); assert.match(res.contents[0].text, /^<svg/);
   await client.close();
 });
+
+test("shaders: list, search, source per language over HTTP and MCP; cards link back", async () => {
+  const all = (await j("/v1/shaders?limit=200")).body.items; assert.ok(all.length >= 30);
+  const s = (await j("/v1/shaders?q=raymarch")).body.items; assert.ok(s.some((x: any) => x.id === "shader.gyroid"));
+  for (const l of ["slang", "wgsl", "hlsl", "msl", "glsl", "glsl-es"]) { const r = await fetch(BASE + "/v1/shaders/shader.gyroid/source/" + l); assert.equal(r.status, 200, l); assert.ok((await r.text()).length > 200); }
+  assert.equal((await fetch(BASE + "/v1/shaders/shader.gyroid/source/cobol")).status, 400);
+  const one = (await j("/v1/shaders/shader.domain-warp-marble")).body; assert.ok(one.note.length > 100); assert.equal(one.credit.source, "original"); assert.ok(one.related_cards.includes("procedural.fractal-noise"));
+  const card = (await j("/v1/cards/procedural.fractal-noise")).body; assert.ok(card.shaders.some((x: any) => x.id === "shader.domain-warp-marble")); assert.ok(card.agent_skills.length > 0);
+  const client = new Client({ name: "e2e-shaders", version: "1" }); await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const m: any = await client.callTool({ name: "search_shaders", arguments: { query: "noise", technique: "fbm" } }); assert.ok(m.structuredContent.items.length > 0);
+  const g: any = await client.callTool({ name: "get_shader", arguments: { id: "shader.plasma", language: "hlsl" } }); assert.match(g.structuredContent.source.code, /fragMain/);
+  await client.close();
+  assert.match(await (await fetch(BASE + "/llms.txt")).text(), /## shaders/);
+});

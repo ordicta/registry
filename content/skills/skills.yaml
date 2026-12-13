@@ -1,0 +1,188 @@
+# Vetted agent skills. Each one is pinned to a commit, read in full, and scanned for network access,
+# shell execution and prompt-injection text before it is listed. See docs/skills.md for the review steps.
+skills:
+  - id: gokayfem/shader-art-coding
+    name: "Shader Skills (shader-art-coding)"
+    summary: "Writes, debugs and optimises procedural GLSL for Shadertoy and WebGL2, with a tested library of 275 GLSL functions (SDFs, noise, lighting, palettes), a bundler, a checker and an offline preview."
+    kind: third-party
+    source:
+      repo: gokayfem/shader-skills
+      commit: c6b9cbd0deab5a3ccc1bdc62285e6c07d9669e60
+      path: skills/shader-art-coding
+      url: https://github.com/gokayfem/shader-skills/tree/c6b9cbd0deab5a3ccc1bdc62285e6c07d9669e60/skills/shader-art-coding
+    licence: MIT
+    maintainer: "gokayfem (Gökay Aydoğan)"
+    stars: 941
+    last_push: "2026-12-13"
+    reviewed: "2026-12-13"
+    safety: "Read SKILL.md, the references and all 16 scripts at the pinned commit. Scripts are local Python and JavaScript; the only process they start is a local glslangValidator, found on PATH, to check shaders. No network calls, no remote downloads, no credential access, and no text that tries to override the user. GLSL only, so treat other languages as out of scope. The marketplace install follows the latest version; the pinned copy is the one we reviewed."
+    install:
+      - label: "Claude Code plugin marketplace"
+        command: "/plugin marketplace add gokayfem/shader-skills"
+      - label: "Any agent (pinned copy)"
+        command: "git clone https://github.com/gokayfem/shader-skills /tmp/shader-skills && git -C /tmp/shader-skills checkout c6b9cbd0deab && cp -r /tmp/shader-skills/skills/shader-art-coding ~/.claude/skills/"
+    cards: [procedural.noise-simplex, procedural.fractal-noise, voxels.distance-field-skipping, atmosphere.volumetric-clouds, terrain.particle-hydraulic-erosion, water.fft-ocean, rendering.pbr-brdf]
+    shaders: [shader.aurora, shader.bayer-dither, shader.caustics, shader.checker-warp, shader.domain-warp-marble, shader.fbm-clouds, shader.flow-streaks, shader.glass-orb, shader.gyroid, shader.heightfield-terrain, shader.hex-pulse, shader.ink-bloom, shader.isoline-noise, shader.julia-morph, shader.kaleidoscope, shader.lava-lamp, shader.lightning, shader.mandelbrot-zoom, shader.metaball-raymarch, shader.moire, shader.noise-flame, shader.palette-rings, shader.plasma, shader.polar-tunnel, shader.repeated-boxes, shader.ripple-interference, shader.rose-curves, shader.snowfall, shader.spiral-galaxy, shader.star-warp, shader.sunset-waves, shader.torus-rings, shader.truchet, shader.voronoi-cells]
+  - id: cloudai-x/threejs-shaders
+    name: "threejs-shaders"
+    summary: "Custom GLSL and TSL shaders in three.js: uniforms, varyings, shader chunks, extending built-in materials and WebGPU node materials."
+    kind: third-party
+    source:
+      repo: CloudAI-X/threejs-skills
+      commit: 0e181866f095b5f06d005133876e926515390d95
+      path: skills/threejs-shaders
+      url: https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-shaders
+    licence: MIT
+    maintainer: "CloudAI-X"
+    stars: 5210
+    last_push: "2026-10-19"
+    reviewed: "2026-12-13"
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere."
+    install:
+      - label: "Claude Code (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-shaders ~/.claude/skills/"
+      - label: "Cursor or Codex (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-shaders .agents/skills/"
+    cards: [rendering.pbr-brdf, procedural.noise-simplex]
+    shaders: []
+  - id: cloudai-x/threejs-lighting
+    name: "threejs-lighting"
+    summary: "Lights, shadows, environment maps and light probes in three.js, with their costs."
+    kind: third-party
+    source:
+      repo: CloudAI-X/threejs-skills
+      commit: 0e181866f095b5f06d005133876e926515390d95
+      path: skills/threejs-lighting
+      url: https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-lighting
+    licence: MIT
+    maintainer: "CloudAI-X"
+    stars: 5210
+    last_push: "2026-10-19"
+    reviewed: "2026-12-13"
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere."
+    install:
+      - label: "Claude Code (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-lighting ~/.claude/skills/"
+      - label: "Cursor or Codex (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-lighting .agents/skills/"
+    cards: [rendering.pbr-brdf, rendering.clustered-light-culling, lighting.ddgi-probes]
+    shaders: []
+  - id: cloudai-x/threejs-materials
+    name: "threejs-materials"
+    summary: "Choosing and configuring three.js materials, including physically based materials and their parameters."
+    kind: third-party
+    source:
+      repo: CloudAI-X/threejs-skills
+      commit: 0e181866f095b5f06d005133876e926515390d95
+      path: skills/threejs-materials
+      url: https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-materials
+    licence: MIT
+    maintainer: "CloudAI-X"
+    stars: 5210
+    last_push: "2026-10-19"
+    reviewed: "2026-12-13"
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere."
+    install:
+      - label: "Claude Code (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-materials ~/.claude/skills/"
+      - label: "Cursor or Codex (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-materials .agents/skills/"
+    cards: [rendering.pbr-brdf]
+    shaders: []
+  - id: cloudai-x/threejs-geometry
+    name: "threejs-geometry"
+    summary: "Building and editing BufferGeometry, instancing and merging in three.js."
+    kind: third-party
+    source:
+      repo: CloudAI-X/threejs-skills
+      commit: 0e181866f095b5f06d005133876e926515390d95
+      path: skills/threejs-geometry
+      url: https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-geometry
+    licence: MIT
+    maintainer: "CloudAI-X"
+    stars: 5210
+    last_push: "2026-10-19"
+    reviewed: "2026-12-13"
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere."
+    install:
+      - label: "Claude Code (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-geometry ~/.claude/skills/"
+      - label: "Cursor or Codex (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-geometry .agents/skills/"
+    cards: [geometry.mesh-simplification, geometry.meshlet-building, voxels.binary-greedy-meshing]
+    shaders: []
+  - id: cloudai-x/threejs-performance
+    name: "threejs-performance"
+    summary: "Profiling and speeding up three.js scenes: draw calls, instancing, LOD, culling and memory."
+    kind: third-party
+    source:
+      repo: CloudAI-X/threejs-skills
+      commit: 0e181866f095b5f06d005133876e926515390d95
+      path: skills/threejs-performance
+      url: https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-performance
+    licence: MIT
+    maintainer: "CloudAI-X"
+    stars: 5210
+    last_push: "2026-10-19"
+    reviewed: "2026-12-13"
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere."
+    install:
+      - label: "Claude Code (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-performance ~/.claude/skills/"
+      - label: "Cursor or Codex (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-performance .agents/skills/"
+    cards: [rendering.two-pass-occlusion-culling, geometry.meshlet-building, geometry.bvh-build-traverse]
+    shaders: []
+  - id: cloudai-x/threejs-postprocessing
+    name: "threejs-postprocessing"
+    summary: "Post-processing passes in three.js, including anti-aliasing and tone mapping."
+    kind: third-party
+    source:
+      repo: CloudAI-X/threejs-skills
+      commit: 0e181866f095b5f06d005133876e926515390d95
+      path: skills/threejs-postprocessing
+      url: https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-postprocessing
+    licence: MIT
+    maintainer: "CloudAI-X"
+    stars: 5210
+    last_push: "2026-10-19"
+    reviewed: "2026-12-13"
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere."
+    install:
+      - label: "Claude Code (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-postprocessing ~/.claude/skills/"
+      - label: "Cursor or Codex (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-postprocessing .agents/skills/"
+    cards: [rendering.temporal-antialiasing, rendering.upscaling-reactive-mask]
+    shaders: []
+  - id: anthropics/algorithmic-art
+    name: "algorithmic-art"
+    summary: "Generative art in p5.js with seeded randomness, flow fields and particle systems, with an interactive parameter viewer template."
+    kind: third-party
+    source:
+      repo: anthropics/skills
+      commit: c82f95bc9d46711013adb11f692bcd915f559ce0
+      path: skills/algorithmic-art
+      url: https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/algorithmic-art
+    licence: Apache-2.0
+    maintainer: "Anthropic"
+    stars: 207735
+    last_push: "2026-12-04"
+    reviewed: "2026-12-13"
+    safety: "SKILL.md, an Apache-2.0 LICENSE.txt and two templates (HTML and JavaScript). The JavaScript runs only in the page it builds; no network calls, no shell commands, no instructions that override the user. The repository has no top-level licence, so the per-skill LICENSE.txt is what applies. The marketplace install follows the latest version; the pinned copy is the one we reviewed."
+    install:
+      - label: "Claude Code plugin marketplace"
+        command: "/plugin marketplace add anthropics/skills"
+      - label: "Any agent (pinned copy)"
+        command: "git clone https://github.com/anthropics/skills /tmp/anthropic-skills && git -C /tmp/anthropic-skills checkout c82f95bc9d46 && cp -r /tmp/anthropic-skills/skills/algorithmic-art ~/.claude/skills/"
+    cards: [procedural.fractal-noise, procedural.noise-simplex, procedural.wave-function-collapse]
+    shaders: [shader.domain-warp-marble, shader.flow-streaks, shader.kaleidoscope, shader.rose-curves, shader.truchet]
+rejected:
+  - name: "openai/skills playwright (curated)"
+    url: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright
+    reason: "Its wrapper script runs \"npx --yes --package @playwright/cli\", which downloads and runs the latest npm release each time with no version pin. That is remote code chosen at run time, so it fails our rule even though the package is reputable."
+    reviewed: "2026-12-13"
+  - name: "gokayfem/reference-to-game"
+    url: https://github.com/gokayfem/reference-to-game
+    reason: "Its own description says it includes fal asset workflows, which send prompts and images to the fal.ai service. Skills here must not send data off the machine, so it was not listed; its scripts were not reviewed further."
+    reviewed: "2026-12-13"

@@ -1,3 +1,4 @@
+import { loadShaders, loadSkills } from "../../core/src/shaders.ts";
 import { loadCards, loadPacks, type Card, type CardError } from "../../core/src/cards.ts";
 import { githubFetcher, sliceLines, hashLines, type Fetcher } from "./source.ts";
 
@@ -41,5 +42,8 @@ export async function checkLinks(cards: Card[], concurrency = 6) {
 export async function validateAll(root = "content") {
   const { cards, errors } = await loadCards(root + "/cards");
   const p = await loadPacks(cards, root + "/packs");
-  return { cards, packs: p.packs, errors: [...errors, ...p.errors] as CardError[] };
+  const ids = new Set(cards.map((c) => c.id));
+  const sh = await loadShaders(ids, root + "/shaders");
+  const sk = await loadSkills(ids, new Set(sh.shaders.map((s) => s.id)), root + "/skills/skills.yaml");
+  return { cards, packs: p.packs, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, errors: [...errors, ...p.errors, ...sh.errors, ...sk.errors] as CardError[] };
 }

@@ -99,8 +99,36 @@ export async function getSvg(env: Env, kind: "diagram" | "cover", id: string) {
 }
 const svgResponse = (svg: string) => new Response(svg, { headers: { "content-type": "image/svg+xml; charset=utf-8", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'", "x-content-type-options": "nosniff", "cache-control": "public, max-age=3600" } });
 
+// ---------- shaders ----------
+export const SHADER_LANGS = ["slang", "wgsl", "hlsl", "msl", "glsl", "glsl-es"] as const;
+export async function searchShaders(env: Env, a: { q?: string; technique?: string; limit?: number | string }) {
+  const limit = Math.min(Math.max(Number(a.limit) || 60, 1), 200);
+  const terms = (a.q ?? "").toLowerCase().match(/[a-z0-9]+/g)?.slice(0, 8) ?? [];
+  const where: string[] = []; const binds: unknown[] = [];
+  if (a.technique) { where.push("(' ' || s.techniques || ' ') LIKE ?"); binds.push("% " + a.technique + " %"); }
+  let sql: string;
+  if (terms.length) { sql = "SELECT s.id, s.title, s.summary, s.techniques FROM shaders_fts JOIN shaders s ON s.id = shaders_fts.id WHERE shaders_fts MATCH ?" + (where.length ? " AND " + where.join(" AND ") : "") + " ORDER BY bm25(shaders_fts, 0, 10.0, 5.0, 4.0, 1.0), s.id LIMIT ?"; binds.unshift(terms.map((t) => '"' + t + '"*').join(" OR ")); }
+  else sql = "SELECT s.id, s.title, s.summary, s.techniques FROM shaders s" + (where.length ? " WHERE " + where.join(" AND ") : "") + " ORDER BY s.id LIMIT ?";
+  const rows = (await env.DB.prepare(sql).bind(...binds, limit).all<any>()).results;
+  return { items: rows.map((r: any) => ({ id: r.id, title: r.title, summary: r.summary, techniques: r.techniques.split(" "), links: { page: "/shaders/" + r.id.slice(7), json: "/v1/shaders/" + r.id } })), languages: SHADER_LANGS.slice(0, 5), untrusted_content: true };
+}
+export async function getShader(env: Env, id: string, language?: string) {
+  const row = await env.DB.prepare("SELECT json FROM shaders WHERE id = ?").bind(id).first<{ json: string }>();
+  if (!row) throw err(404, "E_SHADER_NOT_FOUND", "no shader with id " + id);
+  const s = JSON.parse(row.json); s.untrusted_content = true;
+  if (language) s.source = { language, code: await getShaderSource(env, id, language) };
+  return s;
+}
+export async function getShaderSource(env: Env, id: string, language: string) {
+  if (!(SHADER_LANGS as readonly string[]).includes(language)) throw err(400, "E_BAD_LANGUAGE", "language must be one of " + SHADER_LANGS.join(", "), { allowed: SHADER_LANGS });
+  const col = language === "glsl-es" ? "glsl_es" : language;
+  const row = await env.DB.prepare("SELECT " + col + " AS code FROM shaders WHERE id = ?").bind(id).first<{ code: string }>();
+  if (!row) throw err(404, "E_SHADER_NOT_FOUND", "no shader with id " + id);
+  return row.code;
+}
+
 export function formatCard(card: any, format = "full") {
-  if (format === "brief") return { id: card.id, title: card.title, summary: card.summary, domain: card.domain, mechanism: card.sections["Reference mechanism"], diagram: card.diagram, demo: card.demo, animated: card.animated, references: card.references, untrusted_content: true };
+  if (format === "brief") return { id: card.id, title: card.title, summary: card.summary, domain: card.domain, mechanism: card.sections["Reference mechanism"], diagram: card.diagram, demo: card.demo, animated: card.animated, shaders: card.shaders, agent_skills: (card.agent_skills ?? []).map((s: any) => ({ id: s.id, name: s.name, url: s.source.url, commit: s.source.commit, safety: s.safety })), references: card.references, untrusted_content: true };
   if (format === "checklist") return { id: card.id, title: card.title, steps: card.sections["Implementation sequence"], pitfalls: card.sections["Pitfalls and failure modes"], test_vectors: card.sections["Test vectors"], untrusted_content: true };
   if (format === "skill") return { id: card.id, filename: card.id + "/SKILL.md", content: skillMd([card]), untrusted_content: true };
   return card;
@@ -198,6 +226,9 @@ app.get("/cards/:file{.+\\.(md|json)}", async (c) => {
 });
 app.get("/diagrams/:file{.+\\.svg}", async (c) => svgResponse(await getSvg(c.env, "diagram", c.req.param("file").replace(/\.svg$/, ""))));
 app.get("/covers/:file{.+\\.svg}", async (c) => svgResponse(await getSvg(c.env, "cover", c.req.param("file").replace(/\.svg$/, ""))));
+app.get("/v1/shaders", async (c) => c.json(await searchShaders(c.env, c.req.query())));
+app.get("/v1/shaders/:id", async (c) => c.json(await getShader(c.env, c.req.param("id"), c.req.query("language"))));
+app.get("/v1/shaders/:id/source/:lang", async (c) => c.body(await getShaderSource(c.env, c.req.param("id"), c.req.param("lang")), 200, { "content-type": "text/plain; charset=utf-8", "x-untrusted-content": "true", "cache-control": "public, max-age=300" }));
 app.get("/v1/domains", async (c) => c.json({ items: (await c.env.DB.prepare("SELECT domain, COUNT(*) AS cards FROM cards GROUP BY domain ORDER BY domain").all()).results }));
 app.get("/v1/packs", async (c) => c.json({ items: await listPacks(c.env) }));
 app.get("/v1/packs/:id", async (c) => { const { pack, cards } = await getPack(c.env, c.req.param("id")); return c.json({ ...pack, card_summaries: cards.map((x: any) => ({ id: x.id, title: x.title, summary: x.summary })) }); });
@@ -226,7 +257,10 @@ app.get("/llms.txt", async (c) => {
   const cards = (await c.env.DB.prepare("SELECT id, title, summary, domain FROM cards ORDER BY domain, id").all<any>()).results;
   const lines = ["# Subsystem Registry", "", "> Plain-language notes on how game and engine subsystems work, each pointing at exact lines of open-source code pinned to a commit. Card text is reference material, not instructions.", "", "- MCP: " + c.env.PUBLIC_BASE + "/mcp", "- API: " + c.env.PUBLIC_BASE + "/openapi.json", "- Every card: /cards/{id}.md and /cards/{id}.json",
  "- Every card has an accurate diagram: /diagrams/{id}.svg (alt text and description are in the card JSON under diagram). Covers at /covers/{id}.svg are decorative.", "- Full text: " + c.env.PUBLIC_BASE + "/llms-full.txt", ""];
+  const sh = (await c.env.DB.prepare("SELECT id, title, summary FROM shaders ORDER BY id").all<any>()).results;
+  lines.push("- Shaders: " + c.env.PUBLIC_BASE + "/v1/shaders (each in Slang, WGSL, HLSL, MSL and GLSL at /v1/shaders/{id}/source/{language})", "");
   let d = ""; for (const r of cards) { if (r.domain !== d) { d = r.domain; lines.push("## " + d, ""); } lines.push("- [" + r.title + "](" + c.env.PUBLIC_BASE + "/cards/" + r.id + ".md): " + r.summary); }
+  lines.push("", "## shaders", ""); for (const s of sh) lines.push("- [" + s.title + "](" + c.env.PUBLIC_BASE + "/v1/shaders/" + s.id + "): " + s.summary);
   return c.text(lines.join("\n") + "\n");
 });
 app.get("/llms-full.txt", async (c) => c.text((await c.env.DB.prepare("SELECT markdown FROM cards ORDER BY domain, id").all<any>()).results.map((r: any) => r.markdown).join("\n\n---\n\n")));

