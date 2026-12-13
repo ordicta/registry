@@ -1,4 +1,5 @@
 import { Hono, type Context } from "hono";
+import { BUILD } from "./generated/buildinfo.ts";
 import { parse as parseYaml } from "yaml";
 import { CardFrontMatter, SECTIONS, DOMAINS } from "../../../packages/core/src/schema.ts";
 import { cardSchema, packSchema } from "./generated/schemas.ts";
@@ -6,7 +7,7 @@ import { openapi } from "./openapi.ts";
 import { handleMcp } from "./mcp.ts";
 export { RateLimiter } from "./limiter.ts";
 
-export interface Env { DB: D1Database; SNAPSHOTS: R2Bucket; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
+export interface Env { DB: D1Database; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
 type C = Context<{ Bindings: Env; Variables: { auth: Auth | null } }>;
 export interface Auth { owner: string; kind: string; scopes: string[]; hash: string; daily_quota: number; }
 export const SCOPES = ["read", "vote", "report", "propose"] as const;
@@ -248,7 +249,12 @@ app.post("/v1/admin/tokens", async (c) => {
   await c.env.DB.prepare("INSERT INTO tokens (hash, owner, kind, scopes, daily_quota, expires_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(await sha256(raw), String(b.owner ?? "unknown"), kind, scopes.join(" "), kind === "trial" ? 200 : Number(b.daily_quota) || 5000, exp, now()).run();
   return c.json({ token: raw, owner: b.owner, kind, scopes, expires_at: exp, note: "Shown once. Only a hash is stored." });
 });
-app.get("/v1/export", async (c) => { const o = await c.env.SNAPSHOTS.get("export.json"); if (!o) throw err(404, "E_NO_SNAPSHOT", "no snapshot uploaded"); return new Response(o.body, { headers: { "content-type": "application/json" } }); });
+// The export snapshot ships as a static asset (built by pnpm web:build), so no R2 bucket is needed.
+app.get("/v1/export", async (c) => { const r = await c.env.ASSETS.fetch(new URL("/export.json", c.req.url)); if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) throw err(404, "E_NO_SNAPSHOT", "no snapshot in this build"); return new Response(r.body, { headers: { "content-type": "application/json" } }); });
+app.get("/v1/health", async (c) => {
+  const n = async (t: string) => (await c.env.DB.prepare("SELECT COUNT(*) AS n FROM " + t).first<{ n: number }>())?.n ?? 0;
+  return c.json({ ok: true, commit: BUILD.commit, built: BUILD.built, cards: await n("cards"), shaders: await n("shaders"), packs: await n("packs") });
+});
 app.get("/openapi.json", (c) => c.json(openapi(c.env.PUBLIC_BASE)));
 app.get("/schemas/card.v1.json", (c) => c.json(cardSchema));
 app.get("/schemas/pack.v1.json", (c) => c.json(packSchema));

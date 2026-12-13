@@ -1,4 +1,4 @@
-// Builds derived artefacts from git content: build/index.json, build/seed.sql (D1), build/export.json (R2 snapshot).
+// Builds derived artefacts from git content: build/index.json, build/seed.sql (D1), build/export.json (shipped as a static asset).
 // Deterministic: same content gives byte-identical output.
 import { mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -55,6 +55,8 @@ await writeFile("build/index.json", JSON.stringify({ cards: index, packs }, null
 await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, shaders: shaders.map(shaderJson), skills, rejected_skills: rejectedSkills }));
 await mkdir("apps/api/src/generated", { recursive: true });
 await writeFile("apps/api/src/generated/schemas.ts", "export const cardSchema = " + JSON.stringify(cardJsonSchema()) + ";\nexport const packSchema = " + JSON.stringify(packJsonSchema()) + ";\n");
+{ const { execFileSync } = await import("node:child_process"); let commit = process.env.WORKERS_CI_COMMIT_SHA ?? ""; if (!commit) { try { commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch { commit = "unknown"; } }
+  await writeFile("apps/api/src/generated/buildinfo.ts", "export const BUILD = " + JSON.stringify({ commit: commit.slice(0, 12), built: new Date().toISOString() }) + ";\n"); }
 await mkdir("schemas", { recursive: true });
 await writeFile("schemas/card.v1.json", JSON.stringify(cardJsonSchema(), null, 2) + "\n");
 await writeFile("schemas/pack.v1.json", JSON.stringify(packJsonSchema(), null, 2) + "\n");

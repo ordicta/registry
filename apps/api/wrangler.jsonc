@@ -1,15 +1,16 @@
 {
-  // Local development only. Nothing here is deployed. See docs/deploy.md before any deploy.
+  // Production config for registry.ordicta.com. The site is private: a Cloudflare Access application allows only named emails.
+  // Auto-deploy: Workers Builds runs "pnpm install && pnpm check && pnpm build && pnpm web:build", then "pnpm deploy:ci". See docs/deploy.md.
   "name": "subsystem-registry",
   "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [{ "pattern": "registry.ordicta.com", "custom_domain": true }],
   "assets": { "directory": "../web/dist", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "single-page-application" },
-  "d1_databases": [{ "binding": "DB", "database_name": "registry", "database_id": "local-only" }],
-  "r2_buckets": [{ "binding": "SNAPSHOTS", "bucket_name": "registry-snapshots" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "registry", "database_id": "dc4ee449-7e4e-4fdf-b6f4-ae5d1a8b215f" }],
   "durable_objects": { "bindings": [{ "name": "LIMITER", "class_name": "RateLimiter" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RateLimiter"] }],
-  "vars": { "PUBLIC_BASE": "http://localhost:8787", "READ_LIMIT_PER_MIN": "300" }
+  "vars": { "PUBLIC_BASE": "https://registry.ordicta.com", "READ_LIMIT_PER_MIN": "300" }
 }
