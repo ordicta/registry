@@ -84,3 +84,20 @@ test("CLI: help-json lists every command and exit codes follow the spec", () => 
   assert.equal(cli(["search", "x"], { SUBREG_URL: "http://127.0.0.1:9" }).code, 6);
   const e = cli(["get", "no.such-card"]); assert.equal(JSON.parse(e.err!).error.type, "not_found"); assert.equal(e.out.trim(), "");
 });
+
+test("diagrams and covers are served as safe SVG and described in card JSON and MCP", async () => {
+  const r = await fetch(BASE + "/diagrams/voxels.dda-grid-traversal.svg"); assert.equal(r.status, 200);
+  assert.match(r.headers.get("content-type") ?? "", /image\/svg\+xml/); assert.match(r.headers.get("content-security-policy") ?? "", /default-src 'none'/);
+  const svg = await r.text(); assert.match(svg, /<title/); assert.doesNotMatch(svg, /<script/i);
+  assert.equal((await fetch(BASE + "/covers/water.fft-ocean.svg")).status, 200);
+  assert.equal((await fetch(BASE + "/diagrams/nope.nothing.svg")).status, 404);
+  const card = (await j("/v1/cards/terrain.particle-hydraulic-erosion")).body;
+  assert.match(card.diagram.url, /\/diagrams\/terrain\.particle-hydraulic-erosion\.svg$/); assert.ok(card.diagram.alt.length >= 40); assert.ok(card.diagram.description.length > 0);
+  assert.equal(card.animated, true); assert.equal(card.demo.id, "erosion");
+  const list = (await j("/v1/cards?limit=100")).body.items; assert.ok(list.filter((x: any) => x.animated).length >= 10);
+  const client = new Client({ name: "e2e-diagram", version: "1" });
+  await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const g: any = await client.callTool({ name: "get_subsystem", arguments: { id: "water.fft-ocean", format: "brief" } }); assert.ok(g.structuredContent.diagram.alt); assert.equal(g.structuredContent.animated, true);
+  const res: any = await client.readResource({ uri: "diagram://water.fft-ocean" }); assert.equal(res.contents[0].mimeType, "image/svg+xml"); assert.match(res.contents[0].text, /^<svg/);
+  await client.close();
+});
