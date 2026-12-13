@@ -8,6 +8,9 @@ tags:
   - controller
   - collide-and-slide
 status: draft
+diagram:
+  file: character-controller.svg
+  alt: A capsule moves toward a wall. Its desired velocity points into the wall; contacts become planes, and the velocity is projected onto the wall plane so the character slides along it. A small ledge is climbed by moving up, forward and down within the step height.
 references:
   - kind: code
     repo: jrouwe/JoltPhysics

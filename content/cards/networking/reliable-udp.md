@@ -8,6 +8,9 @@ tags:
   - reliability
   - channels
 status: draft
+diagram:
+  file: reliable-udp.svg
+  alt: Sender and receiver timelines. Packets with sequence numbers 1, 2 and 3 are sent; packet 2 is lost. The receiver acknowledges 1 and 3 but holds 3 until 2 arrives. After a timeout based on round-trip time the sender resends 2, and messages are delivered in order.
 references:
   - kind: code
     repo: lsalzman/enet

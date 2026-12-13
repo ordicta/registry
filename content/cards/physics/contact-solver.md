@@ -9,6 +9,9 @@ tags:
   - substepping
   - box2d
 status: draft
+diagram:
+  file: contact-solver.svg
+  alt: "Each physics step runs several substeps: integrate velocities, warm start with last impulses, solve contacts as soft spring-damper constraints, integrate positions. After the substeps a relax pass removes overshoot, then restitution is applied and impulses are stored for the next step."
 references:
   - kind: code
     repo: erincatto/box2d

@@ -8,6 +8,9 @@ tags:
   - jobs
   - parallel-for
 status: draft
+diagram:
+  file: job-system.svg
+  alt: A parallel range is split into chunks and pushed onto the calling thread's queue. Each worker thread pops from its own queue and steals chunks from another thread's queue when empty. A thread waiting for a task runs other tasks instead of blocking.
 references:
   - kind: code
     repo: dougbinks/enkiTS

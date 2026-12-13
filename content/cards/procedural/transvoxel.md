@@ -8,6 +8,9 @@ tags:
   - lod
   - isosurface
 status: draft
+diagram:
+  file: transvoxel.svg
+  alt: "Left: a coarse chunk next to a finer chunk leaves a crack where their surfaces meet. Right: a thin transition cell samples nine points on the fine face and four on the coarse face and uses its own table to join them without cracks."
 references:
   - kind: code
     repo: EricLengyel/Transvoxel

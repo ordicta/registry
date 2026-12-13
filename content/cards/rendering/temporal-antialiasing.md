@@ -8,6 +8,9 @@ tags:
   - reprojection
   - anti-aliasing
 status: draft
+diagram:
+  file: temporal-antialiasing.svg
+  alt: "Left: a 3 by 3 neighbourhood of current-frame colours. Right: those colours plotted as points with their min-max box; the reprojected history colour lies outside the box and is clipped along the line toward the box centre before blending."
 references:
   - kind: code
     repo: playdeadgames/temporal

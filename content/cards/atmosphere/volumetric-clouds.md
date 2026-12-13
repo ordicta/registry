@@ -8,6 +8,9 @@ tags:
   - ray-marching
   - noise
 status: draft
+diagram:
+  file: volumetric-clouds.svg
+  alt: A cloud layer between two curved altitudes. A view ray enters and leaves the layer and is sampled at steps; at one dense sample a short light march heads toward the sun to estimate how much light reaches it. Colour and transmittance accumulate front to back.
 references:
   - kind: code
     repo: fede-vaccaro/TerrainEngine-OpenGL

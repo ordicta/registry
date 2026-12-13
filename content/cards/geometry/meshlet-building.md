@@ -8,6 +8,9 @@ tags:
   - mesh-shaders
   - clusters
 status: draft
+diagram:
+  file: meshlet-building.svg
+  alt: A triangle mesh coloured into clusters of nearby triangles. Each cluster grows from a seed triangle by adding the adjacent triangle that adds the fewest new vertices and keeps the normal cone tight, until the vertex or triangle limit is reached. Each cluster gets a bounding sphere and a normal cone.
 references:
   - kind: code
     repo: zeux/meshoptimizer

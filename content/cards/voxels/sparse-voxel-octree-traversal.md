@@ -9,6 +9,9 @@ tags:
   - ray-tracing
   - gpu
 status: draft
+diagram:
+  file: sparse-voxel-octree-traversal.svg
+  alt: "Left: a square split as a quadtree (2D slice of an octree), only occupied children subdivided, with a ray passing through. Right: one node stores an 8-bit child mask and a pointer to its packed children; traversal pushes the parent on a stack when it descends and pops when the ray leaves."
 references:
   - kind: code
     repo: AdamYuan/SparseVoxelOctree

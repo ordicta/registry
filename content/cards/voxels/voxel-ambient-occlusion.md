@@ -8,6 +8,9 @@ tags:
   - meshing
   - minecraft-style
 status: draft
+diagram:
+  file: voxel-ambient-occlusion.svg
+  alt: A face corner with its two side blocks and the diagonal corner block. If both sides are solid the corner level is 0; otherwise it is 3 minus the number of solid blocks among side1, side2 and corner. A table shows levels 3, 2, 1 and 0 with matching shading.
 references:
   - kind: code
     repo: fogleman/Craft

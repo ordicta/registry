@@ -8,6 +8,9 @@ tags:
   - probes
   - ray-tracing
 status: draft
+diagram:
+  file: ddgi-probes.svg
+  alt: A grid of light probes around a room with a wall. A shaded point blends its four nearest probes in 2D (eight in 3D); a probe behind the wall gets almost no weight because its stored depth shows the point is not visible from it. Probes trace a few rays each frame.
 references:
   - kind: code
     repo: Friduric/voxel-cone-tracing

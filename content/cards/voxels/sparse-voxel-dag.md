@@ -8,6 +8,9 @@ tags:
   - compression
   - editing
 status: draft
+diagram:
+  file: sparse-voxel-dag.svg
+  alt: "Left: a tree with two identical subtrees. Right: the same data as a directed acyclic graph where the identical subtree is stored once and both parents point to it. An edit rebuilds only the path from the changed leaf to a new root."
 references:
   - kind: code
     repo: Phyronnaz/HashDAG

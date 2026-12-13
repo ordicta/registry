@@ -8,6 +8,12 @@ tags:
   - constraint-solving
   - tiles
 status: draft
+diagram:
+  file: wave-function-collapse.svg
+  alt: A grid where each unresolved cell shows how many tiles are still possible. The cell with the fewest options is collapsed to one tile, then its neighbours drop tiles that no longer have support in that direction, and the counts shrink outward.
+demo:
+  id: wfc
+  animated: true
 references:
   - kind: code
     repo: mxgmn/WaveFunctionCollapse

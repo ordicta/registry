@@ -8,6 +8,9 @@ tags:
   - suspension
   - constraints
 status: draft
+diagram:
+  file: vehicle-suspension.svg
+  alt: A car body with a wheel. A cast goes from the wheel attachment along the suspension direction to the ground. Compression drives a spring-damper force; longitudinal and lateral friction act at the contact point, limited by slip curves; an anti-roll bar links left and right.
 references:
   - kind: code
     repo: jrouwe/JoltPhysics

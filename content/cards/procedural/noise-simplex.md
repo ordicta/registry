@@ -8,6 +8,12 @@ tags:
   - simplex
   - glsl
 status: draft
+diagram:
+  file: noise-simplex.svg
+  alt: A grid skewed into triangles (simplices in 2D). A sample point lies in one triangle; each of its three corners has a pseudo-random gradient arrow and a radially falling kernel, and the noise value is the sum of kernel times gradient dot offset from each corner.
+demo:
+  id: noise
+  animated: true
 references:
   - kind: code
     repo: stegu/webgl-noise

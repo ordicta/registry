@@ -8,6 +8,9 @@ tags:
   - dsp
   - graph
 status: draft
+diagram:
+  file: node-graph-mixing.svg
+  alt: Sources feed effects, which feed a mixer and the endpoint. The audio callback reads from the endpoint, which reads its inputs recursively, so data is pulled backwards through the graph one block at a time; a guard stops a shared node from processing twice per block.
 references:
   - kind: code
     repo: mackron/miniaudio

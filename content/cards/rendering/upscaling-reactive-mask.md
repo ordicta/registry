@@ -8,6 +8,9 @@ tags:
   - fsr
   - temporal
 status: draft
+diagram:
+  file: upscaling-reactive-mask.svg
+  alt: A coarse render grid with jittered sample positions over several frames accumulates into a finer output grid. A reactive mask marks an area, such as particles, where the current frame should dominate the history.
 references:
   - kind: code
     repo: playdeadgames/temporal

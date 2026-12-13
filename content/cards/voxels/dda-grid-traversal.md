@@ -8,6 +8,12 @@ tags:
   - grid
   - traversal
 status: draft
+diagram:
+  file: dda-grid-traversal.svg
+  alt: "A ray crosses a grid from cell (0,0). Each step moves to the neighbouring cell whose boundary is nearest: visited cells (0,0), (1,0), (1,1), (2,1), (3,1) are shaded, with crossing points labelled by their ray distance t."
+demo:
+  id: dda
+  animated: true
 references:
   - kind: code
     repo: cg-tuwien/NAADF

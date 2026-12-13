@@ -8,6 +8,9 @@ tags:
   - hi-z
   - gpu-driven
 status: draft
+diagram:
+  file: two-pass-occlusion-culling.svg
+  alt: Early pass draws objects visible last frame; their depth is reduced into a depth pyramid; the late pass tests every remaining object's screen bounds against the pyramid level that covers it, draws the newly visible ones and stores visibility bits for the next frame.
 references:
   - kind: code
     repo: zeux/niagara

@@ -8,6 +8,12 @@ tags:
   - fbm
   - terrain
 status: draft
+diagram:
+  file: fractal-noise.svg
+  alt: Three octaves of noise drawn as waves, each with double the frequency and half the amplitude of the one before, and their sum below, which has broad shapes plus fine detail. The sum is divided by the total amplitude, 1.75 for three octaves with gain 0.5.
+demo:
+  id: fbm
+  animated: true
 references:
   - kind: code
     repo: Auburn/FastNoiseLite

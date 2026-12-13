@@ -9,6 +9,9 @@ tags:
   - uplift
   - geology
 status: draft
+diagram:
+  file: drainage-graph-erosion.svg
+  alt: A grid of nodes where each node drains to its steepest lower neighbour, forming a tree that ends at an outlet. Drainage area grows toward the outlet. Heights update by uplift minus k times area to the m times slope to the n, solved from the outlet upward.
 references:
   - kind: code
     repo: SebLague/Hydraulic-Erosion

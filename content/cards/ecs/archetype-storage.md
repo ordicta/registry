@@ -8,6 +8,9 @@ tags:
   - archetypes
   - data-oriented
 status: draft
+diagram:
+  file: archetype-storage.svg
+  alt: "Two tables: one for entities with Position and Velocity, one for entities with only Position. Each component is a column and each entity a row. Adding Velocity to entity 7 moves its row from the Position table to the Position-Velocity table along a cached graph edge; the hole is filled by swap-remove."
 references:
   - kind: code
     repo: SanderMertens/flecs

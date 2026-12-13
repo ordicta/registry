@@ -8,6 +8,9 @@ tags:
   - simplification
   - quadrics
 status: draft
+diagram:
+  file: mesh-simplification.svg
+  alt: "Before: a fan of triangles around edge a to b. After: vertex a is collapsed into b and the two triangles sharing the edge disappear. Each vertex carries a quadric, the sum of its planes' squared-distance matrices; the collapse with the lowest error goes first, and border vertices are locked."
 references:
   - kind: code
     repo: zeux/meshoptimizer

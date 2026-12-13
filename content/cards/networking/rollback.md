@@ -8,6 +8,12 @@ tags:
   - prediction
   - fighting-games
 status: draft
+diagram:
+  file: rollback.svg
+  alt: A row of frames. Frames 4 to 6 ran with a predicted remote input. During frame 6 the real input for frame 4 arrives and differs, so the game loads the state saved at frame 4 and resimulates frames 4, 5 and 6 with the correct input before showing the next frame.
+demo:
+  id: rollback
+  animated: true
 references:
   - kind: code
     repo: pond3r/ggpo

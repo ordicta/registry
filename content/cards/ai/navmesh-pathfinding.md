@@ -8,6 +8,12 @@ tags:
   - a-star
   - pathfinding
 status: draft
+diagram:
+  file: navmesh-pathfinding.svg
+  alt: Convex polygons of a navigation mesh. A* over polygons finds a corridor from start to goal. The funnel algorithm pulls a string through the shared edges (portals), giving a short path that bends only at portal corners.
+demo:
+  id: navmesh
+  animated: true
 references:
   - kind: code
     repo: recastnavigation/recastnavigation

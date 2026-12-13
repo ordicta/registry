@@ -8,6 +8,12 @@ tags:
   - heightmap
   - droplets
 status: draft
+diagram:
+  file: particle-hydraulic-erosion.svg
+  alt: Contour lines of a hill with a droplet path running downhill. Where the droplet speeds up on steep ground it erodes with a radial brush; where it slows or the slope flattens it deposits sediment. Capacity is the larger of minus height change times speed times water times a factor, and a minimum.
+demo:
+  id: erosion
+  animated: true
 references:
   - kind: code
     repo: SebLague/Hydraulic-Erosion

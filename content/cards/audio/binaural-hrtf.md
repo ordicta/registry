@@ -8,6 +8,9 @@ tags:
   - hrtf
   - 3d-audio
 status: draft
+diagram:
+  file: binaural-hrtf.svg
+  alt: Top view of a listener's head with a sound source at an angle. The source is filtered with the left-ear and right-ear head-related transfer functions for that direction, interpolated from measured directions, giving a stereo pair; direction changes crossfade between filters.
 references:
   - kind: code
     repo: ValveSoftware/steam-audio

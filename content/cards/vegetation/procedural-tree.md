@@ -8,6 +8,12 @@ tags:
   - procedural
   - threejs
 status: draft
+diagram:
+  file: procedural-tree.svg
+  alt: A trunk walked in sections, each perturbed by gnarliness and a growth force. Child branches start along the parent at an angle and inherit a fraction of its radius; this repeats per level, and leaves go on the outer levels. Labels mark branch angle, length and taper.
+demo:
+  id: tree
+  animated: true
 references:
   - kind: code
     repo: dgreenheck/ez-tree

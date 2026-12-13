@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+export const DEMOS = ["dda","greedy","ao","erosion","ocean","noise","fbm","wfc","gjk","rollback","navmesh","lookahead","sparse-set","brdf","tree"] as const;
 export const DOMAINS = ["voxels","rendering","lighting","atmosphere","water","terrain","vegetation","geometry","procedural","physics","audio","networking","ecs","ai","tooling"] as const;
 const id = z.string().regex(/^[a-z]+\.[a-z0-9]+(?:-[a-z0-9]+)*$/, "id must look like domain.slug-words");
 const sha40 = z.string().regex(/^[0-9a-f]{40}$/, "commit must be a full 40-character SHA");
@@ -29,6 +30,8 @@ export const CardFrontMatter = z.object({
   references: z.array(Reference).min(1).refine((r) => r.some((x) => x.kind === "code"), "a card needs at least one pinned code reference"),
   related: z.array(id).default([]),
   provenance: z.object({ author: z.enum(["human","agent"]), agent: z.string().optional(), written: z.string(), review: z.enum(["unreviewed","human-reviewed","agent-reviewed"]), seed: z.string().optional() }).strict(),
+  diagram: z.object({ file: z.string().regex(/^[a-z0-9.-]+\.svg$/), alt: z.string().min(40).max(600) }).strict().optional(),
+  demo: z.object({ id: z.enum(DEMOS), animated: z.boolean() }).strict().optional(),
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   stale: z.boolean().optional(),
 }).strict();

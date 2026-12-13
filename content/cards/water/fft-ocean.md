@@ -9,6 +9,12 @@ tags:
   - spectrum
   - tessendorf
 status: draft
+diagram:
+  file: fft-ocean.svg
+  alt: "Pipeline: an initial spectrum h0(k) on a frequency grid shaped by wind, advanced each frame by phase omega(k) times t using the dispersion relation, then inverse FFTs give height and choppy displacement, tiled in several cascades."
+demo:
+  id: ocean
+  animated: true
 references:
   - kind: code
     repo: gasgiant/FFT-Ocean

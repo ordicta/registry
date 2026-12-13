@@ -13,6 +13,7 @@ const json = flag("--json");
 const report: any = { root };
 const { cards, packs, errors } = await validateAll(root);
 report.cards = cards.length; report.packs = packs.length; report.errors = errors;
+report.visuals = { diagrams: cards.filter((c: any) => c.diagram).length, demos: cards.filter((c: any) => c.demo).map((c: any) => c.id), animated: cards.filter((c: any) => c.demo?.animated).map((c: any) => c.id) };
 let code = errors.length ? 1 : 0;
 if (!flag("--offline") && code === 0) {
   const cites = await checkCitations(cards, fetcher);
@@ -23,6 +24,8 @@ if (flag("--links") && code === 0) { report.links = await checkLinks(cards); if 
 if (json) console.log(JSON.stringify(report, null, 2));
 else {
   console.log("cards: " + report.cards + ", packs: " + report.packs);
+  console.log("diagrams: " + report.visuals.diagrams + "/" + report.cards + ", demos: " + report.visuals.demos.length + ", animated: " + report.visuals.animated.length);
+  for (const id of report.visuals.animated) console.log("ANIMATED " + id);
   for (const e of errors) console.log("ERROR " + e.code + " " + e.file + (e.field ? " [" + e.field + "]" : "") + ": " + e.message);
   if (report.citations) { console.log("citations checked: " + report.citations.checked + ", failed: " + report.citations.failed.length); for (const f of report.citations.failed) console.log("FAIL " + f.code + " " + f.card + " " + f.repo + "/" + f.path + "#L" + f.lines.join("-L") + ": " + f.message); }
   if (report.links) { console.log("doc links checked: " + report.links.checked + ", broken: " + report.links.bad.length); for (const b of report.links.bad) console.log("BROKEN " + b.status + " " + b.url); }

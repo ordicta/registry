@@ -8,6 +8,9 @@ tags:
   - voxels
   - cone-tracing
 status: draft
+diagram:
+  file: voxel-cone-tracing.svg
+  alt: "From a surface point several cones open over the hemisphere. Along each cone the sample footprint grows with distance, so samples read coarser mip levels of the voxel radiance texture: mip 0, 1, 2, 3. Colour accumulates front to back until opacity reaches one."
 references:
   - kind: code
     repo: Friduric/voxel-cone-tracing

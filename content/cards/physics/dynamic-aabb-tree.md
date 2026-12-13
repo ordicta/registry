@@ -8,6 +8,9 @@ tags:
   - bvh
   - collision
 status: draft
+diagram:
+  file: dynamic-aabb-tree.svg
+  alt: Fattened bounding boxes A, B and C in a binary tree. A new leaf D is inserted next to the sibling that increases the total internal node area least, found by a branch-and-bound search; then the tree is rebalanced with rotations up the path.
 references:
   - kind: code
     repo: erincatto/box2d

@@ -8,6 +8,9 @@ tags:
   - empty-space-skipping
   - naadf
 status: draft
+diagram:
+  file: distance-field-skipping.svg
+  alt: A grid with solid cells. At the ray's current empty cell a stored empty box is drawn; the ray jumps straight to the box exit, then reads the next cell's box, crossing open space in a few large steps before hitting a solid cell.
 references:
   - kind: code
     repo: cg-tuwien/NAADF

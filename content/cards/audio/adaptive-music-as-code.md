@@ -9,6 +9,9 @@ tags:
   - web-audio
   - procedural
 status: draft
+diagram:
+  file: adaptive-music-as-code.svg
+  alt: "Four lanes of a score: drums, bass, pads and melody. A game intensity curve rises over time; layers switch on and sections change only at bar lines, so changes stay in time."
 references:
   - kind: code
     repo: DominikScholz/walzer

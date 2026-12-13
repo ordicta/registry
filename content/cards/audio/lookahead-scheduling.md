@@ -8,6 +8,12 @@ tags:
   - timing
   - music
 status: draft
+diagram:
+  file: lookahead-scheduling.svg
+  alt: A timeline of the audio clock. A JavaScript timer wakes at irregular times; on each wake it schedules every musical event that falls before now plus the lookahead window at its exact audio time, so late wakes still play notes on time.
+demo:
+  id: lookahead
+  animated: true
 references:
   - kind: code
     repo: Tonejs/Tone.js

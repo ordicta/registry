@@ -8,6 +8,12 @@ tags:
   - collision
   - convex
 status: draft
+diagram:
+  file: gjk-closest-point.svg
+  alt: Two convex shapes and their Minkowski difference A minus B. The shapes overlap only if the difference contains the origin. GJK builds a simplex from support points, keeps the part closest to the origin and searches the opposite way; here the closest point stays outside, so the shapes are separated.
+demo:
+  id: gjk
+  animated: true
 references:
   - kind: code
     repo: jrouwe/JoltPhysics

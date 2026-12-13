@@ -8,6 +8,9 @@ tags:
   - ray-tracing
   - sah
 status: draft
+diagram:
+  file: bvh-build-traverse.svg
+  alt: "Left: triangles grouped into nested bounding boxes. Right: the matching binary tree. A ray tests both children of a node and visits the nearer hit child first, skipping boxes farther than the closest hit found so far. Splits are chosen by the surface area heuristic."
 references:
   - kind: code
     repo: jbikker/tinybvh

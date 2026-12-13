@@ -1,0 +1,26 @@
+// Writes content/cards/<domain>/<slug>.svg for every card from packages/diagrams and sets the card's diagram front matter.
+import { readFile, writeFile } from "node:fs/promises";
+import { parse, stringify } from "yaml";
+import { DIAGRAMS } from "../packages/diagrams/src/index.ts";
+import { loadCards } from "../packages/core/src/cards.ts";
+// Interactive demos (apps/web/src/demos). animated: the technique unfolds over time, so the demo plays by default.
+export const DEMO_FOR: Record<string, string> = {
+  "voxels.dda-grid-traversal": "dda", "voxels.binary-greedy-meshing": "greedy", "terrain.particle-hydraulic-erosion": "erosion",
+  "water.fft-ocean": "ocean", "procedural.noise-simplex": "noise", "procedural.fractal-noise": "fbm", "procedural.wave-function-collapse": "wfc",
+  "physics.gjk-closest-point": "gjk", "networking.rollback": "rollback", "ai.navmesh-pathfinding": "navmesh", "audio.lookahead-scheduling": "lookahead",
+  "ecs.sparse-set-storage": "sparse-set", "vegetation.procedural-tree": "tree",
+};
+const { cards } = await loadCards();
+const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }
+let n = 0;
+for (const c of cards) {
+  const d = (DIAGRAMS as any)[c.id]; if (!d) { console.error("NO DIAGRAM", c.id); continue; }
+  const slug = c.id.split(".").slice(1).join(".");
+  await writeFile(c.file.replace(/\.md$/, ".svg"), d.svg() + "\n");
+  const raw = await readFile(c.file, "utf8"); const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
+  const fm = parse(m[1]); fm.diagram = { file: slug + ".svg", alt: d.alt };
+  const demo = DEMO_FOR[c.id]; if (demo) fm.demo = { id: demo, animated: demo !== "sparse-set" }; else delete fm.demo;
+  const order = ["id","title","summary","domain","tags","status","diagram","demo","references","related","provenance","updated","stale"]; const out: any = {}; for (const k of order) if (fm[k] !== undefined) out[k] = fm[k];
+  await writeFile(c.file, "---\n" + stringify(out, { lineWidth: 0 }) + "---\n" + m[2]); n++;
+}
+console.log("diagrams written", n, "of", cards.length);

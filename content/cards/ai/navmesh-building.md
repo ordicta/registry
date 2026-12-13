@@ -8,6 +8,9 @@ tags:
   - voxelisation
   - watershed
 status: draft
+diagram:
+  file: navmesh-building.svg
+  alt: "The build pipeline: rasterise level triangles into a voxel heightfield, keep walkable spans and erode by the agent radius, compute each span's distance to a border, grow watershed regions from the highest distance down, trace and simplify region contours, then triangulate them into convex polygons."
 references:
   - kind: code
     repo: recastnavigation/recastnavigation

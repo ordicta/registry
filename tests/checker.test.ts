@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { parseCard, loadCards, loadPacks } from "../packages/core/src/cards.ts";
+import { parseCard, loadCards, loadPacks, checkSvg } from "../packages/core/src/cards.ts";
 import { checkCitations } from "../packages/checker/src/check.ts";
 import { checkFreshness } from "../packages/checker/src/freshness.ts";
 import { localGitFetcher, hashLines } from "../packages/checker/src/source.ts";
@@ -66,7 +66,11 @@ test("checker CLI exits 2 on a deliberately broken card", () => {
   mkdirSync(path.join(root, "cards", "tooling"), { recursive: true });
   writeFileSync(path.join(root, "cards", "tooling", "fixture-step.md"), cardFor(sha, [1, 3], hashLines("int step(int x) {\n  return x + 1;\n}")));
   let code = 0;
-  try { execFileSync("node", ["packages/checker/src/cli.ts", "--root", root, "--local-repos", JSON.stringify({ "fixture/repo": dir })], { stdio: "pipe" }); } catch (e: any) { code = e.status; }
+  const args = ["packages/checker/src/cli.ts", "--root", root, "--local-repos", JSON.stringify({ "fixture/repo": dir })];
+  try { execFileSync("node", args, { stdio: "pipe" }); } catch (e: any) { code = e.status; }
+  assert.equal(code, 1, "a card with no diagram fails schema checks");
+  // With the diagram rule relaxed, the broken citation is what fails.
+  try { execFileSync("node", args, { stdio: "pipe", env: { ...process.env, ALLOW_NO_DIAGRAM: "1" } }); code = 0; } catch (e: any) { code = e.status; }
   assert.equal(code, 2);
 });
 
@@ -84,4 +88,21 @@ test("freshness marks a card stale after the pinned file changes upstream", asyn
 test("rebuilding the index twice gives identical output", () => {
   const h = () => { execFileSync("node", ["scripts/build.ts"], { stdio: "pipe" }); return ["build/seed.sql", "build/export.json"].map((f) => createHash("sha256").update(readFileSync(f)).digest("hex")).join(" "); };
   assert.equal(h(), h());
+});
+
+test("every seed card has a valid diagram, and the demo cards are flagged", async () => {
+  const { cards, errors } = await loadCards();
+  assert.deepEqual(errors, []);
+  assert.equal(cards.filter((c) => c.diagram && c.diagramSvg).length, cards.length);
+  const demos = cards.filter((c) => c.demo); assert.ok(demos.length >= 10);
+  assert.ok(cards.find((c) => c.id === "terrain.particle-hydraulic-erosion")?.demo?.animated);
+});
+test("a card without a diagram fails, and unsafe SVG is rejected", () => {
+  const raw = readFileSync("content/cards/voxels/dda-grid-traversal.md", "utf8").replace(/\ndiagram:\n(  .*\n)+/, "\n");
+  const r = parseCard("x.md", raw, { requireDiagram: true }); assert.ok(r.errors.some((e) => e.code === "E_DIAGRAM_MISSING"));
+  const ok = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><title>Test</title><desc>A test.</desc><rect width="1" height="1"/></svg>';
+  assert.deepEqual(checkSvg("a.svg", ok), []);
+  assert.ok(checkSvg("b.svg", ok.replace("<rect", '<script>alert(1)<\/script><rect')).length > 0);
+  assert.ok(checkSvg("c.svg", ok.replace("<rect", '<rect onload="x()"')).length > 0);
+  assert.ok(checkSvg("d.svg", ok.replace("<title>Test</title>", "")).length > 0);
 });

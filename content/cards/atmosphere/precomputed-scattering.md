@@ -8,6 +8,9 @@ tags:
   - scattering
   - lut
 status: draft
+diagram:
+  file: precomputed-scattering.svg
+  alt: A planet surface arc with an atmosphere shell above it. A view ray from altitude r at view cosine mu runs to the top of the atmosphere. Transmittance depends only on r and mu and is baked into a 2D table; scattering is baked into a 4D table indexed by r, mu, mu_s and nu.
 references:
   - kind: code
     repo: ebruneton/precomputed_atmospheric_scattering

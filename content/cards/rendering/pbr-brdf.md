@@ -8,6 +8,9 @@ tags:
   - brdf
   - materials
 status: draft
+diagram:
+  file: pbr-brdf.svg
+  alt: "A rough microfacet surface with the normal n, light direction l, view direction v and the half vector h between them. Specular is D times V times F: GGX distribution D, height-correlated Smith visibility V, Schlick Fresnel F; diffuse is Lambert scaled by one minus metallic."
 references:
   - kind: code
     repo: google/filament

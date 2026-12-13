@@ -8,6 +8,12 @@ tags:
   - sparse-set
   - entt
 status: draft
+diagram:
+  file: sparse-set-storage.svg
+  alt: A sparse array indexed by entity id points into a dense array of entities, with a parallel array of component data. Removing entity 5 swaps the last element, entity 2, into its slot and updates sparse[2], so every operation is constant time.
+demo:
+  id: sparse-set
+  animated: false
 references:
   - kind: code
     repo: skypjack/entt

@@ -8,6 +8,9 @@ tags:
   - streaming
   - ray-tracing
 status: draft
+diagram:
+  file: sparse-brick-map.svg
+  alt: A coarse grid of sectors where only some cells hold allocated bricks. One brick is zoomed to show its voxel mask. A ray takes large steps through empty sectors and small steps inside bricks; an unloaded brick sends a streaming request.
 references:
   - kind: code
     repo: dubiousconst282/VoxelRT

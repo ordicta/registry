@@ -8,6 +8,9 @@ tags:
   - aerial-perspective
   - multiple-scattering
 status: draft
+diagram:
+  file: sky-atmosphere-luts.svg
+  alt: "The per-frame pipeline: transmittance lookup table, then a small multiple-scattering table, then a sky-view table around the camera, then a froxel volume for aerial perspective, then compositing sky and geometry."
 references:
   - kind: code
     repo: sebh/UnrealEngineSkyAtmosphere

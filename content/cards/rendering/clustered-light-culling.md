@@ -8,6 +8,9 @@ tags:
   - lights
   - froxels
 status: draft
+diagram:
+  file: clustered-light-culling.svg
+  alt: A side view of the camera frustum split into depth slices that get thicker with distance, and into tiles. Two light spheres overlap a few cells; those cells store the light indices, so a pixel loops only over its cell's lights.
 references:
   - kind: code
     repo: google/filament

@@ -8,6 +8,12 @@ tags:
   - bitwise
   - chunks
 status: draft
+diagram:
+  file: binary-greedy-meshing.svg
+  alt: A 64-bit occupancy column 0110 shifted by one bit shows visible faces as col AND NOT shifted col. Then a slice of face bits is merged greedily into large rectangles, extending each run row by row while the next row has the same bits.
+demo:
+  id: greedy
+  animated: true
 references:
   - kind: code
     repo: cgerikj/binary-greedy-meshing

@@ -9,6 +9,9 @@ tags:
   - ray-tracing
   - popcount
 status: draft
+diagram:
+  file: wide-64-tree.svg
+  alt: A 64-ary node shown as a 4 by 4 slice of its 4x4x4 children with occupied bits shaded. The packed child slot for child i is the first child index plus the popcount of mask bits below i, worked through for an example.
 references:
   - kind: code
     repo: dubiousconst282/VoxelRT
