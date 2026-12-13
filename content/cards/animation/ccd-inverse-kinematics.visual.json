@@ -1,0 +1,33 @@
+{
+  "id": "animation.ccd-inverse-kinematics",
+  "generator": "content/cards/animation/ccd-inverse-kinematics.visual.ts",
+  "generator_sha256": "7e8bf3d568b3bd137b5dbbd69ba06a38044ed3413e563c148bfb99b4dab5699e",
+  "seed": 3,
+  "params": {
+    "joints": 6,
+    "iterationsPerFrame": 8,
+    "jointLimit": "±100 deg"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.6,
+  "alt": "A six-segment robotic arm anchored at the bottom reaching for a glowing target that moves in a loop. Faint ghost poses show the successive CCD iterations rotating joints from the tip back to the base, and the final pose places the end effector on the target.",
+  "domain": "animation",
+  "hero": {
+    "file": "ccd-inverse-kinematics.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 14400
+  },
+  "thumb": {
+    "file": "ccd-inverse-kinematics.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5122
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

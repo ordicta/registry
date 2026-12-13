@@ -1,0 +1,33 @@
+{
+  "id": "physics.xpbd-distance-constraints",
+  "generator": "content/cards/physics/xpbd-distance-constraints.visual.ts",
+  "generator_sha256": "b01fe773d29612c13800ce9edbec1db6721cc8fee58dc29d750c28fa94069894",
+  "seed": 4,
+  "params": {
+    "particles": "14x8 grid",
+    "substeps": 10,
+    "compliance": "0 (stiff) vs 1e-7 (soft)"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.6,
+  "alt": "Two cloth patches pinned at their top corners and swinging under gravity, simulated with XPBD distance constraints: the left one with zero compliance stays taut like stiff fabric, the right one with higher compliance stretches and sags, its constraint lines coloured by strain.",
+  "domain": "physics",
+  "hero": {
+    "file": "xpbd-distance-constraints.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 61152
+  },
+  "thumb": {
+    "file": "xpbd-distance-constraints.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19110
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}

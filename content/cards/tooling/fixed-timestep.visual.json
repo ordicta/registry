@@ -1,0 +1,33 @@
+{
+  "id": "tooling.fixed-timestep",
+  "generator": "content/cards/tooling/fixed-timestep.visual.ts",
+  "generator_sha256": "5dac50698a8d3abf0cf346cd7046c4155a0d2089ed2cf8ffc22b4ed9bf418650",
+  "seed": 5,
+  "params": {
+    "physicsHz": 60,
+    "frames": 40,
+    "frameTime": "8-40 ms jittered"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.6,
+  "alt": "Three timelines over the same 0.6 seconds: irregular render frames on top, evenly spaced fixed physics steps in the middle produced from an accumulator, and a bouncing ball's height below, where the interpolated render positions sit smoothly on the true trajectory instead of jittering.",
+  "domain": "tooling",
+  "hero": {
+    "file": "fixed-timestep.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 30358
+  },
+  "thumb": {
+    "file": "fixed-timestep.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12738
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
