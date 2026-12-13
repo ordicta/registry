@@ -53,3 +53,14 @@ See `docs/card-guide.md` and `AGENTS.md`.
 - **Covers.** Abstract cover art per card, generated at build time from the card id and its domain colour and motif (`packages/diagrams/src/cover.ts`). Covers are decorative; the diagram carries the facts.
 - **For agents.** Card JSON has `diagram {url, alt, description}`, `cover`, `demo` and `animated`. SVGs are served at `/diagrams/{id}.svg` and `/covers/{id}.svg`, and over MCP as the resource `diagram://{id}`.
 - **Screens.** `node scripts/visual.ts <dir>` (with `pnpm dev` running) takes screenshots at 390, 430 and 1440 wide, checks for overflow and small touch targets, records demo clips and prints a performance read.
+
+## Shaders
+
+- **Source.** Each shader is one Slang file in `content/shaders/<slug>.slang` with a YAML header (title, techniques, related cards, licence, credit, plain-English note). Shared helpers in `content/shaders/lib/common.slang` are copied in only when used.
+- **Five languages from real compilers.** `node scripts/shaders.ts` (needs slangc, naga, dxc and glslang; paths via SLANGC, NAGA, DXC, GLSLANG) compiles the Slang to SPIR-V, WGSL, HLSL, Metal and GLSL with slangc, then checks each output with its own compiler: naga for WGSL, dxc (ps_6_0) for HLSL, glslang for GLSL 450 and the GLSL ES 3.00 copy used by WebGL. `node scripts/shaders-metal.ts` compiles the Metal on macOS with Apple's compiler. Results go to `content/shaders/out/report.json`; the checker fails any shader whose outputs are missing, stale or not compiled.
+- **Previews.** The entry page uses WebGPU with the WGSL output, else WebGL2 with GLSL ES. Gallery tiles share one offscreen WebGL2 context, render only visible tiles, cap resolution and show one still frame under reduced motion.
+- **API.** `GET /v1/shaders?q=&technique=`, `GET /v1/shaders/{id}`, `GET /v1/shaders/{id}/source/{slang|wgsl|hlsl|msl|glsl|glsl-es}`; MCP tools `search_shaders` and `get_shader`; listed in llms.txt.
+
+## Agent skills
+
+Vetted third-party skills are in `content/skills/skills.yaml` and appear on cards under "Agent skills", in card JSON (`agent_skills`) and over MCP. See [docs/skills.md](docs/skills.md) for the review rules.
