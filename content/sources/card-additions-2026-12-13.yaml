@@ -1,0 +1,87 @@
+# Sources for the five cards added on 13 Dec 2026 (fixed timestep, behaviour trees, XPBD, Poisson disk sampling, CCD IK).
+# Same layout as the research register. Every link was fetched on 13 Dec 2026; code links are pinned to the commit the card cites.
+# Licence notes cover the code only. A licence on code does not cover the paper, article or images.
+- key: N1
+  date: "living article, consulted 13 Dec 2026"
+  licence: "author article, no reuse assumed"
+  links:
+    - title: "Fiedler, Fix Your Timestep! (Gaffer On Games)"
+      url: "https://gafferongames.com/post/fix_your_timestep/"
+- key: N2
+  date: "commit of 13 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "Bevy fixed timestep clock and run_fixed_main_schedule"
+      url: "https://github.com/bevyengine/bevy/blob/68a10d402d5b0c3a16ca110e34e5dcd54a14f484/crates/bevy_time/src/fixed.rs#L216-L258"
+    - title: "Bevy virtual clock default max delta (250 ms)"
+      url: "https://github.com/bevyengine/bevy/blob/68a10d402d5b0c3a16ca110e34e5dcd54a14f484/crates/bevy_time/src/virt.rs#L85-L86"
+    - title: "Bevy API docs, Time<Fixed>"
+      url: "https://docs.rs/bevy/latest/bevy/time/struct.Fixed.html"
+- key: N3
+  date: "commit of 13 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "BehaviorTree.CPP Sequence tick"
+      url: "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/1cdc824e832d9499d34d46442c9207c026ac23e3/src/controls/sequence_node.cpp#L39-L104"
+    - title: "BehaviorTree.CPP Fallback tick"
+      url: "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/1cdc824e832d9499d34d46442c9207c026ac23e3/src/controls/fallback_node.cpp#L31-L94"
+    - title: "BehaviorTree.CPP ReactiveSequence tick"
+      url: "https://github.com/BehaviorTree/BehaviorTree.CPP/blob/1cdc824e832d9499d34d46442c9207c026ac23e3/src/controls/reactive_sequence.cpp#L25-L91"
+    - title: "BehaviorTree.CPP docs, Introduction to BTs"
+      url: "https://www.behaviortree.dev/docs/learn-the-basics/BT_basics"
+- key: N4
+  date: "2017, revised"
+  licence: "arXiv preprint, no reuse assumed"
+  links:
+    - title: "Colledanchise and Ögren, Behavior Trees in Robotics and AI"
+      url: "https://arxiv.org/abs/1709.00084"
+- key: N5
+  date: "MIG 2016"
+  licence: "author copy, no reuse assumed"
+  links:
+    - title: "Macklin, Müller and Chentanez, XPBD: Position-Based Simulation of Compliant Constrained Dynamics"
+      url: "https://matthias-research.github.io/pages/publications/XPBD.pdf"
+- key: N6
+  date: "SCA 2019"
+  licence: "author copy, no reuse assumed"
+  links:
+    - title: "Macklin et al., Small Steps in Physics Simulation (figure 1 timings quoted on the card)"
+      url: "https://mmacklin.com/smallsteps.pdf"
+- key: N7
+  date: "commit of 13 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Jolt Physics soft body: edge constraints, position prediction, velocity update, substep length"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/188b780ec42eeb4f70464864e7f16dee7ea98968/Jolt/Physics/SoftBody/SoftBodyMotionProperties.cpp#L573-L601"
+    - title: "Jolt Physics documentation"
+      url: "https://jrouwe.github.io/JoltPhysics/index.html"
+- key: N8
+  date: "SIGGRAPH 2007 sketch"
+  licence: "author copy, no reuse assumed"
+  links:
+    - title: "Bridson, Fast Poisson Disk Sampling in Arbitrary Dimensions"
+      url: "https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf"
+- key: N9
+  date: "commit of 5 Jun 2022"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "kchapelier/poisson-disk-sampling fixed-density implementation"
+      url: "https://github.com/kchapelier/poisson-disk-sampling/blob/9536e50c682c8e1d5a5add44a729b7414a276c61/src/implementations/fixed-density.js#L197-L243"
+    - title: "neighbourhood (5x5 minus corners in 2D, nearest first)"
+      url: "https://github.com/kchapelier/poisson-disk-sampling/blob/9536e50c682c8e1d5a5add44a729b7414a276c61/src/neighbourhood.js"
+- key: N10
+  date: "commit of 13 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js CCDIKSolver.updateOne"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/animation/CCDIKSolver.js#L137-L251"
+    - title: "three.js docs, CCDIKSolver"
+      url: "https://threejs.org/docs/pages/CCDIKSolver.html"
+    - title: "CCD algorithm notes linked from the three.js source (archived)"
+      url: "https://web.archive.org/web/20221206080850/https://sites.google.com/site/auraliusproject/ccd-algorithm"
+- key: N11
+  date: "commit of 19 Oct 2026, reviewed 13 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "CloudAI-X threejs-animation skill (listed on the CCD IK card)"
+      url: "https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-animation"

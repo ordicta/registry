@@ -1,8 +1,9 @@
 id: multiplayer-core
 title: Multiplayer core
 summary: Transport, rollback and a data layout that makes saving state cheap.
-cards: [networking.reliable-udp, networking.rollback, ecs.sparse-set-storage, ecs.archetype-storage, tooling.job-system]
+cards: [tooling.fixed-timestep, networking.reliable-udp, networking.rollback, ecs.sparse-set-storage, ecs.archetype-storage, tooling.job-system]
 order_of_work:
+  - Step the simulation at a fixed rate, separate from rendering.
   - Pick a transport with reliable and unreliable channels.
   - Make the simulation deterministic and its state easy to save.
   - Add rollback on top.

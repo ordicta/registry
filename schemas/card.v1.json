@@ -33,6 +33,7 @@
         "networking",
         "ecs",
         "ai",
+        "animation",
         "tooling"
       ]
     },
@@ -231,7 +232,12 @@
             "lookahead",
             "sparse-set",
             "brdf",
-            "tree"
+            "tree",
+            "timestep",
+            "btree",
+            "xpbd",
+            "poisson",
+            "ccd"
           ]
         },
         "animated": {

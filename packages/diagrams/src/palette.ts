@@ -13,6 +13,7 @@ export const DOMAIN_COLORS: Record<string, { hue: string; deep: string; glow: st
   audio: { hue: "#f472b6", deep: "#2b0b20", glow: "#ffc8e6", alt: "#facc15", label: "Audio" },
   networking: { hue: "#38bdf8", deep: "#071f2e", glow: "#b9e8ff", alt: "#f472b6", label: "Networking" },
   ecs: { hue: "#facc15", deep: "#2a2306", glow: "#fff0a8", alt: "#60a5fa", label: "ECS" },
+  animation: { hue: "#bef264", deep: "#1c2606", glow: "#ecfccb", alt: "#f472b6", label: "Animation" },
   ai: { hue: "#34d399", deep: "#06261b", glow: "#b0f5d8", alt: "#f59e0b", label: "AI" },
   tooling: { hue: "#94a3b8", deep: "#121821", glow: "#e2e8f0", alt: "#38bdf8", label: "Tooling" },
 };

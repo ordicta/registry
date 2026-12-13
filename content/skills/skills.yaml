@@ -155,6 +155,28 @@ skills:
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-postprocessing .agents/skills/"
     cards: [rendering.temporal-antialiasing, rendering.upscaling-reactive-mask]
     shaders: []
+  - id: cloudai-x/threejs-animation
+    name: "threejs-animation"
+    summary: "Keyframe, skeletal and morph-target animation in three.js: clips, the mixer, blending and crossfades, and posing bones in code after the mixer runs."
+    kind: third-party
+    source:
+      repo: CloudAI-X/threejs-skills
+      commit: 0e181866f095b5f06d005133876e926515390d95
+      path: skills/threejs-animation
+      url: https://github.com/CloudAI-X/threejs-skills/tree/0e181866f095b5f06d005133876e926515390d95/skills/threejs-animation
+    licence: MIT
+    maintainer: "CloudAI-X"
+    stars: 5211
+    last_push: "2026-10-19"
+    reviewed: "2026-12-13"
+    safety: "Markdown only (one SKILL.md of 500 lines, no scripts), read in full at the pinned commit. Code samples load models only from paths the user supplies; no network calls of its own, no shell commands, no credential paths and no instructions that override the user. It does not cover IK solvers itself; it fits this card because it explains running procedural bone changes after mixer.update(), which is where an IK pass goes."
+    install:
+      - label: "Claude Code (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-animation ~/.claude/skills/"
+      - label: "Cursor or Codex (pinned copy)"
+        command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-animation .agents/skills/"
+    cards: [animation.ccd-inverse-kinematics]
+    shaders: []
   - id: anthropics/algorithmic-art
     name: "algorithmic-art"
     summary: "Generative art in p5.js with seeded randomness, flow fields and particle systems, with an interactive parameter viewer template."

@@ -9,6 +9,8 @@ export const DEMO_FOR: Record<string, string> = {
   "water.fft-ocean": "ocean", "procedural.noise-simplex": "noise", "procedural.fractal-noise": "fbm", "procedural.wave-function-collapse": "wfc",
   "physics.gjk-closest-point": "gjk", "networking.rollback": "rollback", "ai.navmesh-pathfinding": "navmesh", "audio.lookahead-scheduling": "lookahead",
   "ecs.sparse-set-storage": "sparse-set", "vegetation.procedural-tree": "tree",
+  "tooling.fixed-timestep": "timestep", "ai.behaviour-trees": "btree", "physics.xpbd-distance-constraints": "xpbd",
+  "procedural.poisson-disk-sampling": "poisson", "animation.ccd-inverse-kinematics": "ccd",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

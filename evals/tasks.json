@@ -58,5 +58,25 @@
  {
   "query": "split a mesh into meshlets",
   "expect": "geometry.meshlet-building"
+ },
+ {
+  "query": "run physics at a fixed rate independent of frame rate",
+  "expect": "tooling.fixed-timestep"
+ },
+ {
+  "query": "behaviour tree sequence and selector for NPC decisions",
+  "expect": "ai.behaviour-trees"
+ },
+ {
+  "query": "position based dynamics rope or cloth with compliance",
+  "expect": "physics.xpbd-distance-constraints"
+ },
+ {
+  "query": "scatter trees evenly with a minimum distance blue noise",
+  "expect": "procedural.poisson-disk-sampling"
+ },
+ {
+  "query": "inverse kinematics so a hand reaches a target",
+  "expect": "animation.ccd-inverse-kinematics"
  }
 ]
