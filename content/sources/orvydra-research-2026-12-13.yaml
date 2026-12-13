@@ -1,0 +1,605 @@
+# Public sources from Ordicta's engine research register (13 Dec 2026).
+# Only public http(s) links are kept; local and private evidence was left out.
+# Licence notes are the research session's reading. A licence on code does not cover the paper or images.
+- key: A1
+  date: "undated"
+  licence: "vendor"
+  links:
+    - title: "Apple, Optimizing GPU performance"
+      url: "https://developer.apple.com/documentation/xcode/optimizing-gpu-performance"
+- key: A3
+  date: "WWDC 2020"
+  licence: "vendor"
+  links:
+    - title: "Apple, Optimise Metal performance for Apple silicon Macs"
+      url: "https://developer.apple.com/videos/play/wwdc2020/10632/"
+- key: A4
+  date: "undated"
+  licence: "vendor"
+  links:
+    - title: "Apple, Metal Compute on MacBook Pro"
+      url: "https://developer.apple.com/videos/play/tech-talks/10580/"
+- key: A5
+  date: "living sample"
+  licence: "sample terms unverified"
+  links:
+    - title: "Khronos, Timestamp queries"
+      url: "https://docs.vulkan.org/samples/latest/samples/api/timestamp_queries/README.html"
+- key: A6
+  date: "17 Jan 2023"
+  licence: "vendor"
+  links:
+    - title: "Apple, M2 Pro and Max"
+      url: "https://www.apple.com/newsroom/2023/01/apple-unveils-m2-pro-and-m2-max-next-generation-chips-for-next-level-workflows/"
+- key: A7
+  date: "30 Oct 2023"
+  licence: "vendor"
+  links:
+    - title: "Apple, M3 family"
+      url: "https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/"
+- key: A8
+  date: "living guide"
+  licence: "vendor"
+  links:
+    - title: "NVIDIA, DGX Spark hardware"
+      url: "https://docs.nvidia.com/dgx/dgx-spark/hardware.html"
+- key: A11
+  date: "undated"
+  licence: "vendor"
+  links:
+    - title: "Apple, Metal shader best practices"
+      url: "https://developer.apple.com/videos/play/tech-talks/111373/"
+- key: A12
+  date: "undated"
+  licence: "vendor"
+  links:
+    - title: "Apple, M3 and A17 Pro"
+      url: "https://developer.apple.com/videos/play/tech-talks/111375/"
+- key: P1
+  date: "25 Apr 2013"
+  licence: "vendor"
+  links:
+    - title: "Cesium, Horizon culling"
+      url: "https://cesium.com/blog/2013/04/25/horizon-culling/"
+- key: P2
+  date: "9 May 2013"
+  licence: "vendor"
+  links:
+    - title: "Cesium, Computing the horizon occlusion point"
+      url: "https://cesium.com/blog/2013/05/09/computing-the-horizon-occlusion-point/"
+- key: P3
+  date: "31 Jul 2008"
+  licence: "vendor"
+  links:
+    - title: "Outerra, Intro"
+      url: "https://outerra.blogspot.com/2008/07/intro.html"
+- key: P4
+  date: "24 Aug 2010"
+  licence: "vendor"
+  links:
+    - title: "SpaceEngine, Procedural terrain on GPU"
+      url: "https://spaceengine.org/news/blog100824/"
+- key: P5
+  date: "20 Nov 2020"
+  licence: "vendor"
+  links:
+    - title: "CIG, Star Citizen Alpha 3.11 postmortem"
+      url: "https://robertsspaceindustries.com/en/comm-link/transmission/17887-Alpha-311-Postmortem"
+- key: P6
+  date: "10 Mar 2023"
+  licence: "vendor"
+  links:
+    - title: "KSP2 Developer Insights 18, Steam archive"
+      url: "https://store.steampowered.com/news/posts/?appids=954850&enddate=1678986357&feed=steam_community_announcements"
+- key: P7
+  date: "2005"
+  licence: "vendor"
+  links:
+    - title: "GPU Gems 2, Ch. 2 Geometry clipmaps"
+      url: "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry"
+- key: P8
+  date: "Eurographics 2024"
+  licence: "paper"
+  links:
+    - title: "Tzathas et al., Analytical erosion"
+      url: "https://www-sop.inria.fr/reves/Basilic/2024/TGSC24/Analytical_Terrains_EG.pdf"
+- key: P9
+  date: "Pacific Graphics 2024"
+  licence: "paper"
+  links:
+    - title: "Jain et al., FastFlow"
+      url: "https://www-sop.inria.fr/reves/Basilic/2024/JKGFC24/FastFlowPG2024_Author_Version.pdf"
+- key: P10
+  date: "Jul 2026"
+  licence: "CC BY 4.0 manuscript"
+  links:
+    - title: "McDonald and Cordonnier, Geomorphological transport"
+      url: "https://erosiv.studio/publications/stochastic-geomorphological-transport"
+    - title: "manuscript"
+      url: "https://erosiv.studio/assets/geotransport/2026_siggraph_geomorphological_transport.pdf"
+- key: P11
+  date: "2019"
+  licence: "paper"
+  links:
+    - title: "Cortial et al., Procedural Tectonic Planets"
+      url: "https://perso.liris.cnrs.fr/eric.galin/Articles/2019-planets.pdf"
+- key: P12
+  date: "6 Mar 2025"
+  licence: "paper"
+  links:
+    - title: "Hexahedral Projections, review and ranking"
+      url: "https://www.mdpi.com/2220-9964/14/3/122"
+- key: P13
+  date: "2026"
+  licence: "MIT code"
+  links:
+    - title: "Erosiv, geotransport"
+      url: "https://github.com/erosiv/geotransport"
+- key: F1
+  date: "VMV 2024"
+  licence: "CC BY"
+  links:
+    - title: "Nilles et al., 3D hydraulic erosion with layered heightmaps"
+      url: "https://diglib.eg.org/bitstream/handle/10.2312/vmv20241211/vmv20241211.pdf"
+- key: F2
+  date: "2016"
+  licence: "paper"
+  links:
+    - title: "Imai et al., Screen-space liquid rendering with complex refractions"
+      url: "https://kanamori.cs.tsukuba.ac.jp/publications/casa2016/casa2016_imai.pdf"
+- key: F3
+  date: "undated legacy docs"
+  licence: "no grant assumed for docs"
+  links:
+    - title: "NVIDIA Blast, introduction"
+      url: "https://github.com/NVIDIAGameWorks/Blast/blob/master/docs/api/introduction.rst"
+- key: W1
+  date: "11 Feb 2026"
+  licence: "vendor"
+  links:
+    - title: "OpenAI, Harness engineering"
+      url: "https://openai.com/index/harness-engineering/"
+- key: W2
+  date: "23 Feb 2026"
+  licence: "vendor"
+  links:
+    - title: "OpenAI, Long horizon tasks"
+      url: "https://developers.openai.com/blog/run-long-horizon-tasks-with-codex"
+- key: W3
+  date: "26 Nov 2025"
+  licence: "vendor"
+  links:
+    - title: "Anthropic, Effective harnesses"
+      url: "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+- key: W4
+  date: "13 Jul 2020"
+  licence: "paper"
+  links:
+    - title: "Andersson et al., FLIP"
+      url: "https://research.nvidia.com/index.php/publication/flip"
+    - title: "paper"
+      url: "https://research.nvidia.com/sites/default/files/node/3260/FLIP_Paper.pdf"
+- key: W5
+  date: "current file"
+  licence: "BSD-3-Clause"
+  links:
+    - title: "NVIDIA FLIP licence"
+      url: "https://github.com/NVlabs/flip/blob/main/LICENSE"
+- key: W6
+  date: "5 Feb 2026"
+  licence: "vendor"
+  links:
+    - title: "OpenAI, GPT-5.3-Codex game examples"
+      url: "https://openai.com/index/introducing-gpt-5-3-codex/"
+- key: V01
+  date: "1987"
+  licence: "Copyright, no permissive grant seen"
+  links:
+    - title: "Amanatides & Woo, A Fast Voxel Traversal Algorithm for Ray Tracing"
+      url: "https://www.eecs.yorku.ca/~amana/research/grid.pdf"
+- key: V02
+  date: "2010-02"
+  licence: "NVIDIA report, no reuse grant identified"
+  links:
+    - title: "Laine & Karras, Efficient Sparse Voxel Octrees, NVR-2010-001"
+      url: "https://users.aalto.fi/~laines9/publications/laine2010tr1_paper.pdf"
+- key: V03
+  date: "2026-05-01"
+  licence: "CC BY 4.0, [publication metadata](https://api.crossref.org/works/10.1111/cgf.70413)"
+  links:
+    - title: "Ulschmid et al., NAADF"
+      url: "https://onlinelibrary.wiley.com/doi/full/10.1111/cgf.70413"
+- key: V04
+  date: "2026-05-18"
+  licence: "[MIT](https://github.com/cg-tuwien/NAADF/blob/3ea3bb6a836aa4a30277c055f812d65a9d7d6766/LICENSE)"
+  links:
+    - title: "NAADF traversal at 3ea3bb6"
+      url: "https://github.com/cg-tuwien/NAADF/blob/3ea3bb6a836aa4a30277c055f812d65a9d7d6766/NAADF/Content/shaders/render/rayTracing.fxh"
+- key: V05
+  date: "2009"
+  licence: "Author manuscript, no open licence seen"
+  links:
+    - title: "Crassin et al., GigaVoxels"
+      url: "https://www-sop.inria.fr/reves/Basilic/2009/CNLE09/CNLE09.pdf"
+- key: V06
+  date: "2025-10-20 snapshot"
+  licence: "[MIT](https://github.com/dubiousconst282/VoxelRT/blob/e605812840a9f6abbadf84a436f8602e2972ee43/LICENSE.md)"
+  links:
+    - title: "VoxelRT results"
+      url: "https://github.com/dubiousconst282/VoxelRT/tree/e605812840a9f6abbadf84a436f8602e2972ee43"
+    - title: "XBrickMap"
+      url: "https://github.com/dubiousconst282/VoxelRT/blob/e605812840a9f6abbadf84a436f8602e2972ee43/src/VoxelRT/Shaders/Backends/XBrickMap/Map.slang"
+    - title: "Tree64"
+      url: "https://github.com/dubiousconst282/VoxelRT/blob/e605812840a9f6abbadf84a436f8602e2972ee43/src/VoxelRT/Shaders/Backends/Tree64/Map.slang"
+- key: V07
+  date: "2023 accepted, 2024 issue"
+  licence: "IEEE personal use, redistribution restricted"
+  links:
+    - title: "Herzberger et al., Residency Octree"
+      url: "https://www.cg.tuwien.ac.at/research/publications/2024/herzberger-2024-roh/herzberger-2024-roh-paper.pdf"
+- key: V08
+  date: "2021"
+  licence: "Presentation copyright, no open licence seen"
+  links:
+    - title: "Karis et al., Nanite, two-pass occlusion slides"
+      url: "https://advances.realtimerendering.com/s2021/Karis_Nanite_SIGGRAPH_Advances_2021_final.pdf#page=75"
+- key: V09
+  date: "2020-06-15"
+  licence: "NVIDIA blog copyright, no open article licence found"
+  links:
+    - title: "NVIDIA, Implementing Stochastic Levels of Detail"
+      url: "https://developer.nvidia.com/blog/implementing-stochastic-lod-with-microsoft-dxr/"
+- key: V10
+  date: "2013"
+  licence: "ACM copyright, author version"
+  links:
+    - title: "Kämpe et al., High Resolution Sparse Voxel DAGs"
+      url: "https://www.cse.chalmers.se/~uffe/HighResolutionSparseVoxelDAGs.pdf"
+- key: V11
+  date: "2017-05-08"
+  licence: "CC BY-ND 3.0"
+  links:
+    - title: "Jaspe Villanueva et al., Symmetry-aware Sparse Voxel DAGs"
+      url: "https://jcgt.org/published/0006/02/01/paper.pdf"
+- key: V12
+  date: "2020-05"
+  licence: "Authors and Wiley/Eurographics, [publisher terms](https://api.crossref.org/works/10.1111/cgf.13916)"
+  links:
+    - title: "Careil et al., Interactively Modifying Compressed Sparse Voxel Representations"
+      url: "https://graphics.tudelft.nl/Publications-new/2020/CBE20/ModifyingCompressedVoxels-main.pdf"
+- key: V13
+  date: "2024, code 2024-11-15"
+  licence: "Paper CC BY, repo MIT per GitHub metadata"
+  links:
+    - title: "Molenaar & Eisemann, Editing Compact Voxel Representations on the GPU"
+      url: "https://pure.tudelft.nl/ws/portalfiles/portal/245990783/pg20241310.pdf"
+    - title: "edit source"
+      url: "https://github.com/mathijs727/GPU-SVDAG-Editing/blob/288ed22d1dff1b6774963ec32c9cf772b9dc6ad4/src/dags/my_gpu_dags/create_edit_svo.cu"
+- key: V14
+  date: "2025-05"
+  licence: "CC BY 4.0"
+  links:
+    - title: "Molenaar & Eisemann, Transform-Aware Sparse Voxel Directed Acyclic Graphs"
+      url: "https://pure.tudelft.nl/ws/portalfiles/portal/245990567/3728301.pdf"
+- key: V15
+  date: "2025-11-21 online, 2026 issue"
+  licence: "CC BY 4.0, [publication metadata](https://api.crossref.org/works/10.1111/cgf.70292)"
+  links:
+    - title: "Modisett & Billeter, Encoding Occupancy in Memory Location"
+      url: "https://onlinelibrary.wiley.com/doi/10.1111/cgf.70292"
+- key: V16
+  date: "2026-12"
+  licence: "CC BY 4.0 paper"
+  links:
+    - title: "Sifakis et al., Dynamic GPU Sparse Grids and Voxel-sequential Processing in NanoVDB"
+      url: "https://research.nvidia.com/labs/prl/sifakis2026dynamic/dynamic_grids.pdf"
+- key: E01
+  date: "GPC 2025, video 2026-04-10"
+  licence: "Copyright, no reuse grant found"
+  links:
+    - title: "Gustafsson & Rundlett, Raytracing Voxels in Teardown and Beyond"
+      url: "https://static.graphicsprogrammingconference.com/public/2025/talks/raytracing-voxels-in-teardown-and-beyond/Rundlett-Gustafsson-raytracing-voxels-in-teardown-and-beyond.pdf"
+    - title: "recording"
+      url: "https://www.youtube.com/watch?v=IM1Dr98f3xU"
+- key: E02
+  date: "2022-02"
+  licence: "Copyright, no reuse grant found"
+  links:
+    - title: "Montoya, Teardown Teardown"
+      url: "https://juandiegomontoya.github.io/teardown_breakdown.html"
+- key: E03
+  date: "2024-12-29"
+  licence: "Copyright, no reuse grant found"
+  links:
+    - title: "Gustafsson, Year summary"
+      url: "https://blog.voxagon.se/2024/12/29/year-summary.html"
+- key: E04
+  date: "GPC 2025"
+  licence: "Copyright, no reuse grant found"
+  links:
+    - title: "Keen Games, Water Simulation & Rendering"
+      url: "https://static.graphicsprogrammingconference.com/public/2025/talks/water-simulation-rendering-in-enshrouded/Mantler-Koenen-water-simulation-rendering-in-enshrouded.pdf"
+- key: E05
+  date: "GPC 2025"
+  licence: "Copyright, no reuse grant found"
+  links:
+    - title: "Krause, The Fog is Lifting"
+      url: "https://static.graphicsprogrammingconference.com/public/2025/talks/the-fog-is-lifting-volumetric-rendering-enshrouded/Krause-the-fog-is-lifting-volumetric-rendering-enshrouded.pdf"
+- key: E06
+  date: "2026-10-14"
+  licence: "All rights reserved"
+  links:
+    - title: "Keen Games, release changelog"
+      url: "https://kg-www.keengames.com/en-US/news/release-trailer-changelog-everything-you-need-to-wait-for-tomorrow"
+- key: E07
+  date: "2026-06-25 soft launch on site, API undated"
+  licence: "Proprietary, no documentation reuse grant found"
+  links:
+    - title: "Atomontage, Virtual Matter"
+      url: "https://www.atomontage.com/"
+    - title: "editing API"
+      url: "https://docs.atomontage.com/api/VoxelEdit/"
+- key: E08
+  date: "2021-05-13 and 2020-12-19"
+  licence: "Copyright, no source or asset grant established"
+  links:
+    - title: "John Lin, Crystal Islands"
+      url: "https://www.youtube.com/watch?v=8ptH79R53c0"
+    - title: "building system"
+      url: "https://www.youtube.com/watch?v=2iP4qR8supk"
+- key: E09
+  date: "2024-04-26 and 06-26"
+  licence: "Copyright, no reuse grant established"
+  links:
+    - title: "Douglas Dwyer, devlog 18"
+      url: "https://www.youtube.com/watch?v=P2bGF6GPmfc"
+    - title: "19"
+      url: "https://www.youtube.com/watch?v=VPetAcm1heI"
+- key: E10
+  date: "2026-08-15 snapshot"
+  licence: "MIT"
+  links:
+    - title: "Gabe Rundlett, gvox palette"
+      url: "https://github.com/GabeRundlett/gvox/blob/0a0a9b56825477f17ab27de528a284f792601e17/src/adapters/shared/gvox_palette.hpp"
+- key: E11
+  date: "2026-11-08 snapshot"
+  licence: "MIT root, bundled licences separate"
+  links:
+    - title: "Rundlett, gvox_engine"
+      url: "https://github.com/GabeRundlett/gvox_engine/blob/e8e47157372839aa6843a2d521bdf4a72f2956b0/src/renderer/trace_primary.rt.glsl"
+- key: E12
+  date: "2022-10-29"
+  licence: "Copyright, no reuse grant established"
+  links:
+    - title: "Ethan Gore, New Engine"
+      url: "https://www.youtube.com/watch?v=hJdKrJZih8E"
+- key: E13
+  date: "2025-03-30 snapshot"
+  licence: "MIT"
+  links:
+    - title: "cgerikj, Gore et al., Binary Greedy Meshing v2"
+      url: "https://github.com/cgerikj/binary-greedy-meshing/tree/af8c688ed3af63e98f9631c05774f30e1350a021"
+- key: E14
+  date: "2026-12-13 snapshot"
+  licence: "GPL-3.0 root"
+  links:
+    - title: "Veloren, LoD scene"
+      url: "https://github.com/veloren/veloren/blob/6c73f993a366c042ddd48cfd12102bdfbd90fa55/voxygen/src/scene/lod.rs"
+- key: E15
+  date: "2026-12-12 snapshot"
+  licence: "LGPL v3 in inspected core files, wrapper has GPL v3 text"
+  links:
+    - title: "Distant Horizons Core"
+      url: "https://gitlab.com/distant-horizons-team/distant-horizons-core/-/tree/4886704a614b79071634b554fcb41e33273501ea/core/src/main/java/com/seibel/distanthorizons/core"
+- key: E16
+  date: "2026-12-09 snapshot"
+  licence: "All rights reserved, no redistribution"
+  links:
+    - title: "MCRcortex, Voxy hierarchical traversal"
+      url: "https://github.com/MCRcortex/voxy/blob/1db539c05e86e9d655f4ba4af1a349ef239c938f/src/main/resources/assets/voxy/shaders/lod/hierarchical/traversal_dev.comp"
+- key: E17
+  date: "2026-11-25 snapshot"
+  licence: "Proprietary, learning and restricted mod rights"
+  links:
+    - title: "Anego Studios, Vintage Story API"
+      url: "https://github.com/anegostudios/vsapi/blob/74efc33a3d20b9c86b5db858cfc732cadab07b9d/Client/Render/ColorMapData.cs"
+- key: E18
+  date: "2026-12-12 post"
+  licence: "Rights retained by respective owners"
+  links:
+    - title: "@stmatomato"
+      url: "https://x.com/stmatomato/status/2131584323287425512"
+    - title: "PESTBOUND store"
+      url: "https://store.steampowered.com/app/5639770/PESTBOUND/"
+- key: E19
+  date: "2026-12-12 and 13"
+  licence: "Copyright, project licence unconfirmed"
+  links:
+    - title: "Felix Yang, flight sim"
+      url: "https://x.com/gofelixpy/status/2131688509824217581"
+    - title: "update"
+      url: "https://x.com/gofelixpy/status/2132050455282974891"
+- key: E20
+  date: "2026-10-19"
+  licence: "GPL-3.0 root, separate data rights unconfirmed"
+  links:
+    - title: "Caelix benchmark report"
+      url: "https://github.com/betairylia/Caelix/blob/17295706fd9792ff88b2331d522487c3f5e1c112/Benchmarks~/report.md"
+- key: E21
+  date: "2026-05"
+  licence: "Paper CC BY, code MIT"
+  links:
+    - title: "Ulschmid et al., NAADF"
+      url: "https://www.cg.tuwien.ac.at/research/publications/2026/ulschmid-2026-naadf/ulschmid-2026-naadf-paper.pdf"
+    - title: "ray shader"
+      url: "https://github.com/cg-tuwien/NAADF/blob/3ea3bb6a836aa4a30277c055f812d65a9d7d6766/NAADF/Content/shaders/render/rayTracing.fxh"
+- key: E22
+  date: "2026-03-13"
+  licence: "Copyright, no reuse grant found"
+  links:
+    - title: "Gustafsson, Teardown Multiplayer"
+      url: "https://blog.voxagon.se/2026/03/13/teardown-multiplayer.html"
+- key: L02
+  date: "2011"
+  licence: "publication, rights not specified in PDF"
+  links:
+    - title: "Lagae & Drettakis, Filtering Solid Gabor Noise"
+      url: "https://graphics.cs.kuleuven.be/publications/LD11FSGN/LD11FSGN_paper.pdf"
+- key: L03
+  date: "3 Jul 2013"
+  licence: "blog, no reuse assumed"
+  links:
+    - title: "Lysenko, voxel AO"
+      url: "https://0fps.net/2013/07/03/ambient-occlusion-for-minecraft-like-worlds/"
+- key: L04
+  date: "Mar 2026"
+  licence: "Mojang slides, no reuse assumed"
+  links:
+    - title: "Fairfield, Modernizing Minecraft"
+      url: "https://media.gdcvault.com/gdc2026/Slides/Fairfield_AJ_ModernizingTheRenderingOfMinecraft.pdf"
+- key: L05
+  date: "2020"
+  licence: "© authors, no reuse assumed"
+  links:
+    - title: "Hillaire, A Scalable and Production Ready Sky and Atmosphere Rendering Technique"
+      url: "https://sebh.github.io/publications/egsr2020.pdf"
+- key: L06
+  date: "2024, deposited 5 Feb 2025"
+  licence: "CC BY 4.0"
+  links:
+    - title: "Schneegans et al., Physically Based Real-Time Rendering of Atmospheres using Mie Theory"
+      url: "https://serwiss.bib.hs-hannover.de/frontdoor/index/index/year/2025/docId/3478"
+- key: L07
+  date: "2015"
+  licence: "EA slides, no reuse assumed"
+  links:
+    - title: "Hillaire, Frostbite volumetrics"
+      url: "https://advances.realtimerendering.com/s2015/Frostbite%20PB%20and%20unified%20volumetrics.pptx"
+- key: L08
+  date: "2023"
+  licence: "Guerrilla slides, no reuse assumed"
+  links:
+    - title: "Schneider, Nubis³"
+      url: "https://advances.realtimerendering.com/s2023/Nubis%20Cubed%20%28Advances%202023%29.pdf"
+- key: L10
+  date: "2011"
+  licence: "publication, no reuse assumed"
+  links:
+    - title: "Crassin et al., Interactive Indirect Illumination Using Voxel Cone Tracing"
+      url: "https://research.nvidia.com/sites/default/files/pubs/2011-09_Interactive-Indirect-Illumination/GIVoxels-pg2011-authors.pdf"
+- key: L11
+  date: "2014"
+  licence: "publication, no reuse assumed"
+  links:
+    - title: "Sintorn et al., Compact Precomputed Voxelized Shadows"
+      url: "https://www.cse.chalmers.se/~uffe/compactPrecomputedVoxelizedShadows.pdf"
+- key: L12
+  date: "5 Jun 2019"
+  licence: "CC BY-ND 3.0"
+  links:
+    - title: "Majercik et al., DDGI"
+      url: "https://jcgt.org/published/0008/02/01/paper.pdf"
+- key: L13
+  date: "2024"
+  licence: "EA slides, no reuse assumed"
+  links:
+    - title: "Apers, Shipping Dynamic GI"
+      url: "https://advances.realtimerendering.com/s2024/content/EA-GIBS2/Apers_Advances-s2024_Shipping-Dynamic-GI.pdf"
+- key: L14
+  date: "2025 volume 44"
+  licence: "CC BY-NC-ND"
+  links:
+    - title: "Cosin Ayerbe et al., Dynamic Voxel-Based Global Illumination"
+      url: "https://diglib.eg.org/server/api/core/bitstreams/16460d30-fb65-401e-8473-375c528bc25b/content"
+- key: L15
+  date: "undated draft, repo revision 29 Apr 2025"
+  licence: "PDF CC BY-ND 3.0, repo labelled MIT"
+  links:
+    - title: "Sannikov, Radiance Cascades"
+      url: "https://github.com/Raikiri/RadianceCascadesPaper/blob/9d1fd290bb08f2589024ce83b75a7cc3323c6a4d/out_latexmk2/RadianceCascades.pdf"
+- key: L16
+  date: "2020"
+  licence: "© owners/authors, ACM terms"
+  links:
+    - title: "Bitterli et al., ReSTIR direct"
+      url: "https://cdn.pharr.org/ReSTIR.pdf"
+- key: L17
+  date: "Jun 2021"
+  licence: "NVIDIA research page, no reuse assumed"
+  links:
+    - title: "Ouyang et al., ReSTIR GI"
+      url: "https://research.nvidia.com/publication/2021-06_restir-gi-path-resampling-real-time-path-tracing"
+- key: L18
+  date: "May 2026"
+  licence: "CC BY 4.0"
+  links:
+    - title: "Lin et al., ReSTIR PT Enhanced"
+      url: "https://research.nvidia.com/labs/rtr/publication/lin2026restirptenhanced/lin2026restirptenhanced.pdf"
+- key: L19
+  date: "May 2026"
+  licence: "CC BY"
+  links:
+    - title: "Ulschmid et al., NAADF"
+      url: "https://www.cg.tuwien.ac.at/research/publications/2026/ulschmid-2026-naadf/ulschmid-2026-naadf-paper.pdf"
+- key: L20
+  date: "Jul 2017"
+  licence: "© ACM, author copy"
+  links:
+    - title: "Schied et al., SVGF"
+      url: "https://research.nvidia.com/sites/default/files/pubs/2017-07_Spatiotemporal-Variance-Guided-Filtering%3A/svgf_preprint.pdf"
+- key: L21
+  date: "2025"
+  licence: "CC BY"
+  links:
+    - title: "Kuth et al., Real-Time GPU Tree Generation"
+      url: "https://coburggraphicslab.github.io/files/Kuth25RTG.pdf"
+- key: L22
+  date: "20 Mar 2024"
+  licence: "AMD article, no reuse assumed"
+  links:
+    - title: "AMD, Procedural grass rendering"
+      url: "https://gpuopen.com/learn/mesh_shaders/mesh_shaders-procedural_grass_rendering/"
+- key: L23
+  date: "undated, UE 5.9 consulted 13 Dec 2026"
+  licence: "Epic docs, proprietary"
+  links:
+    - title: "Epic, Nanite Foliage"
+      url: "https://dev.epicgames.com/documentation/en-us/unreal-engine/nanite-foliage"
+- key: L24
+  date: "2004"
+  licence: "© Eurographics"
+  links:
+    - title: "Decaudin & Neyret, Rendering Forest Scenes in Real-Time"
+      url: "https://evasion.inrialpes.fr/Publications/2004/DN04/RealtimeForest_egsr04.pdf"
+- key: L25
+  date: "CVPR 2026"
+  licence: "CVF open access copy, no reuse assumed"
+  links:
+    - title: "Li et al., DynamicTree"
+      url: "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_DynamicTree_Interactive_Real_Tree_Animation_via_Sparse_Voxel_Spectrum_CVPR_2026_paper.pdf"
+- key: L26
+  date: "undated, consulted 13 Dec 2026"
+  licence: "AMD manual, no SDK use"
+  links:
+    - title: "AMD FSR 3.1.4 upscaler manual"
+      url: "https://gpuopen.com/manuals/fidelityfx_sdk/techniques/super-resolution-upscaler/"
+- key: L28
+  date: "8 May 2024"
+  licence: "author tutorial, no reuse assumed"
+  links:
+    - title: "Bikker, Ray Tracing with Voxels part 3"
+      url: "https://jacco.ompf2.com/2024/05/08/ray-tracing-with-voxels-in-c-series-part-3/"
+- key: L29
+  date: "Feb 2010"
+  licence: "NVIDIA research page, no reuse assumed"
+  links:
+    - title: "Laine & Karras, Efficient Sparse Voxel Octrees"
+      url: "https://research.nvidia.com/publication/2010-02_efficient-sparse-voxel-octrees"
+- key: L30
+  date: "18 May 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "TU Wien NAADF reprojection shader"
+      url: "https://github.com/cg-tuwien/NAADF/blob/3ea3bb6a836aa4a30277c055f812d65a9d7d6766/NAADF/Content/shaders/render/versions/base/renderTaaSampleReverse.fx"
+    - title: "packing"
+      url: "https://github.com/cg-tuwien/NAADF/blob/3ea3bb6a836aa4a30277c055f812d65a9d7d6766/NAADF/Content/shaders/render/common/taa/commonTaa.fxh"

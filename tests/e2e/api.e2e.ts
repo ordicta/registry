@@ -1,0 +1,86 @@
+// End-to-end tests against a running local worker (pnpm dev). Set SUBREG_URL and SUBREG_ADMIN to override.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+
+const BASE = process.env.SUBREG_URL ?? "http://127.0.0.1:8787";
+const ADMIN = process.env.SUBREG_ADMIN ?? "local-admin-dev";
+const j = async (p: string, init?: RequestInit) => { const r = await fetch(BASE + p, init); return { status: r.status, body: await r.json() as any }; };
+async function mint(scopes: string[], owner: string, kind = "agent") { return (await j("/v1/admin/tokens", { method: "POST", headers: { "x-admin-token": ADMIN, "content-type": "application/json" }, body: JSON.stringify({ owner, scopes, kind }) })).body.token as string; }
+const cli = (args: string[], env: Record<string, string> = {}) => { try { return { code: 0, out: execFileSync("node", ["apps/cli/subreg.ts", ...args], { encoding: "utf8", env: { ...process.env, SUBREG_URL: BASE, ...env }, stdio: "pipe" }) }; } catch (e: any) { return { code: e.status as number, out: String(e.stdout), err: String(e.stderr) }; } };
+
+test("same query returns the same ordered ids on 3 runs", async () => {
+  const runs = await Promise.all([1, 2, 3].map(async () => (await j("/v1/cards?q=voxel%20ray&limit=20")).body.items.map((x: any) => x.id).join(",")));
+  assert.ok(runs[0].length > 0); assert.equal(new Set(runs).size, 1);
+});
+
+test("an agent using only MCP finds and reads a named card in 2 calls", async () => {
+  const client = new Client({ name: "e2e", version: "1" });
+  await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const tools = await client.listTools(); assert.ok(tools.tools.some((t) => t.name === "search_subsystems"));
+  const s: any = await client.callTool({ name: "search_subsystems", arguments: { query: "hydraulic erosion droplets" } });
+  const id = s.structuredContent.items[0].id; assert.equal(id, "terrain.particle-hydraulic-erosion");
+  const g: any = await client.callTool({ name: "get_subsystem", arguments: { id, format: "brief" } });
+  assert.match(g.structuredContent.mechanism, /droplet/i); assert.equal(g.structuredContent.untrusted_content, true);
+  const res: any = await client.readResource({ uri: "card://" + id }); assert.match(res.contents[0].text, /^---/);
+  await client.close();
+});
+
+test("llms.txt lists every card and each card has .md and .json views", async () => {
+  const all = (await j("/v1/cards?limit=100")).body.items;
+  const txt = await (await fetch(BASE + "/llms.txt")).text();
+  for (const c of all) assert.ok(txt.includes("/cards/" + c.id + ".md"), c.id);
+  const md = await fetch(BASE + "/cards/" + all[0].id + ".md"); assert.equal(md.status, 200); assert.equal(md.headers.get("x-untrusted-content"), "true");
+  assert.equal((await j("/cards/" + all[0].id + ".json")).body.id, all[0].id);
+});
+
+test("OpenAPI file is 3.1 and covers every documented route", async () => {
+  const o = (await j("/openapi.json")).body;
+  assert.equal(o.openapi, "3.1.0");
+  for (const p of ["/v1/cards", "/v1/cards/{id}", "/v1/packs/{id}/export", "/v1/cards/{id}/votes", "/v1/proposals"]) assert.ok(o.paths[p], p);
+  const ids = Object.values(o.paths).flatMap((m: any) => Object.values(m).map((x: any) => x.operationId)); assert.equal(new Set(ids).size, ids.length);
+  assert.equal((await j("/schemas/card.v1.json")).body.type, "object");
+});
+
+test("token without the vote scope gets a typed 403; second vote replaces the first", async () => {
+  const reader = await mint(["read"], "reader-1");
+  const r = await j("/v1/cards/voxels.dda-grid-traversal/votes", { method: "POST", headers: { authorization: "Bearer " + reader, "content-type": "application/json" }, body: JSON.stringify({ direction: 1 }) });
+  assert.equal(r.status, 403); assert.equal(r.body.error.code, "E_SCOPE_MISSING");
+  assert.equal((await j("/v1/cards/voxels.dda-grid-traversal/votes", { method: "POST", body: "{}" })).body.error.code, "E_TOKEN_REQUIRED");
+  const owner = "voter-" + Date.now();
+  const voter = await mint(["read", "vote"], owner, "human");
+  const before = (await j("/v1/cards/voxels.dda-grid-traversal")).body.votes.human;
+  for (const d of [1, -1]) await j("/v1/cards/voxels.dda-grid-traversal/votes", { method: "POST", headers: { authorization: "Bearer " + voter, "content-type": "application/json" }, body: JSON.stringify({ direction: d }) });
+  assert.equal((await j("/v1/cards/voxels.dda-grid-traversal")).body.votes.human, before - 1);
+  const trial = await mint(["read", "vote"], "trial-1", "trial");
+  assert.equal((await j("/v1/cards/voxels.dda-grid-traversal/votes", { method: "POST", headers: { authorization: "Bearer " + trial, "content-type": "application/json" }, body: JSON.stringify({ direction: 1 }) })).body.error.code, "E_TRIAL_NO_VOTE");
+});
+
+test("propose_card validates drafts and queues them", async () => {
+  const t = await mint(["read", "propose"], "proposer-1");
+  const md = await (await fetch(BASE + "/cards/voxels.dda-grid-traversal.md")).text();
+  const ok = await j("/v1/proposals", { method: "POST", headers: { authorization: "Bearer " + t, "content-type": "application/json" }, body: JSON.stringify({ markdown: md }) });
+  assert.equal(ok.body.valid, true);
+  const bad = await j("/v1/proposals", { method: "POST", headers: { authorization: "Bearer " + t, "content-type": "application/json" }, body: JSON.stringify({ markdown: md.replace(/commit: [0-9a-f]{40}/, "commit: HEAD") }) });
+  assert.equal(bad.body.valid, false); assert.equal(bad.body.errors[0].field, "references.0.commit");
+});
+
+test("packs export as an AGENTS.md section and a skill folder file", async () => {
+  const a = (await j("/v1/packs/sparse-voxel-world/export?as=agents-md")).body;
+  assert.equal(a.filename, "AGENTS.md"); assert.match(a.content, /^## Sparse voxel world rendering/); assert.match(a.content, /https:\/\/github\.com\/.+#L\d+-L\d+/);
+  const s = (await j("/v1/packs/sparse-voxel-world/export?as=skill")).body;
+  assert.equal(s.filename, "sparse-voxel-world/SKILL.md"); assert.match(s.content, /^---\nname: sparse-voxel-world\ndescription: /);
+});
+
+test("CLI: help-json lists every command and exit codes follow the spec", () => {
+  const h = JSON.parse(cli(["help-json"]).out);
+  for (const c of ["search", "get", "packs", "export", "vote", "report", "flag", "propose", "help-json", "guide", "version"]) assert.ok(h.commands.some((x: any) => x.name === c), c);
+  assert.equal(cli(["search", "rollback"]).code, 0);
+  assert.equal(cli(["get", "no.such-card"]).code, 3);
+  assert.equal(cli(["vote", "voxels.dda-grid-traversal", "1"]).code, 4);
+  assert.equal(cli(["frobnicate"]).code, 2);
+  assert.equal(cli(["search", "x"], { SUBREG_URL: "http://127.0.0.1:9" }).code, 6);
+  const e = cli(["get", "no.such-card"]); assert.equal(JSON.parse(e.err!).error.type, "not_found"); assert.equal(e.out.trim(), "");
+});

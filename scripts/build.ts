@@ -1,0 +1,45 @@
+// Builds derived artefacts from git content: build/index.json, build/seed.sql (D1), build/export.json (R2 snapshot).
+// Deterministic: same content gives byte-identical output.
+import { mkdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { validateAll } from "../packages/checker/src/check.ts";
+import { cardJsonSchema, packJsonSchema } from "../packages/core/src/schema.ts";
+
+const { cards, packs, errors } = await validateAll();
+if (errors.length) { for (const e of errors) console.error(e.code, e.file, e.field ?? "", e.message); process.exit(1); }
+const q = (s: unknown) => s == null ? "NULL" : "'" + String(s).replace(/'/g, "''") + "'";
+const index = cards.map(({ file, ...c }) => ({ ...c, path: file }));
+const sql: string[] = [
+  "DROP TABLE IF EXISTS cards_fts;", "DROP TABLE IF EXISTS cards;", "DROP TABLE IF EXISTS packs;",
+  "CREATE TABLE cards (id TEXT PRIMARY KEY, title TEXT NOT NULL, summary TEXT NOT NULL, domain TEXT NOT NULL, tags TEXT NOT NULL, status TEXT NOT NULL, licences TEXT NOT NULL, languages TEXT NOT NULL, content_hash TEXT NOT NULL, updated TEXT NOT NULL, json TEXT NOT NULL, markdown TEXT NOT NULL);",
+  "CREATE VIRTUAL TABLE cards_fts USING fts5(id UNINDEXED, title, summary, tags, body, tokenize = 'porter unicode61');",
+  "CREATE TABLE packs (id TEXT PRIMARY KEY, title TEXT NOT NULL, json TEXT NOT NULL);",
+  "CREATE TABLE IF NOT EXISTS tokens (hash TEXT PRIMARY KEY, owner TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'agent', scopes TEXT NOT NULL, daily_quota INTEGER NOT NULL DEFAULT 1000, expires_at TEXT, created_at TEXT NOT NULL);",
+  "CREATE TABLE IF NOT EXISTS votes (card_id TEXT NOT NULL, owner TEXT NOT NULL, voter_kind TEXT NOT NULL, direction INTEGER NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (card_id, owner, voter_kind));",
+  "CREATE TABLE IF NOT EXISTS outcomes (id INTEGER PRIMARY KEY AUTOINCREMENT, card_id TEXT NOT NULL, owner TEXT NOT NULL, result TEXT NOT NULL, notes TEXT, environment TEXT, created_at TEXT NOT NULL);",
+  "CREATE TABLE IF NOT EXISTS flags (id INTEGER PRIMARY KEY AUTOINCREMENT, card_id TEXT NOT NULL, owner TEXT NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL);",
+  "CREATE TABLE IF NOT EXISTS proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL, card_id TEXT, markdown TEXT NOT NULL, valid INTEGER NOT NULL, errors TEXT, state TEXT NOT NULL DEFAULT 'queued', created_at TEXT NOT NULL);",
+  "CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT, action TEXT NOT NULL, target TEXT, at TEXT NOT NULL);",
+];
+const fs = await import("node:fs/promises");
+for (const c of cards) {
+  const md = await fs.readFile(c.file, "utf8");
+  const code = c.references.filter((r) => r.kind === "code") as any[];
+  const licences = [...new Set(code.map((r) => r.licence))].sort().join("|");
+  const langs = [...new Set(code.map((r) => (r.path.split(".").pop() ?? "").toLowerCase()))].sort().join("|");
+  const { file, ...json } = c;
+  sql.push("INSERT INTO cards VALUES (" + [c.id, c.title, c.summary, c.domain, c.tags.join(" "), c.status, licences, langs, c.contentHash, c.updated, JSON.stringify({ ...json, path: file }), md].map(q).join(", ") + ");");
+  sql.push("INSERT INTO cards_fts (id, title, summary, tags, body) VALUES (" + [c.id, c.title, c.summary, c.tags.join(" "), c.body].map(q).join(", ") + ");");
+}
+for (const p of packs) sql.push("INSERT INTO packs VALUES (" + [p.id, p.title, JSON.stringify(p)].map(q).join(", ") + ");");
+await mkdir("build", { recursive: true });
+const seed = sql.join("\n") + "\n";
+await writeFile("build/seed.sql", seed);
+await writeFile("build/index.json", JSON.stringify({ cards: index, packs }, null, 1));
+await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs }));
+await mkdir("apps/api/src/generated", { recursive: true });
+await writeFile("apps/api/src/generated/schemas.ts", "export const cardSchema = " + JSON.stringify(cardJsonSchema()) + ";\nexport const packSchema = " + JSON.stringify(packJsonSchema()) + ";\n");
+await mkdir("schemas", { recursive: true });
+await writeFile("schemas/card.v1.json", JSON.stringify(cardJsonSchema(), null, 2) + "\n");
+await writeFile("schemas/pack.v1.json", JSON.stringify(packJsonSchema(), null, 2) + "\n");
+console.log("built", cards.length, "cards,", packs.length, "packs, seed sha256", createHash("sha256").update(seed).digest("hex").slice(0, 16));

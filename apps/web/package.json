@@ -1,0 +1,8 @@
+{
+  "name": "@registry/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  }
+}

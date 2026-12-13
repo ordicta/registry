@@ -1,0 +1,31 @@
+// Checker CLI. Exit codes: 0 ok, 1 schema or content errors, 2 citation failures, 3 broken doc links.
+// Flags: --offline (schema only), --links (also check doc URLs), --json, --root <dir>, --local-repos <json map owner/repo -> dir>
+import { validateAll, checkCitations, checkLinks } from "./check.ts";
+import { localGitFetcher, githubFetcher } from "./source.ts";
+
+const args = process.argv.slice(2);
+const flag = (f: string) => args.includes(f);
+const val = (f: string) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined; };
+const root = val("--root") ?? "content";
+const local = val("--local-repos");
+const fetcher = local ? localGitFetcher(JSON.parse(local)) : githubFetcher;
+const json = flag("--json");
+const report: any = { root };
+const { cards, packs, errors } = await validateAll(root);
+report.cards = cards.length; report.packs = packs.length; report.errors = errors;
+let code = errors.length ? 1 : 0;
+if (!flag("--offline") && code === 0) {
+  const cites = await checkCitations(cards, fetcher);
+  report.citations = { checked: cites.length, failed: cites.filter((c) => !c.ok) };
+  if (report.citations.failed.length) code = 2;
+}
+if (flag("--links") && code === 0) { report.links = await checkLinks(cards); if (report.links.bad.length) code = 3; }
+if (json) console.log(JSON.stringify(report, null, 2));
+else {
+  console.log("cards: " + report.cards + ", packs: " + report.packs);
+  for (const e of errors) console.log("ERROR " + e.code + " " + e.file + (e.field ? " [" + e.field + "]" : "") + ": " + e.message);
+  if (report.citations) { console.log("citations checked: " + report.citations.checked + ", failed: " + report.citations.failed.length); for (const f of report.citations.failed) console.log("FAIL " + f.code + " " + f.card + " " + f.repo + "/" + f.path + "#L" + f.lines.join("-L") + ": " + f.message); }
+  if (report.links) { console.log("doc links checked: " + report.links.checked + ", broken: " + report.links.bad.length); for (const b of report.links.bad) console.log("BROKEN " + b.status + " " + b.url); }
+  console.log(code === 0 ? "OK" : "FAILED (exit " + code + ")");
+}
+process.exit(code);

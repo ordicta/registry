@@ -1,0 +1,79 @@
+---
+id: vegetation.procedural-tree
+title: Procedural tree generation
+summary: Grow a tree as recursive branches with per-level parameters for length, taper, angle, gnarliness and leaves, then build geometry and LODs.
+domain: vegetation
+tags:
+  - trees
+  - procedural
+  - threejs
+status: draft
+references:
+  - kind: code
+    repo: dgreenheck/ez-tree
+    commit: dcf309bd86bd521083d9c70f01f2de45fdc7c457
+    path: src/lib/tree.js
+    lines:
+      - 468
+      - 528
+    sha256: b59cd376ff199d9b1c46da4927b3380de6d2f490fc2224f3096bf03512ea82b3
+    licence: MIT
+    note: Places child branches along a parent with angle and radius rules.
+  - kind: code
+    repo: dgreenheck/ez-tree
+    commit: dcf309bd86bd521083d9c70f01f2de45fdc7c457
+    path: src/lib/tree.js
+    lines:
+      - 563
+      - 603
+    sha256: b08da12c93b732603039b6af6e7ff92d951fe7538a0e840dd9c7daffa1d9ea84
+    licence: MIT
+    note: Distributes leaf quads along the outer branches.
+  - kind: doc
+    title: Real-Time GPU Tree Generation (Kuth et al., 2025)
+    url: https://coburggraphicslab.github.io/files/Kuth25RTG.pdf
+related:
+  - procedural.noise-simplex
+provenance:
+  author: agent
+  agent: Grok Bot for Ordicta
+  written: 2026-12-13
+  review: unreviewed
+  seed: open-source-survey-2026-12-13
+updated: 2026-12-13
+---
+
+## Inputs and assumptions
+
+A seed and an options object per branch level: count, length, radius, taper, angle, twist, gnarliness, sections, segments; leaf settings.
+
+## Reference mechanism
+
+Start with a trunk. Walk it in sections; at each section perturb the direction by gnarliness and a growth force (for example toward the sun). Child branches start at evenly spread positions with an angle from the parent and inherit a radius fraction. Repeat for each level. Leaves are placed on the last levels. Geometry is a swept ring mesh along each branch.
+
+## Data contract
+
+In: seeded options (JSON). Out: branch mesh, leaf mesh, optional LOD meshes. Deterministic for a seed.
+
+## Implementation sequence
+
+1. Seed the RNG.
+2. Generate the branch graph level by level.
+3. Sweep geometry.
+4. Generate LODs by dropping levels and sections.
+
+## Pitfalls and failure modes
+
+Non-deterministic RNG breaks reproducible worlds. Too many sections inflate vertex counts.
+
+## Performance notes
+
+Generation is CPU-side per tree; instance trees for forests.
+
+## Test vectors
+
+None yet.
+
+## Alternatives
+
+Space colonisation for crown-shaped growth; L-systems for grammar-driven plants.

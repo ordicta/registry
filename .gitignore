@@ -1,0 +1,9 @@
+node_modules
+build/
+dist/
+.wrangler/
+.cache/
+.dev.vars
+apps/web/dist/
+screens/
+apps/api/src/generated/

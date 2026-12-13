@@ -1,0 +1,62 @@
+[
+ {
+  "query": "how do I step a ray through a voxel grid",
+  "expect": "voxels.dda-grid-traversal"
+ },
+ {
+  "query": "skip empty space in a voxel world with distance fields",
+  "expect": "voxels.distance-field-skipping"
+ },
+ {
+  "query": "erode a heightmap with water droplets",
+  "expect": "terrain.particle-hydraulic-erosion"
+ },
+ {
+  "query": "ocean waves with an FFT",
+  "expect": "water.fft-ocean"
+ },
+ {
+  "query": "physically based sky colour",
+  "expect": "atmosphere.sky-atmosphere-luts"
+ },
+ {
+  "query": "clouds ray marching",
+  "expect": "atmosphere.volumetric-clouds"
+ },
+ {
+  "query": "rollback netcode with predicted inputs",
+  "expect": "networking.rollback"
+ },
+ {
+  "query": "reliable messages over UDP",
+  "expect": "networking.reliable-udp"
+ },
+ {
+  "query": "pathfinding on a navmesh",
+  "expect": "ai.navmesh-pathfinding"
+ },
+ {
+  "query": "character controller sliding along walls",
+  "expect": "physics.character-controller"
+ },
+ {
+  "query": "temporal antialiasing ghosting",
+  "expect": "rendering.temporal-antialiasing"
+ },
+ {
+  "query": "sparse set ECS",
+  "expect": "ecs.sparse-set-storage"
+ },
+ {
+  "query": "keep music in time in the browser",
+  "expect": "audio.lookahead-scheduling"
+ },
+ {
+  "query": "generate tile maps from adjacency rules",
+  "expect": "procedural.wave-function-collapse"
+ },
+ {
+  "query": "split a mesh into meshlets",
+  "expect": "geometry.meshlet-building"
+ }
+]

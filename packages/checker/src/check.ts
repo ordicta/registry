@@ -1,0 +1,45 @@
+import { loadCards, loadPacks, type Card, type CardError } from "../../core/src/cards.ts";
+import { githubFetcher, sliceLines, hashLines, type Fetcher } from "./source.ts";
+
+export interface CitationResult { card: string; repo: string; path: string; lines: [number, number]; ok: boolean; code?: "E_FILE_MISSING" | "E_LINES_OUT_OF_RANGE" | "E_HASH_MISMATCH"; message?: string; }
+
+export async function checkCitations(cards: Card[], fetcher: Fetcher = githubFetcher, concurrency = 8): Promise<CitationResult[]> {
+  const jobs = cards.flatMap((c) => c.references.filter((r) => r.kind === "code").map((r) => ({ c, r: r as Extract<Card["references"][number], { kind: "code" }> })));
+  const out: CitationResult[] = new Array(jobs.length);
+  let i = 0;
+  await Promise.all(Array.from({ length: concurrency }, async () => {
+    while (i < jobs.length) {
+      const n = i++; const { c, r } = jobs[n];
+      const base = { card: c.id, repo: r.repo, path: r.path, lines: r.lines };
+      const text = await fetcher(r.repo, r.commit, r.path);
+      if (text == null) { out[n] = { ...base, ok: false, code: "E_FILE_MISSING", message: r.path + " not found at " + r.commit.slice(0, 7) }; continue; }
+      const ex = sliceLines(text, r.lines[0], r.lines[1]);
+      if (ex == null) { out[n] = { ...base, ok: false, code: "E_LINES_OUT_OF_RANGE", message: "lines " + r.lines.join("-") + " not in file" }; continue; }
+      out[n] = hashLines(ex) === r.sha256 ? { ...base, ok: true } : { ...base, ok: false, code: "E_HASH_MISMATCH", message: "cited lines differ from the recorded hash" };
+    }
+  }));
+  return out;
+}
+
+export async function checkLinks(cards: Card[], concurrency = 6) {
+  const urls = [...new Set(cards.flatMap((c) => c.references.filter((r) => r.kind === "doc").map((r) => (r as { url: string }).url)))].sort();
+  const bad: { url: string; status: number | string }[] = [];
+  let i = 0;
+  await Promise.all(Array.from({ length: concurrency }, async () => {
+    while (i < urls.length) {
+      const url = urls[i++];
+      try {
+        let res = await fetch(url, { method: "HEAD", redirect: "follow", headers: { "user-agent": "subsystem-registry-checker" } });
+        if (res.status >= 400) res = await fetch(url, { redirect: "follow", headers: { "user-agent": "subsystem-registry-checker" } });
+        if (res.status >= 400 && ![401, 403, 429].includes(res.status)) bad.push({ url, status: res.status });
+      } catch (e) { bad.push({ url, status: (e as Error).message }); }
+    }
+  }));
+  return { checked: urls.length, bad };
+}
+
+export async function validateAll(root = "content") {
+  const { cards, errors } = await loadCards(root + "/cards");
+  const p = await loadPacks(cards, root + "/packs");
+  return { cards, packs: p.packs, errors: [...errors, ...p.errors] as CardError[] };
+}
