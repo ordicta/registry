@@ -1,0 +1,33 @@
+{
+  "id": "voxels.sparse-brick-map",
+  "generator": "content/cards/voxels/sparse-brick-map.visual.ts",
+  "generator_sha256": "f4c39cfafb4b93342d9ff8bbf4241f4f1f7100b7b6cddbff18fdc0407179f3ab",
+  "seed": 9,
+  "params": {
+    "world": "96x54 voxels",
+    "brick": "8x8",
+    "pool": "packed atlas"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left: a voxel world slice divided into 8 by 8 bricks; empty bricks are dark, fully solid bricks are flat-filled, and only bricks that cross the surface are outlined as allocated. Right: the brick pool, where those surface bricks are packed one after another with their voxel bitmasks visible, far smaller than the full grid.",
+  "domain": "voxels",
+  "hero": {
+    "file": "sparse-brick-map.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 82494
+  },
+  "thumb": {
+    "file": "sparse-brick-map.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 34172
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.3
+  }
+}

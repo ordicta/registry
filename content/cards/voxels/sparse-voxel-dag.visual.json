@@ -1,0 +1,33 @@
+{
+  "id": "voxels.sparse-voxel-dag",
+  "generator": "content/cards/voxels/sparse-voxel-dag.visual.ts",
+  "generator_sha256": "3545ec91056ea95ec22f51eed25d063ae0a82f46f10f5eec2afe8bb0aa36d042",
+  "seed": 21,
+  "params": {
+    "grid": "64x64 slice, mirrored pattern",
+    "merge": "hash of child ids",
+    "analogue": "quadtree DAG"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Bars per tree level comparing the number of nodes in a sparse voxel tree with the number left after identical subtrees are merged into a DAG, the gap widening toward the leaves. On the left is the voxel slice used, a mirrored pattern, with repeated subtrees tinted the same colour.",
+  "domain": "voxels",
+  "hero": {
+    "file": "sparse-voxel-dag.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51538
+  },
+  "thumb": {
+    "file": "sparse-voxel-dag.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23570
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.5
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "tooling.job-system",
+  "generator": "content/cards/tooling/job-system.visual.ts",
+  "generator_sha256": "e4acf26b5d5edf4ce0a0cd1b2e076f7f6f7d38dba694a0568b05e4d8c496d4c6",
+  "seed": 12,
+  "params": {
+    "workers": 8,
+    "items": 4096,
+    "grain": 64,
+    "policy": "split range, steal half"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.6,
+  "alt": "A timeline of eight worker threads executing a parallel-for of 4,096 items. Coloured bars show job ranges being run, thin arrows mark steals where an idle worker takes half of another's remaining range, and all lanes finish close together at the end.",
+  "domain": "tooling",
+  "hero": {
+    "file": "job-system.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27296
+  },
+  "thumb": {
+    "file": "job-system.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12126
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

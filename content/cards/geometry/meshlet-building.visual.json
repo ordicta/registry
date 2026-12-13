@@ -1,0 +1,33 @@
+{
+  "id": "geometry.meshlet-building",
+  "generator": "content/cards/geometry/meshlet-building.visual.ts",
+  "generator_sha256": "0656d6e68d68505b1c55f6cdbf4d789d10ce7af9b1c0048f2a33b967f5979792",
+  "seed": 6,
+  "params": {
+    "maxVerts": 64,
+    "maxTris": 124,
+    "mesh": "displaced grid 40x24"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 1,
+  "alt": "A rolling triangulated terrain patch seen at an angle, partitioned into meshlets: each cluster of up to 124 triangles is a different colour, and meshlets fill in one after another in the animation.",
+  "domain": "geometry",
+  "hero": {
+    "file": "meshlet-building.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 125318
+  },
+  "thumb": {
+    "file": "meshlet-building.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 34668
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 20.6
+  }
+}

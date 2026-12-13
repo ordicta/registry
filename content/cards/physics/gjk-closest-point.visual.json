@@ -1,0 +1,32 @@
+{
+  "id": "physics.gjk-closest-point",
+  "generator": "content/cards/physics/gjk-closest-point.visual.ts",
+  "generator_sha256": "5fa769d18b6bbea16d130cbc7f0942a8f13335be02bb5037356778543b272a2d",
+  "seed": 2,
+  "params": {
+    "shapes": "hexagon vs pentagon",
+    "maxIterations": 32
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "Two convex polygons orbiting each other. GJK computes their closest points each frame, drawn as a glowing segment labelled with the distance; on the right, the Minkowski difference of the two shapes is drawn with the current simplex and the closest point to the origin.",
+  "domain": "physics",
+  "hero": {
+    "file": "gjk-closest-point.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 21870
+  },
+  "thumb": {
+    "file": "gjk-closest-point.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7516
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

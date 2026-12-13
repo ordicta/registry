@@ -1,0 +1,34 @@
+{
+  "id": "procedural.fractal-noise",
+  "generator": "content/cards/procedural/fractal-noise.visual.ts",
+  "generator_sha256": "77a84ac7aa1f3b229ec89f3e5f538b1ee816128cb1074028554e730acd219a52",
+  "seed": 5,
+  "params": {
+    "octaves": 6,
+    "lacunarity": 2,
+    "gain": 0.5,
+    "warp": 4
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 16,
+  "stillAt": 0.6,
+  "alt": "Left: plain fractal Brownian motion noise in greyscale, cloudy with detail at several scales. Right: the same noise domain-warped twice, turning into swirling marbled bands coloured from deep violet to teal and cream, which slowly flow in the animation.",
+  "domain": "procedural",
+  "hero": {
+    "file": "fractal-noise.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 178138
+  },
+  "thumb": {
+    "file": "fractal-noise.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 37780
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 12.8
+  }
+}

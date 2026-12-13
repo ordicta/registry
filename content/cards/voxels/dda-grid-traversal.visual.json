@@ -1,0 +1,33 @@
+{
+  "id": "voxels.dda-grid-traversal",
+  "generator": "content/cards/voxels/dda-grid-traversal.visual.ts",
+  "generator_sha256": "1d614c0b3fac257e4544104c36be5536f0a2d7e5c34e3065da6bcc47e3fde8a9",
+  "seed": 3,
+  "params": {
+    "grid": "48x27",
+    "rays": 9,
+    "algorithm": "Amanatides & Woo 1987"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A 2D slice of a voxel world as a grid of solid cells. A fan of rays from an eye point sweeps across it; every grid cell each ray steps through is highlighted in order, exactly with no gaps or skipped corners, and each ray stops at the first solid cell it hits.",
+  "domain": "voxels",
+  "hero": {
+    "file": "dda-grid-traversal.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 37950
+  },
+  "thumb": {
+    "file": "dda-grid-traversal.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15740
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

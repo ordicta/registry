@@ -1,0 +1,15 @@
+import { define, backdrop, vignette, tag, pixels, shadeField, pal, v3, clamp, mix, smooth, hold, ease, aces, srgb, hex, css, lerpc, ramp, terrainRamp, rng, noise2, fbm, camera, camRay, project, hitSphere, drawTris, boxTris, sphereMesh, glowLine, dot, rrect, W, H, type V3, type RGB, type Tri } from "../../../packages/visuals/src/kit.ts";
+// Froxel light culling: a view frustum split into 12 angular tiles x 10 exponential depth slices; each froxel's light list is built by sphere-vs-froxel tests.
+export default define({ domain: "rendering", seed: 11, params: { tiles: 12, slices: 10, lights: 48, near: 0.5, far: 60 }, illustrative: true, animated: true, seconds: 10,
+  alt: "Top-down view of a camera frustum divided into froxels, 12 angular columns by 10 exponentially spaced depth slices. Forty-eight coloured point lights with their radii drift through it, and each froxel is shaded by how many lights overlap it, from dark (none) to bright yellow (many).",
+  setup(R) { return Array.from({ length: 48 }, () => ({ a: (R() - 0.5) * 0.9, d: 4 + R() * 52, r: 2.5 + R() * 5, ph: R() * 6.28, hue: R() })); },
+  draw(g, L) { backdrop(g, "rendering"); const { ctx } = g; const camX = W / 2, camY = H - 18, fov = 0.95, far = 60, near = 0.5, sc = 5.4, T = 12, S = 10;
+    const lights = L.map((l: any) => { const a = l.a + 0.06 * Math.sin(g.t * 6.28 + l.ph), d = l.d + 3 * Math.cos(g.t * 6.28 + l.ph); return { x: Math.sin(a) * d, z: Math.cos(a) * d, r: l.r, hue: l.hue }; });
+    const sl = (k: number) => near * Math.pow(far / near, k / S); const toS = (x: number, z: number): [number, number] => [camX + x * sc, camY - z * sc];
+    for (let k = 0; k < S; k++) for (let t = 0; t < T; t++) { const a0 = -fov / 2 + (t / T) * fov, a1 = a0 + fov / T, z0 = sl(k), z1 = sl(k + 1); let n = 0;
+      for (const l of lights) { // sphere vs froxel: clamp to depth range and angle range in polar space
+        const ang = Math.atan2(l.x, l.z), dist = Math.hypot(l.x, l.z); const ca = clamp(ang, a0, a1), cd = clamp(dist, z0 / Math.cos(ca), z1 / Math.cos(ca)); const px = Math.sin(ca) * cd, pz = Math.cos(ca) * cd; if (Math.hypot(px - l.x, pz - l.z) < l.r) n++; }
+      const pts = [toS(Math.sin(a0) * z0 / Math.cos(a0), z0), toS(Math.sin(a1) * z0 / Math.cos(a1), z0), toS(Math.sin(a1) * z1 / Math.cos(a1), z1), toS(Math.sin(a0) * z1 / Math.cos(a0), z1)];
+      const h = clamp(n / 6); ctx.beginPath(); pts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); ctx.fillStyle = n ? css(lerpc([0.25, 0.08, 0.45], [1, 0.85, 0.3], h), 0.25 + 0.6 * h) : "rgba(255,255,255,0.02)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.12)"; ctx.lineWidth = 0.7; ctx.stroke(); }
+    for (const l of lights) { const [x, y] = toS(l.x, l.z); const c = "hsl(" + Math.round(l.hue * 360) + ",90%,65%)"; ctx.strokeStyle = c; ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(x, y, l.r * sc, 0, 6.28); ctx.stroke(); ctx.globalAlpha = 1; dot(ctx, x, y, 2.2, c, 8); }
+    dot(ctx, camX, camY, 4, "#fff", 10); tag(g, "lights per froxel: 0 → 6+", 10, 22); tag(g, "12 tiles × 10 exponential slices", W - 10, 22, { align: "right" }); } });

@@ -1,0 +1,33 @@
+{
+  "id": "voxels.sparse-voxel-octree-traversal",
+  "generator": "content/cards/voxels/sparse-voxel-octree-traversal.visual.ts",
+  "generator_sha256": "6db8066fab812bdf81e6b0d27b1daf76367c58e053f0ddc7c9308259f32d1353",
+  "seed": 3,
+  "params": {
+    "grid": "64x64 slice",
+    "depth": 6,
+    "analogue": "quadtree (2D) for the 3D octree"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A voxel slice subdivided by a sparse quadtree, the 2D analogue of an octree: large empty squares where there is nothing and small cells around the surface. A ray crosses it and only the nodes it visits light up, taking big steps through empty space and fine ones near the surface until it hits.",
+  "domain": "voxels",
+  "hero": {
+    "file": "sparse-voxel-octree-traversal.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 45322
+  },
+  "thumb": {
+    "file": "sparse-voxel-octree-traversal.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17348
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.5
+  }
+}

@@ -1,0 +1,13 @@
+import { define, backdrop, vignette, tag, pixels, shadeField, pal, v3, clamp, mix, smooth, hold, ease, aces, srgb, hex, css, lerpc, ramp, terrainRamp, rng, noise2, fbm, camera, camRay, project, hitSphere, drawTris, boxTris, sphereMesh, glowLine, dot, rrect, W, H, type V3, type RGB, type Tri } from "../../../packages/visuals/src/kit.ts";
+const occ2 = (R: () => number, nx: number, ny: number) => { const n = noise2(Math.floor(R() * 1e6)); const g = new Uint8Array(nx * ny); for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) g[y * nx + x] = n(x / 7, y / 7) + (y / ny) * 1.4 - 0.75 > 0 ? 1 : 0; return g; };
+// Amanatides-Woo DDA: exact cell-by-cell stepping using tMax/tDelta per axis; a fan of rays sweeps a voxel slice and every visited cell is recorded.
+export default define({ domain: "voxels", seed: 3, params: { grid: "48x27", rays: 9, algorithm: "Amanatides & Woo 1987" }, illustrative: false, animated: true, seconds: 10,
+  alt: "A 2D slice of a voxel world as a grid of solid cells. A fan of rays from an eye point sweeps across it; every grid cell each ray steps through is highlighted in order, exactly with no gaps or skipped corners, and each ray stops at the first solid cell it hits.",
+  setup(R) { return occ2(R, 48, 27); },
+  draw(g, G) { backdrop(g, "voxels", false); const { ctx } = g; const p = pal("voxels"); const cs = 13.3, nx = 48, ny = 27, ox = (W - nx * cs) / 2, oy = 0;
+    for (let i = 0; i < nx * ny; i++) if (G[i]) { ctx.fillStyle = css(lerpc(p.D, p.A, 0.45)); ctx.fillRect(ox + (i % nx) * cs, oy + Math.floor(i / nx) * cs, cs - 0.6, cs - 0.6); }
+    const eye = [4.5, 3.5]; const base = 0.15 + (g.still ? 0.35 : g.t) * 0.9;
+    for (let r = 0; r < 9; r++) { const a = base + (r - 4) * 0.07; const d = [Math.cos(a), Math.sin(a)]; let x = Math.floor(eye[0]), y = Math.floor(eye[1]); const sx = Math.sign(d[0]), sy = Math.sign(d[1]); const tdx = Math.abs(1 / d[0]), tdy = Math.abs(1 / d[1]); let tmx = (sx > 0 ? x + 1 - eye[0] : eye[0] - x) * tdx, tmy = (sy > 0 ? y + 1 - eye[1] : eye[1] - y) * tdy; let t = 0, hit = false;
+      for (let k = 0; k < 120; k++) { if (x < 0 || y < 0 || x >= nx || y >= ny) break; if (G[y * nx + x]) { hit = true; ctx.fillStyle = p.b; ctx.fillRect(ox + x * cs, oy + y * cs, cs - 0.6, cs - 0.6); break; } ctx.fillStyle = css(p.GL, 0.16); ctx.fillRect(ox + x * cs, oy + y * cs, cs - 0.6, cs - 0.6); if (tmx < tmy) { t = tmx; tmx += tdx; x += sx; } else { t = tmy; tmy += tdy; y += sy; } }
+      glowLine(ctx, [[ox + eye[0] * cs, oy + eye[1] * cs], [ox + (eye[0] + d[0] * t) * cs, oy + (eye[1] + d[1] * t) * cs]], hit ? "#fff" : "rgba(255,255,255,.5)", 1.2, 6); }
+    dot(ctx, ox + eye[0] * cs, oy + eye[1] * cs, 5, "#fff", 10); tag(g, "visited cells · first hit", W - 10, 20, { align: "right" }); } });

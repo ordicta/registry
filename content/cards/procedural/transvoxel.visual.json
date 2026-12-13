@@ -1,0 +1,33 @@
+{
+  "id": "procedural.transvoxel",
+  "generator": "content/cards/procedural/transvoxel.visual.ts",
+  "generator_sha256": "2e5ece43a9db775ec497acda9b4619a8974a39955233efbeb10d38288fdb55fe",
+  "seed": 17,
+  "params": {
+    "fine": "2 units",
+    "coarse": "4 units",
+    "field": "fbm blob"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A blobby terrain cross-section extracted with marching squares: the left half is meshed at fine resolution and the right at half resolution. In the middle a highlighted column of transition cells joins the fine and coarse contours, and red markers show where the cracks would appear without them.",
+  "domain": "procedural",
+  "hero": {
+    "file": "transvoxel.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29052
+  },
+  "thumb": {
+    "file": "transvoxel.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10368
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.2
+  }
+}

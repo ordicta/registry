@@ -1,4 +1,6 @@
 import { loadShaders, loadSkills } from "../../core/src/shaders.ts";
+import { checkVisuals } from "../../core/src/visuals.ts";
+import { readdirSync, existsSync } from "node:fs";
 import { loadCards, loadPacks, type Card, type CardError } from "../../core/src/cards.ts";
 import { githubFetcher, sliceLines, hashLines, type Fetcher } from "./source.ts";
 
@@ -45,5 +47,8 @@ export async function validateAll(root = "content") {
   const ids = new Set(cards.map((c) => c.id));
   const sh = await loadShaders(ids, root + "/shaders");
   const sk = await loadSkills(ids, new Set(sh.shaders.map((s) => s.id)), root + "/skills/skills.yaml");
-  return { cards, packs: p.packs, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, errors: [...errors, ...p.errors, ...sh.errors, ...sk.errors] as CardError[] };
+  return { cards, packs: p.packs, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, errors: [...errors, ...p.errors, ...sh.errors, ...sk.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
 }
+
+// The technique-visual rule applies to any content tree that has adopted visuals (the real registry always has).
+function hasVisuals(dir: string) { if (!existsSync(dir)) return false; return readdirSync(dir).some((d) => { try { return readdirSync(dir + "/" + d).some((f) => f.endsWith(".visual.ts")); } catch { return false; } }); }

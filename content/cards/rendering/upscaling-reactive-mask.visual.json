@@ -1,0 +1,35 @@
+{
+  "id": "rendering.upscaling-reactive-mask",
+  "generator": "content/cards/rendering/upscaling-reactive-mask.visual.ts",
+  "generator_sha256": "a66e8aef0c4a4323ce6ad5e6926bf45e63b316bd620f0f6e91064c967f242989",
+  "seed": 3,
+  "params": {
+    "input": "48x48",
+    "output": "96x96",
+    "historyWeight": 0.9,
+    "reactiveScale": 0.9,
+    "frames": 40
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 4,
+  "stillAt": 0.5,
+  "alt": "Three panels: a jittered half-resolution input frame with opaque rings and rising transparent sparks, the reactive mask that marks the spark pixels white, and the temporally upscaled full-resolution output where the opaque edges are smooth and the sparks stay crisp instead of smearing.",
+  "domain": "rendering",
+  "hero": {
+    "file": "upscaling-reactive-mask.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27944
+  },
+  "thumb": {
+    "file": "upscaling-reactive-mask.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10092
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.7
+  }
+}

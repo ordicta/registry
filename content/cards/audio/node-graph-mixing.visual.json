@@ -1,0 +1,34 @@
+{
+  "id": "audio.node-graph-mixing",
+  "generator": "content/cards/audio/node-graph-mixing.visual.ts",
+  "generator_sha256": "0f294d329592c0208dd633c312bc0cb21eac5c083d05a71f50f22abd9b059b27",
+  "seed": 2,
+  "params": {
+    "sources": "saw 110 Hz, noise, sine 660 Hz",
+    "filter": "biquad LP 900 Hz",
+    "compressor": "4:1 at -12 dB",
+    "fft": 1024
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A node graph of an audio mixer: a sawtooth, a noise source and a sine flow through gain nodes, a low-pass filter and a compressor into a master bus, each node showing a tiny waveform of its actual output. To the right is the measured frequency spectrum of the master output with the low-pass roll-off visible.",
+  "domain": "audio",
+  "hero": {
+    "file": "node-graph-mixing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 40870
+  },
+  "thumb": {
+    "file": "node-graph-mixing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13638
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

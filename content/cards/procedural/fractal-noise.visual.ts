@@ -1,0 +1,9 @@
+import { define, backdrop, vignette, tag, pixels, shadeField, pal, v3, clamp, mix, smooth, hold, ease, aces, srgb, hex, css, lerpc, ramp, terrainRamp, rng, noise2, fbm, camera, camRay, project, hitSphere, drawTris, boxTris, sphereMesh, glowLine, dot, rrect, W, H, type V3, type RGB, type Tri } from "../../../packages/visuals/src/kit.ts";
+// fBm (6 octaves of simplex noise) and Inigo Quilez-style domain warping q = fbm(p), r = fbm(p + 4q), f = fbm(p + 4r).
+export default define({ domain: "procedural", seed: 5, params: { octaves: 6, lacunarity: 2, gain: 0.5, warp: 4 }, illustrative: false, animated: true, seconds: 16,
+  alt: "Left: plain fractal Brownian motion noise in greyscale, cloudy with detail at several scales. Right: the same noise domain-warped twice, turning into swirling marbled bands coloured from deep violet to teal and cream, which slowly flow in the animation.",
+  setup(R) { return fbm(noise2(Math.floor(R() * 1e6)), 6); },
+  draw(g, n) { backdrop(g, "procedural", false); const t = g.t * 6.283; const pr = ramp([[0, "#120a2a"], [0.35, "#4c2a85"], [0.6, "#2bb39a"], [0.85, "#f2e3b3"], [1, "#ffffff"]]);
+    pixels(g, 16, 40, 296, 280, (u, v, o) => { const x = u * 4, y = v * 4; const f = n(x + Math.cos(t) * 0.3, y + Math.sin(t) * 0.3) * 0.5 + 0.5; o[0] = o[1] = o[2] = f; }, 0.45);
+    pixels(g, 328, 40, 296, 280, (u, v, o) => { const x = u * 3, y = v * 3; const qx = n(x + 0.3 * Math.cos(t), y), qy = n(x + 5.2, y + 1.3 + 0.3 * Math.sin(t)); const rx = n(x + 4 * qx + 1.7, y + 4 * qy + 9.2), ry = n(x + 4 * qx + 8.3, y + 4 * qy + 2.8); const f = n(x + 4 * rx, y + 4 * ry) * 0.5 + 0.5; const c = pr(clamp(f * 1.1 + Math.hypot(qx, qy) * 0.3 - 0.1)); o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }, 0.4);
+    tag(g, "fBm, 6 octaves", 24, 54); tag(g, "domain warp: fbm(p + 4·fbm(p + 4·fbm(p)))", 336, 54, { maxW: 280 }); } });

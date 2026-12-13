@@ -1,0 +1,33 @@
+{
+  "id": "rendering.pbr-brdf",
+  "generator": "content/cards/rendering/pbr-brdf.visual.ts",
+  "generator_sha256": "2df4ba44e369e86ee3677323ee2e056c386a5406005c8ed26715dab2c3d0ae3a",
+  "seed": 1,
+  "params": {
+    "rows": "dielectric, 50% metal, gold",
+    "cols": 7,
+    "lights": 2
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Twenty-one ray-traced spheres shaded with a GGX microfacet BRDF: roughness increases left to right from mirror-sharp to fully rough, and the rows go from a red dielectric through half-metal to gold metal, each lit by a warm key light and a cool rim light.",
+  "domain": "rendering",
+  "hero": {
+    "file": "pbr-brdf.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 39708
+  },
+  "thumb": {
+    "file": "pbr-brdf.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16096
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 17.2
+  }
+}

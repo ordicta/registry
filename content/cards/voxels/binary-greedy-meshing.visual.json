@@ -1,0 +1,33 @@
+{
+  "id": "voxels.binary-greedy-meshing",
+  "generator": "content/cards/voxels/binary-greedy-meshing.visual.ts",
+  "generator_sha256": "a651f29bca858e7bb5aaa4d740aa471327942c980648adc2a70625e8a03dc385",
+  "seed": 18,
+  "params": {
+    "chunk": "24^3",
+    "facesBefore": "computed",
+    "merge": "greedy per slice, bitmask rows"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A small voxel terrain chunk in perspective, meshed with binary greedy meshing: flat areas are covered by a few large rectangles each tinted a different colour, while bumpy areas break into smaller quads. The quad count is shown against the far larger number of individual voxel faces.",
+  "domain": "voxels",
+  "hero": {
+    "file": "binary-greedy-meshing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 84912
+  },
+  "thumb": {
+    "file": "binary-greedy-meshing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23342
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 4.5
+  }
+}

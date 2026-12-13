@@ -1,0 +1,33 @@
+{
+  "id": "rendering.two-pass-occlusion-culling",
+  "generator": "content/cards/rendering/two-pass-occlusion-culling.visual.ts",
+  "generator_sha256": "7cf65bdfe7478d1c61571008f361c5fd32e563049df37f151a0fe1ecb970de48",
+  "seed": 5,
+  "params": {
+    "objects": 90,
+    "depthBins": 128,
+    "hizLevels": 5
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "Top-down city of 90 boxes seen by a turning camera. Green boxes were drawn in pass one from last frame's visible list, yellow boxes passed the Hi-Z test and were drawn in pass two, and dim red boxes were culled. A strip along the bottom shows the depth buffer and its coarser Hi-Z levels.",
+  "domain": "rendering",
+  "hero": {
+    "file": "two-pass-occlusion-culling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27918
+  },
+  "thumb": {
+    "file": "two-pass-occlusion-culling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12068
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

@@ -6,4 +6,4 @@ dist/
 .dev.vars
 apps/web/dist/
 screens/
-apps/api/src/generated/
+apps/web/public/visuals/

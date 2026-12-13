@@ -13,9 +13,4 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   lookahead: () => import("./lookahead.ts").then((m) => m.default),
   "sparse-set": () => import("./sparse-set.ts").then((m) => m.default),
   tree: () => import("./tree.ts").then((m) => m.default),
-  timestep: () => import("./timestep.ts").then((m) => m.default),
-  btree: () => import("./btree.ts").then((m) => m.default),
-  xpbd: () => import("./xpbd.ts").then((m) => m.default),
-  poisson: () => import("./poisson.ts").then((m) => m.default),
-  ccd: () => import("./ccd.ts").then((m) => m.default),
 };

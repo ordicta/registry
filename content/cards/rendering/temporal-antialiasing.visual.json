@@ -1,0 +1,34 @@
+{
+  "id": "rendering.temporal-antialiasing",
+  "generator": "content/cards/rendering/temporal-antialiasing.visual.ts",
+  "generator_sha256": "5e18c6df1e8c06eae1ade64003a99c62b70e35459a48e8e5d180f5c2bb0f764c",
+  "seed": 7,
+  "params": {
+    "resolution": "96x96 per panel",
+    "alpha": 0.1,
+    "jitter": "Halton(2,3) x8",
+    "frames": 48
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 4,
+  "stillAt": 0.3,
+  "alt": "Three enlarged 96-pixel panels of a spinning spoked wheel with a bright disc orbiting it: with no anti-aliasing the spokes are jagged and crawl; with TAA and neighbourhood clipping the edges are smooth; with TAA but no clipping the moving disc leaves a long ghost trail.",
+  "domain": "rendering",
+  "hero": {
+    "file": "temporal-antialiasing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 39134
+  },
+  "thumb": {
+    "file": "temporal-antialiasing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14052
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.9
+  }
+}

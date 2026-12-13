@@ -1,6 +1,7 @@
 // Builds derived artefacts from git content: build/index.json, build/seed.sql (D1), build/export.json (shipped as a static asset).
 // Deterministic: same content gives byte-identical output.
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile, copyFile, rm } from "node:fs/promises";
+import { loadVisual, visualPaths, LIVE_BUDGET_MS } from "../packages/core/src/visuals.ts";
 import { createHash } from "node:crypto";
 import { validateAll } from "../packages/checker/src/check.ts";
 import { cardJsonSchema, packJsonSchema } from "../packages/core/src/schema.ts";
@@ -11,16 +12,17 @@ if (errors.length) { for (const e of errors) console.error(e.code, e.file, e.fie
 const q = (s: unknown) => s == null ? "NULL" : "'" + String(s).replace(/'/g, "''") + "'";
 // Visual fields agents get with every card. URLs are relative to the API base; the Worker prefixes them.
 const descOf = (svg: string) => (svg.match(/<desc[^>]*>([\s\S]*?)<\/desc>/)?.[1] ?? "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-const visual = (c: any) => ({ diagram: { url: "/diagrams/" + c.id + ".svg", alt: c.diagram.alt, description: descOf(c.diagramSvg) }, cover: { url: "/covers/" + c.id + ".svg", decorative: true }, demo: c.demo ? { id: c.demo.id, animated: c.demo.animated } : null, animated: !!c.demo?.animated, colour: DOMAIN_COLORS[c.domain].hue });
+const tv = (c: any) => { const m = loadVisual(c.file); if (!m) return null; return { hero: { url: "/visuals/" + c.id + ".webp", width: m.hero.width, height: m.hero.height }, thumb: { url: "/visuals/" + c.id + ".thumb.webp", width: m.thumb.width, height: m.thumb.height }, alt: m.alt, animated: m.animated, loop_seconds: m.seconds, live: m.animated && m.timings_ms.live_frame_480x270 <= LIVE_BUDGET_MS, illustrative: m.illustrative, generator: { path: m.generator, seed: m.seed, params: m.params, sha256: m.generator_sha256 } }; };
+const visual = (c: any) => ({ technique_visual: tv(c), diagram: { url: "/diagrams/" + c.id + ".svg", alt: c.diagram.alt, description: descOf(c.diagramSvg) }, cover: { url: "/covers/" + c.id + ".svg", decorative: true }, demo: c.demo ? { id: c.demo.id, animated: c.demo.animated } : null, animated: !!c.demo?.animated, colour: DOMAIN_COLORS[c.domain].hue });
 // Shaders and skills link to cards both ways.
 const shaderLinks = (id: string) => shaders.filter((s) => s.related.includes(id)).map((s) => ({ id: s.id, title: s.title }));
 const skillsFor = (id: string) => skills.filter((s) => s.cards.includes(id));
 const extra = (c: any) => ({ shaders: shaderLinks(c.id), agent_skills: skillsFor(c.id) });
 const shaderJson = (s: any) => { const { sources, glsl_es, slug, ...m } = s; return { ...m, languages: ["slang", "wgsl", "hlsl", "msl", "glsl"], links: { page: "/shaders/" + slug, source: Object.fromEntries(["slang", "wgsl", "hlsl", "msl", "glsl"].map((l) => [l, "/v1/shaders/" + s.id + "/source/" + l])) }, related_cards: s.related, agent_skills: skills.filter((k) => k.shaders.includes(s.id)).map((k) => ({ id: k.id, name: k.name, url: k.source.url })) }; };
-const index = cards.map(({ file, diagramSvg, ...c }) => ({ ...c, ...visual({ ...c, diagramSvg }), ...extra(c), path: file }));
+const index = cards.map(({ file, diagramSvg, ...c }) => ({ ...c, ...visual({ ...c, diagramSvg, file }), ...extra(c), path: file }));
 const sql: string[] = [
   "DROP TABLE IF EXISTS cards_fts;", "DROP TABLE IF EXISTS cards;", "DROP TABLE IF EXISTS packs;",
-  "CREATE TABLE cards (id TEXT PRIMARY KEY, title TEXT NOT NULL, summary TEXT NOT NULL, domain TEXT NOT NULL, tags TEXT NOT NULL, status TEXT NOT NULL, licences TEXT NOT NULL, languages TEXT NOT NULL, content_hash TEXT NOT NULL, updated TEXT NOT NULL, json TEXT NOT NULL, markdown TEXT NOT NULL, diagram_svg TEXT NOT NULL, cover_svg TEXT NOT NULL, animated INTEGER NOT NULL DEFAULT 0, demo TEXT);",
+  "CREATE TABLE cards (id TEXT PRIMARY KEY, title TEXT NOT NULL, summary TEXT NOT NULL, domain TEXT NOT NULL, tags TEXT NOT NULL, status TEXT NOT NULL, licences TEXT NOT NULL, languages TEXT NOT NULL, content_hash TEXT NOT NULL, updated TEXT NOT NULL, json TEXT NOT NULL, markdown TEXT NOT NULL, diagram_svg TEXT NOT NULL, cover_svg TEXT NOT NULL, animated INTEGER NOT NULL DEFAULT 0, demo TEXT, visual TEXT);",
   "CREATE VIRTUAL TABLE cards_fts USING fts5(id UNINDEXED, title, summary, tags, body, tokenize = 'porter unicode61');",
   "CREATE TABLE packs (id TEXT PRIMARY KEY, title TEXT NOT NULL, json TEXT NOT NULL);",
   "DROP TABLE IF EXISTS shaders_fts;", "DROP TABLE IF EXISTS shaders;",
@@ -40,7 +42,7 @@ for (const c of cards) {
   const licences = [...new Set(code.map((r) => r.licence))].sort().join("|");
   const langs = [...new Set(code.map((r) => (r.path.split(".").pop() ?? "").toLowerCase()))].sort().join("|");
   const { file, diagramSvg, ...json } = c;
-  sql.push("INSERT INTO cards VALUES (" + [c.id, c.title, c.summary, c.domain, c.tags.join(" "), c.status, licences, langs, c.contentHash, c.updated, JSON.stringify({ ...json, ...visual(c), ...extra(c), path: file }), md, diagramSvg, cover(c.id, c.domain)].map(q).join(", ") + ", " + (c.demo?.animated ? 1 : 0) + ", " + q(c.demo?.id) + ");");
+  sql.push("INSERT INTO cards VALUES (" + [c.id, c.title, c.summary, c.domain, c.tags.join(" "), c.status, licences, langs, c.contentHash, c.updated, JSON.stringify({ ...json, ...visual(c), ...extra(c), path: file }), md, diagramSvg, cover(c.id, c.domain)].map(q).join(", ") + ", " + (c.demo?.animated ? 1 : 0) + ", " + q(c.demo?.id) + ", " + q(JSON.stringify(tv(c))) + ");");
   sql.push("INSERT INTO cards_fts (id, title, summary, tags, body) VALUES (" + [c.id, c.title, c.summary, c.tags.join(" "), c.body].map(q).join(", ") + ");");
 }
 for (const s of shaders) {
@@ -49,6 +51,8 @@ for (const s of shaders) {
 }
 for (const p of packs) sql.push("INSERT INTO packs VALUES (" + [p.id, p.title, JSON.stringify(p)].map(q).join(", ") + ");");
 await mkdir("build", { recursive: true });
+await rm("apps/web/public/visuals", { recursive: true, force: true }); await mkdir("apps/web/public/visuals", { recursive: true });
+for (const c of cards) { const p = visualPaths(c.file); if (!loadVisual(c.file)) continue; await copyFile(p.hero, "apps/web/public/visuals/" + c.id + ".webp"); await copyFile(p.thumb, "apps/web/public/visuals/" + c.id + ".thumb.webp"); }
 const seed = sql.join("\n") + "\n";
 await writeFile("build/seed.sql", seed);
 await writeFile("build/index.json", JSON.stringify({ cards: index, packs }, null, 1));

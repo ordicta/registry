@@ -1,0 +1,34 @@
+{
+  "id": "networking.rollback",
+  "generator": "content/cards/networking/rollback.visual.ts",
+  "generator_sha256": "48535434e473ec850e3284ba5a234611d333306a6b51ec63bd25b01796fa746d",
+  "seed": 27,
+  "params": {
+    "latencyFrames": 4,
+    "inputDelay": 2,
+    "frames": 60,
+    "prediction": "repeat last input"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.6,
+  "alt": "A frame timeline for one peer over sixty simulation frames. Each frame is a cell coloured confirmed, predicted, or resimulated; when a late remote input contradicts a prediction, an arc jumps back to the last confirmed frame and the frames up to now are recomputed and outlined. Below, the predicted and corrected positions of a remote character diverge and snap back.",
+  "domain": "networking",
+  "hero": {
+    "file": "rollback.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 23100
+  },
+  "thumb": {
+    "file": "rollback.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8764
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

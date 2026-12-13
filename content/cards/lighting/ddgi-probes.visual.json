@@ -1,0 +1,33 @@
+{
+  "id": "lighting.ddgi-probes",
+  "generator": "content/cards/lighting/ddgi-probes.visual.ts",
+  "generator_sha256": "ed58bf797682d06523b97a52c339cc9bb7c5e3a180b45959ed2d99deaab6e297",
+  "seed": 2,
+  "params": {
+    "probes": "11x6",
+    "raysPerProbe": 32,
+    "bounces": 1
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A top-down room with a red wall on the left, a green wall on the right and two interior walls, lit by one warm light. A grid of irradiance probes each shows its gathered colour, and the floor is shaded by blending the nearest probes, so red and green bounce light bleeds onto the nearby floor.",
+  "domain": "lighting",
+  "hero": {
+    "file": "ddgi-probes.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 23094
+  },
+  "thumb": {
+    "file": "ddgi-probes.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8654
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 4
+  }
+}

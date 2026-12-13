@@ -1,0 +1,34 @@
+{
+  "id": "vegetation.procedural-tree",
+  "generator": "content/cards/vegetation/procedural-tree.visual.ts",
+  "generator_sha256": "5ae82fe6bde5c84377d1c75095e9cb817518d2d18c91d5a3eab50271fc83b67a",
+  "seed": 12,
+  "params": {
+    "attractors": 900,
+    "influence": 60,
+    "kill": 9,
+    "step": 5
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 1,
+  "alt": "A tree grown by the space colonisation algorithm against a dusk background: a trunk rises and splits into a dense, natural-looking crown of tapering branches, with the remaining attraction points glowing faintly in the crown. The animation shows it growing from the ground up.",
+  "domain": "vegetation",
+  "hero": {
+    "file": "procedural-tree.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 48204
+  },
+  "thumb": {
+    "file": "procedural-tree.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16312
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

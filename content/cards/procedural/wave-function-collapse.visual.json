@@ -1,0 +1,33 @@
+{
+  "id": "procedural.wave-function-collapse",
+  "generator": "content/cards/procedural/wave-function-collapse.visual.ts",
+  "generator_sha256": "1350b0e07e876c72fa5b42e5c26b7da9bd5ba705b8615bc2b92f5d43fa5551c6",
+  "seed": 33,
+  "params": {
+    "grid": "24x14",
+    "tiles": 11,
+    "heuristic": "min entropy"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 1,
+  "alt": "A 24 by 14 grid being filled by wave function collapse with pipe tiles: collapsed cells form a continuous glowing network of connected pipes, while cells still undecided show their remaining entropy as faint shading, filling in until the whole grid is a seamless maze.",
+  "domain": "procedural",
+  "hero": {
+    "file": "wave-function-collapse.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 68150
+  },
+  "thumb": {
+    "file": "wave-function-collapse.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 26450
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

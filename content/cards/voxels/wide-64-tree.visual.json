@@ -1,0 +1,33 @@
+{
+  "id": "voxels.wide-64-tree",
+  "generator": "content/cards/voxels/wide-64-tree.visual.ts",
+  "generator_sha256": "f333a9cc4053d663dd68225872cc2e193a07e4fd8e668a17135e3a2644a780ab",
+  "seed": 3,
+  "params": {
+    "grid": "64x64 slice",
+    "branching": "4x4 per level (2D analogue of 4x4x4)",
+    "levels": 3
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A voxel slice organised as a wide tree: the root splits into a 4 by 4 grid, occupied children split again into 4 by 4, down to voxels. Beside it, each level's nodes are drawn as rows of 16-bit occupancy masks with filled bits for occupied children, and the packed child arrays get shorter as empty space is pruned.",
+  "domain": "voxels",
+  "hero": {
+    "file": "wide-64-tree.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 60702
+  },
+  "thumb": {
+    "file": "wide-64-tree.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 25140
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.2
+  }
+}

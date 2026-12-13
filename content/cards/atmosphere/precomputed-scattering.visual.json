@@ -1,0 +1,33 @@
+{
+  "id": "atmosphere.precomputed-scattering",
+  "generator": "content/cards/atmosphere/precomputed-scattering.visual.ts",
+  "generator_sha256": "becae2b3a0b89fea095c417d81e509437f153a5cb833df7dfc116cf358480c71",
+  "seed": 1,
+  "params": {
+    "transmittanceLUT": "64x16",
+    "inscatterSteps": 16,
+    "sunAngles": 5
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Five strips of sky computed from precomputed Rayleigh and Mie scattering tables, for the sun at 60, 20, 6, 2 and minus 2 degrees: deep blue at midday, paling near the horizon, then orange and red sunset bands and finally twilight. Beside them sits the transmittance lookup table as a colour gradient.",
+  "domain": "atmosphere",
+  "hero": {
+    "file": "precomputed-scattering.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 15746
+  },
+  "thumb": {
+    "file": "precomputed-scattering.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5920
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 19.5
+  }
+}

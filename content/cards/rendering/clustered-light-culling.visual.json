@@ -1,0 +1,35 @@
+{
+  "id": "rendering.clustered-light-culling",
+  "generator": "content/cards/rendering/clustered-light-culling.visual.ts",
+  "generator_sha256": "6cfaa078893949be63252a54ae5290ff1f711796fe09f3a6ae5549b9a1a8a226",
+  "seed": 11,
+  "params": {
+    "tiles": 12,
+    "slices": 10,
+    "lights": 48,
+    "near": 0.5,
+    "far": 60
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "Top-down view of a camera frustum divided into froxels, 12 angular columns by 10 exponentially spaced depth slices. Forty-eight coloured point lights with their radii drift through it, and each froxel is shaded by how many lights overlap it, from dark (none) to bright yellow (many).",
+  "domain": "rendering",
+  "hero": {
+    "file": "clustered-light-culling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 48746
+  },
+  "thumb": {
+    "file": "clustered-light-culling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14392
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.2
+  }
+}

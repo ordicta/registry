@@ -1,0 +1,33 @@
+{
+  "id": "geometry.bvh-build-traverse",
+  "generator": "content/cards/geometry/bvh-build-traverse.visual.ts",
+  "generator_sha256": "32370ea4fe454e2613a27bbb116592357b0bab37415c645234c75caf78521a90",
+  "seed": 19,
+  "params": {
+    "primitives": 300,
+    "bins": 12,
+    "leafSize": 4
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "Three hundred small rectangles enclosed by a bounding volume hierarchy drawn as nested outlines that get finer toward the leaves. A ray sweeps across the scene; the nodes it actually visits light up, the rest stay dim, and its closest hit is marked.",
+  "domain": "geometry",
+  "hero": {
+    "file": "bvh-build-traverse.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 45040
+  },
+  "thumb": {
+    "file": "bvh-build-traverse.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 22178
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

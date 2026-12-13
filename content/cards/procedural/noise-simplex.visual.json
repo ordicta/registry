@@ -1,0 +1,32 @@
+{
+  "id": "procedural.noise-simplex",
+  "generator": "content/cards/procedural/noise-simplex.visual.ts",
+  "generator_sha256": "682ca9d45803bdd3ec761c04fc5ba5bbd1cd2b34ab4c80257614c204687b3091",
+  "seed": 8,
+  "params": {
+    "scale": 6,
+    "falloff": "(0.5 - r^2)^4"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A field of 2D simplex noise rendered as a soft colour gradient, overlaid on the right with the skewed triangular simplex grid and small arrows for each corner's random gradient. A probe point moves around, with lines to the three corners whose contributions sum to its value.",
+  "domain": "procedural",
+  "hero": {
+    "file": "noise-simplex.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 75866
+  },
+  "thumb": {
+    "file": "noise-simplex.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 25094
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.3
+  }
+}

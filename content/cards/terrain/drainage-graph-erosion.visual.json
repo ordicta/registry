@@ -1,0 +1,36 @@
+{
+  "id": "terrain.drainage-graph-erosion",
+  "generator": "content/cards/terrain/drainage-graph-erosion.visual.ts",
+  "generator_sha256": "b6f5fc62faef801d095fd5dae46538aa3c48781a54ea9033ea23cf788f6735ef",
+  "seed": 13,
+  "params": {
+    "grid": "96x96",
+    "iterations": 120,
+    "uplift": 0.0005,
+    "k": 0.002,
+    "m": 0.5,
+    "dt": 1
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A mountain range grown by uplift and stream-power erosion: a hillshaded relief with sharp ridges and dendritic valleys, overlaid with the drainage network itself, rivers drawn in blue whose width grows with upstream drainage area as they flow to the edges.",
+  "domain": "terrain",
+  "hero": {
+    "file": "drainage-graph-erosion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 109298
+  },
+  "thumb": {
+    "file": "drainage-graph-erosion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 38988
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 17.9
+  }
+}

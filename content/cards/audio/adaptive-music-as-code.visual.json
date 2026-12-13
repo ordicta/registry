@@ -1,0 +1,34 @@
+{
+  "id": "audio.adaptive-music-as-code",
+  "generator": "content/cards/audio/adaptive-music-as-code.visual.ts",
+  "generator_sha256": "934181a4dfb876b2fa3869d200aeef96fa9cfbca8cfff76151de81260b773821",
+  "seed": 14,
+  "params": {
+    "bpm": 120,
+    "bars": 4,
+    "layers": "pad, bass, arp, drums",
+    "sampleRate": 8000
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.6,
+  "alt": "A four-bar piano roll of an adaptive score whose layers enter as a game intensity curve rises: pad chords first, then bass, then a fast arpeggio and drums. Below it is the actual synthesised waveform of the mix, growing denser as intensity increases, with a playhead moving across.",
+  "domain": "audio",
+  "hero": {
+    "file": "adaptive-music-as-code.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 48068
+  },
+  "thumb": {
+    "file": "adaptive-music-as-code.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17736
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}

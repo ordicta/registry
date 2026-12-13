@@ -1,3 +1,4 @@
+import { loadVisual } from "../../core/src/visuals.ts";
 // Checker CLI. Exit codes: 0 ok, 1 schema or content errors, 2 citation failures, 3 broken doc links.
 // Flags: --offline (schema only), --links (also check doc URLs), --json, --root <dir>, --local-repos <json map owner/repo -> dir>
 import { validateAll, checkCitations, checkLinks } from "./check.ts";
@@ -15,7 +16,7 @@ const { cards, packs, errors, shaders, skills, rejectedSkills } = await validate
 report.shaders = { count: shaders.length, compiled: Object.fromEntries(["slang", "wgsl", "hlsl", "msl", "glsl"].map((l) => [l, shaders.filter((s: any) => /^(compiled|validated)/.test(String(s.compile[l]))).length])) };
 report.skills = { count: skills.length, cards: new Set(skills.flatMap((s: any) => s.cards)).size, rejected: rejectedSkills.length };
 report.cards = cards.length; report.packs = packs.length; report.errors = errors;
-report.visuals = { diagrams: cards.filter((c: any) => c.diagram).length, demos: cards.filter((c: any) => c.demo).map((c: any) => c.id), animated: cards.filter((c: any) => c.demo?.animated).map((c: any) => c.id) };
+report.visuals = { technique: cards.filter((c: any) => loadVisual(c.file)).length, diagrams: cards.filter((c: any) => c.diagram).length, demos: cards.filter((c: any) => c.demo).map((c: any) => c.id), animated: cards.filter((c: any) => c.demo?.animated).map((c: any) => c.id) };
 let code = errors.length ? 1 : 0;
 if (!flag("--offline") && code === 0) {
   const cites = await checkCitations(cards, fetcher);
@@ -26,6 +27,7 @@ if (flag("--links") && code === 0) { report.links = await checkLinks(cards); if 
 if (json) console.log(JSON.stringify(report, null, 2));
 else {
   console.log("cards: " + report.cards + ", packs: " + report.packs);
+  console.log("technique visuals: " + report.visuals.technique + "/" + report.cards);
   console.log("diagrams: " + report.visuals.diagrams + "/" + report.cards + ", demos: " + report.visuals.demos.length + ", animated: " + report.visuals.animated.length);
   for (const id of report.visuals.animated) console.log("ANIMATED " + id);
   console.log("shaders: " + report.shaders.count + ", agent skills: " + report.skills.count + " (on " + report.skills.cards + " cards), rejected skills: " + report.skills.rejected);

@@ -1,0 +1,33 @@
+{
+  "id": "voxels.voxel-ambient-occlusion",
+  "generator": "content/cards/voxels/voxel-ambient-occlusion.visual.ts",
+  "generator_sha256": "63b663878c212629d6e546a9822a4a7126e61178b152fd33b62b19e613e6ee1b",
+  "seed": 4,
+  "params": {
+    "grid": "14x14 steps",
+    "levels": 4,
+    "interpolation": "bilinear, 4x4 sub-quads"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A small terraced voxel scene of steps, pillars and walls in soft grey, shaded only by per-vertex ambient occlusion: creases where blocks meet and the bases of walls darken smoothly, giving the flat-lit cubes depth without any light source.",
+  "domain": "voxels",
+  "hero": {
+    "file": "voxel-ambient-occlusion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 24060
+  },
+  "thumb": {
+    "file": "voxel-ambient-occlusion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8402
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 24.5
+  }
+}

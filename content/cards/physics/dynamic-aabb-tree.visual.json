@@ -1,0 +1,33 @@
+{
+  "id": "physics.dynamic-aabb-tree",
+  "generator": "content/cards/physics/dynamic-aabb-tree.visual.ts",
+  "generator_sha256": "41988888cd4461917657486f7219fe857fe22d3baf6a03248a1241982b82d1aa",
+  "seed": 31,
+  "params": {
+    "bodies": 60,
+    "fatMargin": 6,
+    "heuristic": "perimeter cost"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "Sixty moving coloured bodies inside their fattened bounding boxes, with the dynamic AABB tree's internal nodes drawn as nested outlines that tint by depth. Pairs whose boxes overlap are joined by short glowing lines as the bodies drift and the tree refits.",
+  "domain": "physics",
+  "hero": {
+    "file": "dynamic-aabb-tree.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 58062
+  },
+  "thumb": {
+    "file": "dynamic-aabb-tree.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21068
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

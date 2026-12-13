@@ -1,0 +1,12 @@
+import { define, backdrop, vignette, tag, pixels, shadeField, pal, v3, clamp, mix, smooth, hold, ease, aces, srgb, hex, css, lerpc, ramp, terrainRamp, rng, noise2, fbm, camera, camRay, project, hitSphere, drawTris, boxTris, sphereMesh, glowLine, dot, rrect, W, H, type V3, type RGB, type Tri } from "../../../packages/visuals/src/kit.ts";
+// Simplex noise: the skewed triangular lattice, gradient contributions from the 3 corners, and the resulting field.
+export default define({ domain: "procedural", seed: 8, params: { scale: 6, falloff: "(0.5 - r^2)^4" }, illustrative: false, animated: true, seconds: 10,
+  alt: "A field of 2D simplex noise rendered as a soft colour gradient, overlaid on the right with the skewed triangular simplex grid and small arrows for each corner's random gradient. A probe point moves around, with lines to the three corners whose contributions sum to its value.",
+  setup(R) { return noise2(Math.floor(R() * 1e6)); },
+  draw(g, n) { const pr = ramp([[0, "#0d0a24"], [0.5, "#6a4bd6"], [0.8, "#38d9a9"], [1, "#e9fff6"]]); const S = 7 / W;
+    pixels(g, 0, 0, W, H, (u, v, o) => { const f = n(u * W * S, v * H * S + g.t * 0) * 0.5 + 0.5; const c = pr(f); o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }, 0.45);
+    const { ctx } = g; const F = 0.5 * (Math.sqrt(3) - 1), Gk = (3 - Math.sqrt(3)) / 6; const unskew = (i: number, j: number): [number, number] => { const t = (i + j) * Gk; return [(i - t) / S, (j - t) / S]; };
+    ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 0.8; ctx.beginPath(); for (let i = -2; i < 12; i++) for (let j = -2; j < 10; j++) { const a = unskew(i, j), b = unskew(i + 1, j), c = unskew(i, j + 1), d = unskew(i + 1, j + 1); if (a[0] < 300) continue; ctx.moveTo(...a); ctx.lineTo(...b); ctx.moveTo(...a); ctx.lineTo(...c); ctx.moveTo(...b); ctx.lineTo(...c); void d; } ctx.stroke();
+    const px = 470 + 110 * Math.cos(g.t * 6.283), py = 180 + 80 * Math.sin(g.t * 12.566); const x = px * S, y = py * S, sk = (x + y) * F, i = Math.floor(x + sk), j = Math.floor(y + sk); const x0 = x - i + (i + j) * Gk, y0 = y - j + (i + j) * Gk; const i1 = x0 > y0 ? 1 : 0;
+    for (const [ci, cj] of [[i, j], [i + i1, j + 1 - i1], [i + 1, j + 1]]) { const c = unskew(ci, cj); glowLine(ctx, [[px, py], c], "#ffd166", 1.4, 6); dot(ctx, c[0], c[1], 4, "#ffd166", 6); }
+    dot(ctx, px, py, 5, "#fff", 10); tag(g, "skewed simplex lattice", W - 10, 20, { align: "right" }); tag(g, "value = Σ (0.5 − r²)⁴ · (grad · offset)", W - 10, 340, { align: "right", maxW: 300 }); } });

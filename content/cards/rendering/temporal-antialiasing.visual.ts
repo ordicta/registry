@@ -1,0 +1,20 @@
+import { define, backdrop, vignette, tag, pixels, shadeField, pal, v3, clamp, mix, smooth, hold, ease, aces, srgb, hex, css, lerpc, ramp, terrainRamp, rng, noise2, fbm, camera, camRay, project, hitSphere, drawTris, boxTris, sphereMesh, glowLine, dot, rrect, W, H, type V3, type RGB, type Tri } from "../../../packages/visuals/src/kit.ts";
+// Real TAA on a small framebuffer: Halton jitter, analytic motion vectors, history blend 0.1 with and without min/max neighbourhood clipping.
+const N = 96, F = 48;
+function scene(x: number, y: number, k: number) { // rotating spokes + moving bright disc, returns luminance
+  const th = (k / F) * (Math.PI / 6), cx = x - 48, cy = y - 48, r = Math.hypot(cx, cy), a = Math.atan2(cy, cx) - th; const spoke = r > 8 && r < 42 && Math.abs(Math.sin(a * 6)) < 0.09 ? 1 : 0;
+  const dx = 48 + 30 * Math.cos((k / F) * Math.PI * 2), dy = 48 + 30 * Math.sin((k / F) * Math.PI * 2); const disc = Math.hypot(x - dx, y - dy) < 7 ? 1 : 0; return disc ? 1.6 : spoke ? 0.9 : 0.08 + 0.04 * ((Math.floor(x / 12) + Math.floor(y / 12)) & 1); }
+const halton = (i: number, b: number) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+export default define({ domain: "rendering", seed: 7, params: { resolution: "96x96 per panel", alpha: 0.1, jitter: "Halton(2,3) x8", frames: F }, illustrative: true, animated: true, seconds: 4, stillAt: 0.3,
+  alt: "Three enlarged 96-pixel panels of a spinning spoked wheel with a bright disc orbiting it: with no anti-aliasing the spokes are jagged and crawl; with TAA and neighbourhood clipping the edges are smooth; with TAA but no clipping the moving disc leaves a long ghost trail.",
+  setup() { const out: Float32Array[][] = []; let hc = new Float32Array(N * N), hu = new Float32Array(N * N); const step = (k: number, rec: boolean) => { const j = (k % 8) + 1, jx = halton(j, 2), jy = halton(j, 3); const cur = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) cur[y * N + x] = scene(x + jx, y + jy, k);
+      const nc = new Float32Array(N * N), nu = new Float32Array(N * N); const dth = Math.PI / 6 / F;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x; // reproject: wheel rotates, disc moves
+        const cx = x + 0.5 - 48, cy = y + 0.5 - 48; const px = 48 + cx * Math.cos(-dth) - cy * Math.sin(-dth), py = 48 + cx * Math.sin(-dth) + cy * Math.cos(-dth); const sx = clamp(Math.round(px - 0.5), 0, N - 1), sy = clamp(Math.round(py - 0.5), 0, N - 1), si = sy * N + sx;
+        let mn = 9, mx = -9; for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) { const v = cur[clamp(y + oy, 0, N - 1) * N + clamp(x + ox, 0, N - 1)]; mn = Math.min(mn, v); mx = Math.max(mx, v); }
+        nc[i] = mix(clamp(hc[si], mn, mx), cur[i], 0.1); nu[i] = mix(hu[si], cur[i], 0.1); }
+      hc = nc; hu = nu; if (rec) { const raw = new Float32Array(N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) raw[y * N + x] = scene(x + 0.5, y + 0.5, k); out.push([raw, nc, nu]); } };
+    for (let k = 0; k < F; k++) step(k, false); for (let k = 0; k < F; k++) step(k, true); return out; },
+  draw(g, s) { backdrop(g, "rendering"); const fr = s[Math.floor(g.t * F) % F]; const p = pal("rendering"); const size = 186, gap = 14, x0 = (W - 3 * size - 2 * gap) / 2, y0 = 70; const names = ["No AA (1 spp)", "TAA + clipping", "TAA, no clipping: ghosting"];
+    for (let q = 0; q < 3; q++) { const b = fr[q]; pixels(g, x0 + q * (size + gap), y0, size, size, (u, v, o) => { const L = b[Math.floor(v * N) * N + Math.floor(u * N)]; const c = srgb(aces(L)); o[0] = c * 0.75 + 0.05; o[1] = c * 0.85 + 0.04; o[2] = c + 0.06; }, 0.5); g.ctx.strokeStyle = q === 1 ? p.a : "rgba(255,255,255,.15)"; g.ctx.lineWidth = q === 1 ? 2 : 1; g.ctx.strokeRect(x0 + q * (size + gap), y0, size, size); tag(g, names[q], x0 + q * (size + gap) + size / 2, y0 + size + 22, { align: "center", maxW: size + 10 }); }
+    tag(g, "96 × 96 framebuffer, shown enlarged", W / 2, 34, { align: "center", color: "#9fb0c4" }); } });

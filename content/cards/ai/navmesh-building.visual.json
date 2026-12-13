@@ -1,0 +1,34 @@
+{
+  "id": "ai.navmesh-building",
+  "generator": "content/cards/ai/navmesh-building.visual.ts",
+  "generator_sha256": "d6df0d4564e60eb79ab67d283e5b53ad75f58c30bd8bff4b698ca11a6f3c39df",
+  "seed": 23,
+  "params": {
+    "cells": "64x36",
+    "maxSlope": "35 deg",
+    "agentRadius": 2,
+    "regions": "flood fill"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A bumpy terrain seen from above in three stages: on the left the raw heightfield; in the middle cells marked walkable in teal and unwalkable steep or obstructed cells in red, shrunk by the agent radius; on the right the walkable area split into coloured regions with traced outlines, ready to become navmesh polygons.",
+  "domain": "ai",
+  "hero": {
+    "file": "navmesh-building.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 28948
+  },
+  "thumb": {
+    "file": "navmesh-building.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9658
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.6
+  }
+}

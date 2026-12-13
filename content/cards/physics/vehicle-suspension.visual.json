@@ -1,0 +1,34 @@
+{
+  "id": "physics.vehicle-suspension",
+  "generator": "content/cards/physics/vehicle-suspension.visual.ts",
+  "generator_sha256": "743f9ecb2b3bd463c6bdf6dd4771d4da0c0531fde8c72f52d049f06056fdc758",
+  "seed": 8,
+  "params": {
+    "stiffness": 38,
+    "damping": 4.5,
+    "restLength": 34,
+    "wheels": "2 (side view)"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "Side view of a car body riding over rolling bumpy ground. Two suspension rays cast down from the chassis to the terrain; their springs compress and extend, coloured by compression, and force arrows show the spring-damper push as the chassis pitches over the bumps.",
+  "domain": "physics",
+  "hero": {
+    "file": "vehicle-suspension.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 19416
+  },
+  "thumb": {
+    "file": "vehicle-suspension.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6716
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

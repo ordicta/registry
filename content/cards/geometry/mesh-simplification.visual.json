@@ -1,0 +1,33 @@
+{
+  "id": "geometry.mesh-simplification",
+  "generator": "content/cards/geometry/mesh-simplification.visual.ts",
+  "generator_sha256": "67739b00e6fc646adc75bc96ce8622eef38e7fe2ff5946c9323424ff230ac1e1",
+  "seed": 1,
+  "params": {
+    "input": "~1000 triangles",
+    "lods": "100%, 40%, 15%, 5%",
+    "metric": "quadric error, midpoint placement"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Four copies of a bumpy sphere in wireframe, simplified with quadric error metrics from about a thousand triangles down to forty, then fifteen, then five per cent. The bumps keep their shape while triangles grow larger in the flatter regions.",
+  "domain": "geometry",
+  "hero": {
+    "file": "mesh-simplification.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 100726
+  },
+  "thumb": {
+    "file": "mesh-simplification.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 31544
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 3.5
+  }
+}

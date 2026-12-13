@@ -1,0 +1,37 @@
+{
+  "id": "terrain.particle-hydraulic-erosion",
+  "generator": "content/cards/terrain/particle-hydraulic-erosion.visual.ts",
+  "generator_sha256": "16406e2e959dddbdaaf76bc7bcce7dafb1798a612ae678a3c2fb5f893911be3f",
+  "seed": 42,
+  "params": {
+    "grid": "128x128",
+    "droplets": 60000,
+    "inertia": 0.05,
+    "capacity": 4,
+    "erode": 0.3,
+    "deposit": 0.3,
+    "radius": 2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 1,
+  "alt": "Side-by-side hillshaded heightmaps of the same fractal terrain: on the left before erosion, smooth and blobby; on the right after 60,000 simulated water droplets, with branching gullies cut into the slopes in blue and sediment fans deposited in the valleys in warm tones.",
+  "domain": "terrain",
+  "hero": {
+    "file": "particle-hydraulic-erosion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 83124
+  },
+  "thumb": {
+    "file": "particle-hydraulic-erosion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 28938
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 26.2
+  }
+}

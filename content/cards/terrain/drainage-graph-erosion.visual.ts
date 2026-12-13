@@ -1,0 +1,15 @@
+import { define, backdrop, vignette, tag, pixels, shadeField, pal, v3, clamp, mix, smooth, hold, ease, aces, srgb, hex, css, lerpc, ramp, terrainRamp, rng, noise2, fbm, camera, camRay, project, hitSphere, drawTris, boxTris, sphereMesh, glowLine, dot, rrect, W, H, type V3, type RGB, type Tri } from "../../../packages/visuals/src/kit.ts";
+// Stream-power erosion on a drainage graph (Cordonnier/Braun-Willett style): uplift, receivers by steepest descent, drainage area accumulation, implicit erosion.
+const N = 96;
+export default define({ domain: "terrain", seed: 13, params: { grid: "96x96", iterations: 120, uplift: 5e-4, k: 2e-3, m: 0.5, dt: 1 }, illustrative: true, animated: false,
+  alt: "A mountain range grown by uplift and stream-power erosion: a hillshaded relief with sharp ridges and dendritic valleys, overlaid with the drainage network itself, rivers drawn in blue whose width grows with upstream drainage area as they flow to the edges.",
+  setup(R) { const h = new Float32Array(N * N).map(() => R() * 0.01); const rcv = new Int32Array(N * N), A = new Float32Array(N * N), order: number[] = [];
+    const up = (i: number) => { const x = i % N, y = Math.floor(i / N); return 5e-4 * (1 - Math.hypot(x / N - 0.5, y / N - 0.5) * 1.3); };
+    for (let it = 0; it < 120; it++) { for (let i = 0; i < N * N; i++) { const x = i % N, y = Math.floor(i / N); if (x === 0 || y === 0 || x === N - 1 || y === N - 1) { rcv[i] = i; h[i] = 0; continue; } h[i] += up(i) * 20; let best = i, bs = 0; for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) { const j = i + oy * N + ox; const s = (h[i] - h[j]) / Math.hypot(ox, oy); if (s > bs) { bs = s; best = j; } } rcv[i] = best; }
+      const idx = Array.from({ length: N * N }, (_, i) => i).sort((a, b) => h[b] - h[a]); A.fill(1); for (const i of idx) if (rcv[i] !== i) A[rcv[i]] += A[i];
+      for (let q = idx.length - 1; q >= 0; q--) { const i = idx[q], r = rcv[i]; if (r === i) continue; const d = Math.hypot((i % N) - (r % N), Math.floor(i / N) - Math.floor(r / N)); const f = 2e-3 * 20 * Math.sqrt(A[i]) / d; h[i] = (h[i] + f * h[r]) / (1 + f); } order.splice(0, order.length, ...idx); }
+    return { h, rcv, A }; },
+  draw(g, s) { backdrop(g, "terrain", false); let mx = 0; for (const v of s.h) mx = Math.max(mx, v); const hn = s.h.map((v: number) => v / mx); const sz = 320, x0 = (W - sz * 1.6) / 2;
+    shadeField(g, hn, N, N, x0, 20, sz * 1.6, sz, (hh) => terrainRamp(0.15 + hh * 0.8), 10); const { ctx } = g; ctx.lineCap = "round";
+    for (let i = 0; i < N * N; i++) { const a = s.A[i]; if (a < 30 || s.rcv[i] === i) continue; const r = s.rcv[i]; const sx = x0 + (sz * 1.6) / (N - 1), sy = sz / (N - 1); ctx.strokeStyle = "rgba(90,170,255," + clamp(0.3 + Math.log(a) / 10) + ")"; ctx.lineWidth = clamp(Math.log(a) * 0.35, 0.4, 3); ctx.beginPath(); ctx.moveTo(x0 + (i % N) * (sz * 1.6) / (N - 1), 20 + Math.floor(i / N) * sy); ctx.lineTo(x0 + (r % N) * (sz * 1.6) / (N - 1), 20 + Math.floor(r / N) * sy); ctx.stroke(); void sx; }
+    tag(g, "drainage network: width ∝ log(area)", 10, 346); } });

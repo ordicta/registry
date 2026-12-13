@@ -1,0 +1,33 @@
+{
+  "id": "atmosphere.sky-atmosphere-luts",
+  "generator": "content/cards/atmosphere/sky-atmosphere-luts.visual.ts",
+  "generator_sha256": "1e6e0bfe2f77c10bd162c524d13dbfe24daf3b75ae17be137b6a27951a258c4e",
+  "seed": 1,
+  "params": {
+    "transmittanceLUT": "256x64",
+    "skyViewLUT": "192x108",
+    "sunElevation": 8
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 14,
+  "stillAt": 0.55,
+  "alt": "A wide sky at low sun with a bright sun disc and warm glow fading into blue overhead, above dark terrain. Inset are the two lookup tables it was rendered from: the transmittance table and the sky-view table that maps view direction to sky colour. The sun slowly sets in the animation.",
+  "domain": "atmosphere",
+  "hero": {
+    "file": "sky-atmosphere-luts.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 14636
+  },
+  "thumb": {
+    "file": "sky-atmosphere-luts.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5238
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 11.1
+  }
+}

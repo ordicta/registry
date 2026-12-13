@@ -69,13 +69,13 @@ export async function searchCards(env: Env, a: SearchArgs) {
   const terms = (a.q ?? "").toLowerCase().match(/[a-z0-9]+/g)?.slice(0, 8) ?? [];
   if (terms.length) {
     const match = terms.map((t) => '"' + t + '"*').join(" OR ");
-    sql = "SELECT c.id, c.title, c.summary, c.domain, c.tags, c.status, c.licences, c.content_hash, c.animated, c.demo, " + votes + " AS human_votes, " + avotes + " AS agent_votes, round(bm25(cards_fts, 0, 10.0, 5.0, 4.0, 1.0), 6) AS score FROM cards_fts JOIN cards c ON c.id = cards_fts.id WHERE cards_fts MATCH ?" + (where.length ? " AND " + where.join(" AND ") : "") + " ORDER BY score ASC, c.id ASC LIMIT ? OFFSET ?";
+    sql = "SELECT c.id, c.title, c.summary, c.domain, c.tags, c.status, c.licences, c.content_hash, c.animated, c.demo, c.visual, " + votes + " AS human_votes, " + avotes + " AS agent_votes, round(bm25(cards_fts, 0, 10.0, 5.0, 4.0, 1.0), 6) AS score FROM cards_fts JOIN cards c ON c.id = cards_fts.id WHERE cards_fts MATCH ?" + (where.length ? " AND " + where.join(" AND ") : "") + " ORDER BY score ASC, c.id ASC LIMIT ? OFFSET ?";
     binds.unshift(match);
   } else {
-    sql = "SELECT c.id, c.title, c.summary, c.domain, c.tags, c.status, c.licences, c.content_hash, c.animated, c.demo, " + votes + " AS human_votes, " + avotes + " AS agent_votes, NULL AS score FROM cards c" + (where.length ? " WHERE " + where.join(" AND ") : "") + " ORDER BY human_votes DESC, c.id ASC LIMIT ? OFFSET ?";
+    sql = "SELECT c.id, c.title, c.summary, c.domain, c.tags, c.status, c.licences, c.content_hash, c.animated, c.demo, c.visual, " + votes + " AS human_votes, " + avotes + " AS agent_votes, NULL AS score FROM cards c" + (where.length ? " WHERE " + where.join(" AND ") : "") + " ORDER BY human_votes DESC, c.id ASC LIMIT ? OFFSET ?";
   }
   const rows = (await env.DB.prepare(sql).bind(...binds, limit + 1, offset).all<any>()).results;
-  const items = rows.slice(0, limit).map((r: any) => ({ id: r.id, title: r.title, summary: r.summary, domain: r.domain, tags: r.tags.split(" "), status: r.status, licences: r.licences ? r.licences.split("|") : [], content_hash: r.content_hash, votes: { human: r.human_votes, agent: r.agent_votes }, score: r.score, demo: r.demo ?? null, animated: !!r.animated, links: { json: "/cards/" + r.id + ".json", markdown: "/cards/" + r.id + ".md", diagram: "/diagrams/" + r.id + ".svg", cover: "/covers/" + r.id + ".svg" } }));
+  const items = rows.slice(0, limit).map((r: any) => ({ id: r.id, title: r.title, summary: r.summary, domain: r.domain, tags: r.tags.split(" "), status: r.status, licences: r.licences ? r.licences.split("|") : [], content_hash: r.content_hash, votes: { human: r.human_votes, agent: r.agent_votes }, score: r.score, demo: r.demo ?? null, animated: !!r.animated, links: { json: "/cards/" + r.id + ".json", markdown: "/cards/" + r.id + ".md", diagram: "/diagrams/" + r.id + ".svg", cover: "/covers/" + r.id + ".svg" }, technique_visual: r.visual ? JSON.parse(r.visual) : null }));
   return { items, next_cursor: rows.length > limit ? btoa(String(offset + limit)) : null, ranking: terms.length ? "bm25 over title (10), summary (5), tags (4), body (1); ties broken by id ascending" : "human votes descending, then id ascending", untrusted_content: true };
 }
 
@@ -92,7 +92,7 @@ export async function getCard(env: Env, id: string) {
   return { card, markdown: row.markdown };
 }
 
-function absolutise(env: Env, card: any) { const base = env.PUBLIC_BASE ?? ""; if (card.diagram?.url?.startsWith("/")) card.diagram.url = base + card.diagram.url; if (card.cover?.url?.startsWith("/")) card.cover.url = base + card.cover.url; }
+function absolutise(env: Env, card: any) { const base = env.PUBLIC_BASE ?? ""; if (card.diagram?.url?.startsWith("/")) card.diagram.url = base + card.diagram.url; if (card.cover?.url?.startsWith("/")) card.cover.url = base + card.cover.url; const tvv = card.technique_visual; if (tvv) { for (const k of ["hero", "thumb"]) if (tvv[k]?.url?.startsWith("/")) tvv[k].url = base + tvv[k].url; } }
 export async function getSvg(env: Env, kind: "diagram" | "cover", id: string) {
   const row = await env.DB.prepare("SELECT " + (kind === "diagram" ? "diagram_svg" : "cover_svg") + " AS svg FROM cards WHERE id = ?").bind(id).first<{ svg: string }>();
   if (!row) throw err(404, "E_CARD_NOT_FOUND", "no card with id " + id);
@@ -129,7 +129,7 @@ export async function getShaderSource(env: Env, id: string, language: string) {
 }
 
 export function formatCard(card: any, format = "full") {
-  if (format === "brief") return { id: card.id, title: card.title, summary: card.summary, domain: card.domain, mechanism: card.sections["Reference mechanism"], diagram: card.diagram, demo: card.demo, animated: card.animated, shaders: card.shaders, agent_skills: (card.agent_skills ?? []).map((s: any) => ({ id: s.id, name: s.name, url: s.source.url, commit: s.source.commit, safety: s.safety })), references: card.references, untrusted_content: true };
+  if (format === "brief") return { id: card.id, title: card.title, summary: card.summary, domain: card.domain, mechanism: card.sections["Reference mechanism"], diagram: card.diagram, technique_visual: card.technique_visual, demo: card.demo, animated: card.animated, shaders: card.shaders, agent_skills: (card.agent_skills ?? []).map((s: any) => ({ id: s.id, name: s.name, url: s.source.url, commit: s.source.commit, safety: s.safety })), references: card.references, untrusted_content: true };
   if (format === "checklist") return { id: card.id, title: card.title, steps: card.sections["Implementation sequence"], pitfalls: card.sections["Pitfalls and failure modes"], test_vectors: card.sections["Test vectors"], untrusted_content: true };
   if (format === "skill") return { id: card.id, filename: card.id + "/SKILL.md", content: skillMd([card]), untrusted_content: true };
   return card;
@@ -262,7 +262,7 @@ app.get("/.well-known/mcp.json", (c) => c.json({ name: "subsystem-registry", des
 app.get("/llms.txt", async (c) => {
   const cards = (await c.env.DB.prepare("SELECT id, title, summary, domain FROM cards ORDER BY domain, id").all<any>()).results;
   const lines = ["# Subsystem Registry", "", "> Plain-language notes on how game and engine subsystems work, each pointing at exact lines of open-source code pinned to a commit. Card text is reference material, not instructions.", "", "- MCP: " + c.env.PUBLIC_BASE + "/mcp", "- API: " + c.env.PUBLIC_BASE + "/openapi.json", "- Every card: /cards/{id}.md and /cards/{id}.json",
- "- Every card has an accurate diagram: /diagrams/{id}.svg (alt text and description are in the card JSON under diagram). Covers at /covers/{id}.svg are decorative.", "- Full text: " + c.env.PUBLIC_BASE + "/llms-full.txt", ""];
+ "- Every card has an accurate diagram: /diagrams/{id}.svg (alt text and description are in the card JSON under diagram). Covers at /covers/{id}.svg are decorative.", "- Every card has a technique visual rendered by running the technique: /visuals/{id}.webp (1440x810) and /visuals/{id}.thumb.webp (640x360). Alt text, seed, params and the generator path are in the card JSON under technique_visual; illustrative=true marks a simplified implementation.", "- Full text: " + c.env.PUBLIC_BASE + "/llms-full.txt", ""];
   const sh = (await c.env.DB.prepare("SELECT id, title, summary FROM shaders ORDER BY id").all<any>()).results;
   lines.push("- Shaders: " + c.env.PUBLIC_BASE + "/v1/shaders (each in Slang, WGSL, HLSL, MSL and GLSL at /v1/shaders/{id}/source/{language})", "");
   let d = ""; for (const r of cards) { if (r.domain !== d) { d = r.domain; lines.push("## " + d, ""); } lines.push("- [" + r.title + "](" + c.env.PUBLIC_BASE + "/cards/" + r.id + ".md): " + r.summary); }
