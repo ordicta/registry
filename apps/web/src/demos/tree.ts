@@ -1,0 +1,14 @@
+import { run, C, rng, text, type Demo } from "./kit.ts";
+// Branch-level tree growth: each level spawns children along the parent at an angle with a radius fraction; growth animates over time.
+export default (el: HTMLElement, animated: boolean) => {
+  type B = { x: number; y: number; a: number; len: number; r: number; lvl: number; t0: number; pts: [number, number][] };
+  let seed = 4; let branches: B[] = [];
+  const gen = () => { const R = rng(seed); branches = []; const grow = (x: number, y: number, a: number, len: number, r: number, lvl: number, t0: number) => { const pts: [number, number][] = [[x, y]]; let px = x, py = y, ang = a; const sec = 6; for (let i = 0; i < sec; i++) { ang += (R() - 0.5) * 0.35 + 0.04 * Math.cos(ang); px += Math.cos(ang) * len / sec; py -= Math.sin(ang) * len / sec; pts.push([px, py]); } branches.push({ x, y, a, len, r, lvl, t0, pts }); if (lvl < 3) { const n = [0, 5, 4, 3][lvl + 1] ?? 3; for (let i = 0; i < n; i++) { const f = 0.35 + 0.6 * (i + R() * 0.5) / n; const idx = Math.min(sec, Math.round(f * sec)); const [bx, by] = pts[idx]; const side = i % 2 ? 1 : -1; grow(bx, by, ang + side * (0.5 + R() * 0.5), len * (0.62 - lvl * 0.06), r * 0.55, lvl + 1, t0 + f * 0.25 + 0.1); } } }; grow(0, 0, Math.PI / 2, 100, 7, 0, 0); };
+  gen();
+  const d: Demo = { frames: 120, fps: 30, aspect: 0.75, loop: false, caption: "Tree growing level by level", render(ctx, w, h, k) {
+    const c = C(); ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h); const sc = h / 290, ox = w / 2, oy = h - 26; const T = k / 119 * 1.25; const cols = [c.a2, c.a1, c.a3, c.a1];
+    for (const b of branches) { const p = Math.max(0, Math.min(1, (T - b.t0) / 0.3)); if (!p) continue; const n = Math.max(1, Math.floor(p * (b.pts.length - 1))); ctx.strokeStyle = cols[b.lvl]; ctx.lineCap = "round"; for (let i = 0; i < n; i++) { ctx.lineWidth = Math.max(1, b.r * sc * (1 - i / b.pts.length * 0.5) * p); ctx.beginPath(); ctx.moveTo(ox + b.pts[i][0] * sc, oy + b.pts[i][1] * sc); ctx.lineTo(ox + b.pts[i + 1][0] * sc, oy + b.pts[i + 1][1] * sc); ctx.stroke(); } if (b.lvl === 3 && p >= 1) { const e = b.pts[b.pts.length - 1]; ctx.fillStyle = c.a1; ctx.globalAlpha = .35; ctx.beginPath(); ctx.arc(ox + e[0] * sc, oy + e[1] * sc, 6 * sc, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } }
+    text(ctx, branches.length + " branches over 4 levels, seed " + seed, 10, h - 8, c.ink, 13); },
+    extra(bar, refresh) { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = "New seed"; b.onclick = () => { seed++; gen(); refresh(); }; bar.append(b); } };
+  return run(el, d, animated);
+};

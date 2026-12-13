@@ -1,0 +1,14 @@
+import { run, C, text, slider, type Demo } from "./kit.ts";
+// 2D simplex noise (same skew/unskew scheme as the card) summed as fBm. Sliders change octaves, gain and lacunarity.
+export default (el: HTMLElement, animated: boolean, fbm = true) => {
+  const perm = new Uint8Array(512); { const p = Array.from({ length: 256 }, (_, i) => i); let s = 1; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) perm[i] = p[i & 255]; }
+  const G = [[1, 1], [-1, 1], [1, -1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]]; const F2 = 0.5 * (Math.sqrt(3) - 1), G2 = (3 - Math.sqrt(3)) / 6;
+  const sn = (x: number, y: number) => { const s = (x + y) * F2, i = Math.floor(x + s), j = Math.floor(y + s), t = (i + j) * G2; const x0 = x - (i - t), y0 = y - (j - t); const i1 = x0 > y0 ? 1 : 0, j1 = 1 - i1; const pts = [[x0, y0, 0, 0], [x0 - i1 + G2, y0 - j1 + G2, i1, j1], [x0 - 1 + 2 * G2, y0 - 1 + 2 * G2, 1, 1]]; let n = 0; for (const [px, py, a, b] of pts) { let tt = 0.5 - px * px - py * py; if (tt > 0) { const g = G[perm[(i + a + perm[(j + b) & 255]) & 255] & 7]; tt *= tt; n += tt * tt * (g[0] * px + g[1] * py); } } return 70 * n; };
+  let oct = fbm ? 5 : 1, gain = 0.5, lac = 2; const RES = 120; const img = new ImageData(RES, RES); const off = document.createElement("canvas"); off.width = off.height = RES; const o = off.getContext("2d")!;
+  const d: Demo = { frames: 400, fps: 20, aspect: 0.75, caption: fbm ? "Fractal noise with adjustable octaves" : "Simplex noise drifting", render(ctx, w, h, k) {
+    const c = C(); ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h); const z = k * 0.02;
+    for (let y = 0; y < RES; y++) for (let x = 0; x < RES; x++) { let f = 3 / RES, a = 1, sum = 0, norm = 0; for (let i = 0; i < oct; i++) { sum += sn(x * f + z + i * 17, y * f + i * 31) * a; norm += a; a *= gain; f *= lac; } const v = (sum / norm) * 0.5 + 0.5; const p = (y * RES + x) * 4; img.data[p] = 20 + v * 90; img.data[p + 1] = 40 + v * 160; img.data[p + 2] = 70 + v * 185; img.data[p + 3] = 255; }
+    o.putImageData(img, 0, 0); const s = Math.min(w, h - 24); ctx.drawImage(off, (w - s) / 2, 0, s, s); text(ctx, fbm ? "octaves " + oct + ", gain " + gain + ", lacunarity " + lac : "one octave of simplex noise", 10, h - 6, c.ink, 13); },
+    extra(bar, refresh) { if (!fbm) return; slider(bar, "octaves", 1, 8, 1, oct, (v) => { oct = v; refresh(); }); slider(bar, "gain", 0.2, 0.8, 0.05, gain, (v) => { gain = v; refresh(); }); slider(bar, "lacunarity", 1.5, 3, 0.1, lac, (v) => { lac = v; refresh(); }); } };
+  return run(el, d, animated);
+};

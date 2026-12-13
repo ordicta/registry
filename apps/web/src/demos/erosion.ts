@@ -1,0 +1,22 @@
+import { run, C, rng, text, btn, type Demo } from "./kit.ts";
+// Droplet erosion on a 96x96 heightmap, following the card's steps (gradient, inertia, capacity, brush erosion, deposition).
+export default (el: HTMLElement, animated: boolean) => {
+  const N = 96, R = rng(42); const base = new Float32Array(N * N);
+  const vn = (s: number) => { const g = new Float32Array((s + 1) * (s + 1)).map(() => R()); return (x: number, y: number) => { const fx = x * s, fy = y * s, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy; const a = g[iy * (s + 1) + ix], b = g[iy * (s + 1) + ix + 1], c = g[(iy + 1) * (s + 1) + ix], d = g[(iy + 1) * (s + 1) + ix + 1]; const sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty); return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy; }; };
+  const o1 = vn(3), o2 = vn(7), o3 = vn(15); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const u = x / N, v = y / N; base[y * N + x] = o1(u, v) * 0.6 + o2(u, v) * 0.3 + o3(u, v) * 0.1 + (1 - Math.hypot(u - .5, v - .5)) * 0.4; }
+  const P = { inertia: .05, cap: 4, minCap: .01, erode: .3, deposit: .3, evap: .01, grav: 4, life: 30, rad: 2 };
+  const hm = base.slice(); const snaps: Float32Array[] = [hm.slice()]; const per = 400, FR = 60;
+  const grad = (x: number, y: number) => { const ix = Math.floor(x), iy = Math.floor(y), u = x - ix, v = y - iy, i = iy * N + ix; const a = hm[i], b = hm[i + 1], c = hm[i + N], d = hm[i + N + 1]; return { h: a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v, gx: (b - a) * (1 - v) + (d - c) * v, gy: (c - a) * (1 - u) + (d - b) * u }; };
+  const drop = () => { let x = 3 + R() * (N - 6), y = 3 + R() * (N - 6), dx = 0, dy = 0, sp = 1, wa = 1, sed = 0; for (let l = 0; l < P.life; l++) { const ix = Math.floor(x), iy = Math.floor(y), u = x - ix, v = y - iy; const g = grad(x, y); dx = dx * P.inertia - g.gx * (1 - P.inertia); dy = dy * P.inertia - g.gy * (1 - P.inertia); const L = Math.hypot(dx, dy); if (L < 1e-6) break; dx /= L; dy /= L; x += dx; y += dy; if (x < 3 || y < 3 || x >= N - 3 || y >= N - 3) break; const dh = grad(x, y).h - g.h; const cap = Math.max(-dh * sp * wa * P.cap, P.minCap); const i = iy * N + ix;
+      if (sed > cap || dh > 0) { const amt = dh > 0 ? Math.min(dh, sed) : (sed - cap) * P.deposit; sed -= amt; hm[i] += amt * (1 - u) * (1 - v); hm[i + 1] += amt * u * (1 - v); hm[i + N] += amt * (1 - u) * v; hm[i + N + 1] += amt * u * v; }
+      else { const amt = Math.min((cap - sed) * P.erode, -dh); let wsum = 0; const ws: [number, number][] = []; for (let oy = -P.rad; oy <= P.rad; oy++) for (let ox = -P.rad; ox <= P.rad; ox++) { const d2 = Math.hypot(ox, oy); if (d2 > P.rad) continue; const wgt = P.rad - d2; wsum += wgt; ws.push([i + oy * N + ox, wgt]); } for (const [j, wgt] of ws) { const e = Math.min(hm[j], amt * wgt / wsum); hm[j] -= e; sed += e; } }
+      sp = Math.sqrt(Math.max(0, sp * sp + dh * P.grav)); wa *= 1 - P.evap; } };
+  let built = 1; const buildTo = (k: number) => { while (built <= k) { for (let i = 0; i < per; i++) drop(); snaps.push(hm.slice()); built++; } };
+  const img = new ImageData(N, N); const off = document.createElement("canvas"); off.width = off.height = N; const octx = off.getContext("2d")!;
+  const d: Demo = { frames: FR, fps: 12, aspect: 0.7, loop: false, caption: "Heightmap eroding as droplets run downhill", render(ctx, w, h, k) {
+    buildTo(k); const m = snaps[k]; const c = C(); ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = y * N + x; const hx = (m[Math.min(i + 1, N * N - 1)] - m[Math.max(i - 1, 0)]), hy = (m[Math.min(i + N, N * N - 1)] - m[Math.max(i - N, 0)]); const sh = Math.max(0, Math.min(1, 0.6 - (hx * 6 + hy * 6))); const e = m[i] - base[i]; const p = i * 4; const t = m[i]; img.data[p] = 40 + sh * 150 + Math.max(0, e) * 900; img.data[p + 1] = 60 + sh * 140 + t * 30; img.data[p + 2] = 70 + sh * 120 - Math.min(0, e) * 1600; img.data[p + 3] = 255; }
+    octx.putImageData(img, 0, 0); const s = Math.min(w, h - 26); ctx.imageSmoothingEnabled = true; ctx.drawImage(off, (w - s) / 2, 0, s, s);
+    text(ctx, (k * per).toLocaleString() + " droplets  (blue = eroded, warm = deposited)", 10, h - 8, c.ink, 13); } };
+  return run(el, d, animated);
+};
