@@ -13,7 +13,7 @@ tags:
 status: draft
 diagram:
   file: camera-capture-hooks.svg
-  alt: 'Outline of Camera hooks for automated screenshots. Left: the 6 steps of the implementation sequence in order, from "Store named viewpoints as position and target pairs alongside the scene" to "Read a start-up view from the URL for reproducible recordings". Right: the 3 implementations the card compares: Ink Flight named views (StarKnightt/ink-flight), Worm Rider free camera (amirmushichge/worm-rider), Cold Smoke view hook (huiskylabs/cold-smoke). Bottom: the main cost note.'
+  alt: 'Outline of Camera hooks for automated screenshots. Left: the 6 steps of the implementation sequence in order, from "Store named viewpoints as position and target pairs alongside the scene" to "Read a start-up view from the URL for reproducible recordings". Right: the 5 implementations the card compares: Ink Flight named views (StarKnightt/ink-flight), Worm Rider free camera (amirmushichge/worm-rider), Cold Smoke view hook (huiskylabs/cold-smoke), Castle Valley manual-time debug hook (remorses/castle-valley), Hollowcore seeded step hook (kevintngo/hollowcore). Bottom: the main cost note.'
 references:
   - kind: code
     repo: StarKnightt/ink-flight
@@ -129,6 +129,68 @@ implementations:
         sha256: c592acb50bf909d5f1e4023bedcd841d356896c327e6e7bbe0fbb8e6f5715463
         licence: MIT
         note: Course in 99_main.js
+  - id: remorses-castle-valley
+    variant: Castle Valley manual-time debug hook
+    repo: remorses/castle-valley
+    commit: 186d90fd5d37b76c3700c65158c07932ad1770be
+    tech: TypeScript
+    licence: NOASSERTION
+    summary: "Castle Valley puts a game object on the window with a manual flag: while it is set the animation loop stops advancing time, snap places the player, draws one frame without moving time and returns it as a PNG data URL, and tick advances the whole game (audio, enemies, weapon) by a given step and returns that frame."
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: remorses/castle-valley
+        commit: 186d90fd5d37b76c3700c65158c07932ad1770be
+        path: src/main.ts
+        lines:
+          - 475
+          - 494
+        sha256: 3a557173c5197e9093965f75601f80740e49779e3b206abfb0367d6fc86e986d
+        licence: NOASSERTION
+        note: advance in main.ts
+      - kind: code
+        repo: remorses/castle-valley
+        commit: 186d90fd5d37b76c3700c65158c07932ad1770be
+        path: src/main.ts
+        lines:
+          - 495
+          - 535
+        sha256: 3dde08303d225b19a56000b2ecf117e4c28a3aa0338fb6c0eb57b8571bb2c224
+        licence: NOASSERTION
+        note: manual in main.ts
+  - id: kevintngo-hollowcore
+    variant: Hollowcore seeded step hook
+    repo: kevintngo/hollowcore
+    commit: 7d97fb5ec71820a0f06d5d9ca355cf25642ee78f
+    tech: TypeScript
+    licence: MIT
+    summary: Hollowcore's debug build exposes step(n, dt, input) that switches the loop to manual, runs n fixed ticks with an optional scripted input and hands back the state, start(depth, seed) to begin a run from a known seed, and run() to give control back to the real loop.
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: kevintngo/hollowcore
+        commit: 7d97fb5ec71820a0f06d5d9ca355cf25642ee78f
+        path: src/main.ts
+        lines:
+          - 586
+          - 604
+        sha256: 66bf39482daff129c6dcfb952a3dd032c062df36b3d12ce6b5c41d95ee642bf0
+        licence: MIT
+        note: manual in main.ts
+      - kind: code
+        repo: kevintngo/hollowcore
+        commit: 7d97fb5ec71820a0f06d5d9ca355cf25642ee78f
+        path: src/main.ts
+        lines:
+          - 605
+          - 615
+        sha256: 0e6b6bf0c2b4cd334625a5106264d0603c7a0ab6230735d1b795a9e371a664fc
+        licence: MIT
+        note: startRun in main.ts
 related:
   - camera.virtual-camera-rigs
   - tooling.frame-profiler
@@ -180,4 +242,4 @@ Engine editors and photo modes offer free cameras for humans but not for scripts
 
 ## Credits
 
-Technique discovered via Blueprintbin (blueprintbin.com). The source is the upstream code: StarKnightt/ink-flight (MIT), amirmushichge/worm-rider (MIT), huiskylabs/cold-smoke (MIT), read at the pinned commits above. This card is the registry's own description of that code.
+Technique discovered via Blueprintbin (blueprintbin.com). The source is the upstream code: StarKnightt/ink-flight (MIT), amirmushichge/worm-rider (MIT), huiskylabs/cold-smoke (MIT), remorses/castle-valley (NOASSERTION), kevintngo/hollowcore (MIT), read at the pinned commits above. This card is the registry's own description of that code.

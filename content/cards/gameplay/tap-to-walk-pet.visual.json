@@ -1,0 +1,33 @@
+{
+  "id": "gameplay.tap-to-walk-pet",
+  "generator": "content/cards/gameplay/tap-to-walk-pet.visual.ts",
+  "generator_sha256": "59207a4e08e6a41d7f01d4d3fa40aaf75f6c40070a2f947dd35c972b070ff918",
+  "seed": 1,
+  "params": {
+    "walkRx": 0.36,
+    "walkRz": 0.2,
+    "taps": 5
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "On the left, a small grassy mound seen from a fixed camera with a dashed ellipse marking where the pet may walk. Taps appear as white rings on the screen; the pet, a round creature, walks to each one, stopping on the dashed edge when a tap lands outside it. On the right, a top-down panel shows each raw hit point as a ring and the clamped target as a dot pulled back onto the ellipse.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "tap-to-walk-pet.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 40236
+  },
+  "thumb": {
+    "file": "tap-to-walk-pet.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15014
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

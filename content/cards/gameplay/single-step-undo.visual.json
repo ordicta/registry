@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.single-step-undo",
+  "generator": "content/cards/gameplay/single-step-undo.visual.ts",
+  "generator_sha256": "8b6b05363afa526e22f24c7143339b4a25672002c871902a74ae0f94abf747ca",
+  "seed": 2,
+  "params": {
+    "actions": 8,
+    "unitCost": 1000
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.82,
+  "alt": "A small grid board with a blue unit, a red enemy and a factory square, beside a panel showing funds, the next unit id and the current undo record. Step by step a unit is built and undone (funds go back to 9000), the blue unit moves and is moved back, moves again, then attacks, after which the undo record reads none and the move stays. A log lists each action.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "single-step-undo.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 30660
+  },
+  "thumb": {
+    "file": "single-step-undo.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10544
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

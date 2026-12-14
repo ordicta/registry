@@ -1,0 +1,33 @@
+{
+  "id": "physics.traffic-collision-handoff",
+  "generator": "content/cards/physics/traffic-collision-handoff.visual.ts",
+  "generator_sha256": "781c729bc646a077549c6fabbd12bf4c2975d653ac0b5e9ce663409aaf647643",
+  "seed": 6,
+  "params": {
+    "closingSpeedHandoff": 2.4,
+    "restitution": 0.18,
+    "frictionRatio": 0.4
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.6,
+  "alt": "A top-down two-lane road with grey traffic cars driving along their lanes. A yellow car drifts gently into a grey car beside it and the grey car keeps its lane. A blue car then comes in fast from the side and T-bones a grey car, which turns from lane-following to free physics, spins and slides off its lane. Labels mark each car's mode.",
+  "domain": "physics",
+  "hero": {
+    "file": "traffic-collision-handoff.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 11566
+  },
+  "thumb": {
+    "file": "traffic-collision-handoff.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 4412
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

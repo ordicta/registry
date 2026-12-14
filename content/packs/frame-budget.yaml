@@ -1,7 +1,7 @@
 id: frame-budget
 title: Keep the frame inside budget
 summary: Culling, GPU-driven draws and the memory and threading pieces underneath them.
-cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, geometry.meshlet-building, tooling.job-system, engine.offset-allocator]
+cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, geometry.meshlet-building, tooling.job-system, engine.offset-allocator, engine.frame-budgeted-work, tooling.adaptive-resolution-governor, tooling.scripted-flythrough-benchmark]
 order_of_work:
   - Measure first and keep the numbers.
   - Frustum culling, then occlusion culling against a depth pyramid.

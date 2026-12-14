@@ -1,0 +1,34 @@
+{
+  "id": "tooling.adaptive-resolution-governor",
+  "generator": "content/cards/tooling/adaptive-resolution-governor.visual.ts",
+  "generator_sha256": "0834c4da0dbda87172a486a2fa1b1095e74ca5b603a082571af526d0282a7e90",
+  "seed": 3,
+  "params": {
+    "target": 60,
+    "windowSeconds": 2,
+    "gainNeeded": 1.2,
+    "steps": "1,0.8,0.65"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.99,
+  "alt": "Two charts side by side, each plotting measured frame rate per two-second window and the render scale over sixteen seconds. On the left, a GPU-bound machine starts near 40 fps; the governor lowers the scale to 0.8, the frame rate jumps, it tries 0.65, gains again and keeps it. On the right, a CPU-bound phone starts near 35 fps; the governor tries 0.8, the frame rate barely moves, so it restores full resolution and stops.",
+  "domain": "tooling",
+  "hero": {
+    "file": "adaptive-resolution-governor.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29096
+  },
+  "thumb": {
+    "file": "adaptive-resolution-governor.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10760
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

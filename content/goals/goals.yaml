@@ -42,17 +42,17 @@
 - id: frame-budget
   title: "Draw far more without missing the frame"
   summary: "Cull what cannot be seen, let the GPU build its own draws and keep memory and threads busy."
-  cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, rendering.multi-draw-batching, engine.gpu-radix-sort, tooling.duplicate-frame-suppression, rendering.edge-adaptive-upscaling, geometry.cluster-lod-dag]
+  cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, rendering.multi-draw-batching, engine.gpu-radix-sort, tooling.duplicate-frame-suppression, rendering.edge-adaptive-upscaling, geometry.cluster-lod-dag, engine.frame-budgeted-work, tooling.adaptive-resolution-governor, tooling.scripted-flythrough-benchmark]
   packs: [frame-budget]
 - id: collisions-and-physics
   title: "Make things collide, stack and bend"
   summary: "Broad phase, exact contact tests, solvers and soft constraints."
-  cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints, physics.mesh-fracture, physics.sph-particle-fluid]
+  cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints, physics.mesh-fracture, physics.sph-particle-fluid, physics.traffic-collision-handoff]
   packs: []
 - id: controls-that-feel-good
   title: "Make a character or vehicle nice to control"
   summary: "Movement that does not stick to walls, cars that grip and cameras that cooperate."
-  cards: [physics.character-controller, physics.vehicle-suspension, camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring, gameplay.platformer-game-feel, camera.impulse-camera-shake, gameplay.input-rebinding]
+  cards: [physics.character-controller, physics.vehicle-suspension, camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring, gameplay.platformer-game-feel, camera.impulse-camera-shake, gameplay.input-rebinding, gameplay.tap-to-walk-pet]
   packs: [camera-kit]
 - id: camera-work
   title: "Keep the camera where the player needs it"
@@ -82,7 +82,7 @@
 - id: turn-based-games
   title: "Run a turn-based or roguelike game"
   summary: "Fair turn order across speeds, field of view and generated dungeons."
-  cards: [gameplay.energy-turn-system, ai.shadowcasting-fov, procedural.cellular-automata-caves, ai.jump-point-search]
+  cards: [gameplay.energy-turn-system, ai.shadowcasting-fov, procedural.cellular-automata-caves, ai.jump-point-search, gameplay.single-step-undo]
   packs: [turn-based-roguelike]
 - id: engine-foundations
   title: "Lay down the core of an engine"
@@ -102,10 +102,10 @@
 - id: tools-and-debug-views
   title: "Build in-game tools and debug views"
   summary: "Panels, profilers and inspectors that help you see what the game is doing while it runs."
-  cards: [ui.immediate-mode-ui, tooling.frame-profiler, ecs.system-scheduling, engine.hot-reload, gameplay.input-rebinding, tooling.camera-capture-hooks]
+  cards: [ui.immediate-mode-ui, tooling.frame-profiler, ecs.system-scheduling, engine.hot-reload, gameplay.input-rebinding, tooling.camera-capture-hooks, tooling.headless-balance-bots, tooling.scripted-flythrough-benchmark, tooling.adaptive-resolution-governor]
   packs: []
 - id: cities-and-towns
   title: "Generate cities and towns"
   summary: "Street networks, blocks and lots, building fronts and names for places."
-  cards: [procedural.tensor-field-streets, procedural.lot-and-facade-buildings, procedural.name-generation, geometry.ear-clipping-triangulation]
+  cards: [procedural.tensor-field-streets, procedural.lot-and-facade-buildings, procedural.name-generation, geometry.ear-clipping-triangulation, physics.traffic-collision-handoff]
   packs: [city-from-scratch]

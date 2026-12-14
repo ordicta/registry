@@ -242,5 +242,13 @@
  "xpbd-soft-bodies-cloth--matthias-research-pages": [
   "Ten Minute Physics GPU cloth",
   "Matthias Müller's Python GPU cloth demo groups distance constraints into independent passes so each pass can be projected in parallel within every substep."
+ ],
+ "bounded-frame-loop--xikhar-papertrails": [
+  "Paper Trails clamped frame loop",
+  "Paper Trails uses the simplest relative of a fixed step: a requestAnimationFrame loop that measures the real gap since the last frame, caps it at 1/20 s so a background tab or a hitch cannot launch objects across the map, and passes that one capped step to update and render, with start and stop guards and running time and frame counters."
+ ],
+ "fixed-step-flight-physics--fableflightteam-fableflight": [
+  "FableFlight steps its aircraft at 1/180 s from an accumulator capped at 45 steps per frame times the time-acceleration rate, so faster-than-real-time runs take more steps rather than longer ones, and its autopilot updates its controls every 1/60 s of simulated time and holds them in between, so it flies the same at 16x as at 1x.",
+  null
  ]
 }

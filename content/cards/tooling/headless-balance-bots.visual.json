@@ -1,0 +1,34 @@
+{
+  "id": "tooling.headless-balance-bots",
+  "generator": "content/cards/tooling/headless-balance-bots.visual.ts",
+  "generator_sha256": "6ce77bcb096fae13ffc789455fb81507db97371241fdfb4e74e637b77f8ee6f6",
+  "seed": 4,
+  "params": {
+    "waves": 8,
+    "seeds": 5,
+    "step": "1/60 s",
+    "think": "0.5 s"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.99,
+  "alt": "A grid of pressure values for eight waves (columns) and three bot styles (rows: idle, basic, good), each cell coloured from green (enemies barely got anywhere) to red (enemies reached the gate), filled in seed by seed as headless runs finish. The idle row is red from the first wave, the basic row turns red in later waves, and the good row stays mostly green, with lives lost per wave printed in each cell.",
+  "domain": "tooling",
+  "hero": {
+    "file": "headless-balance-bots.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 70844
+  },
+  "thumb": {
+    "file": "headless-balance-bots.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 26722
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

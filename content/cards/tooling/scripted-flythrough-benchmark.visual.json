@@ -1,0 +1,33 @@
+{
+  "id": "tooling.scripted-flythrough-benchmark",
+  "generator": "content/cards/tooling/scripted-flythrough-benchmark.visual.ts",
+  "generator_sha256": "25266d17dd6e4f6eb889fdf41b31d9666dac94fb545886993213abeafc58811f",
+  "seed": 9,
+  "params": {
+    "flightSeconds": 20,
+    "warmup": 0.5,
+    "budgetMs": 16.7
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.99,
+  "alt": "A top-down map with a looping flight path drawn over a small town. A camera marker flies the loop and leaves a trail coloured by frame time, cool blue in open country and orange over the town, with red markers where frames went over 16.7 milliseconds, including two sharp spikes. A report box at the side lists frame count, average, 99th percentile and maximum frame time and the count of late frames.",
+  "domain": "tooling",
+  "hero": {
+    "file": "scripted-flythrough-benchmark.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 35114
+  },
+  "thumb": {
+    "file": "scripted-flythrough-benchmark.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12616
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.7
+  }
+}

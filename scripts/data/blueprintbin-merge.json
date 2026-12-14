@@ -40,5 +40,7 @@
  "procedural-tree-growth": "vegetation.procedural-tree",
  "rigid-body-solver": "physics.contact-solver",
  "gpu-text-rendering": "rendering.sdf-text",
- "tree-impostor-capture": "rendering.octahedral-impostors"
+ "tree-impostor-capture": "rendering.octahedral-impostors",
+ "bounded-frame-loop--xikhar-papertrails": "tooling.fixed-timestep",
+ "fixed-step-flight-physics--fableflightteam-fableflight": "FableFlight 180 Hz flight model"
 }

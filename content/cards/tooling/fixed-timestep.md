@@ -33,6 +33,38 @@ references:
   - kind: doc
     title: Bevy API docs, Time<Fixed>
     url: https://docs.rs/bevy/latest/bevy/time/struct.Fixed.html
+implementations:
+  - id: xikhar-papertrails
+    variant: Paper Trails clamped frame loop
+    repo: xikhar/papertrails
+    commit: 5a284f71164ea3bd54ee788553e21f7f21a1b7b7
+    tech: JavaScript
+    licence: MIT
+    summary: "Paper Trails uses the simplest relative of a fixed step: a requestAnimationFrame loop that measures the real gap since the last frame, caps it at 1/20 s so a background tab or a hitch cannot launch objects across the map, and passes that one capped step to update and render, with start and stop guards and running time and frame counters."
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: xikhar/papertrails
+        commit: 5a284f71164ea3bd54ee788553e21f7f21a1b7b7
+        path: src/core/loop.js
+        lines:
+          - 3
+          - 19
+        sha256: 8d7928d174e9e80284724b62945ac9af467ebb0f561f1aca228b6cedfbe99ce8
+        licence: MIT
+        note: createLoop in loop.js
+      - kind: code
+        repo: xikhar/papertrails
+        commit: 5a284f71164ea3bd54ee788553e21f7f21a1b7b7
+        path: src/core/loop.js
+        lines:
+          - 20
+          - 32
+        sha256: 064a5dfa75bf6aaedfac36a6d51cbf97b3c45999099acdec91d4554ee41fa168
+        licence: MIT
+        note: stop in loop.js
 related:
   - networking.rollback
   - physics.contact-solver

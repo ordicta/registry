@@ -1,0 +1,33 @@
+{
+  "id": "engine.frame-budgeted-work",
+  "generator": "content/cards/engine/frame-budgeted-work.visual.ts",
+  "generator_sha256": "eedae269d4fc95114ed86e7f3f5de170e3d71ecab9c08dd7ac3e46d5a78b4fbc",
+  "seed": 7,
+  "params": {
+    "budgetMs": 6,
+    "frames": 40,
+    "jobs": 48
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.99,
+  "alt": "A bar chart over forty frames. Each bar is a stack of coloured blocks, one per job run that frame, measured in milliseconds against a dashed six millisecond line. Most bars stop just over the line because the check comes after each job; one bar is a single nine millisecond job that ran alone. A line underneath shows the queue length jumping at three bursts of edits and draining over a few frames each time.",
+  "domain": "engine",
+  "hero": {
+    "file": "frame-budgeted-work.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 23408
+  },
+  "thumb": {
+    "file": "frame-budgeted-work.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9198
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
