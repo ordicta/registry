@@ -277,7 +277,12 @@
             "triplanar",
             "cave",
             "delaunay",
-            "spheretrace"
+            "spheretrace",
+            "orca",
+            "sdftext",
+            "shadowcast",
+            "fxaa",
+            "catmullrom"
           ]
         },
         "animated": {

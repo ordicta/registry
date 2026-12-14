@@ -1,0 +1,34 @@
+{
+  "id": "rendering.fxaa",
+  "generator": "content/cards/rendering/fxaa.visual.ts",
+  "generator_sha256": "b9f3b450d4ae9d0f7dcb4b7fc48cad994b254ab5cd8ef35810e6418160ac1d89",
+  "seed": 1,
+  "params": {
+    "image": "96 x 54",
+    "contrast": 0.0312,
+    "relative": 0.063,
+    "subpixel": 1
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.5,
+  "alt": "Two magnified copies of the same corner of a low-resolution image, where a white triangle meets a grey diagonal bar on a dark background, with every pixel drawn as a visible square. On the left every slanted edge is a hard staircase of pixels. On the right, after FXAA, the same edges are softened into graded ramps of grey so the steps blend into smooth slopes, while flat areas inside the shapes are untouched. A faint warm tint marks the pixels the filter changed.",
+  "domain": "rendering",
+  "hero": {
+    "file": "fxaa.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 40426
+  },
+  "thumb": {
+    "file": "fxaa.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9026
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.2
+  }
+}

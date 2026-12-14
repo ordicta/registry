@@ -103,13 +103,13 @@ skills:
     stars: 5210
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
-    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere."
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the Catmull-Rom splines card (14 Dec 2026) because it shows sweeping a TubeGeometry along a CatmullRomCurve3, the curve class the card cites; it does not discuss the curve types or spacing."
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-geometry ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-geometry .agents/skills/"
-    cards: [geometry.mesh-simplification, geometry.meshlet-building, voxels.binary-greedy-meshing]
+    cards: [geometry.mesh-simplification, geometry.meshlet-building, voxels.binary-greedy-meshing, animation.catmull-rom-splines]
     shaders: []
   - id: cloudai-x/threejs-performance
     name: "threejs-performance"
@@ -147,13 +147,13 @@ skills:
     stars: 5210
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
-    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the dual Kawase blur card (14 Dec 2026) because it covers blur and custom screen effects, wrapping a shader in a ShaderPass that reads the previous pass through tDiffuse, and half-float render targets; it does not implement the Kawase filter or its shrinking chain of targets itself."
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the dual Kawase blur card (14 Dec 2026) because it covers blur and custom screen effects, wrapping a shader in a ShaderPass that reads the previous pass through tDiffuse, and half-float render targets; it does not implement the Kawase filter or its shrinking chain of targets itself. Listed on the FXAA card (14 Dec 2026) because it gives FXAA's place in a three.js chain: FXAAPass after OutputPass because FXAA needs sRGB input, FXAAPass rather than a hand-set ShaderPass so the resolution uniform follows the pixel ratio, and the WebGPU fxaa node; it does not explain the filter itself."
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-postprocessing ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-postprocessing .agents/skills/"
-    cards: [rendering.temporal-antialiasing, rendering.upscaling-reactive-mask, rendering.dual-kawase-blur]
+    cards: [rendering.temporal-antialiasing, rendering.upscaling-reactive-mask, rendering.dual-kawase-blur, rendering.fxaa]
     shaders: []
   - id: cloudai-x/threejs-animation
     name: "threejs-animation"

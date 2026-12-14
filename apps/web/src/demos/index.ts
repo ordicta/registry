@@ -58,4 +58,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   cave: () => import("./cave.ts").then((m) => m.default),
   delaunay: () => import("./delaunay.ts").then((m) => m.default),
   spheretrace: () => import("./spheretrace.ts").then((m) => m.default),
+  orca: () => import("./orca.ts").then((m) => m.default),
+  sdftext: () => import("./sdftext.ts").then((m) => m.default),
+  shadowcast: () => import("./shadowcast.ts").then((m) => m.default),
+  fxaa: () => import("./fxaa.ts").then((m) => m.default),
+  catmullrom: () => import("./catmullrom.ts").then((m) => m.default),
 };

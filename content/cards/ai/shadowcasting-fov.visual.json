@@ -1,0 +1,33 @@
+{
+  "id": "ai.shadowcasting-fov",
+  "generator": "content/cards/ai/shadowcasting-fov.visual.ts",
+  "generator_sha256": "2f20042580b70868e2fcc9546de7feab99244ecf001cb43468aececcac961cbc",
+  "seed": 12,
+  "params": {
+    "grid": "64 x 36",
+    "radius": 14,
+    "viewers": 2
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.5,
+  "alt": "A top-down grid map with scattered square pillars and a few small walled rooms. Two glowing viewers, one blue and one orange, each light up the cells they can see: bright near them and fading with distance, with sharp-edged dark shadows fanning out behind every pillar and wall. Where the two lit areas overlap the colours mix, and walls facing a viewer are drawn lit while hidden ones stay dark.",
+  "domain": "ai",
+  "hero": {
+    "file": "shadowcasting-fov.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 46600
+  },
+  "thumb": {
+    "file": "shadowcasting-fov.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17442
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.7
+  }
+}

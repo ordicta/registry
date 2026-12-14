@@ -1,0 +1,35 @@
+{
+  "id": "rendering.sdf-text",
+  "generator": "content/cards/rendering/sdf-text.visual.ts",
+  "generator_sha256": "c0798d504e2a71dcfb80ea1dc66b84f8da8b8c5457d6290f750869b3fa9e4994",
+  "seed": 1,
+  "params": {
+    "font_px": 24,
+    "buffer": 3,
+    "radius": 8,
+    "cutoff": 0.25,
+    "text": "Ag"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.5,
+  "alt": "The letters Ag magnified many times, twice. On the left, made from the plain tiny bitmap, the letters are soft, blurry and smeared at the edges. On the right, made from a distance field image of the same tiny size, the letters are crisp and white with clean curves, wrapped in a sharp orange outline and a faint blue glow, all drawn from that one small texture.",
+  "domain": "rendering",
+  "hero": {
+    "file": "sdf-text.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 36986
+  },
+  "thumb": {
+    "file": "sdf-text.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14288
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.8
+  }
+}

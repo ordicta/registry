@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -763,3 +763,123 @@
       url: "https://github.com/stackgl/glsl-sdf-normal/blob/ec81d5898ba6a680181e58fefc37e4d24a973efc/index.glsl#L4-L14"
     - title: "glsl-smooth-min poly.glsl: polynomial smooth minimum"
       url: "https://github.com/stackgl/glsl-smooth-min/blob/8d3de0da55e375b2d907cfe33caf79a11fa7258e/poly.glsl#L1-L4"
+- key: R81
+  date: "UNC GAMMA paper and project pages, consulted 14 Dec 2026"
+  licence: "paper and web page text, no reuse assumed"
+  links:
+    - title: "van den Berg, Guy, Lin and Manocha, Reciprocal n-body Collision Avoidance (Robotics Research, 14th International Symposium ISRR, Springer Tracts in Advanced Robotics vol. 70, 2011)"
+      url: "https://gamma.cs.unc.edu/ORCA/publications/ORCA.pdf"
+    - title: "UNC GAMMA, Optimal Reciprocal Collision Avoidance (project page)"
+      url: "https://gamma.cs.unc.edu/ORCA/"
+    - title: "UNC GAMMA, RVO2 Library (documentation and history)"
+      url: "https://gamma.cs.unc.edu/RVO2/"
+- key: R82
+  date: "commit of 13 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "RVO2 Agent.cc: one ORCA half-plane per neighbour"
+      url: "https://github.com/snape/RVO2/blob/5a88a79f7891ccc0b0361cc0cd466a91e23fd7b2/src/Agent.cc#L541-L609"
+    - title: "RVO2 Agent.cc: solve, with the fallback when no velocity fits"
+      url: "https://github.com/snape/RVO2/blob/5a88a79f7891ccc0b0361cc0cd466a91e23fd7b2/src/Agent.cc#L611-L616"
+    - title: "RVO2 Agent.cc: linear program 2, adding one line at a time"
+      url: "https://github.com/snape/RVO2/blob/5a88a79f7891ccc0b0361cc0cd466a91e23fd7b2/src/Agent.cc#L146-L177"
+    - title: "RVO2 Agent.cc: linear program 1, the best point on one line"
+      url: "https://github.com/snape/RVO2/blob/5a88a79f7891ccc0b0361cc0cd466a91e23fd7b2/src/Agent.cc#L63-L132"
+    - title: "RVO2 Agent.cc: linear program 3, the least-bad velocity"
+      url: "https://github.com/snape/RVO2/blob/5a88a79f7891ccc0b0361cc0cd466a91e23fd7b2/src/Agent.cc#L189-L242"
+    - title: "RVO2 Agent.cc: adopt the new velocity and move"
+      url: "https://github.com/snape/RVO2/blob/5a88a79f7891ccc0b0361cc0cd466a91e23fd7b2/src/Agent.cc#L675-L678"
+- key: R83
+  date: "SIGGRAPH 2007 course notes and Theory of Computing 2012 paper, consulted 14 Dec 2026"
+  licence: "paper text, no reuse assumed"
+  links:
+    - title: "Green, Improved Alpha-Tested Magnification for Vector Textures and Special Effects (Valve, SIGGRAPH 2007 course notes)"
+      url: "https://steamcdn-a.akamaihd.net/apps/valve/2007/SIGGRAPH2007_AlphaTestedMagnification.pdf"
+    - title: "Felzenszwalb and Huttenlocher, Distance Transforms of Sampled Functions (Theory of Computing 8, 2012)"
+      url: "https://theoryofcomputing.org/articles/v008a019/"
+    - title: "Felzenszwalb and Huttenlocher, Distance Transforms of Sampled Functions (author PDF)"
+      url: "https://cs.brown.edu/people/pfelzens/papers/dt-final.pdf"
+- key: R84
+  date: "commit of 8 Oct 2026 (latest on 14 Dec 2026)"
+  licence: "BSD-2-Clause checked at same revision"
+  links:
+    - title: "tiny-sdf index.js: seeding the inner and outer grids from coverage"
+      url: "https://github.com/mapbox/tiny-sdf/blob/81da9d8c66bbaa55018296d00cc1f11755a0e004/index.js#L95-L112"
+    - title: "tiny-sdf index.js: coverage-to-distance table"
+      url: "https://github.com/mapbox/tiny-sdf/blob/81da9d8c66bbaa55018296d00cc1f11755a0e004/index.js#L3-L9"
+    - title: "tiny-sdf index.js: running the transform on both grids"
+      url: "https://github.com/mapbox/tiny-sdf/blob/81da9d8c66bbaa55018296d00cc1f11755a0e004/index.js#L114-L119"
+    - title: "tiny-sdf index.js: signed distance to byte"
+      url: "https://github.com/mapbox/tiny-sdf/blob/81da9d8c66bbaa55018296d00cc1f11755a0e004/index.js#L121-L129"
+    - title: "tiny-sdf index.js: 2D transform, columns then rows"
+      url: "https://github.com/mapbox/tiny-sdf/blob/81da9d8c66bbaa55018296d00cc1f11755a0e004/index.js#L135-L139"
+    - title: "tiny-sdf index.js: 1D lower-envelope pass"
+      url: "https://github.com/mapbox/tiny-sdf/blob/81da9d8c66bbaa55018296d00cc1f11755a0e004/index.js#L141-L169"
+- key: R85
+  date: "wiki article and blog post, consulted 14 Dec 2026"
+  licence: "article text, no reuse assumed"
+  links:
+    - title: "Bergström, FOV using recursive shadowcasting (RogueBasin)"
+      url: "https://www.roguebasin.com/index.php/FOV_using_recursive_shadowcasting"
+    - title: "Milazzo, Roguelike Vision Algorithms (2014)"
+      url: "https://www.adammil.net/blog/v125_Roguelike_Vision_Algorithms.html"
+- key: R86
+  date: "commit of 13 Nov 2024 (tag v2.2.1)"
+  licence: "BSD-3-Clause checked at same revision"
+  links:
+    - title: "rot.js recursive-shadowcasting.ts: the eight octant transforms"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/fov/recursive-shadowcasting.ts#L3-L13"
+    - title: "rot.js recursive-shadowcasting.ts: full-circle compute"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/fov/recursive-shadowcasting.ts#L29-L35"
+    - title: "rot.js recursive-shadowcasting.ts: octant start, radius plus one"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/fov/recursive-shadowcasting.ts#L81-L84"
+    - title: "rot.js recursive-shadowcasting.ts: the recursive row sweep"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/fov/recursive-shadowcasting.ts#L100-L152"
+- key: R87
+  date: "NVIDIA white paper and tutorial, consulted 14 Dec 2026"
+  licence: "paper and article text, no reuse assumed"
+  links:
+    - title: "Lottes, FXAA (NVIDIA white paper)"
+      url: "https://developer.download.nvidia.com/assets/gamedev/files/sdk/11/FXAA_WhitePaper.pdf"
+    - title: "Flick, FXAA, smoothing jaggies (Catlike Coding, Advanced Rendering)"
+      url: "https://catlikecoding.com/unity/tutorials/advanced-rendering/fxaa/"
+- key: R88
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js FXAAShader.js: search steps and thresholds"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/examples/jsm/shaders/FXAAShader.js#L48-L55"
+    - title: "three.js FXAAShader.js: neighbour luminance and early exit"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/examples/jsm/shaders/FXAAShader.js#L84-L110"
+    - title: "three.js FXAAShader.js: sub-pixel blend"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/examples/jsm/shaders/FXAAShader.js#L112-L123"
+    - title: "three.js FXAAShader.js: edge direction and side"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/examples/jsm/shaders/FXAAShader.js#L133-L168"
+    - title: "three.js FXAAShader.js: end-of-edge search and edge blend"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/examples/jsm/shaders/FXAAShader.js#L170-L260"
+    - title: "three.js FXAAShader.js: final offset sample"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/examples/jsm/shaders/FXAAShader.js#L262-L287"
+- key: R89
+  date: "Computer-Aided Design paper (preprint) and project page, consulted 14 Dec 2026"
+  licence: "paper text, no reuse assumed"
+  links:
+    - title: "Yuksel, Schaefer and Keyser, Parameterization and applications of Catmull-Rom curves (Computer-Aided Design, preprint)"
+      url: "https://www.cemyuksel.com/research/catmullrom_param/catmullrom_cad.pdf"
+    - title: "Yuksel, Schaefer and Keyser, Parameterization of Catmull-Rom Curves (project page)"
+      url: "https://www.cemyuksel.com/research/catmullrom_param/"
+- key: R90
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js CatmullRomCurve3.js: finding the piece and its four points"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/extras/curves/CatmullRomCurve3.js#L182-L224"
+    - title: "three.js CatmullRomCurve3.js: knot spacing"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/extras/curves/CatmullRomCurve3.js#L226-L257"
+    - title: "three.js CatmullRomCurve3.js: tangents"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/extras/curves/CatmullRomCurve3.js#L46-L64"
+    - title: "three.js CatmullRomCurve3.js: the cubic per axis"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/extras/curves/CatmullRomCurve3.js#L35-L42"
+    - title: "three.js Curve.js: arc-length table"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/extras/core/Curve.js#L153-L182"
+    - title: "three.js Curve.js: mapping distance to t"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/extras/core/Curve.js#L208-L281"

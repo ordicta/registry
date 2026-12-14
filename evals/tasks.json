@@ -238,5 +238,25 @@
  {
   "query": "render shapes defined by distance functions by stepping each ray forward by the distance to the nearest surface",
   "expect": "rendering.sdf-sphere-tracing"
+ },
+ {
+  "query": "keep crowds of agents from bumping into each other where every agent takes half the responsibility for dodging",
+  "expect": "ai.orca-collision-avoidance"
+ },
+ {
+  "query": "keep text and icons sharp when scaled up by storing distance to the edge in a small texture",
+  "expect": "rendering.sdf-text"
+ },
+ {
+  "query": "work out which grid cells a roguelike player can see by sweeping wedges outwards around walls",
+  "expect": "ai.shadowcasting-fov"
+ },
+ {
+  "query": "cheap anti-aliasing pass that finds jagged edges from brightness alone and blends along them after rendering",
+  "expect": "rendering.fxaa"
+ },
+ {
+  "query": "smooth camera or path curve through every waypoint without loops or overshoot when points are close together",
+  "expect": "animation.catmull-rom-splines"
  }
 ]
