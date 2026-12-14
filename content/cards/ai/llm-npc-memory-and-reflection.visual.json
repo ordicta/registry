@@ -1,0 +1,35 @@
+{
+  "id": "ai.llm-npc-memory-and-reflection",
+  "generator": "content/cards/ai/llm-npc-memory-and-reflection.visual.ts",
+  "generator_sha256": "2c46ca2a6b39af99d5fca2879f0f0f8be42dff51e3433f4dcb05705257f4dc80",
+  "seed": 21,
+  "params": {
+    "memories": 36,
+    "candidates": 30,
+    "keep": 3,
+    "recencyBase": 0.99,
+    "reflectAbove": 500
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 14,
+  "stillAt": 0.88,
+  "alt": "Two panels. On the left, six ranked memories for a recall query are drawn as stacked bars of relevance, importance and recency, with the top three marked as used; the query topic changes every few seconds and recalled memories get fresher so they tend to be picked again. On the right, a gauge fills as new memories add their importance until it passes a threshold line, then three insight boxes appear linked back to the memories they came from.",
+  "domain": "ai",
+  "hero": {
+    "file": "llm-npc-memory-and-reflection.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 53682
+  },
+  "thumb": {
+    "file": "llm-npc-memory-and-reflection.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19696
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

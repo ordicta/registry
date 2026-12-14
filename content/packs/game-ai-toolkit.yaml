@@ -1,7 +1,7 @@
 id: game-ai-toolkit
 title: Enemies that think and move
 summary: Decision making, navigation and local avoidance for groups of agents.
-cards: [ai.navmesh-building, ai.navmesh-pathfinding, ai.behaviour-trees, ai.utility-ai, ai.orca-collision-avoidance, gameplay.wanted-level]
+cards: [ai.navmesh-building, ai.navmesh-pathfinding, ai.behaviour-trees, ai.utility-ai, ai.orca-collision-avoidance, gameplay.wanted-level, ai.llm-npc-memory-and-reflection, ai.llm-agent-reflex-modes-and-actions]
 order_of_work:
   - Build the navmesh from level geometry.
   - Path across it with A* and string pulling.

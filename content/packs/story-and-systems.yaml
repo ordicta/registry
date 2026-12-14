@@ -1,7 +1,7 @@
 id: story-and-systems
 title: Story, inventory and saves for an RPG
 summary: Branching conversations, a spatial inventory, rebindable controls and saves that survive game updates.
-cards: [gameplay.dialogue-scripting, gameplay.grid-inventory, gameplay.input-rebinding, engine.save-load-serialization, ui.immediate-mode-ui, engine.embedded-script-vm]
+cards: [gameplay.dialogue-scripting, gameplay.grid-inventory, gameplay.input-rebinding, engine.save-load-serialization, ui.immediate-mode-ui, engine.embedded-script-vm, ai.llm-npc-memory-and-reflection]
 order_of_work:
   - Decide how game state is saved, with fields found by name so later builds can still load old saves.
   - Write conversations in a story script and run them from compiled content.

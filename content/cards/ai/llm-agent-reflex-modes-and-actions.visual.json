@@ -1,0 +1,34 @@
+{
+  "id": "ai.llm-agent-reflex-modes-and-actions",
+  "generator": "content/cards/ai/llm-agent-reflex-modes-and-actions.visual.ts",
+  "generator_sha256": "0fedb41453125682868015b8ee99b95530cce1c284cfb5cd1a1633830821a7e6",
+  "seed": 22,
+  "params": {
+    "tickMs": 300,
+    "stuckSeconds": 20,
+    "stuckMoveUnits": 2,
+    "interruptKillSeconds": 10
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 14,
+  "stillAt": 0.97,
+  "alt": "A timeline of four lanes. The language model lane shows a think bar, then re-prompt bars after each reflex. The action lane shows a walking action interrupted by a self-preservation reflex when a fire starts, then walking again, then an unstuck reflex after a stuck timer, drawn as a rising line on the bottom lane, passes twenty seconds because the path is blocked. The world lane shows the fire and the blocked path as coloured bands.",
+  "domain": "ai",
+  "hero": {
+    "file": "llm-agent-reflex-modes-and-actions.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41058
+  },
+  "thumb": {
+    "file": "llm-agent-reflex-modes-and-actions.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15264
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

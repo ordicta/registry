@@ -1,7 +1,7 @@
 id: sprites-and-text
 title: Sprites and text
 summary: Atlas packing and distance-field text for 2D and UI.
-cards: [tooling.rectangle-packing, rendering.sdf-text, tooling.pixel-perfect-strokes]
+cards: [tooling.rectangle-packing, rendering.sdf-text, tooling.pixel-perfect-strokes, procedural.genome-driven-pixel-creatures]
 order_of_work:
   - Pack glyphs and sprites into an atlas with padding.
   - Render text from distance fields.
