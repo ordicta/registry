@@ -1,7 +1,7 @@
 id: lighting-at-scale
 title: Lighting with many lights and bounce
 summary: A forward renderer that handles hundreds of lights, sun shadows and indirect light.
-cards: [rendering.clustered-light-culling, rendering.cascaded-shadow-maps, rendering.screen-space-ambient-occlusion, lighting.ddgi-probes, lighting.restir, rendering.temporal-antialiasing]
+cards: [rendering.clustered-light-culling, rendering.cascaded-shadow-maps, rendering.screen-space-ambient-occlusion, lighting.ddgi-probes, lighting.restir, rendering.temporal-antialiasing, rendering.reflection-denoising]
 order_of_work:
   - Bin lights into clusters first so every later pass shades cheaply.
   - Add cascaded sun shadows.

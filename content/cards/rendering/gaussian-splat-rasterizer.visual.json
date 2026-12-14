@@ -1,0 +1,34 @@
+{
+  "id": "rendering.gaussian-splat-rasterizer",
+  "generator": "content/cards/rendering/gaussian-splat-rasterizer.visual.ts",
+  "generator_sha256": "89189a6986b49a82fc46401addc409a09441a1d664113560203db31d12162f11",
+  "seed": 17,
+  "params": {
+    "splats": 260,
+    "tile": 16,
+    "alphaCutoff": "1/255",
+    "stopT": 0.0001
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.1,
+  "alt": "A colourful knot made of soft, elongated Gaussian blobs rendered by a splatting rasteriser, shown rotating on the left. On the right, a grid of screen tiles is shaded by how many splat ellipses overlap each tile, with counts of visible splats, tile intersections and pixels that stopped early because they became opaque.",
+  "domain": "rendering",
+  "hero": {
+    "file": "gaussian-splat-rasterizer.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 26252
+  },
+  "thumb": {
+    "file": "gaussian-splat-rasterizer.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9350
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 8
+  }
+}

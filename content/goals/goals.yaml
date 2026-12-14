@@ -22,7 +22,7 @@
 - id: procedural-worlds
   title: "Generate levels and landscapes from rules"
   summary: "Noise, tile constraints, scattering and grammars that produce content instead of hand-placing it."
-  cards: [procedural.noise-simplex, procedural.fractal-noise, procedural.worley-noise, procedural.wave-function-collapse, procedural.poisson-disk-sampling, procedural.cellular-automata-caves, procedural.l-systems, procedural.marching-squares, geometry.delaunay-triangulation, procedural.dungeon-architect, procedural.markov-rewrite-rules, procedural.rule-based-autotiling, procedural.name-generation, geometry.irregular-quad-grid, terrain.world-map-generation, procedural.physarum-slime-mold, procedural.tensor-field-streets, procedural.lot-and-facade-buildings, procedural.scatter-modifier-stack, terrain.cube-sphere-planet-patches]
+  cards: [procedural.noise-simplex, procedural.fractal-noise, procedural.worley-noise, procedural.wave-function-collapse, procedural.poisson-disk-sampling, procedural.cellular-automata-caves, procedural.l-systems, procedural.marching-squares, geometry.delaunay-triangulation, procedural.dungeon-architect, procedural.markov-rewrite-rules, procedural.rule-based-autotiling, procedural.name-generation, geometry.irregular-quad-grid, terrain.world-map-generation, procedural.physarum-slime-mold, procedural.tensor-field-streets, procedural.lot-and-facade-buildings, procedural.scatter-modifier-stack, terrain.cube-sphere-planet-patches, rendering.node-graph-material-compiler]
   packs: [procedural-worlds]
 - id: plants-and-forests
   title: "Cover the ground with trees and plants"
@@ -32,12 +32,12 @@
 - id: lighting-quality
   title: "Light scenes the way real light behaves"
   summary: "Shadows, bounced light, ambient occlusion and many lights at once."
-  cards: [rendering.cascaded-shadow-maps, rendering.clustered-light-culling, lighting.ddgi-probes, lighting.voxel-cone-tracing, lighting.restir, rendering.screen-space-ambient-occlusion, rendering.screen-space-reflections, rendering.pbr-brdf, lighting.radiance-cascades]
+  cards: [rendering.cascaded-shadow-maps, rendering.clustered-light-culling, lighting.ddgi-probes, lighting.voxel-cone-tracing, lighting.restir, rendering.screen-space-ambient-occlusion, rendering.screen-space-reflections, rendering.pbr-brdf, lighting.radiance-cascades, rendering.reflection-denoising]
   packs: [lighting-at-scale]
 - id: image-quality
   title: "Make the final image clean and sharp"
   summary: "Anti-aliasing, upscaling, tone mapping and post effects."
-  cards: [rendering.temporal-antialiasing, rendering.fxaa, rendering.upscaling-reactive-mask, rendering.aces-filmic-tone-mapping, rendering.mip-chain-bloom, rendering.dual-kawase-blur, rendering.edge-adaptive-upscaling, rendering.toon-shading-outlines]
+  cards: [rendering.temporal-antialiasing, rendering.fxaa, rendering.upscaling-reactive-mask, rendering.aces-filmic-tone-mapping, rendering.mip-chain-bloom, rendering.dual-kawase-blur, rendering.edge-adaptive-upscaling, rendering.toon-shading-outlines, rendering.gaussian-splat-rasterizer, rendering.software-strand-hair, rendering.reflection-denoising, rendering.perceptual-downscaling]
   packs: []
 - id: frame-budget
   title: "Draw far more without missing the frame"
@@ -62,7 +62,7 @@
 - id: character-animation
   title: "Animate characters that move naturally"
   summary: "Skinning, blending, motion matching and limbs that reach their targets."
-  cards: [animation.linear-blend-skinning, animation.dual-quaternion-skinning, animation.motion-matching, animation.inertialization, animation.two-bone-ik, animation.fabrik-inverse-kinematics, animation.ccd-inverse-kinematics, animation.quaternion-slerp, animation.catmull-rom-splines, animation.procedural-leg-stepping, animation.verlet-secondary-motion, animation.clip-compression-bit-rates, animation.vertex-animation-textures]
+  cards: [animation.linear-blend-skinning, animation.dual-quaternion-skinning, animation.motion-matching, animation.inertialization, animation.two-bone-ik, animation.fabrik-inverse-kinematics, animation.ccd-inverse-kinematics, animation.quaternion-slerp, animation.catmull-rom-splines, animation.procedural-leg-stepping, animation.verlet-secondary-motion, animation.clip-compression-bit-rates, animation.vertex-animation-textures, rendering.software-strand-hair]
   packs: [character-motion]
 - id: npc-brains
   title: "Give enemies and NPCs believable behaviour"
@@ -97,12 +97,12 @@
 - id: shader-effects
   title: "Write shader effects that look striking"
   summary: "Ray marching, distance fields and screen-space tricks, with compiled shader examples."
-  cards: [rendering.sdf-sphere-tracing, rendering.parallax-occlusion-mapping, rendering.triplanar-mapping, procedural.worley-noise, rendering.screen-space-reflections, rendering.black-hole-lensing, animation.vertex-animation-textures, terrain.vehicle-track-deformation]
+  cards: [rendering.sdf-sphere-tracing, rendering.parallax-occlusion-mapping, rendering.triplanar-mapping, procedural.worley-noise, rendering.screen-space-reflections, rendering.black-hole-lensing, animation.vertex-animation-textures, terrain.vehicle-track-deformation, rendering.gaussian-splat-rasterizer, rendering.node-graph-material-compiler]
   packs: []
 - id: tools-and-debug-views
   title: "Build in-game tools and debug views"
   summary: "Panels, profilers and inspectors that help you see what the game is doing while it runs."
-  cards: [ui.immediate-mode-ui, tooling.frame-profiler, ecs.system-scheduling, engine.hot-reload, gameplay.input-rebinding, tooling.camera-capture-hooks, tooling.headless-balance-bots, tooling.scripted-flythrough-benchmark, tooling.adaptive-resolution-governor]
+  cards: [ui.immediate-mode-ui, tooling.frame-profiler, ecs.system-scheduling, engine.hot-reload, gameplay.input-rebinding, tooling.camera-capture-hooks, tooling.headless-balance-bots, tooling.scripted-flythrough-benchmark, tooling.adaptive-resolution-governor, rendering.node-graph-material-compiler]
   packs: []
 - id: cities-and-towns
   title: "Generate cities and towns"

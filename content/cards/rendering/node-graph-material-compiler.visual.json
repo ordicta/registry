@@ -1,0 +1,33 @@
+{
+  "id": "rendering.node-graph-material-compiler",
+  "generator": "content/cards/rendering/node-graph-material-compiler.visual.ts",
+  "generator_sha256": "cd8b99f44f917070432c315c3bf561886715f1e354f0bb91bc3aac239c383df7",
+  "seed": 6,
+  "params": {
+    "nodes": 6,
+    "replaceFrom": "last dollar sign",
+    "emitOncePerNode": true
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A node graph of six boxes on the left (noise, fbm, warp, checker, mix, ramp) connected by lines, the compiled shader source in small type in the middle, and the texture that the compiled code produces on the right: warped cloud noise blended with a checker pattern and mapped through a colour ramp.",
+  "domain": "rendering",
+  "hero": {
+    "file": "node-graph-material-compiler.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 81536
+  },
+  "thumb": {
+    "file": "node-graph-material-compiler.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 26832
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 3.3
+  }
+}

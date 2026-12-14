@@ -1,0 +1,35 @@
+{
+  "id": "rendering.perceptual-downscaling",
+  "generator": "content/cards/rendering/perceptual-downscaling.visual.ts",
+  "generator_sha256": "a8589831b5f849a1d5e5fa97b233bf889cc2e4203c78ed2f7645d1ef8ca12e63",
+  "seed": 2,
+  "params": {
+    "sourceSize": "354x198",
+    "outputSize": "118x66",
+    "noiseFloor": "10/255^2",
+    "oversharp": 1.4,
+    "locality": 2
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three small images of the same test pattern shrunk three times: striped bars, a fine checker, concentric rings, thin curves and small strokes. The left one is the plain cubic downscale and looks soft with muddy fine patterns. The middle one is the variance-matched result with crisper stripes and checker squares. The right one shows the per-pixel gain as a heat map, bright where detail was restored.",
+  "domain": "rendering",
+  "hero": {
+    "file": "perceptual-downscaling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51336
+  },
+  "thumb": {
+    "file": "perceptual-downscaling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17240
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1
+  }
+}

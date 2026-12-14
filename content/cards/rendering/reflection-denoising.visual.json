@@ -1,0 +1,35 @@
+{
+  "id": "rendering.reflection-denoising",
+  "generator": "content/cards/rendering/reflection-denoising.visual.ts",
+  "generator_sha256": "b8f5bf362694c94c2dd4e5f3d1d6146f8e5e8ea8afa99b9160ee640447168a9a",
+  "seed": 41,
+  "params": {
+    "frames": 40,
+    "reflectionShiftPerFrame": 2.4,
+    "surfaceShiftPerFrame": 1,
+    "clampDeviations": 1.6,
+    "sampleCap": 16
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 5,
+  "stillAt": 0.95,
+  "alt": "Four small images of a striped, disc-patterned mirror reflection while the camera pans. The first is the raw one-sample frame, full of speckle. The second accumulates history through the surface and shows blurry streaks. The third reprojects through the reflected hit point with clamping and is sharp but still slightly grainy. The fourth adds the spatial pass and is smooth and clean.",
+  "domain": "rendering",
+  "hero": {
+    "file": "reflection-denoising.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 99438
+  },
+  "thumb": {
+    "file": "reflection-denoising.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 30564
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1
+  }
+}

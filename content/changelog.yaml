@@ -37,3 +37,8 @@
   title: "Five more cards: animation compression, baked vertex animation, scatter stacks, vehicle tracks and planets"
   detail: "New cards cover shrinking animation clips with segments, range reduction and error-driven bit counts, playing baked vertex animation from a texture on many instances at once, placing objects with a stack of modifiers that relax and exclude points, pressing vehicle tracks into snow from a position history, and building planets from cube-face quadtrees or subdivided spheres with one shared height function. Technique discovered via Blueprintbin (blueprintbin.com)."
   cards: [animation.clip-compression-bit-rates, animation.vertex-animation-textures, procedural.scatter-modifier-stack, terrain.vehicle-track-deformation, terrain.cube-sphere-planet-patches]
+- date: 2026-12-14
+  kind: cards
+  title: "Five more rendering cards: Gaussian splats, strand hair, reflection denoising, perceptual downscaling and shader graphs"
+  detail: "New cards cover drawing 3D Gaussian splats with tiles, a depth sort and front-to-back blending, drawing strand hair in compute with tiles and depth bins, cleaning up noisy ray-traced reflections by reprojecting through the reflected hit point, shrinking images while keeping local contrast, and compiling a material node graph into shader code. Technique discovered via Blueprintbin (blueprintbin.com); every card is written by the registry from the upstream code at a pinned commit."
+  cards: [rendering.gaussian-splat-rasterizer, rendering.software-strand-hair, rendering.reflection-denoising, rendering.perceptual-downscaling, rendering.node-graph-material-compiler]

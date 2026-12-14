@@ -1,0 +1,35 @@
+{
+  "id": "rendering.software-strand-hair",
+  "generator": "content/cards/rendering/software-strand-hair.visual.ts",
+  "generator_sha256": "7d35557838f7369ad564783b70d669c6b380fe664ee1c7308cd16734eb0d84e4",
+  "seed": 5,
+  "params": {
+    "strands": 150,
+    "pointsPerStrand": 32,
+    "tile": 8,
+    "depthBins": 4,
+    "width": "1.5 px"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 6,
+  "stillAt": 0.28,
+  "alt": "A ponytail of fine brown and copper strands swaying from a head shape, drawn from many thin overlapping quads. To the right, a grid of small screen tiles is coloured by the nearest of four depth bins that holds hair in each tile, with counts of segments, tiles touched and pixels that finished early because they were opaque.",
+  "domain": "rendering",
+  "hero": {
+    "file": "software-strand-hair.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29742
+  },
+  "thumb": {
+    "file": "software-strand-hair.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9232
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 12.4
+  }
+}
