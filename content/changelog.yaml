@@ -42,3 +42,8 @@
   title: "Five more rendering cards: Gaussian splats, strand hair, reflection denoising, perceptual downscaling and shader graphs"
   detail: "New cards cover drawing 3D Gaussian splats with tiles, a depth sort and front-to-back blending, drawing strand hair in compute with tiles and depth bins, cleaning up noisy ray-traced reflections by reprojecting through the reflected hit point, shrinking images while keeping local contrast, and compiling a material node graph into shader code. Technique discovered via Blueprintbin (blueprintbin.com); every card is written by the registry from the upstream code at a pinned commit."
   cards: [rendering.gaussian-splat-rasterizer, rendering.software-strand-hair, rendering.reflection-denoising, rendering.perceptual-downscaling, rendering.node-graph-material-compiler]
+- date: 2026-12-14
+  kind: cards
+  title: "Five more cards: gameplay effects, asset streaming, deterministic physics maths, transform gizmos and accessibility trees"
+  detail: "New cards cover stat effects with durations, stacks and periodic ticks, streaming files through channels and lanes on IO threads, making a physics step bit-identical across machines, constant-size transform gizmos with ray-plane dragging and snapping, and accessibility trees for custom-drawn UI. Technique discovered via Blueprintbin (blueprintbin.com); every card is written by the registry from the upstream code at a pinned commit."
+  cards: [gameplay.effects-and-attributes, engine.channel-lane-asset-streaming, physics.cross-platform-deterministic-math, tooling.transform-gizmo, ui.accessibility-tree-updates]

@@ -1,7 +1,7 @@
 id: rts-lockstep
 title: Lockstep strategy game
 summary: Thousands of units kept identical on every machine by exchanging only orders and checking state hashes.
-cards: [tooling.fixed-timestep, networking.reliable-udp, networking.deterministic-lockstep, ai.flow-field-pathfinding, ecs.system-scheduling, rendering.draw-call-sort-keys]
+cards: [tooling.fixed-timestep, networking.reliable-udp, networking.deterministic-lockstep, ai.flow-field-pathfinding, ecs.system-scheduling, rendering.draw-call-sort-keys, physics.cross-platform-deterministic-math]
 order_of_work:
   - Make every rule of the simulation deterministic and step it at a fixed rate.
   - Send orders over a reliable ordered channel, scheduled a couple of net frames ahead.

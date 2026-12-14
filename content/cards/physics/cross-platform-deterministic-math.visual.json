@@ -1,0 +1,33 @@
+{
+  "id": "physics.cross-platform-deterministic-math",
+  "generator": "content/cards/physics/cross-platform-deterministic-math.visual.ts",
+  "generator_sha256": "b1f9247144e312b9977d7802559b7417938b882a1256a659abb11bd4ff9aa8c9",
+  "seed": 5,
+  "params": {
+    "steps": 1920,
+    "pendulumSeconds": 8,
+    "perturbation": "1e-7"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.85,
+  "alt": "Top left, a plot of the error of the fixed sine and cosine formulas across a full turn. Top right, a plot of the error of the fixed arctangent. Bottom, two double pendulums drawn on top of each other with their traces: one set follows the exact same formulas twice and stays on top of itself, the other has a tiny error in sine and drifts away. A line graph below shows the gap in angle growing from nothing to large values.",
+  "domain": "physics",
+  "hero": {
+    "file": "cross-platform-deterministic-math.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 39756
+  },
+  "thumb": {
+    "file": "cross-platform-deterministic-math.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13608
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.7
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ui.accessibility-tree-updates",
+  "generator": "content/cards/ui/accessibility-tree-updates.visual.ts",
+  "generator_sha256": "e47931bb72d3628d3fb88c05f3cba6d4fa3a0f1372b30dc39b9c1bd90f92d6cd",
+  "seed": 7,
+  "params": {
+    "updates": 4,
+    "nodes": 8
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.62,
+  "alt": "A small widget tree with a window, a toolbar with two buttons, a list with items and a status bar. Four updates are applied in turn: a button is renamed and focus moves, an item is added, an item is removed, and the whole toolbar is removed. For each update the tree highlights nodes in green for added, amber for updated and red for removed, and a log lists the events emitted in the fixed order.",
+  "domain": "ui",
+  "hero": {
+    "file": "accessibility-tree-updates.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29032
+  },
+  "thumb": {
+    "file": "accessibility-tree-updates.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11262
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

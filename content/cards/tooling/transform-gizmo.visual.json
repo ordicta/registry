@@ -1,0 +1,33 @@
+{
+  "id": "tooling.transform-gizmo",
+  "generator": "content/cards/tooling/transform-gizmo.visual.ts",
+  "generator_sha256": "c48e300055023e3816a9c7302bc0b0825b69f77b2117a636ce7f7a00e0b83522",
+  "seed": 6,
+  "params": {
+    "snapStep": 1,
+    "snapTension": 0.25,
+    "gizmoClipSize": 0.1
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.3,
+  "alt": "A grid floor seen in perspective with two cubes. The near cube has a red x arrow and a green y arrow and is dragged back and forth along x by a small cursor that wobbles up and down; the cube jumps between grid lines rather than following exactly, shown by a faint ghost cube at the raw position. A far cube has the same pixel-sized arrows even though the cube is small. Labels report the raw and snapped positions.",
+  "domain": "tooling",
+  "hero": {
+    "file": "transform-gizmo.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 32732
+  },
+  "thumb": {
+    "file": "transform-gizmo.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11500
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

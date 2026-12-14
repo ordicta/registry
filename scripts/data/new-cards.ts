@@ -101,3 +101,5 @@ import { B08 } from "./cards/batch-08.ts";
 NEW_CARDS.push(...B08);
 import { B09 } from "./cards/batch-09.ts";
 NEW_CARDS.push(...B09);
+import { B10 } from "./cards/batch-10.ts";
+NEW_CARDS.push(...B10);

@@ -1,0 +1,34 @@
+{
+  "id": "engine.channel-lane-asset-streaming",
+  "generator": "content/cards/engine/channel-lane-asset-streaming.visual.ts",
+  "generator_sha256": "ac32c9d0ccddd5d75f8c290dd56f87f53d9d43b3a6e7e115792d699851a5e29d",
+  "seed": 3,
+  "params": {
+    "channels": 2,
+    "lanes": "2 and 1",
+    "chunk": 4,
+    "ticksPerUnit": 8
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.14,
+  "alt": "Two horizontal bands. The first, channel 0 with two lanes, shows six queued file requests of different sizes; two bars fill at once in the lanes and the next request takes a lane as each finishes. The second, channel 1 with one lane, shows a long file read in chunks of four units, with a block lighting up each time a chunk reaches the callback. A counter at the top lists callbacks fired.",
+  "domain": "engine",
+  "hero": {
+    "file": "channel-lane-asset-streaming.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29192
+  },
+  "thumb": {
+    "file": "channel-lane-asset-streaming.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10576
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

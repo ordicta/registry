@@ -1,0 +1,34 @@
+{
+  "id": "gameplay.effects-and-attributes",
+  "generator": "content/cards/gameplay/effects-and-attributes.visual.ts",
+  "generator_sha256": "a3cc023189719ca516496c0b4ca3dc83cb8a8134605fbbf5ed2b1c77b62cfb24",
+  "seed": 4,
+  "params": {
+    "seconds": 12,
+    "power": "10 base",
+    "periodSeconds": 1,
+    "ticksFired": 0
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.55,
+  "alt": "A timeline of three timed effects on a Power stat, one poison effect with four tick marks, and two graphs below. The Power graph steps from 10 to 15, 22.5, 18.5, then falls to 6 and 10 as effects expire, then rises to 12 after an instant effect. The Health graph drops by 6 at each poison tick and rises by 10 near the end.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "effects-and-attributes.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 21188
+  },
+  "thumb": {
+    "file": "effects-and-attributes.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8542
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}
