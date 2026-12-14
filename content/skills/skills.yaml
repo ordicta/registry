@@ -109,7 +109,7 @@ skills:
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-geometry ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-geometry .agents/skills/"
-    cards: [geometry.mesh-simplification, geometry.meshlet-building, voxels.binary-greedy-meshing, animation.catmull-rom-splines, geometry.ear-clipping-triangulation, geometry.parallel-transport-frames, geometry.vertex-tangent-generation]
+    cards: [geometry.mesh-simplification, geometry.meshlet-building, voxels.binary-greedy-meshing, animation.catmull-rom-splines, geometry.ear-clipping-triangulation, geometry.parallel-transport-frames, geometry.vertex-tangent-generation, geometry.projected-mesh-decals]
     shaders: []
   - id: cloudai-x/threejs-performance
     name: "threejs-performance"
@@ -175,7 +175,7 @@ skills:
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-animation ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-animation .agents/skills/"
-    cards: [animation.ccd-inverse-kinematics, animation.linear-blend-skinning, animation.dual-quaternion-skinning, animation.motion-matching, animation.quaternion-slerp, animation.two-bone-ik, animation.inertialization]
+    cards: [animation.ccd-inverse-kinematics, animation.linear-blend-skinning, animation.dual-quaternion-skinning, animation.motion-matching, animation.quaternion-slerp, animation.two-bone-ik, animation.inertialization, animation.blend-space-2d]
     shaders: []
   - id: anthropics/algorithmic-art
     name: "algorithmic-art"

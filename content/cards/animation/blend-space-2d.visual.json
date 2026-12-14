@@ -1,0 +1,32 @@
+{
+  "id": "animation.blend-space-2d",
+  "generator": "content/cards/animation/blend-space-2d.visual.ts",
+  "generator_sha256": "8b23ed386283adae0ba254055be7bc833b6f9d4d35c461629723c9339f3beced",
+  "seed": 25,
+  "params": {
+    "points": 6,
+    "triangles": 6
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A chart of sideways speed across and forward speed up, filled with smoothly blended colour. Six labelled dots mark the clips: grey idle in the middle, blue walk and green run above, red backpedal below, orange strafe left and purple strafe right. Thin lines join them into six triangles. Inside each triangle the colour fades linearly between its three corners; outside the triangles the colour runs in straight bands away from the nearest edge, showing how positions off the chart snap to the closest edge.",
+  "domain": "animation",
+  "hero": {
+    "file": "blend-space-2d.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 32684
+  },
+  "thumb": {
+    "file": "blend-space-2d.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11352
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 20.8
+  }
+}

@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer; later BC1 block compression, per-pixel motion blur, hexagonal bokeh depth of field, parallel transport frames, vertex tangents).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer; later BC1 block compression, per-pixel motion blur, hexagonal bokeh depth of field, parallel transport frames, vertex tangents; later reversed-Z depth, weighted blended order-independent transparency, jump flood distance fields, projected mesh decals, 2D blend spaces).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -1453,3 +1453,103 @@
       url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/core/BufferGeometry.js#L840-L1010"
     - title: "three.js BufferGeometryUtils.js: computeMikkTSpaceTangents and its documentation"
       url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/utils/BufferGeometryUtils.js#L24-L44"
+- key: R141
+  date: "consulted 14 Dec 2026"
+  licence: "article, no reuse assumed"
+  links:
+    - title: "Nathan Reed, Depth Precision Visualized (NVIDIA Developer, 2015)"
+      url: "https://developer.nvidia.com/content/depth-precision-visualized"
+- key: R142
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Matrix4.js: makePerspective"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/math/Matrix4.js#L1142-L1184"
+    - title: "three.js WebGLState.js: setReversed"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/webgl/WebGLState.js#L78-L102"
+    - title: "three.js WebGLState.js: setClear"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/webgl/WebGLState.js#L201-L217"
+    - title: "three.js WebGLState.js: setFunc"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/webgl/WebGLState.js#L135-L139"
+    - title: "three.js utils.js: ReversedDepthFuncs"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/utils.js#L543-L553"
+    - title: "three.js WebGLRenderer.js: cameras flagged reversed and their projection rebuilt"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/WebGLRenderer.js#L2618-L2626"
+    - title: "three.js WebGLCapabilities.js: reversed depth needs EXT_clip_control and turns off the logarithmic depth buffer"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/webgl/WebGLCapabilities.js#L95-L102"
+- key: R143
+  date: "journal page consulted 14 Dec 2026"
+  licence: "paper, no reuse assumed"
+  links:
+    - title: "McGuire and Bavoil, Weighted Blended Order-Independent Transparency (Journal of Computer Graphics Techniques, vol. 2, no. 2, 2013)"
+      url: "https://jcgt.org/published/0002/02/09/"
+- key: R144
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js OITPassNode.js: Accumulation"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/tsl/display/OITPassNode.js#L162-L203"
+    - title: "three.js OITPassNode.js: The resolve"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/tsl/display/OITPassNode.js#L236-L243"
+    - title: "three.js OITPassNode.js: Pass order"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/tsl/display/OITPassNode.js#L278-L305"
+    - title: "three.js OITPassNode.js: Which materials take part"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/tsl/display/OITPassNode.js#L330-L337"
+- key: R145
+  date: "DOI record (title, authors, I3D 2006) checked through Crossref on 14 Dec 2026; the DOI link itself does not answer a scripted fetch"
+  licence: "paper, no reuse assumed"
+  links:
+    - title: "Rong and Tan, Jump Flooding in GPU with Applications to Voronoi Diagram and Distance Transform (I3D 2006)"
+      url: "https://doi.org/10.1145/1111411.1111431"
+- key: R146
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Godot canvas_sdf.glsl: Load"
+      url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/servers/rendering/renderer_rd/shaders/canvas_sdf.glsl#L32-L36"
+    - title: "Godot canvas_sdf.glsl: One jump-flood step"
+      url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/servers/rendering/renderer_rd/shaders/canvas_sdf.glsl#L75-L132"
+    - title: "Godot canvas_sdf.glsl: Store"
+      url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/servers/rendering/renderer_rd/shaders/canvas_sdf.glsl#L134-L154"
+    - title: "Godot texture_storage.cpp: The pass loop"
+      url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/servers/rendering/renderer_rd/storage_rd/texture_storage.cpp#L5266-L5286"
+- key: R147
+  date: "consulted 14 Dec 2026"
+  licence: "documentation page, no reuse assumed"
+  links:
+    - title: "three.js documentation, DecalGeometry"
+      url: "https://threejs.org/docs/pages/DecalGeometry.html"
+- key: R148
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js DecalGeometry.js: pushDecalVertex"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/geometries/DecalGeometry.js#L189-L207"
+    - title: "three.js DecalGeometry.js: the six clips against the projector box, UVs from projector space, back to world space"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/geometries/DecalGeometry.js#L149-L187"
+    - title: "three.js DecalGeometry.js: clipGeometry"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/geometries/DecalGeometry.js#L209-L358"
+    - title: "three.js DecalGeometry.js: clip"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/geometries/DecalGeometry.js#L360-L392"
+    - title: "three.js webgl_decals.html: The decal material in the three.js example"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/webgl_decals.html#L61-L73"
+    - title: "three.js webgl_decals.html: Placing a decal"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/webgl_decals.html#L261-L271"
+- key: R149
+  date: "consulted 14 Dec 2026 (stable docs)"
+  licence: "CC BY 3.0 documentation, no text reused"
+  links:
+    - title: "Godot Engine documentation, Using AnimationTree (BlendSpace2D)"
+      url: "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html"
+- key: R150
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Godot animation_blend_space_2d.cpp: _update_triangles"
+      url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/scene/animation/animation_blend_space_2d.cpp#L490-L514"
+    - title: "Godot animation_blend_space_2d.cpp: _blend_triangle"
+      url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/scene/animation/animation_blend_space_2d.cpp#L550-L593"
+    - title: "Godot animation_blend_space_2d.cpp: Choosing the triangle"
+      url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/scene/animation/animation_blend_space_2d.cpp#L648-L713"
+    - title: "Godot animation_blend_space_2d.cpp: Sync modes"
+      url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/scene/animation/animation_blend_space_2d.cpp#L716-L765"

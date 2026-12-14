@@ -1,0 +1,32 @@
+{
+  "id": "geometry.projected-mesh-decals",
+  "generator": "content/cards/geometry/projected-mesh-decals.visual.ts",
+  "generator_sha256": "c3add21e076f4c1053c356dfaac7cc3d62246fc4e2f9f6a06ba79cf60695a8c1",
+  "seed": 24,
+  "params": {
+    "grid": 28,
+    "decals": 4
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A wavy grey surface made of small triangles, lit from the upper left, with four checkered decals lying on it in orange and pale tones. Each decal bends over the ridges and hollows under it, its squares stretching slightly where the surface slopes, and each sits inside a thin cyan outline of the box that projected it. One decal is turned at an angle and one is much larger and wraps over a whole ridge.",
+  "domain": "geometry",
+  "hero": {
+    "file": "projected-mesh-decals.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 79576
+  },
+  "thumb": {
+    "file": "projected-mesh-decals.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 24394
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 5
+  }
+}

@@ -358,5 +358,25 @@
  {
   "query": "generate tangents for normal mapping when the uv layout is mirrored",
   "expect": "geometry.vertex-tangent-generation"
+ },
+ {
+  "query": "stop distant walls z-fighting with the posters on them when the far plane is very far away",
+  "expect": "rendering.reversed-z-depth"
+ },
+ {
+  "query": "draw overlapping glass and smoke without sorting the transparent objects",
+  "expect": "rendering.weighted-blended-oit"
+ },
+ {
+  "query": "build a distance field from a mask on the GPU in log2 passes",
+  "expect": "rendering.jump-flood-distance-field"
+ },
+ {
+  "query": "stick bullet holes and paint splats onto an uneven mesh with a projector box",
+  "expect": "geometry.projected-mesh-decals"
+ },
+ {
+  "query": "mix walk run and strafe animations from a two dimensional speed and direction input",
+  "expect": "animation.blend-space-2d"
  }
 ]

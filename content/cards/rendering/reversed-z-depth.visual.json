@@ -1,0 +1,35 @@
+{
+  "id": "rendering.reversed-z-depth",
+  "generator": "content/cards/rendering/reversed-z-depth.visual.ts",
+  "generator_sha256": "517e919b76ce669050c432bc93019c7e90bc39e9efc6d9533dbb6dcaa76b2ded",
+  "seed": 21,
+  "params": {
+    "near": 0.1,
+    "far": 1000,
+    "poster_gap_m": 0.01,
+    "depth": "float32",
+    "distances": "5,50,150,400,900"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two rows of five square tiles. Each tile is a close-up of a blue wall with a pink and yellow poster 1 cm in front of it, at 5, 50, 150, 400 and 900 metres from the camera. In the top row, with a standard depth buffer rounded to float32, the poster is whole at 5 and 50 metres, then the blue wall breaks through it in diagonal bands at 150 metres and hides it completely at 400 and 900 metres. In the bottom row, with reversed Z, all five posters are whole.",
+  "domain": "rendering",
+  "hero": {
+    "file": "reversed-z-depth.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 74416
+  },
+  "thumb": {
+    "file": "reversed-z-depth.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 29830
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.4
+  }
+}

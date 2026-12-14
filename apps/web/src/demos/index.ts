@@ -89,4 +89,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   bokeh: () => import("./bokeh.ts").then((m) => m.default),
   ptframes: () => import("./ptframes.ts").then((m) => m.default),
   tangents: () => import("./tangents.ts").then((m) => m.default),
+  revz: () => import("./revz.ts").then((m) => m.default),
+  oit: () => import("./oit.ts").then((m) => m.default),
+  jfa: () => import("./jfa.ts").then((m) => m.default),
+  decal: () => import("./decal.ts").then((m) => m.default),
+  blendspace: () => import("./blendspace.ts").then((m) => m.default),
 };

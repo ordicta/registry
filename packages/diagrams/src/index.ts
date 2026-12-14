@@ -19,4 +19,5 @@ import { D as T } from "./d18.ts";
 import { D as U } from "./d19.ts";
 import { D as TF } from "./dtailfin.ts";
 import { D as V } from "./d20.ts";
-export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T, ...U, ...TF, ...V };
+import { D as W } from "./d21.ts";
+export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T, ...U, ...TF, ...V, ...W };

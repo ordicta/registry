@@ -312,7 +312,12 @@
             "motionblur",
             "bokeh",
             "ptframes",
-            "tangents"
+            "tangents",
+            "revz",
+            "oit",
+            "jfa",
+            "decal",
+            "blendspace"
           ]
         },
         "animated": {

@@ -50,13 +50,20 @@ const sql: string[] = [
   "CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT, action TEXT NOT NULL, target TEXT, at TEXT NOT NULL);",
 ];
 const fs = await import("node:fs/promises");
+// D1 rejects a single SQL statement over 100 KB (SQLITE_TOOBIG), so a card row that would pass that is inserted with
+// its three large text columns empty and then filled by appending pieces small enough for any UTF-8 content.
+const MAX_STATEMENT = 90_000;
+const chunks = (s: string, n = 20_000) => { const out: string[] = []; for (let i = 0; i < s.length; i += n) { let end = Math.min(s.length, i + n); if (end < s.length && /[\uD800-\uDBFF]/.test(s[end - 1])) end--; out.push(s.slice(i, end)); i = end - n; } return out; };
 for (const c of cards) {
   const md = await fs.readFile(c.file, "utf8");
   const code = c.references.filter((r) => r.kind === "code") as any[];
   const licences = [...new Set(code.map((r) => r.licence))].sort().join("|");
   const langs = [...new Set(code.map((r) => (r.path.split(".").pop() ?? "").toLowerCase()))].sort().join("|");
   const { file, diagramSvg, ...json } = c;
-  sql.push("INSERT INTO cards VALUES (" + [c.id, c.title, c.summary, c.domain, c.tags.join(" "), c.status, licences, langs, c.contentHash, c.updated, JSON.stringify({ ...json, ...visual(c), ...extra(c), path: file }), md, diagramSvg, cover(c.id, c.domain)].map(q).join(", ") + ", " + (c.demo?.animated ? 1 : 0) + ", " + q(c.demo?.id) + ", " + q(JSON.stringify(tv(c))) + ");");
+  const row = (j: string, m: string, d: string) => "INSERT INTO cards VALUES (" + [c.id, c.title, c.summary, c.domain, c.tags.join(" "), c.status, licences, langs, c.contentHash, c.updated, j, m, d, cover(c.id, c.domain)].map(q).join(", ") + ", " + (c.demo?.animated ? 1 : 0) + ", " + q(c.demo?.id) + ", " + q(JSON.stringify(tv(c))) + ");";
+  const cardJson = JSON.stringify({ ...json, ...visual(c), ...extra(c), path: file }), full = row(cardJson, md, diagramSvg);
+  if (Buffer.byteLength(full) <= MAX_STATEMENT) sql.push(full);
+  else { sql.push(row("", "", "")); for (const [col, v] of [["json", cardJson], ["markdown", md], ["diagram_svg", diagramSvg]] as const) for (const part of chunks(v)) sql.push("UPDATE cards SET " + col + " = " + col + " || " + q(part) + " WHERE id = " + q(c.id) + ";"); }
   sql.push("INSERT INTO cards_fts (id, title, summary, tags, body) VALUES (" + [c.id, c.title, c.summary, c.tags.join(" "), c.body].map(q).join(", ") + ");");
 }
 for (const s of shaders) {

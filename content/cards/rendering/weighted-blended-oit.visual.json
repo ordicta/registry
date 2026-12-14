@@ -1,0 +1,32 @@
+{
+  "id": "rendering.weighted-blended-oit",
+  "generator": "content/cards/rendering/weighted-blended-oit.visual.ts",
+  "generator_sha256": "128db0c33763876d159708bd2655d0cf9c17740fc18bfa53047ff4697013628d",
+  "seed": 22,
+  "params": {
+    "layers": 5,
+    "weight": "paper equation 9"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three panels of the same five tinted glass discs overlapping in front of a striped wall. The left panel blends them sorted from back to front, the correct answer. The middle panel uses weighted blended order-independent transparency and looks almost the same, with the nearest discs dominating where they overlap and the wall showing through by exactly the right amount. The right panel blends the discs in a fixed unsorted order, and several overlaps show the wrong colour on top.",
+  "domain": "rendering",
+  "hero": {
+    "file": "weighted-blended-oit.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 38954
+  },
+  "thumb": {
+    "file": "weighted-blended-oit.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14730
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 22.1
+  }
+}

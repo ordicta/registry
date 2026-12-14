@@ -1,0 +1,33 @@
+{
+  "id": "rendering.jump-flood-distance-field",
+  "generator": "content/cards/rendering/jump-flood-distance-field.visual.ts",
+  "generator_sha256": "97a132d1cb5285be1ea10af899b39b72016c676d121d96d04e93d287743cf950",
+  "seed": 23,
+  "params": {
+    "width": 160,
+    "height": 90,
+    "passes": 8
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, a dark panel showing a signed distance field built by jump flooding from a mask of a disc, a ring, a small dot and a bar: the shapes glow purple inside and are surrounded by evenly spaced cyan contour bands that bulge and merge between the shapes, with a bright outline on every edge. Right, the same mask in grey with the few pixels whose jump-flood distance differs from the exact brute-force distance marked in orange: a handful inside the disc and the ring, with a label giving their count.",
+  "domain": "rendering",
+  "hero": {
+    "file": "jump-flood-distance-field.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 61748
+  },
+  "thumb": {
+    "file": "jump-flood-distance-field.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23300
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 3.8
+  }
+}

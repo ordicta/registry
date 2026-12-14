@@ -40,6 +40,8 @@ export const DEMO_FOR: Record<string, string> = {
   "rendering.oklab-colour-space": "oklab", "engine.spsc-ring-buffer": "spsc",
   "rendering.bc1-block-compression": "bc1", "rendering.per-pixel-motion-blur": "motionblur", "rendering.depth-of-field-hexagonal-bokeh": "bokeh",
   "geometry.parallel-transport-frames": "ptframes", "geometry.vertex-tangent-generation": "tangents",
+  "rendering.reversed-z-depth": "revz", "rendering.weighted-blended-oit": "oit", "rendering.jump-flood-distance-field": "jfa",
+  "geometry.projected-mesh-decals": "decal", "animation.blend-space-2d": "blendspace",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }
