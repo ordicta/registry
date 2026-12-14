@@ -70,7 +70,7 @@ async function showReading(q: string, hint: any) {
   const r = await api("/v1/interpret?q=" + encodeURIComponent(q)).catch(() => null);
   if (!r || r.abstained) { host.innerHTML = ""; return; }
   host.innerHTML = '<section class="reading" aria-labelledby="rh"><h2 id="rh">What you might mean</h2>' + (r.ambiguous ? '<p class="note">More than one reading fits. The check under each one tells them apart.</p>' : "") +
-    r.readings.map((x: any) => '<div class="rd"><div class="rd-head"><b>' + esc(x.concept.label) + '</b><span class="badge">' + esc(x.concept.kind) + '</span></div><p>' + esc(x.concept.meaning) + '</p><p class="why">' + esc(x.why) + '</p>' +
+    r.readings.map((x: any) => '<div class="rd"><div class="rd-head"><b>' + esc(x.concept.label) + '</b><span class="badge">' + esc(x.concept.kind) + '</span><a class="rd-more" href="/vocabulary#' + esc(x.concept.id) + '">In the vocabulary</a></div><p>' + esc(x.concept.meaning) + '</p><p class="why">' + esc(x.why) + '</p>' +
       (x.cards.length ? '<div class="rd-cards">' + x.cards.slice(0, 4).map((c: any) => '<a class="rd-card"' + dstyle(c.domain) + ' href="/cards/' + esc(c.id) + '"><img src="' + esc(c.thumb ?? "/covers/" + c.id + ".svg") + '" alt="" width="640" height="360" loading="lazy"><span>' + esc(c.title) + '</span></a>').join("") + '</div>' : "") +
       '<dl class="rd-dl"><dt>Could also be</dt><dd>' + esc(x.competing) + '</dd><dt>One check</dt><dd>' + esc(x.check) + '</dd>' + (x.gap ? '<dt>Gap</dt><dd>' + esc(x.gap) + '</dd>' : "") + '</dl>' +
       '</div>').join("") + '</section>';
@@ -229,6 +229,7 @@ const PROMPT_HELP: Record<string, string> = { research: "Understand the techniqu
 function cardExtrasHtml(c: any) {
   const dv = c.discovered_via ?? (c.implementations ?? []).find((i: any) => i.discovered_via)?.discovered_via;
   return (c.render_pending ? '<p class="pending"><b>Render on the way.</b> A render of this technique running is still being made; the diagram below shows how it works in the meantime.</p>' : "") +
+    (c.concepts?.length ? '<div class="meta goals-of">Words for this: ' + c.concepts.map((k: any) => '<a class="chip-link" href="/vocabulary#' + esc(k.id) + '">' + esc(k.label) + '</a>').join("") + '</div>' : "") +
     (c.goals?.length ? '<div class="meta goals-of">Goals: ' + c.goals.map((g: any) => '<a class="chip-link" href="/goals/' + esc(g.id) + '">' + esc(g.title) + '</a>').join("") + '</div>' : "") +
     (c.compare ? '<section class="impls"><div class="impls-head"><h2>' + c.compare.count + ' implementations</h2><a class="btn primary" href="/compare/' + esc(c.id) + '">Compare side by side</a></div><ul>' + [...(c.implementations ?? [])].slice(0, 6).map((i: any) => '<li><b>' + esc(i.variant) + '</b><span>' + esc(i.repo) + ' &middot; ' + esc(i.tech) + '</span></li>').join("") + '</ul></section>' : "") +
     '<section class="prompts" aria-labelledby="ph"><h2 id="ph">Prompts for your coding agent</h2><label class="ptarget">Your engine or stack<input id="ptarget" type="text" placeholder="e.g. Rust + wgpu" autocomplete="off" enterkeyhint="done"></label><div class="plist">' +
@@ -256,6 +257,27 @@ function syncMeta(p: string) {
   document.querySelector('meta[property="og:description"]')?.setAttribute("content", desc);
   document.querySelector('meta[property="og:url"]')?.setAttribute("content", location.origin + p);
 }
+// ---------- vocabulary ----------
+const KIND_NAMES: Record<string, string> = { look: "How it looks", motion: "How it moves", feel: "How it feels to play", behaviour: "How things behave", performance: "Cost and detail", sound: "Sound" };
+async function vocabularyPage() {
+  setNav("/vocabulary"); document.title = "Vocabulary - Subsystem Registry";
+  const r = await api("/v1/vocabulary");
+  const kinds = Object.keys(KIND_NAMES).filter((k) => r.items.some((c: any) => c.kind === k));
+  const ul = (xs: string[]) => '<ul>' + xs.map((x) => '<li>' + esc(x) + '</li>').join("") + '</ul>';
+  main.innerHTML = '<article class="detail wide vocab"><header class="page-head"><p class="eyebrow">Vocabulary</p><h1>Words for what you see and feel</h1><p class="lede">' + r.count + ' concepts that connect everyday words to the settings an agent can change and the signs that something is off. Search uses them to read requests like "the jump feels floaty".</p></header>' +
+    '<nav class="chips" aria-label="Jump to a group">' + kinds.map((k) => '<a class="chip" href="#kind-' + k + '">' + esc(KIND_NAMES[k]) + '</a>').join("") + '</nav>' +
+    kinds.map((k) => '<section class="vk" id="kind-' + k + '"><h2>' + esc(KIND_NAMES[k]) + '</h2>' + r.items.filter((c: any) => c.kind === k).map((c: any) =>
+      '<details class="concept" id="' + esc(c.id) + '"><summary><b>' + esc(c.label) + '</b><span class="src">' + esc(c.id) + '</span><span class="ph">"' + esc(c.phrases[0]) + '"</span></summary><p>' + esc(c.meaning) + '</p>' +
+      '<div class="cgrid"><div><h3>People say</h3>' + ul(c.phrases) + '</div><div><h3>Opposites</h3>' + ul(c.opposites) + '</div></div>' +
+      '<h3>What to change</h3><div class="ctable-wrap" tabindex="0" role="region" aria-label="Controls for ' + esc(c.label) + '"><table class="ctable"><thead><tr><th scope="col">Control</th><th scope="col">Unit</th><th scope="col">Typical range</th><th scope="col">Effect</th></tr></thead><tbody>' + c.controls.map((x: any) => '<tr><th scope="row">' + esc(x.name) + '</th><td>' + esc(x.unit) + '</td><td>' + esc(x.range ?? "") + '</td><td>' + esc(x.effect) + '</td></tr>').join("") + '</tbody></table></div>' +
+      (c.constraints.length ? '<h3>Keep in mind</h3>' + ul(c.constraints) : "") + '<h3>Examples</h3>' + ul(c.examples) + '<h3>Signs it is going wrong</h3>' + ul(c.failure_signs) +
+      '<dl class="rd-dl"><dt>Could also be</dt><dd>' + esc(c.competing) + '</dd><dt>One check</dt><dd>' + esc(c.check) + '</dd>' + (c.gap ? '<dt>Gap</dt><dd>' + esc(c.gap) + '</dd>' : "") + '</dl>' +
+      (c.cards.length ? '<div class="actions">' + c.cards.map((id: string) => '<a class="btn" href="/cards/' + esc(id) + '">' + esc(id) + '</a>').join("") + '</div>' : "") +
+      '<p class="note"><a href="/v1/vocabulary/' + esc(c.id) + '">JSON</a></p></details>').join("") + '</section>').join("") + '</article>';
+  const open = () => { const id = decodeURIComponent(location.hash.slice(1)); const el = id ? document.getElementById(id) : null; if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); } };
+  open(); addEventListener("hashchange", open); cleanups.push(() => removeEventListener("hashchange", open));
+}
+
 async function route() {
   document.querySelectorAll("meta[data-nf]").forEach((m) => m.remove());
   const p = location.pathname;
@@ -270,6 +292,7 @@ async function route() {
     else if (p === "/shaders") await shaderGallery();
     else if (p.startsWith("/shaders/")) await shaderEntry(decodeURIComponent(p.slice(9)));
     else if (p === "/agents") agents();
+    else if (p === "/vocabulary") await vocabularyPage();
     else if (p === "/") await gallery();
     else notFound();
     syncMeta(p);
@@ -277,7 +300,8 @@ async function route() {
 }
 document.addEventListener("click", (e) => {
   const a = (e.target as HTMLElement).closest("a"); if (!a || a.target || a.origin !== location.origin || /\.(md|json|txt|xml)$/.test(a.pathname) || e.metaKey || e.ctrlKey) return;
-  e.preventDefault(); history.pushState(null, "", a.pathname + a.search); route();
+  if (a.pathname === location.pathname && a.search === location.search && a.hash) return;
+  e.preventDefault(); history.pushState(null, "", a.pathname + a.search + a.hash); route();
 });
 addEventListener("popstate", route);
 route();

@@ -16,6 +16,8 @@ export const openapi = (base: string) => ({
     "/v1/cards/{id}": { get: { operationId: "getCard", summary: "Read a card", parameters: [idp, { name: "format", in: "query", schema: { type: "string", enum: ["brief", "full", "checklist", "skill"] } }], responses: { "200": resp("Card"), ...errs } } },
     "/cards/{id}.md": { get: { operationId: "getCardMarkdown", summary: "Card source as Markdown", parameters: [idp], responses: { "200": { description: "Markdown", content: { "text/markdown": { schema: { type: "string" } } } }, ...errs } } },
     "/v1/interpret": { get: { operationId: "interpretRequest", summary: "Read a plain-language request as vocabulary concepts and suggest cards", parameters: [{ name: "q", in: "query", required: true, schema: { type: "string", maxLength: 300 } }], responses: { "200": resp("Readings, or abstained with a reason"), ...errs } } },
+    "/v1/vocabulary": { get: { operationId: "listVocabulary", summary: "Visual and gameplay vocabulary concepts", parameters: [{ name: "kind", in: "query", schema: { type: "string", enum: ["look", "motion", "feel", "behaviour", "performance", "sound"] } }], responses: { "200": resp("Concepts") } } },
+    "/v1/vocabulary/{id}": { get: { operationId: "getConcept", summary: "Read one vocabulary concept", parameters: [idp], responses: { "200": resp("Concept"), ...errs } } },
     "/v1/domains": { get: { operationId: "listDomains", summary: "Domains with card counts", responses: { "200": resp("Domains") } } },
     "/v1/packs": { get: { operationId: "listPacks", summary: "List packs", responses: { "200": resp("Packs") } } },
     "/v1/packs/{id}": { get: { operationId: "getPack", summary: "Read a pack", parameters: [idp], responses: { "200": resp("Pack"), ...errs } } },

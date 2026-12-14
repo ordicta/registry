@@ -123,3 +123,7 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em
 .more{display:flex;margin:24px auto 0}
 .static-page .sec p,.static-page .sec li{max-width:68ch}.static-page ul{padding-left:1.2em}
 .foot-links a{display:inline-block;padding:10px 6px}
+.rd-more{margin-left:auto;font-size:.86rem}
+.vocab .vk{margin-top:22px}.concept{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin:8px 0;padding:0 14px}.concept[open]{padding-bottom:12px}.concept summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 0;min-height:44px}.concept summary .ph{color:var(--muted);font-size:.88rem;flex-basis:100%}.concept h3{font-size:.95rem;margin:14px 0 4px}.concept ul{margin:4px 0;padding-left:20px}.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.cgrid{grid-template-columns:1fr}}
+.vocab .ctable{min-width:600px}.vocab .ctable thead th{white-space:nowrap}.concept,.vk{scroll-margin-top:80px}

@@ -9,6 +9,7 @@ const COMMANDS = {
   search: { args: "<query> [--domain d] [--licence spdx] [--limit n]", does: "Search cards" },
   interpret: { args: "<plain words>", does: "Read a plain-language request (e.g. \"the jump feels floaty\") as concepts with suggested cards, a competing explanation and a check" },
   get: { args: "<id> [--format brief|full|checklist|skill|md]", does: "Read one card" },
+  vocab: { args: "[concept-id] [--kind look|motion|feel|behaviour|performance|sound]", does: "List the visual and gameplay vocabulary, or read one concept" },
   packs: { args: "", does: "List packs" },
   goals: { args: "", does: "List developer goals" },
   goal: { args: "<id>", does: "Read one goal with its cards and packs" },
@@ -46,6 +47,7 @@ const out = (x: unknown) => process.stdout.write((typeof x === "string" ? x : JS
 switch (cmd) {
   case "search": { if (!pos[1]) fail("usage", "search needs a query"); const u = new URLSearchParams({ q: pos.slice(1).join(" "), limit: opt("limit") ?? "10" }); if (opt("domain")) u.set("domain", opt("domain")!); if (opt("licence")) u.set("licence", opt("licence")!); out(await call("/v1/cards?" + u)); break; }
   case "interpret": { if (!pos[1]) fail("usage", "interpret needs some words"); out(await call("/v1/interpret?q=" + encodeURIComponent(pos.slice(1).join(" ")))); break; }
+  case "vocab": out(pos[1] ? await call("/v1/vocabulary/" + encodeURIComponent(pos[1])) : await call("/v1/vocabulary" + (opt("kind") ? "?kind=" + encodeURIComponent(opt("kind")!) : ""))); break;
   case "get": { if (!pos[1]) fail("usage", "get needs an id"); const f = opt("format") ?? "full"; out(f === "md" ? await call("/cards/" + pos[1] + ".md") : await call("/v1/cards/" + pos[1] + "?format=" + f)); break; }
   case "packs": out(await call("/v1/packs")); break;
   case "goals": out(await call("/v1/goals")); break;
