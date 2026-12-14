@@ -1,0 +1,34 @@
+{
+  "id": "rendering.black-hole-lensing",
+  "generator": "content/cards/rendering/black-hole-lensing.visual.ts",
+  "generator_sha256": "579414a73f9a3594d8fc15d7c9c30badb492b263772985f0427ca65df84211c8",
+  "seed": 13,
+  "params": {
+    "steps": 128,
+    "power": 0.3,
+    "coreRadius": 0.13,
+    "discWidth": 0.03
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": 0,
+  "stillAt": 0,
+  "alt": "A black hole on a dark starry background. A glowing orange ring of disc light wraps all the way round a black shadow: the thin disc lies nearly edge-on, and because rays bend round the centre its far side is lifted into view above and below the shadow. The ring is brightest and hottest at its inner edge and dims to dark red outwards, with faint streaks from the rotating noise.",
+  "domain": "rendering",
+  "hero": {
+    "file": "black-hole-lensing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 43730
+  },
+  "thumb": {
+    "file": "black-hole-lensing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11928
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 361.3
+  }
+}

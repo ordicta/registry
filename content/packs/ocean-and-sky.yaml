@@ -1,7 +1,7 @@
 id: ocean-and-sky
 title: Ocean under an open sky
 summary: Water surface, atmosphere and clouds that read well together at sea level.
-cards: [water.fft-ocean, water.gerstner-waves, atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds]
+cards: [water.fft-ocean, water.gerstner-waves, atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, physics.wave-probe-buoyancy]
 order_of_work:
   - Start with Gerstner waves to settle units and camera scale.
   - Swap in the FFT ocean once the look is right.

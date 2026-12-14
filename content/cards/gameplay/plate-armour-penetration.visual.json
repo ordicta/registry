@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.plate-armour-penetration",
+  "generator": "content/cards/gameplay/plate-armour-penetration.visual.ts",
+  "generator_sha256": "99ac2205c1fd55f09250824708d28a8ed77b7422e2ce5470ce80a78f7ae32115",
+  "seed": 11,
+  "params": {
+    "roundMm": 300,
+    "shots": 13
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.99,
+  "alt": "A side cross-section of a tank's front with a reactive tile, a thin side skirt and two thick main plates at different slopes. Thirteen shots fly in from the left one after another. Each stops at the first main plate it meets, with a small label of the plates it crossed and the line-of-sight thickness; shots hitting the steep upper plate through the reactive tile show red for no penetration, while those hitting the lower plate through the skirt show green.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "plate-armour-penetration.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 44200
+  },
+  "thumb": {
+    "file": "plate-armour-penetration.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15396
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

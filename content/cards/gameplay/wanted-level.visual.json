@@ -1,0 +1,33 @@
+{
+  "id": "gameplay.wanted-level",
+  "generator": "content/cards/gameplay/wanted-level.visual.ts",
+  "generator_sha256": "dd4ce9c412a1c662f2fa7f3f80132b5bfff82c4d0418eb04f14a17f0dafa0158",
+  "seed": 8,
+  "params": {
+    "checkInterval": 0.5,
+    "raysPerCheck": 2,
+    "evasion": "6 s + 2 s per level"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.45,
+  "alt": "A top-down street block with grey buildings and three police officers. The player commits a crime next to one officer and the wanted level jumps to two stars. As the player runs between buildings, sight rays flash from officers to the player every half second, green when clear and red when blocked by a wall. A dashed search circle follows the last sighting, and an evasion bar fills once the player is unseen and outside it, until the stars clear.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "wanted-level.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 15806
+  },
+  "thumb": {
+    "file": "wanted-level.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5742
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -7,7 +7,7 @@
 - id: oceans-and-rivers
   title: "Put convincing water in the game"
   summary: "Animated open sea, simple waves and fluid that moves."
-  cards: [water.fft-ocean, water.gerstner-waves, physics.stable-fluids, terrain.drainage-graph-erosion, water.caustics-and-depth-fog]
+  cards: [water.fft-ocean, water.gerstner-waves, physics.stable-fluids, terrain.drainage-graph-erosion, water.caustics-and-depth-fog, physics.wave-probe-buoyancy]
   packs: [ocean-and-sky]
 - id: skies-and-weather
   title: "Give the world a sky that changes"
@@ -47,7 +47,7 @@
 - id: collisions-and-physics
   title: "Make things collide, stack and bend"
   summary: "Broad phase, exact contact tests, solvers and soft constraints."
-  cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints, physics.mesh-fracture, physics.sph-particle-fluid, physics.traffic-collision-handoff]
+  cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints, physics.mesh-fracture, physics.sph-particle-fluid, physics.traffic-collision-handoff, physics.wave-probe-buoyancy, gameplay.plate-armour-penetration]
   packs: []
 - id: controls-that-feel-good
   title: "Make a character or vehicle nice to control"
@@ -67,7 +67,7 @@
 - id: npc-brains
   title: "Give enemies and NPCs believable behaviour"
   summary: "Deciding what to do, finding a way there and not bumping into each other."
-  cards: [ai.behaviour-trees, ai.utility-ai, ai.goal-oriented-action-planning, ai.htn-planning, ai.monte-carlo-tree-search, ai.navmesh-pathfinding, ai.navmesh-building, ai.flow-field-pathfinding, ai.jump-point-search, ai.orca-collision-avoidance, ai.boids-flocking, ai.shadowcasting-fov, ai.monster-senses]
+  cards: [ai.behaviour-trees, ai.utility-ai, ai.goal-oriented-action-planning, ai.htn-planning, ai.monte-carlo-tree-search, ai.navmesh-pathfinding, ai.navmesh-building, ai.flow-field-pathfinding, ai.jump-point-search, ai.orca-collision-avoidance, ai.boids-flocking, ai.shadowcasting-fov, ai.monster-senses, gameplay.wanted-level]
   packs: [game-ai-toolkit]
 - id: online-play
   title: "Make online play feel instant"
@@ -97,7 +97,7 @@
 - id: shader-effects
   title: "Write shader effects that look striking"
   summary: "Ray marching, distance fields and screen-space tricks, with compiled shader examples."
-  cards: [rendering.sdf-sphere-tracing, rendering.parallax-occlusion-mapping, rendering.triplanar-mapping, procedural.worley-noise, rendering.screen-space-reflections]
+  cards: [rendering.sdf-sphere-tracing, rendering.parallax-occlusion-mapping, rendering.triplanar-mapping, procedural.worley-noise, rendering.screen-space-reflections, rendering.black-hole-lensing]
   packs: []
 - id: tools-and-debug-views
   title: "Build in-game tools and debug views"
@@ -107,5 +107,5 @@
 - id: cities-and-towns
   title: "Generate cities and towns"
   summary: "Street networks, blocks and lots, building fronts and names for places."
-  cards: [procedural.tensor-field-streets, procedural.lot-and-facade-buildings, procedural.name-generation, geometry.ear-clipping-triangulation, physics.traffic-collision-handoff]
+  cards: [procedural.tensor-field-streets, procedural.lot-and-facade-buildings, procedural.name-generation, geometry.ear-clipping-triangulation, physics.traffic-collision-handoff, gameplay.wanted-level]
   packs: [city-from-scratch]
