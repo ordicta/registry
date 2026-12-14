@@ -33,9 +33,9 @@ async function gallery() {
   const params = new URLSearchParams(location.search);
   if (!domains.length) domains = (await api("/v1/domains")).items;
   main.innerHTML = '<section class="hero"><canvas class="hero-art" aria-hidden="true"></canvas><div class="hero-in"><p class="eyebrow">Ordicta subsystem registry</p><h1>How game systems actually work</h1><p class="lede">Plain notes on ' + domains.reduce((n, d) => n + d.cards, 0) + ' engine and game techniques, each with a diagram and the exact lines of open-source code it describes, pinned to a commit.</p></div></section>' +
-    '<form class="search" role="search"><label for="q" class="skip">Search cards</label><input id="q" type="search" name="q" placeholder="Search: erosion, rollback, octree" autocomplete="off" enterkeyhint="search" value="' + esc(params.get("q")) + '"></form>' +
+    '<form class="search" role="search"><label for="q" class="skip">Search cards</label><input id="q" type="search" name="q" placeholder="Search, or describe it: the jump feels floaty" autocomplete="off" enterkeyhint="search" value="' + esc(params.get("q")) + '"></form>' +
     '<div class="chips" role="group" aria-label="Filter by domain"><button class="chip" data-d="" aria-pressed="' + !params.get("domain") + '">All</button>' + domains.map((d) => '<button class="chip"' + dstyle(d.domain) + ' data-d="' + esc(d.domain) + '" aria-pressed="' + (params.get("domain") === d.domain) + '"><i></i>' + esc(label(d.domain)) + " <b>" + d.cards + "</b></button>").join("") + "</div>" +
-    '<p class="count" aria-live="polite"></p><div class="grid"></div>';
+    '<div class="reading-host"></div><p class="count" aria-live="polite"></p><div class="grid"></div>';
   cleanups.push(hero(main.querySelector<HTMLCanvasElement>(".hero-art")!));
   const input = main.querySelector<HTMLInputElement>("#q")!;
   const run = async () => {
@@ -44,6 +44,8 @@ async function gallery() {
     history.replaceState(null, "", "/" + (u.toString() ? "?" + u : ""));
     u.set("limit", "100");
     const r = await api("/v1/cards?" + u);
+    if (input.value.trim() !== q) return;
+    await showReading(q, r.interpretation);
     main.querySelector(".count")!.textContent = r.items.length + (r.items.length === 1 ? " card" : " cards");
     main.querySelector(".grid")!.innerHTML = r.items.map((c: any) => '<a class="tile"' + dstyle(c.domain) + ' href="/cards/' + esc(c.id) + '"><div class="tile-art"' + (c.technique_visual?.live ? ' data-live="' + esc(c.id) + '"' : "") + '><img src="' + esc(c.technique_visual?.thumb.url ?? c.links.cover) + '" alt="' + esc(c.technique_visual?.alt ?? "") + '" width="640" height="360" loading="lazy" decoding="async">' + badges(c) + '</div><div class="tile-body"><span class="dom"><i></i>' + esc(label(c.domain)) + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.summary) + '</p><div class="meta">' + c.licences.map((l: string) => "<span>" + esc(l) + "</span>").join("") + "</div></div></a>").join("") || '<p class="note">No cards match. Try fewer words.</p>';
     cleanups.push(live([...main.querySelectorAll<HTMLElement>(".grid .tile-art[data-live]")]));
@@ -53,6 +55,20 @@ async function gallery() {
   main.querySelector("form")!.addEventListener("submit", (e) => { e.preventDefault(); input.blur(); run(); });
   main.querySelectorAll<HTMLButtonElement>(".chip").forEach((b) => b.addEventListener("click", () => { main.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); run(); }));
   await run();
+}
+
+// Plain-language reading shown above search results: what the words probably mean, why, a competing explanation,
+// one check that tells them apart, and the cards to read. Nothing is shown when the vocabulary is not confident.
+async function showReading(q: string, hint: any) {
+  const host = main.querySelector<HTMLElement>(".reading-host"); if (!host) return;
+  if (!q || !hint) { host.innerHTML = q && q.split(/\s+/).length >= 3 ? '<p class="note reading-none">No plain-language reading for this yet, so these are keyword matches. Describing what you see or what the player does often helps.</p>' : ""; return; }
+  const r = await api("/v1/interpret?q=" + encodeURIComponent(q)).catch(() => null);
+  if (!r || r.abstained) { host.innerHTML = ""; return; }
+  host.innerHTML = '<section class="reading" aria-labelledby="rh"><h2 id="rh">What you might mean</h2>' + (r.ambiguous ? '<p class="note">More than one reading fits. The check under each one tells them apart.</p>' : "") +
+    r.readings.map((x: any) => '<div class="rd"><div class="rd-head"><b>' + esc(x.concept.label) + '</b><span class="badge">' + esc(x.concept.kind) + '</span></div><p>' + esc(x.concept.meaning) + '</p><p class="why">' + esc(x.why) + '</p>' +
+      (x.cards.length ? '<div class="rd-cards">' + x.cards.slice(0, 4).map((c: any) => '<a class="rd-card"' + dstyle(c.domain) + ' href="/cards/' + esc(c.id) + '"><img src="' + esc(c.thumb ?? "/covers/" + c.id + ".svg") + '" alt="" width="640" height="360" loading="lazy"><span>' + esc(c.title) + '</span></a>').join("") + '</div>' : "") +
+      '<dl class="rd-dl"><dt>Could also be</dt><dd>' + esc(x.competing) + '</dd><dt>One check</dt><dd>' + esc(x.check) + '</dd>' + (x.gap ? '<dt>Gap</dt><dd>' + esc(x.gap) + '</dd>' : "") + '</dl>' +
+      '</div>').join("") + '</section>';
 }
 
 async function detail(id: string) {

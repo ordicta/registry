@@ -1,6 +1,7 @@
 // Stateless MCP server over streamable HTTP (JSON responses). Protocol: JSON-RPC 2.0.
 import { searchShaders, getShader, searchCards, getCard, getSvg, formatCard, listPacks, packExport, vote, reportOutcome, flagStale, propose, ApiError, type Env, type Auth } from "./index.ts";
 import { listGoals, getGoal, compareCard, cardPrompts, getChangelog } from "./extras.ts";
+import { interpretRequest, searchInterpretation, listVocabulary, getConcept } from "./ai.ts";
 import { cardPrompt, PROMPT_MODES, PROMPT_LABELS } from "../../../packages/core/src/prompts.ts";
 
 const str = (d: string) => ({ type: "string", description: d });
@@ -16,6 +17,7 @@ export const TOOLS = [
   { name: "compare_implementations", description: "Side-by-side view of every open-source implementation catalogued for a card's technique: variant, repo, language, licence, summary, approach, cost, risks and pinned file links.", inputSchema: { type: "object", properties: { id: str("Card id") }, required: ["id"] }, annotations: { readOnlyHint: true } },
   { name: "get_prompt", description: "A ready-made prompt for a coding agent built from one card. mode: research, implement, improve or verify. Omit mode to get all four.", inputSchema: { type: "object", properties: { id: str("Card id"), mode: { type: "string", enum: ["research", "implement", "improve", "verify"] }, target: str("Your language and engine, e.g. 'Rust + wgpu'") }, required: ["id"] }, annotations: { readOnlyHint: true } },
   { name: "get_changelog", description: "Recent registry changes, newest first: new cards, features, citation re-checks and audits.", inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["cards", "feature", "recheck", "audit", "fix"] }, since: str("YYYY-MM-DD"), limit: { type: "integer", minimum: 1, maximum: 500 } } }, annotations: { readOnlyHint: true } },
+  { name: "interpret_request", description: "Read a plain-language request or symptom (e.g. 'my rocks look like shiny plastic', 'the jump feels floaty') as vocabulary concepts. Returns readings with why each fits, a competing explanation, one check that tells them apart and suggested cards. Abstains when nothing matches well.", inputSchema: { type: "object", properties: { query: str("What you see, or what you want the player to feel") }, required: ["query"] }, annotations: { readOnlyHint: true } },
   { name: "vote", description: "Vote on a card (needs the vote scope). direction 1, -1 or 0 to clear. A new vote replaces your old one.", inputSchema: { type: "object", properties: { id: str("Card id"), direction: { type: "integer", enum: [1, -1, 0] } }, required: ["id", "direction"] } },
   { name: "report_outcome", description: "Say whether a card worked when you built from it (needs the report scope).", inputSchema: { type: "object", properties: { id: str("Card id"), result: { type: "string", enum: ["worked", "partly", "failed"] }, notes: str("What happened"), environment: str("Language, engine, hardware") }, required: ["id", "result"] } },
   { name: "flag_stale", description: "Flag a card as out of date or wrong (needs the report scope).", inputSchema: { type: "object", properties: { id: str("Card id"), reason: str("What is wrong") }, required: ["id", "reason"] } },
@@ -24,7 +26,8 @@ export const TOOLS = [
 
 async function callTool(env: Env, auth: Auth | null, name: string, a: any) {
   switch (name) {
-    case "search_subsystems": return searchCards(env, { q: a.query, domain: a.domain, licence: a.licence, limit: a.limit ?? 10 });
+    case "search_subsystems": return { ...(await searchCards(env, { q: a.query, domain: a.domain, licence: a.licence, limit: a.limit ?? 10 })), interpretation: searchInterpretation(a.query) };
+    case "interpret_request": return interpretRequest(env, a.query);
     case "get_subsystem": return formatCard((await getCard(env, a.id)).card, a.format ?? "full");
     case "search_shaders": return searchShaders(env, { q: a.query, technique: a.technique, limit: a.limit });
     case "get_shader": return getShader(env, a.id, a.language);

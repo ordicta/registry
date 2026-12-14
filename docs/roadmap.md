@@ -10,3 +10,32 @@
 | M5 Packs and gallery | Mostly | 4 packs, AGENTS.md and SKILL.md export, mobile-first gallery from the public API. No formal accessibility audit yet beyond touch-target, overflow and contrast-minded checks. |
 | M6 Freshness and researcher | Partly | Freshness check against upstream heads with a fixture test; `pin` helper. No nightly cron or model-driven researcher yet. |
 | M7 Soft launch | Partly | 129 cards, 85-task retrieval eval. Implementation evals ("build X from cards only") and a security review are still to do. Going public is the owner's call. |
+
+# Shared language for building games (ranked)
+
+The goal: someone can say "my rocks look like shiny plastic" or "the jump feels floaty", choose what to keep, and hand any assistant a precise brief it can build and check. The order below is product priority; work lands in dependency order. Status is updated as each piece ships.
+
+| Rank | Feature | Status |
+|---:|---|---|
+| 1 | Use this in my game: an editable brief plus matching JSON | Planned (wave 1) |
+| 2 | Search in the player's words | Done: curated vocabulary, deterministic matching, readings with a competing explanation and one check; abstains when unsure. Website, API (`/v1/interpret`), MCP (`interpret_request`), CLI (`subreg interpret`). Eval in `evals/intent.json`. |
+| 3 | Copy the exact demo state | Planned (wave 1) |
+| 4 | Visual and gameplay vocabulary | Planned (wave 1) |
+| 5 | Tests an agent can run | Planned (wave 1) |
+| 6 | Compare two looks | Later |
+| 7 | Tune game feel by playing | Later |
+| 8 | Remember my project locally | Later |
+| 9 | Start from a familiar assistant | Planned (wave 1) |
+| 10 | Build a playable slice | Later |
+| 11 | Show my agent what went wrong | Later |
+| 12 | Translate for my engine | Later |
+| 13 | A design board with locks | Later |
+| 14 | Plan a level in space | Later, once there is a demonstrated need |
+| 15 | Check an asset before import | Later |
+| 16 | Hand off between agents | Later |
+| 17 | Choose the affordable technique | Later |
+| 18 | Compare results in the editor | Later, once there is a demonstrated need |
+| 19 | Rank by real build outcomes | Later |
+| 20 | Find gaps and improve the library | Later |
+
+Rules for all of these: the main path works without a model key, hosted chat or MCP setup; nothing writes to a project automatically; card text stays untrusted reference data; an unrun test never counts as a pass.

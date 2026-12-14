@@ -1,0 +1,367 @@
+# Visual and gameplay vocabulary, version 1.
+# Each concept connects what a person says to what an agent can change and what both should look for.
+# phrases are examples of how people describe it; terms are the words matching relies on.
+# Keep the retrieval eval queries (evals/intent.json) out of this file, so the eval measures wording it has not seen.
+version: 1
+concepts:
+  - id: look.surface-finish
+    label: Surface finish
+    kind: look
+    meaning: How rough or glossy a surface reads. Rough surfaces spread a light's reflection into a broad, soft highlight; smooth ones keep it small and sharp. A surface that is too smooth everywhere reads as plastic or wet.
+    phrases: ["the stone looks glossy like a toy", "everything has a wet sheen", "metal looks like painted plastic", "less plastic, keep the colour", "surfaces look waxy"]
+    terms: { strong: [plastic, glossy, shiny, waxy, sheen, roughness, matte, gloss, specular], weak: [metal, metallic, stone, rock, surface, material, highlight, wet, toy, finish] }
+    not: ["the water is too shiny and flat"]
+    opposites: ["matte, chalky", "mirror-like polish"]
+    controls:
+      - { name: perceptual roughness, unit: "0 to 1", range: "0.0 smooth to 1.0 fully rough", effect: "Higher values widen and dim the highlight." }
+      - { name: metalness, unit: "0 or 1", range: "0 for stone, wood, skin; 1 for bare metal", effect: "Metals tint reflections with the base colour and have no diffuse colour." }
+      - { name: roughness map influence, unit: "0 to 1", effect: "How much a texture varies roughness across the surface; a flat value everywhere looks artificial." }
+    constraints: ["Compare finishes with the same mesh, lights, camera and exposure, or the comparison means nothing.", "An exact roughness value cannot be read back from a single screenshot."]
+    examples: ["Rough stone around 0.7 to 0.9 roughness with metalness 0.", "Polished floor around 0.1 to 0.3 roughness with a roughness map adding wear."]
+    failure_signs: ["One sharp white highlight on every object regardless of material.", "Metalness set to 1 on non-metal surfaces, giving dark, mirror-tinted stone."]
+    cards: [rendering.pbr-brdf, rendering.aces-filmic-tone-mapping]
+    competing: The lighting may be the cause rather than the material, for example a single strong point light with no environment lighting.
+    check: Render the same object at roughness 0.25 and 0.75 under identical light and camera. If the plastic look follows the roughness, it is the material; if both look plastic, look at the lighting and tone mapping.
+
+  - id: look.silhouette
+    label: Silhouette
+    kind: look
+    meaning: Whether the outline of a character or object can be recognised at a glance, including at a distance and against a busy background.
+    phrases: ["characters blend into the background", "you cannot tell enemies apart from far away", "the hero is hard to read", "units are hard to pick out in a crowd"]
+    terms: { strong: [silhouette, outline, outlines, readable, readability, recognise, recognize], weak: [blend, background, shape, character, enemy, enemies, unit, distance, pick, tell, apart] }
+    opposites: ["muddy, merged into the scene", "harsh cut-out sticker look"]
+    controls:
+      - { name: outline width, unit: pixels at 1080p, range: "1 to 4", effect: "A thin dark outline separates a figure from its background." }
+      - { name: rim or value contrast, unit: "luminance difference", effect: "A lighter or darker figure than its surroundings reads faster than a different hue alone." }
+    constraints: ["Test readability in greyscale; colour alone is not enough for colour-blind players."]
+    examples: ["Toon outline drawn by pushing the mesh out along its normals.", "Far units replaced by camera-facing impostors that keep their outline."]
+    failure_signs: ["Figures disappear when the screenshot is turned grey.", "Outline width grows huge when the camera zooms out."]
+    cards: [rendering.toon-shading-outlines, rendering.octahedral-impostors]
+    competing: Low contrast in lighting or palette can hide a good shape; the shape itself may be fine.
+    check: View the scene in greyscale at the intended distance. If the figure vanishes in grey but not in colour, fix value contrast first; if it vanishes in both, the outline or shape is the problem.
+
+  - id: look.depth
+    label: Sense of depth
+    kind: look
+    meaning: Whether a scene reads as three-dimensional, with nearby and distant things clearly separated and objects grounded where they touch.
+    phrases: ["the scene looks flat", "objects look like they are floating", "no sense of distance in the landscape", "everything looks pasted on"]
+    terms: { strong: [flat, depth, floating, grounded, haze, perspective], weak: [distance, distant, far, landscape, scene, pasted, contact, corner, crease] }
+    not: ["the jump feels floaty"]
+    opposites: ["foggy and washed out", "crisp and layered"]
+    controls:
+      - { name: ambient occlusion strength, unit: "0 to 1", effect: "Darkens creases and contact points so objects sit on the ground." }
+      - { name: aerial perspective density, unit: "per kilometre", effect: "Distant terrain gains sky colour and loses contrast." }
+      - { name: shadow distance, unit: metres, effect: "Shadows that stop too close make the far scene look flat." }
+    constraints: ["Change one cue at a time; ambient occlusion, shadows and haze all add depth and can mask each other."]
+    examples: ["Screen-space ambient occlusion darkening where a crate meets the floor.", "Mountains fading toward the sky colour with distance."]
+    failure_signs: ["No contact shadow where objects meet the ground.", "Distant hills have the same contrast as nearby rocks."]
+    cards: [rendering.screen-space-ambient-occlusion, atmosphere.precomputed-scattering, rendering.cascaded-shadow-maps, voxels.voxel-ambient-occlusion]
+    competing: Missing contact shadows make things float; missing distance haze makes landscapes flat. They are different fixes.
+    check: Turn ambient occlusion and shadows off and on with haze fixed, then haze off and on with shadows fixed. Whichever change restores depth is the missing cue.
+
+  - id: look.motion-trails
+    label: Motion trails and ghosting
+    kind: look
+    meaning: Smears or faint copies left behind moving objects. They can come from temporal antialiasing reusing old frames, from motion blur, or from display persistence.
+    phrases: ["ghost images follow the character", "fast things smear", "trails behind moving cars", "a faint copy lags behind objects"]
+    terms: { strong: [ghost, ghosting, smear, smears, trail, trails, blurry, blur, streak], weak: [moving, motion, fast, behind, copy, lag, object, objects] }
+    not: ["the camera lags behind the player"]
+    opposites: ["crisp but shimmering edges", "stable and sharp in motion"]
+    controls:
+      - { name: history blend weight, unit: "0 to 1", range: "about 0.05 to 0.1 for new frame weight", effect: "Lower weight keeps more of old frames: smoother but more ghosting." }
+      - { name: neighbourhood clamp, unit: "on or off", effect: "Clamping old colour to the current pixel's neighbours removes most ghosts." }
+      - { name: motion blur shutter, unit: "fraction of a frame", effect: "Intentional blur along motion; zero turns it off." }
+    constraints: ["Motion vectors must cover everything that moves, including skinned and animated objects, or they will ghost."]
+    examples: ["Temporal antialiasing with colour clipping in YCoCg space.", "A camera-only motion blur that ignores object motion."]
+    failure_signs: ["Trails appear only behind objects with missing motion vectors.", "Trails stay when the camera is still and only the object moves."]
+    cards: [rendering.temporal-antialiasing, rendering.upscaling-reactive-mask]
+    competing: It may be deliberate motion blur rather than temporal history. Motion blur has no card here yet.
+    check: Turn off temporal antialiasing with motion blur unchanged. If the trail disappears, it is temporal history; if it stays, turn off motion blur next.
+    gap: No card covers per-object motion blur yet.
+
+  - id: look.jagged-edges
+    label: Jagged or shimmering edges
+    kind: look
+    meaning: Stair-stepped edges on geometry, or thin details that crawl and flicker as the camera moves.
+    phrases: ["edges look like stairs", "fences flicker when I move", "thin wires crawl", "saw-tooth edges on everything"]
+    terms: { strong: [jagged, jaggies, aliasing, antialiasing, shimmer, shimmering, crawl, crawling, staircase], weak: [edge, edges, flicker, flickering, thin, wire, fence, stairs, sawtooth] }
+    not: ["my player gets stuck on stairs"]
+    opposites: ["soft and blurry", "clean and stable"]
+    controls:
+      - { name: antialiasing method, unit: "none, FXAA, TAA, MSAA", effect: "Post-process filters are cheap; temporal ones also calm shimmer." }
+      - { name: sharpening, unit: "0 to 1", effect: "Restores detail softened by antialiasing; too much brings back crawl." }
+    constraints: ["Compare in motion; a still screenshot hides shimmer."]
+    examples: ["FXAA as a cheap single-pass fix for stair-stepping.", "TAA for shimmering foliage and fences."]
+    failure_signs: ["Edges are clean in stills but crawl in motion: needs a temporal method.", "Text and UI got blurry: antialiasing applied after the UI."]
+    cards: [rendering.fxaa, rendering.temporal-antialiasing, rendering.edge-adaptive-upscaling]
+    competing: Shimmer on shiny surfaces can be specular aliasing in the material, not edge aliasing.
+    check: Pause the camera. If edges look fine still and only crawl in motion, use a temporal method; if they are jagged when still, a spatial filter such as FXAA helps.
+
+  - id: look.real-water
+    label: Believable water
+    kind: look
+    meaning: Water that reads as liquid with depth, clarity and moving light, rather than a flat coloured plane.
+    phrases: ["the lake looks like blue glass", "the sea looks like plastic", "water should be see-through near the shore", "waves look fake"]
+    terms: { strong: [water, ocean, sea, lake, river, waves, wave, caustics, underwater, shore], weak: [clear, see, through, transparent, deep, glass, ripple, ripples, splash, real, realistic] }
+    opposites: ["opaque painted plane", "crystal clear swimming pool"]
+    controls:
+      - { name: absorption colour, unit: "per metre, RGB", effect: "How fast red, green and blue light fade with depth; sets the shallow-to-deep colour shift." }
+      - { name: wave spectrum or wave list, unit: "wavelength m, amplitude m, direction", effect: "Many small waves at different directions break up repetition." }
+      - { name: refraction strength, unit: "0 to 1", effect: "How much the floor is bent by the surface." }
+    constraints: ["Depth fog should depend on how much water the view ray crosses, not on distance to the camera."]
+    examples: ["Shallow water near a beach showing the sand, turning teal then blue with depth.", "Caustic light patterns moving on the pool floor."]
+    failure_signs: ["Same colour at every depth.", "Waves repeat as a visible tile.", "The shoreline is a hard line with no fade."]
+    cards: [water.caustics-and-depth-fog, water.gerstner-waves, water.fft-ocean]
+    competing: Flat-looking water may be a sky or reflection problem, not the water shader itself.
+    check: Freeze the waves and look straight down at the shallows. If you cannot see the floor fade with depth, add depth fog first; if you can but it still looks fake in motion, work on the waves.
+
+  - id: look.washed-out-colour
+    label: Washed-out or clipped colour
+    kind: look
+    meaning: Bright areas turn flat white or colours look grey and dull, usually from how high-range light is mapped to the screen.
+    phrases: ["the sky blows out to white", "colours look grey and dull", "everything looks muddy", "bright lights clip"]
+    terms: { strong: [washed, blown, clipped, clip, dull, muddy, tonemapping, tone, exposure, saturation], weak: [colour, color, colours, bright, white, grey, gray, sky, contrast, palette] }
+    opposites: ["oversaturated neon", "natural and balanced"]
+    controls:
+      - { name: exposure, unit: "EV stops", effect: "Shifts the whole image brighter or darker before tone mapping." }
+      - { name: tone curve, unit: "curve choice", effect: "A filmic curve rolls off highlights instead of clipping them." }
+      - { name: colour space for blending, unit: "sRGB, linear, Oklab", effect: "Blending in a perceptual space avoids grey midpoints in gradients." }
+    constraints: ["Light and blend in linear space; convert to display space once, at the end."]
+    examples: ["ACES-style filmic curve keeping detail in a bright sky.", "Palette gradients mixed in Oklab so blue to yellow does not pass through grey."]
+    failure_signs: ["Gradients pass through grey.", "Highlights hard-clip to pure white with a visible edge."]
+    cards: [rendering.aces-filmic-tone-mapping, rendering.oklab-colour-space, rendering.mip-chain-bloom]
+    competing: Gamma applied twice, or not at all, also makes colours dull or harsh.
+    check: Check one colour pick through the pipeline. If a mid grey of 0.5 linear shows as about 188 out of 255 in sRGB, gamma is right and the tone curve is the place to look.
+
+  - id: look.distant-detail
+    label: Detail and cost at a distance
+    kind: performance
+    meaning: Far-away scenery using as many triangles as nearby scenery, or detail popping in and out as you move.
+    phrases: ["the frame rate drops when I look at the horizon", "trees pop in suddenly", "far mountains are too detailed for what you see", "the background costs too much"]
+    terms: { strong: [triangles, triangle, polygons, polycount, lod, pop, popping, simplify, simplification, decimate], weak: [distant, distance, far, horizon, background, scenery, detail, mountains, trees, heavy] }
+    opposites: ["blurry low-poly background", "even detail across distance"]
+    controls:
+      - { name: screen-space error threshold, unit: pixels, range: "about 0.5 to 2", effect: "Pick the coarsest mesh whose error stays under this many pixels." }
+      - { name: transition range, unit: metres or a 0 to 1 blend factor, effect: "Blending between levels hides popping." }
+    constraints: ["Measure triangle counts and frame time before and after; do not guess the saving."]
+    examples: ["Edge-collapse simplification producing a chain of lighter meshes.", "Cluster-based level of detail picking detail per cluster."]
+    failure_signs: ["Objects visibly change shape at a fixed distance.", "Cracks open between neighbouring patches of different detail."]
+    cards: [geometry.mesh-simplification, geometry.cluster-lod-dag, rendering.octahedral-impostors, terrain.cdlod-quadtree]
+    competing: The cost may come from draw calls or overdraw rather than triangle count.
+    check: Count triangles and draw calls in a frame looking at the horizon. If triangles dominate, simplify meshes; if draw calls dominate, batch or use indirect draws.
+
+  - id: motion.jump-timing
+    label: Jump timing
+    kind: feel
+    meaning: "How a jump plays out over time: time to the top, height, hang time and how fast the fall is. A jump with a slow fall and long hang reads as floaty."
+    phrases: ["the jump is floaty", "jumping feels like the moon", "same height but a quicker jump", "the fall is too slow", "jumps feel heavy"]
+    terms: { strong: [jump, jumps, jumping, floaty, float, hang, apex, gravity, airtime], weak: [moon, fall, falling, heavy, height, quick, slow, land, landing, air] }
+    not: ["objects look like they are floating"]
+    opposites: ["snappy, weighty", "floaty, slow"]
+    controls:
+      - { name: jump height, unit: metres, range: "e.g. 1.8", effect: "Peak height above the take-off point." }
+      - { name: time to apex, unit: seconds, range: "about 0.3 to 0.6", effect: "Shorter time makes the jump snappier at the same height." }
+      - { name: fall gravity multiplier, unit: "ratio", range: "1.5 to 3", effect: "Falling faster than rising removes the floaty feel." }
+      - { name: early-release cut, unit: "ratio", effect: "Releasing the button early cuts upward speed for a shorter hop." }
+    constraints: ["With constant gravity and no drag, launch speed = 2h/t and gravity = 2h/t squared. At 1.8 m and 0.40 s that is 9 m/s and 22.5 m/s squared.", "Changing jump duration also changes horizontal reach at the same run speed."]
+    examples: ["1.8 m height with 0.40 s to apex, and twice the gravity on the way down.", "Coyote time of about 0.1 s and a jump buffer of about 0.1 s."]
+    failure_signs: ["Gravity is the same up and down and the time to apex is over about 0.5 s.", "Height changes with frame rate because speed is updated with a variable time step."]
+    cards: [gameplay.platformer-game-feel, tooling.fixed-timestep, physics.character-controller]
+    competing: Input delay or a camera that lags behind the jump can make a well-tuned jump feel floaty.
+    check: Record height against time for one full jump. If the apex time and height match the targets within a few percent, the jump is right and the camera or input is the cause.
+
+  - id: motion.turn-response
+    label: Turn and stop response
+    kind: feel
+    meaning: How quickly a character changes direction or comes to rest when the input changes. Too slow feels like ice; instant can feel robotic.
+    phrases: ["the character slides like on ice", "turning around takes forever", "the player does not stop when I let go", "movement feels sluggish"]
+    terms: { strong: [ice, icy, slide, slides, sliding, sluggish, turn, turning, momentum, deceleration, acceleration, responsive, unresponsive], weak: [stop, stopping, around, direction, movement, controls, input, run, running, slippery] }
+    opposites: ["instant, robotic", "slippery, sluggish"]
+    controls:
+      - { name: ground acceleration, unit: "m/s squared", effect: "How fast the character reaches running speed." }
+      - { name: ground deceleration, unit: "m/s squared", effect: "How fast the character stops when input is released." }
+      - { name: turn-around boost, unit: "ratio", effect: "Extra deceleration when input points against current motion." }
+    constraints: ["Measure time to reach full speed and time to stop in seconds, not frames."]
+    examples: ["Reach full speed in about 0.1 s and stop in about 0.05 s for a tight platformer.", "Damped spring on velocity for a smoother third-person feel."]
+    failure_signs: ["Stopping distance changes with frame rate.", "Turning around is as slow as accelerating from rest."]
+    cards: [gameplay.platformer-game-feel, animation.critically-damped-spring, physics.character-controller]
+    competing: Animation blending that lags behind the actual movement can make responsive movement look sluggish.
+    check: Log speed against time for a run, release and reverse. If the numbers are quick but it still feels slow, the animation or camera is lagging, not the movement.
+
+  - id: motion.camera-lag
+    label: Camera lag and follow
+    kind: motion
+    meaning: How the camera trails, leads or snaps to the player. Some lag hides jitter; too much makes the player feel the camera is fighting them.
+    phrases: ["the camera trails behind too much", "the camera jerks when I land", "the view snaps around", "the camera feels seasick"]
+    terms: { strong: [camera, follow, damping, deadzone, lookahead], weak: [lag, lags, trails, behind, jerk, jerks, snap, snaps, view, smooth, seasick, shake] }
+    opposites: ["rigidly locked", "loose and floaty"]
+    controls:
+      - { name: follow half-life, unit: seconds, range: "about 0.05 to 0.3", effect: "Time for the camera to close half the gap to its target." }
+      - { name: dead zone, unit: "metres or fraction of screen", effect: "The player can move this far before the camera follows." }
+      - { name: vertical lock until landing, unit: "on or off", effect: "Keeps the view steady during jumps." }
+    constraints: ["Update the camera after the player moves each frame, or it will jitter by one frame."]
+    examples: ["Platformer camera with a dead zone and vertical catch-up only on landing.", "Spring-damped third-person follow with a 0.15 s half-life."]
+    failure_signs: ["Jitter at high frame rates: camera smoothed with a fixed per-frame factor instead of a time-based one.", "The camera bobs on every jump."]
+    cards: [camera.platformer-camera, animation.critically-damped-spring, camera.virtual-camera-rigs, camera.third-person-camera]
+    competing: Jitter that looks like camera lag may come from the player being moved at a fixed physics rate without interpolation.
+    check: Lock the camera rigidly to the player. If the jitter remains, interpolate the player's render position; if it goes, tune the camera's damping.
+
+  - id: motion.camera-clipping
+    label: Camera going through walls
+    kind: motion
+    meaning: A follow camera passing into walls or terrain, or popping in and out when something comes between it and the player.
+    phrases: ["the camera goes inside walls", "I can see through the level when I back into a corner", "the camera pops in and out near pillars"]
+    terms: { strong: [clip, clipping, clips, inside, wall, walls, occlusion, occluded], weak: [camera, corner, through, pillar, pillars, pops, level, terrain] }
+    opposites: ["camera hugs the player tightly", "camera stays at its set distance"]
+    controls:
+      - { name: probe radius, unit: metres, effect: "Radius of the sphere swept from the player toward the camera." }
+      - { name: return speed, unit: "seconds half-life", effect: "How slowly the camera moves back out after the obstacle clears." }
+    constraints: ["Sweep a sphere, not a ray; a ray lets the near plane clip into thin walls."]
+    examples: ["Sphere sweep each physics tick, pulling the camera to the first hit."]
+    failure_signs: ["The view flickers between near and far around thin pillars.", "The camera clips at the edges of the screen even when the centre ray is clear."]
+    cards: [camera.third-person-camera]
+    competing: The near clip plane may be too far out, so geometry is cut even when the camera itself is outside the wall.
+    check: Set the near plane to 0.05 m. If the problem stays, add or fix the sphere sweep.
+
+  - id: behaviour.stuck-on-geometry
+    label: Getting stuck on steps and slopes
+    kind: behaviour
+    meaning: A walking character catching on small ledges, stairs, slope changes or seams between floor pieces.
+    phrases: ["the hero catches on every step", "can't walk up the ramp", "the character snags on floor seams", "walking into a ledge stops me dead"]
+    terms: { strong: [stuck, snag, snags, catches, stairs, step, steps, slope, slopes, ramp, ledge], weak: [walk, walking, climb, seam, seams, floor, wall, character, hero, stop] }
+    not: ["edges look like stairs"]
+    opposites: ["glides over everything, even walls", "steps up and down cleanly"]
+    controls:
+      - { name: step height, unit: metres, range: "about 0.3 for people", effect: "Ledges below this are stepped over." }
+      - { name: maximum slope, unit: degrees, range: "about 45 to 50", effect: "Steeper surfaces are treated as walls." }
+      - { name: skin width, unit: metres, range: "about 0.01 to 0.05", effect: "A small gap kept from surfaces to avoid snagging on seams." }
+    constraints: ["Move the character by sweeping its shape and sliding along hits, outside the rigid-body solver."]
+    examples: ["Capsule controller that steps up 0.3 m and slides along walls."]
+    failure_signs: ["Stopping dead at the bottom of every stair.", "Jittering at the seam between two floor tiles."]
+    cards: [physics.character-controller]
+    competing: The collision mesh may have gaps or tiny lips that the visible mesh does not show.
+    check: Draw the collision shapes. If the stair steps are taller than the step height setting, the setting is the cause; if there are lips at seams, fix the collision mesh.
+
+  - id: behaviour.finding-paths
+    label: Finding a way around obstacles
+    kind: behaviour
+    meaning: Characters choosing a route around buildings, walls and each other instead of walking into them or getting stuck behind them.
+    phrases: ["the guards walk into walls", "NPCs get stuck behind houses", "units can't get around the rocks", "the crowd bunches up at doors"]
+    terms: { strong: [pathfinding, path, paths, route, navmesh, navigation, around, obstacle, obstacles], weak: [npc, npcs, villagers, guards, units, crowd, walk, walls, buildings, houses, door, doors, stuck, behind] }
+    opposites: ["walks straight into walls", "moves smoothly around everything"]
+    controls:
+      - { name: agent radius, unit: metres, effect: "Paths keep this far from walls so characters fit." }
+      - { name: path smoothing, unit: "on or off", effect: "String-pulling turns a chain of cells into a few straight lines." }
+      - { name: avoidance time horizon, unit: seconds, effect: "How far ahead characters look to avoid each other." }
+    constraints: ["Rebuild or patch the navigation mesh when buildings move or are destroyed."]
+    examples: ["Navmesh path with funnel smoothing for villagers.", "Flow field for hundreds of units heading to one target."]
+    failure_signs: ["Paths hug corners so characters scrape walls.", "Characters freeze in doorways facing each other."]
+    cards: [ai.navmesh-pathfinding, ai.navmesh-building, ai.flow-field-pathfinding, ai.orca-collision-avoidance]
+    competing: Characters blocking each other is a local avoidance problem, not a pathfinding one.
+    check: Test with one character. If it finds the way alone but not in a crowd, add local avoidance; if it fails alone, fix the navigation mesh or path search.
+
+  - id: behaviour.enemy-senses
+    label: Enemies that see and hear
+    kind: behaviour
+    meaning: Enemies noticing the player through sound and sight in a way the player can understand and play around.
+    phrases: ["guards should notice footsteps", "monsters react to noise", "stealth where enemies hear me", "enemies spot me through walls"]
+    terms: { strong: [hear, hears, hearing, noise, noises, sound, footsteps, stealth, notice, spot, senses, sight, alert], weak: [enemy, enemies, monster, monsters, guard, guards, see, sees, walls, react, sneak] }
+    opposites: ["all-knowing enemies", "enemies that ignore you"]
+    controls:
+      - { name: hearing range, unit: metres of path distance, effect: "Sound travels along walkable paths, with extra cost for doors and walls." }
+      - { name: sight cone, unit: "degrees and metres", effect: "Field of view and range; needs a clear line and enough light." }
+      - { name: alertness decay, unit: "per second", effect: "How fast an enemy calms down after losing track." }
+    constraints: ["Sound should fade with path distance, not straight-line distance through walls."]
+    examples: ["Footsteps heard around a corner but not through a thick wall."]
+    failure_signs: ["Enemies react through walls instantly.", "The player cannot tell why they were spotted."]
+    cards: [ai.monster-senses, ai.shadowcasting-fov, ai.behaviour-trees]
+    competing: Unfair detection may come from the decision logic acting on alerts too fast, not from the senses.
+    check: Log the alertness value as the player moves. If it rises when it should not, fix the senses; if it rises correctly but the enemy overreacts, fix the decision logic.
+
+  - id: behaviour.terrain-carving
+    label: Terrain shaped by water
+    kind: look
+    meaning: Hills and valleys that look worn by rain and rivers, with gullies, channels and deposits, rather than smooth noise.
+    phrases: ["hills look like smooth noise", "I want valleys cut by rivers", "mountains need natural channels", "the landscape looks too random"]
+    terms: { strong: [erosion, erode, eroded, gully, gullies, carve, carved, channels, river, rivers, valleys, rain, sediment], weak: [hills, hill, mountains, landscape, terrain, heightmap, natural, smooth, water] }
+    opposites: ["smooth rolling noise", "deeply worn and weathered"]
+    controls:
+      - { name: droplet count, unit: "per square kilometre", effect: "More droplets carve deeper, more connected channels." }
+      - { name: erosion and deposition rates, unit: "0 to 1", effect: "Balance between cutting channels and filling valleys." }
+      - { name: uplift, unit: "metres per step", effect: "In drainage-graph models, uplift against erosion sets mountain height." }
+    constraints: ["Run erosion at a resolution where channels span several cells, or they turn into noise."]
+    examples: ["Particle droplets running downhill, picking up and dropping sediment.", "Drainage-graph erosion for continent-scale river networks."]
+    failure_signs: ["Pits and spikes at single cells.", "Channels that end in the middle of a slope."]
+    cards: [terrain.particle-hydraulic-erosion, terrain.drainage-graph-erosion, terrain.world-map-generation]
+    competing: Rivers and lakes placed without erosion can make terrain look carved only near the water.
+    check: Compare a slope map before and after erosion. If channels branch and join downhill, erosion is working; if not, raise the droplet count or resolution.
+
+  - id: behaviour.tunnelling
+    label: Fast objects passing through walls
+    kind: behaviour
+    meaning: Bullets, balls or fast characters skipping through thin walls between one physics step and the next.
+    phrases: ["bullets go through thin walls", "the ball sometimes passes through the paddle", "fast cars fall through the floor"]
+    terms: { strong: [tunnelling, tunneling, passes, pass, through, phase, bullets, bullet], weak: [fast, wall, walls, thin, floor, ball, paddle, cars, projectile] }
+    opposites: ["sticks to every surface", "always stops at contact"]
+    controls:
+      - { name: continuous collision, unit: "on or off per body", effect: "Sweeps fast bodies so they stop at the first contact in a step." }
+      - { name: physics step, unit: seconds, range: "1/60 to 1/240", effect: "Smaller steps reduce tunnelling at a CPU cost." }
+    constraints: ["Turn continuous collision on only for fast bodies; it costs more per body."]
+    examples: ["Time-of-impact sweep for a fast projectile against level geometry."]
+    failure_signs: ["Only fast objects pass through, and only through thin walls."]
+    cards: [physics.time-of-impact, tooling.fixed-timestep]
+    competing: Overlapping colliders being pushed out the wrong side can look like tunnelling.
+    check: Slow the object to a tenth of its speed. If it then collides, it is tunnelling and needs continuous collision.
+
+  - id: motion.stutter
+    label: Stutter and uneven motion
+    kind: motion
+    meaning: Motion that hitches or jitters even at a decent frame rate, often because simulation and rendering run at different rates.
+    phrases: ["movement hitches every second", "the game stutters on a 120 Hz screen", "physics runs faster on my fast PC"]
+    terms: { strong: [stutter, stutters, hitch, hitches, jitter, jittery, framerate, timestep, judder], weak: [frame, rate, fps, physics, fast, slow, pc, screen, uneven, smooth] }
+    opposites: ["smooth and even"]
+    controls:
+      - { name: simulation rate, unit: hertz, range: "e.g. 60", effect: "Physics steps at a fixed rate independent of rendering." }
+      - { name: render interpolation, unit: "on or off", effect: "Draws between the last two simulation states to remove jitter." }
+    constraints: ["Never scale physics by a raw variable frame time."]
+    examples: ["Fixed 60 Hz simulation with interpolated rendering on a 144 Hz display."]
+    failure_signs: ["Game speed changes with frame rate.", "Regular hitch at the beat between simulation and display rates."]
+    cards: [tooling.fixed-timestep, tooling.frame-profiler, tooling.duplicate-frame-suppression]
+    competing: Garbage collection or loading spikes cause hitches unrelated to the time step.
+    check: Graph frame time. Even frame times with uneven motion point to the time step; spikes in frame time point to work in the frame.
+
+  - id: behaviour.network-lag
+    label: Lag in online play
+    kind: behaviour
+    meaning: Delay between pressing a button and seeing the result online, or hits that looked good but did not count.
+    phrases: ["my shots do not register online", "movement feels delayed in multiplayer", "other players teleport around", "fighting game inputs feel late online"]
+    terms: { strong: [lag, latency, multiplayer, online, netcode, ping, rollback, desync, teleport], weak: [shots, register, delayed, late, players, server, hits, network, input] }
+    not: ["the camera lags behind"]
+    opposites: ["instant local play", "laggy and rubber-banding"]
+    controls:
+      - { name: interpolation delay, unit: milliseconds, range: "about 100", effect: "Others are drawn slightly in the past so they move smoothly." }
+      - { name: prediction, unit: "on or off", effect: "Your own inputs apply at once and are corrected by the server." }
+      - { name: input delay frames, unit: frames, effect: "In rollback, a small fixed delay reduces how often the game rolls back." }
+    constraints: ["Test with simulated latency and packet loss, not on a local network."]
+    examples: ["Client-side prediction with server reconciliation for movement.", "Rollback with two frames of input delay for a fighting game."]
+    failure_signs: ["Other players jump between positions: no interpolation.", "Your character snaps back often: prediction disagrees with the server."]
+    cards: [networking.client-side-prediction, networking.snapshot-interpolation, networking.lag-compensation, networking.rollback]
+    competing: Delay can come from frame pacing or input polling locally, even offline.
+    check: Play offline and online with the same input recording. If the delay exists offline too, it is local; if not, tune prediction and interpolation.
+
+  - id: sound.music-timing
+    label: Music and sound timing
+    kind: sound
+    meaning: Music, rhythm or sound effects drifting out of time, stuttering, or not reacting to what happens in the game.
+    phrases: ["the beat drifts out of sync", "music stutters when the game is busy", "the soundtrack should change in combat"]
+    terms: { strong: [music, beat, rhythm, soundtrack, tempo, sync, adaptive], weak: [sound, audio, drift, drifts, stutter, combat, change, time, timing] }
+    opposites: ["rigid looping track", "tight, reactive score"]
+    controls:
+      - { name: scheduling lookahead, unit: milliseconds, range: "about 100", effect: "Notes are scheduled ahead on the audio clock so busy frames do not delay them." }
+      - { name: transition quantise, unit: "beats or bars", effect: "Music changes wait for the next beat or bar." }
+    constraints: ["Use the audio clock, not the game clock or timers, for musical time."]
+    examples: ["Notes scheduled 100 ms ahead using the Web Audio clock.", "Layered score that adds drums when combat starts, on the next bar."]
+    failure_signs: ["Timing gets worse when the frame rate drops."]
+    cards: [audio.lookahead-scheduling, audio.adaptive-music-as-code, audio.node-graph-mixing]
+    competing: The music file itself may not loop on a beat boundary.
+    check: Log scheduled note times against the audio clock under heavy load. If they stay exact but sound late, the audio buffer size is the cause.

@@ -1,0 +1,179 @@
+{
+ "note": "Plain-language retrieval eval. 'acceptance' are the six queries from the AI-features brief; 'unseen' are paraphrases written after the vocabulary and kept out of it; 'ambiguous' should return more than one reading or a stated competing cause; 'abstain' should return no reading. expect lists acceptable cards for the top three.",
+ "acceptance": [
+  {
+   "query": "my rocks look like shiny plastic",
+   "expect": [
+    "rendering.pbr-brdf"
+   ]
+  },
+  {
+   "query": "my player gets stuck on stairs",
+   "expect": [
+    "physics.character-controller"
+   ]
+  },
+  {
+   "query": "moving objects leave blurry trails",
+   "expect": [
+    "rendering.temporal-antialiasing"
+   ]
+  },
+  {
+   "query": "villagers cannot find a way around buildings",
+   "expect": [
+    "ai.navmesh-pathfinding"
+   ]
+  },
+  {
+   "query": "rain should carve gullies into hills",
+   "expect": [
+    "terrain.particle-hydraulic-erosion"
+   ]
+  },
+  {
+   "query": "too many triangles in distant scenery",
+   "expect": [
+    "geometry.mesh-simplification"
+   ]
+  }
+ ],
+ "unseen": [
+  {
+   "query": "the armour looks glossy like cheap plastic",
+   "expect": [
+    "rendering.pbr-brdf"
+   ]
+  },
+  {
+   "query": "my knight keeps snagging on the stair steps",
+   "expect": [
+    "physics.character-controller"
+   ]
+  },
+  {
+   "query": "there is a smear behind fast cars",
+   "expect": [
+    "rendering.temporal-antialiasing"
+   ]
+  },
+  {
+   "query": "soldiers walk into walls instead of going around",
+   "expect": [
+    "ai.navmesh-pathfinding",
+    "ai.flow-field-pathfinding"
+   ]
+  },
+  {
+   "query": "rivers should cut valleys into the mountains",
+   "expect": [
+    "terrain.particle-hydraulic-erosion",
+    "terrain.drainage-graph-erosion"
+   ]
+  },
+  {
+   "query": "far away hills use too many polygons",
+   "expect": [
+    "geometry.mesh-simplification",
+    "geometry.cluster-lod-dag"
+   ]
+  },
+  {
+   "query": "the jump feels floaty",
+   "expect": [
+    "gameplay.platformer-game-feel"
+   ]
+  },
+  {
+   "query": "water that looks real",
+   "expect": [
+    "water.caustics-and-depth-fog",
+    "water.gerstner-waves",
+    "water.fft-ocean"
+   ]
+  },
+  {
+   "query": "enemies that hear you",
+   "expect": [
+    "ai.monster-senses"
+   ]
+  },
+  {
+   "query": "the camera is too slow to catch up with the player",
+   "expect": [
+    "camera.platformer-camera",
+    "animation.critically-damped-spring",
+    "camera.virtual-camera-rigs"
+   ]
+  },
+  {
+   "query": "my character slides around like on ice",
+   "expect": [
+    "gameplay.platformer-game-feel",
+    "animation.critically-damped-spring"
+   ]
+  },
+  {
+   "query": "bullets fly through thin walls",
+   "expect": [
+    "physics.time-of-impact"
+   ]
+  },
+  {
+   "query": "the screen stutters even though fps is high",
+   "expect": [
+    "tooling.fixed-timestep"
+   ]
+  },
+  {
+   "query": "the sky is blown out to white",
+   "expect": [
+    "rendering.aces-filmic-tone-mapping"
+   ]
+  },
+  {
+   "query": "edges flicker when the camera moves",
+   "expect": [
+    "rendering.temporal-antialiasing",
+    "rendering.fxaa"
+   ]
+  },
+  {
+   "query": "the background music drifts off the beat",
+   "expect": [
+    "audio.lookahead-scheduling"
+   ]
+  }
+ ],
+ "ambiguous": [
+  {
+   "query": "blurry trails behind things when the camera moves",
+   "any_of": [
+    "look.motion-trails"
+   ],
+   "wants_competing": true
+  },
+  {
+   "query": "the camera lags and jitters behind the player",
+   "any_of": [
+    "motion.camera-lag",
+    "motion.stutter"
+   ],
+   "wants_competing": true
+  }
+ ],
+ "abstain": [
+  {
+   "query": "bake a chocolate cake"
+  },
+  {
+   "query": "what is the capital of France"
+  },
+  {
+   "query": "blurry"
+  },
+  {
+   "query": "make it better"
+  }
+ ]
+}

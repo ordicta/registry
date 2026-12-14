@@ -6,10 +6,11 @@ import { createHash } from "node:crypto";
 import { validateAll } from "../packages/checker/src/check.ts";
 import { cardJsonSchema, packJsonSchema } from "../packages/core/src/schema.ts";
 import { implementationsOf } from "../packages/core/src/compare.ts";
+import { conceptView } from "../packages/core/src/vocabulary.ts";
 import { buildChangelog } from "../packages/core/src/changelog.ts";
 import { cover, DOMAIN_COLORS } from "../packages/diagrams/src/cover.ts";
 
-const { cards, packs, goals, errors, shaders, skills, rejectedSkills } = await validateAll();
+const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts } = await validateAll();
 const changelog = buildChangelog(cards);
 if (errors.length) { for (const e of errors) console.error(e.code, e.file, e.field ?? "", e.message); process.exit(1); }
 const q = (s: unknown) => s == null ? "NULL" : "'" + String(s).replace(/'/g, "''") + "'";
@@ -64,8 +65,10 @@ for (const c of cards) { const p = visualPaths(c.file); if (!loadVisual(c.file))
 const seed = sql.join("\n") + "\n";
 await writeFile("build/seed.sql", seed);
 await writeFile("build/index.json", JSON.stringify({ cards: index, packs, goals, changelog }, null, 1));
-await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, goals, changelog, shaders: shaders.map(shaderJson), skills, rejected_skills: rejectedSkills }));
+await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, goals, changelog, shaders: shaders.map(shaderJson), skills, rejected_skills: rejectedSkills, vocabulary: concepts.map(conceptView) }));
 await mkdir("apps/api/src/generated", { recursive: true });
+// Data the Worker bundles directly: the vocabulary for plain-language matching.
+await writeFile("apps/api/src/generated/ai.ts", "export const CONCEPTS = " + JSON.stringify(concepts) + ";\n");
 await writeFile("apps/api/src/generated/schemas.ts", "export const cardSchema = " + JSON.stringify(cardJsonSchema()) + ";\nexport const packSchema = " + JSON.stringify(packJsonSchema()) + ";\n");
 { const { execFileSync } = await import("node:child_process"); let commit = process.env.WORKERS_CI_COMMIT_SHA ?? ""; if (!commit) { try { commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch { commit = "unknown"; } }
   await writeFile("apps/api/src/generated/buildinfo.ts", "export const BUILD = " + JSON.stringify({ commit: commit.slice(0, 12), built: new Date().toISOString() }) + ";\n"); }
