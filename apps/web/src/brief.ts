@@ -1,5 +1,6 @@
 // "Use in my game" editor: prefilled from the current selection, every field editable, the actual handoff text shown
 // and editable before copying, and JSON to download. Drafts are kept in this browser only (localStorage).
+import { loadProject, projectLabel } from "./project.ts";
 export interface Selection { title: string; intent: string; cards: string[]; pack?: string; concepts: string[]; demo_state?: any; values?: any[]; }
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
@@ -11,14 +12,16 @@ export function openBrief(sel: Selection) {
   const key = keyOf(sel);
   let saved: any = null; try { saved = JSON.parse(localStorage.getItem(key) ?? "null"); } catch {}
   const st = { intent: saved?.intent ?? sel.intent, engine: saved?.engine ?? "", version: saved?.version ?? "", change: saved?.change ?? "", preserve: saved?.preserve ?? "", checks: saved?.checks ?? "", cards: (saved?.cards as string[] | undefined) ?? sel.cards, edited: saved?.edited ?? "" };
+  const prof = loadProject();
   const dlg = document.createElement("dialog"); dlg.className = "brief-dlg"; dlg.setAttribute("aria-labelledby", "bt");
   const src = [...(sel.pack ? ['<li><span class="badge">pack</span> ' + esc(sel.pack) + '</li>'] : []), ...sel.concepts.map((c) => '<li><span class="badge">concept</span> ' + esc(c) + '</li>'), ...(sel.demo_state ? ['<li><span class="badge">demo state</span> ' + esc(sel.demo_state.demo) + ' frame ' + esc(sel.demo_state.frame) + '</li>'] : []),
-    ...sel.cards.map((c) => '<li><label><input type="checkbox" data-card="' + esc(c) + '"' + (st.cards.includes(c) ? " checked" : "") + '> ' + esc(c) + '</label></li>')].join("");
+    ...sel.cards.map((c) => '<li><label><input type="checkbox" data-card="' + esc(c) + '"' + (st.cards.includes(c) ? " checked" : "") + '> ' + esc(c) + '</label></li>'),
+    ...(prof ? ['<li><label><input type="checkbox" data-project' + (prof.use ? " checked" : "") + '> <span class="badge">project</span> ' + esc(projectLabel(prof.project)) + '</label> <a href="/project" target="_blank" rel="noopener">edit</a></li>'] : [])].join("");
   dlg.innerHTML = '<form method="dialog" class="brief-form"><div class="bd-head"><h2 id="bt">Use in my game</h2><button class="btn ghost" value="close" aria-label="Close">Close</button></div>' +
     '<p class="note">Edit anything, then copy the brief into your own assistant, or download it as JSON. Nothing is sent anywhere except to build the brief, and nothing is saved outside this browser.</p>' +
     '<div class="bd-grid"><div class="bd-fields">' +
     '<label>What do you want?<textarea name="intent" rows="2" maxlength="600" required>' + esc(st.intent) + '</textarea></label>' +
-    '<div class="bd-row"><label>Engine<input name="engine" maxlength="80" placeholder="unknown" value="' + esc(st.engine) + '" autocomplete="off"></label><label>Version<input name="version" maxlength="40" placeholder="unknown" value="' + esc(st.version) + '" autocomplete="off"></label></div>' +
+    '<div class="bd-row"><label>Engine<input name="engine" maxlength="80" placeholder="' + esc(prof?.use && prof.project.engine ? "from your project: " + prof.project.engine : "unknown") + '" value="' + esc(st.engine) + '" autocomplete="off"></label><label>Version<input name="version" maxlength="40" placeholder="unknown" value="' + esc(st.version) + '" autocomplete="off"></label></div>' +
     '<label>What to change <span class="hint">one per line</span><textarea name="change" rows="2">' + esc(st.change) + '</textarea></label>' +
     '<label>Keep as it is <span class="hint">one per line</span><textarea name="preserve" rows="2" placeholder="e.g. the stone colour, the jump height">' + esc(st.preserve) + '</textarea></label>' +
     '<label>How you will check it worked <span class="hint">one per line</span><textarea name="checks" rows="2" placeholder="e.g. apex reached at 0.40 s, within 0.02 s">' + esc(st.checks) + '</textarea></label>' +
@@ -30,7 +33,7 @@ export function openBrief(sel: Selection) {
   let last: any = null; let t: number | undefined; let seq = 0;
   const read = () => { const v = (n: string) => (f.elements.namedItem(n) as HTMLInputElement).value; st.intent = v("intent"); st.engine = v("engine"); st.version = v("version"); st.change = v("change"); st.preserve = v("preserve"); st.checks = v("checks"); st.cards = [...dlg.querySelectorAll<HTMLInputElement>("input[data-card]")].filter((x) => x.checked).map((x) => x.dataset.card!); };
   const save = () => { try { localStorage.setItem(key, JSON.stringify(st)); } catch {} };
-  const body = () => ({ intent: st.intent, target: { engine: st.engine, version: st.version }, change: lines(st.change), preserve: lines(st.preserve), checks: lines(st.checks), cards: st.cards, ...(sel.pack ? { pack: sel.pack } : {}), concepts: sel.concepts, ...(sel.values?.length ? { values: sel.values } : {}), ...(sel.demo_state ? { demo_state: sel.demo_state } : {}) });
+  const body = () => ({ intent: st.intent, target: { engine: st.engine, version: st.version }, change: lines(st.change), preserve: lines(st.preserve), checks: lines(st.checks), cards: st.cards, ...(sel.pack ? { pack: sel.pack } : {}), concepts: sel.concepts, ...(sel.values?.length ? { values: sel.values } : {}), ...(sel.demo_state ? { demo_state: sel.demo_state } : {}), ...(prof && dlg.querySelector<HTMLInputElement>("input[data-project]")?.checked ? { project: prof.project } : {}) });
   const build = async () => {
     const n = ++seq; status.textContent = "Updating...";
     try {

@@ -24,7 +24,7 @@ The goal: someone can say "my rocks look like shiny plastic" or "the jump feels 
 | 5 | Tests an agent can run | Done for six cards (PCG random, Oklab, ray and triangle, voxel ray walk, fixed timestep, platformer jump): specs in `content/tests` with inputs, expected outputs, tolerances and a deliberately broken case. The build runs them with reference code and will not ship on a failure. Each claim is marked tested and run, written but not run, or needing a human eye. Website (card pages), API (`/v1/tests`, `/v1/cards/{id}/tests`), MCP (`get_tests`), CLI (`subreg tests`), and briefs link to them. |
 | 6 | Compare two looks | Later |
 | 7 | Tune game feel by playing | Later |
-| 8 | Remember my project locally | Later |
+| 8 | Remember my project locally | Done: an optional profile (engine and version, devices, controls, units, art direction, constraints, tools) kept only in the browser at /project, with a preview of exactly what is sent, export, import and reset. Briefs include it when "Use in briefs" is on: website, API and MCP (`project` in `compose_brief`), CLI (`subreg brief --project file.json`). |
 | 9 | Start from a familiar assistant | Done: a Start page with four routes (starter text to paste, a small SKILL.md that loads references on demand, MCP configs for Claude Code, Cursor and Codex, and CLI steps) and a read-only connection test that lists the MCP tools. API (`/v1/start`), CLI (`subreg doctor`, plus Cloudflare Access service-token headers for private copies). |
 | 10 | Build a playable slice | Later |
 | 11 | Show my agent what went wrong | Later |

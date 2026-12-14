@@ -158,3 +158,17 @@ test("starter kit and doctor: the start page data is served and the CLI can chec
   const bad = cli(["doctor"], { SUBREG_URL: "http://127.0.0.1:9" }); assert.equal(bad.code, 6); assert.equal(JSON.parse(bad.out).ready, false);
 });
 
+
+test("a project profile travels with a brief the same way over HTTP, MCP and the CLI", async () => {
+  const project = { name: "Hillside Delivery", engine: "Godot", engine_version: "4.3", devices: ["iPhone 13"], constraints: ["60 fps on target devices"] };
+  const input = { intent: "Snappier jump", cards: ["gameplay.platformer-game-feel"], project };
+  const http = (await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) })).body;
+  assert.match(http.text, /## My project/); assert.equal(http.brief.target.engine, "Godot");
+  const client = new Client({ name: "e2e-project", version: "1" }); await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const m: any = await client.callTool({ name: "compose_brief", arguments: input }); assert.equal(m.structuredContent.text, http.text);
+  await client.close();
+  const fs = await import("node:fs"); const file = "/tmp/subreg-e2e-project.json"; fs.writeFileSync(file, JSON.stringify(project));
+  const c = cli(["brief", "--project", file, "--intent", input.intent, "--cards", input.cards[0]]); fs.unlinkSync(file);
+  assert.equal(c.code, 0); assert.equal(c.out.trim(), http.text.trim());
+});
+

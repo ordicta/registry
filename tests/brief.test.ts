@@ -52,3 +52,18 @@ test("missing evidence is said out loud: no checks and nothing to keep both beco
   const b = composeBrief(BriefInput.parse({ intent: "Something", cards: ["procedural.name-generation"] }), ctx());
   assert.ok(b.unknowns.some((u) => /Nothing is marked to keep/.test(u)));
 });
+
+
+test("a project profile fills the target, shows as the person's own section, and rejects bad input", () => {
+  const project = { name: "Hillside Delivery", engine: "Godot", engine_version: "4.3", devices: ["iPhone 13"], controls: ["touch, one thumb"], units: "1 unit = 1 metre", constraints: ["60 fps on target devices"] };
+  const b = composeBrief(BriefInput.parse({ intent: "Snappier jump", cards: ["gameplay.platformer-game-feel"], project }), ctx());
+  assert.deepEqual([b.target.engine, b.target.version, b.target.known], ["Godot", "4.3", true]);
+  assert.ok(b.kinds.user.includes("project")); assert.equal(b.project?.name, "Hillside Delivery");
+  const t = briefText(b); assert.match(t, /## My project\n- Project: Hillside Delivery\n- Engine: Godot 4\.3\n- Target devices: iPhone 13/); assert.match(t, /Constraints: 60 fps on target devices/);
+  const own = composeBrief(BriefInput.parse({ intent: "Snappier jump", target: { engine: "Unity", version: "6" }, project }), ctx());
+  assert.equal(own.target.engine, "Unity");
+  assert.equal(composeBrief(BriefInput.parse({ intent: "Snappier jump", project: {} }), ctx()).project, null);
+  assert.equal(BriefInput.safeParse({ intent: "Snappier jump", project: { art_direction: "<script>x<\/script>" } }).success, false);
+  assert.equal(BriefInput.safeParse({ intent: "Snappier jump", project: { password: "x" } }).success, false);
+});
+
