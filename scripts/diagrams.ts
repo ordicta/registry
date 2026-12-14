@@ -57,7 +57,7 @@ for (const c of cards) {
   await writeFile(c.file.replace(/\.md$/, ".svg"), d.svg() + "\n");
   const raw = await readFile(c.file, "utf8"); const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
   const fm = parse(m[1]); fm.diagram = { file: slug + ".svg", alt: d.alt };
-  const demo = DEMO_FOR[c.id]; if (demo) fm.demo = { id: demo, animated: demo !== "sparse-set" }; else delete fm.demo;
+  const demo = DEMO_FOR[c.id]; if (demo) fm.demo = { id: demo, animated: demo !== "sparse-set" }; // a demo set by hand on the card (for example the platformer jump) is kept
   const order = ["id","title","summary","domain","tags","status","render_pending","diagram","demo","references","implementations","related","attribution","provenance","updated","stale"]; const out: any = {}; for (const k of order) if (fm[k] !== undefined) out[k] = fm[k];
   await writeFile(c.file, "---\n" + stringify(out, { lineWidth: 0, aliasDuplicateObjects: false }) + "---\n" + m[2]); n++;
 }
