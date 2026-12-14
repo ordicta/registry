@@ -1,0 +1,33 @@
+{
+  "id": "rendering.screen-space-ambient-occlusion",
+  "generator": "content/cards/rendering/screen-space-ambient-occlusion.visual.ts",
+  "generator_sha256": "f9f5697bc8f56dff788300e6299eba52ad67a4852ec50aa6e46bcc3612f1f9af",
+  "seed": 21,
+  "params": {
+    "samples": 16,
+    "radius": "0.02..0.08",
+    "rangeCheck": "1.5 x radius"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.3,
+  "alt": "Two copies of a small grey scene seen from above: a floor with a raised step, a square pit and a round pillar. On the left only direct light shades it, so corners look flat. On the right ambient occlusion darkens the inside corners of the pit, the foot of the step and a soft ring around the pillar base. The darkening grows and shrinks as the sample radius changes.",
+  "domain": "rendering",
+  "hero": {
+    "file": "screen-space-ambient-occlusion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 16162
+  },
+  "thumb": {
+    "file": "screen-space-ambient-occlusion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6084
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 32.4
+  }
+}

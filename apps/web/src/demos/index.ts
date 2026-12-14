@@ -26,4 +26,6 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   mcubes: () => import("./mcubes.ts").then((m) => m.default),
   frustum: () => import("./frustum.ts").then((m) => m.default),
   tonemap: () => import("./tonemap.ts").then((m) => m.default),
+  ssao: () => import("./ssao.ts").then((m) => m.default),
+  bloom: () => import("./bloom.ts").then((m) => m.default),
 };

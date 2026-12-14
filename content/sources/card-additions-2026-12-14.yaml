@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -121,3 +121,31 @@
       url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js#L35-L41"
     - title: "three.js ACESFilmicToneMapping: exposure / 0.6, input matrix, fit, output matrix, clamp"
       url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js#L46-L74"
+- key: R17
+  date: "January 2013; page consulted 14 Dec 2026"
+  licence: "author blog, no reuse assumed"
+  links:
+    - title: "Chapman, SSAO Tutorial"
+      url: "https://john-chapman-graphics.blogspot.com/2013/01/ssao-tutorial.html"
+- key: R18
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js SSAOShader: rotated hemisphere kernel, depth comparison with range check"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/shaders/SSAOShader.js#L164-L196"
+    - title: "three.js SSAOPass: sample kernel scaled toward the centre"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/postprocessing/SSAOPass.js#L441-L458"
+- key: R19
+  date: "SIGGRAPH 2014; page consulted 14 Dec 2026"
+  licence: "author page and slides, no reuse assumed"
+  links:
+    - title: "Jimenez, Next Generation Post Processing in Call of Duty: Advanced Warfare"
+      url: "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare"
+- key: R20
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js UnrealBloomPass: threshold, then five mip levels blurred along x then y"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/postprocessing/UnrealBloomPass.js#L307-L337"
+    - title: "three.js UnrealBloomPass composite: radius-mixed level weights"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/postprocessing/UnrealBloomPass.js#L511-L526"

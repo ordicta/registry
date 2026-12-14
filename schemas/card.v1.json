@@ -245,7 +245,9 @@
             "octa",
             "mcubes",
             "frustum",
-            "tonemap"
+            "tonemap",
+            "ssao",
+            "bloom"
           ]
         },
         "animated": {

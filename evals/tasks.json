@@ -110,5 +110,13 @@
  {
   "query": "map hdr colours to the screen with a filmic curve",
   "expect": "rendering.aces-filmic-tone-mapping"
+ },
+ {
+  "query": "darken corners and creases using the depth buffer",
+  "expect": "rendering.screen-space-ambient-occlusion"
+ },
+ {
+  "query": "make bright lights glow with a soft halo",
+  "expect": "rendering.mip-chain-bloom"
  }
 ]

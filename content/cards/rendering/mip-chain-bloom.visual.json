@@ -1,0 +1,41 @@
+{
+  "id": "rendering.mip-chain-bloom",
+  "generator": "content/cards/rendering/mip-chain-bloom.visual.ts",
+  "generator_sha256": "01d34266ac2d0d834c244c7e239bf800382d8db483b8f2435cb8414cd782f702",
+  "seed": 8,
+  "params": {
+    "levels": 5,
+    "weights": [
+      1,
+      0.8,
+      0.6,
+      0.4,
+      0.2
+    ],
+    "threshold": 1,
+    "radius": 0.4,
+    "strength": "0.2..1.0"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.35,
+  "alt": "Two copies of a dark night scene with three small street lights and one bright window. On the left, without bloom, the lights are small hard dots. On the right, with bloom, each light has a soft glow that spreads widely around it, brightest near the source and fading smoothly. The glow strength rises and falls.",
+  "domain": "rendering",
+  "hero": {
+    "file": "mip-chain-bloom.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 16018
+  },
+  "thumb": {
+    "file": "mip-chain-bloom.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5892
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 5.6
+  }
+}
