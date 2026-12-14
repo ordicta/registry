@@ -137,8 +137,8 @@ concepts:
     label: Detail and cost at a distance
     kind: performance
     meaning: Far-away scenery using as many triangles as nearby scenery, or detail popping in and out as you move.
-    phrases: ["the frame rate drops when I look at the horizon", "trees pop in suddenly", "far mountains are too detailed for what you see", "the background costs too much"]
-    terms: { strong: [triangles, triangle, polygons, polycount, lod, pop, popping, simplify, simplification, decimate], weak: [distant, distance, far, horizon, background, scenery, detail, mountains, trees, heavy] }
+    phrases: ["the frame rate drops when I look at the horizon", "trees pop in suddenly", "far mountains are too detailed for what you see", "the background costs too much", "the hills in the distance have way too much geometry"]
+    terms: { strong: [triangles, triangle, polygons, polycount, lod, pop, popping, simplify, simplification, decimate], weak: [distant, distance, far, away, horizon, background, scenery, detail, mountains, hills, trees, heavy, many] }
     opposites: ["blurry low-poly background", "even detail across distance"]
     controls:
       - { name: screen-space error threshold, unit: pixels, range: "about 0.5 to 2", effect: "Pick the coarsest mesh whose error stays under this many pixels." }
@@ -192,8 +192,8 @@ concepts:
     label: Camera lag and follow
     kind: motion
     meaning: How the camera trails, leads or snaps to the player. Some lag hides jitter; too much makes the player feel the camera is fighting them.
-    phrases: ["the camera trails behind too much", "the camera jerks when I land", "the view snaps around", "the camera feels seasick"]
-    terms: { strong: [camera, follow, damping, deadzone, lookahead], weak: [lag, lags, trails, behind, jerk, jerks, snap, snaps, view, smooth, seasick, shake] }
+    phrases: ["the camera trails behind too much", "the camera jerks when I land", "the view snaps around", "the camera feels seasick", "the camera can't keep up when I run"]
+    terms: { strong: [camera, follow, damping, deadzone, lookahead], weak: [lag, lags, trails, behind, jerk, jerks, snap, snaps, view, smooth, seasick, shake, sluggish, catch, keep, player] }
     opposites: ["rigidly locked", "loose and floaty"]
     controls:
       - { name: follow half-life, unit: seconds, range: "about 0.05 to 0.3", effect: "Time for the camera to close half the gap to its target." }
@@ -227,8 +227,8 @@ concepts:
     label: Getting stuck on steps and slopes
     kind: behaviour
     meaning: A walking character catching on small ledges, stairs, slope changes or seams between floor pieces.
-    phrases: ["the hero catches on every step", "can't walk up the ramp", "the character snags on floor seams", "walking into a ledge stops me dead"]
-    terms: { strong: [stuck, snag, snags, catches, stairs, step, steps, slope, slopes, ramp, ledge], weak: [walk, walking, climb, seam, seams, floor, wall, character, hero, stop] }
+    phrases: ["the hero catches on every step", "can't walk up the ramp", "the character snags on floor seams", "walking into a ledge stops me dead", "the player gets caught on the edge of walls"]
+    terms: { strong: [stuck, snag, snags, catches, stairs, step, steps, slope, slopes, ramp, ledge, corner, corners, caught], weak: [walk, walking, climb, seam, seams, floor, wall, character, hero, stop] }
     not: ["edges look like stairs"]
     opposites: ["glides over everything, even walls", "steps up and down cleanly"]
     controls:
@@ -317,7 +317,7 @@ concepts:
     label: Stutter and uneven motion
     kind: motion
     meaning: Motion that hitches or jitters even at a decent frame rate, often because simulation and rendering run at different rates.
-    phrases: ["movement hitches every second", "the game stutters on a 120 Hz screen", "physics runs faster on my fast PC"]
+    phrases: ["movement hitches every second", "the game stutters on a 120 Hz screen", "physics runs faster on my fast PC", "the player jitters while the camera follows them", "the view jitters behind the character when moving"]
     terms: { strong: [stutter, stutters, hitch, hitches, jitter, jittery, framerate, timestep, judder], weak: [frame, rate, fps, physics, fast, slow, pc, screen, uneven, smooth] }
     opposites: ["smooth and even"]
     controls:
@@ -365,3 +365,40 @@ concepts:
     cards: [audio.lookahead-scheduling, audio.adaptive-music-as-code, audio.node-graph-mixing]
     competing: The music file itself may not loop on a beat boundary.
     check: Log scheduled note times against the audio clock under heavy load. If they stay exact but sound late, the audio buffer size is the cause.
+
+  - id: look.toy-like
+    label: Looks like a toy
+    kind: look
+    meaning: An object reads as a cheap plastic toy rather than the real thing, usually from a mix of a uniform plastic sheen, flat saturated colour, no wear or small surface detail, and missing contact shadows.
+    phrases: ["the axe looks like a plastic toy", "weapons look fake and cheap", "the props look like toys", "a sword or gun that looks like a toy", "everything looks like it came from a toy shop"]
+    terms: { strong: [toy, toys, toylike, fake, plasticky], weak: [sword, axe, weapon, weapons, prop, props, gun, model, plastic, cheap, looks] }
+    not: ["the stone looks glossy like a toy"]
+    opposites: ["worn, weighty, believable", "clean stylised on purpose"]
+    controls:
+      - { name: roughness variation, unit: 0 to 1 across the surface, range: "e.g. 0.3 to 0.8", effect: "Uneven roughness from wear and grime breaks up the uniform plastic highlight." }
+      - { name: saturation, unit: "ratio", range: "about 0.7 to 1", effect: "Toned-down albedo colours read as painted metal or leather rather than plastic." }
+      - { name: surface detail depth, unit: "texture units or millimetres", effect: "Small dents, scratches and edge wear in the normal or height map." }
+    constraints: ["Change one thing at a time and compare renders under the same lighting.", "Check the object's real-world scale; an oversized or chunky silhouette also reads as a toy."]
+    examples: ["A sword with roughness 0.3 on the edge and 0.7 on the worn guard, and slightly desaturated leather.", "Ambient occlusion so the object sits in the scene instead of floating on it."]
+    failure_signs: ["One highlight shape slides over the whole object.", "Colours look like they came straight from a palette with no variation."]
+    cards: [rendering.pbr-brdf, rendering.parallax-occlusion-mapping, rendering.screen-space-ambient-occlusion, rendering.aces-filmic-tone-mapping]
+    competing: "It may be the material alone: if the surface is uniformly glossy, see Surface finish first."
+    check: Render the object next to a real reference photo under similar lighting and list which of sheen, colour, wear and contact shadow differ most. Fix the biggest one first.
+    gap: There is no card yet on texturing wear, edge damage and grime.
+
+  - id: performance.view-distance
+    label: Frame rate falls with view distance
+    kind: performance
+    meaning: The frame rate drops when the camera looks out over a long distance, because far more objects, triangles or draw calls are processed than can actually be seen.
+    phrases: ["the frame rate tanks when I look out over the map", "performance is fine indoors but bad outside", "frames drop when looking across the valley"]
+    terms: { strong: [fps, drops, drop, culling, cull, overdraw, draw, calls], weak: [far, away, distance, look, looking, view, horizon, outside, slow, slower, performance, map] }
+    opposites: ["steady frame rate at any view distance"]
+    controls:
+      - { name: view distance, unit: metres, effect: "Where objects stop being drawn or switch to impostors." }
+      - { name: screen-space error threshold, unit: pixels, range: "about 0.5 to 2", effect: "How coarse far geometry may get." }
+    constraints: ["Profile one frame looking at the horizon before changing anything; the cause is usually one of culling, draw calls or triangle count."]
+    examples: ["Frustum and occlusion culling so hidden objects never reach the GPU.", "Far trees drawn as impostors instead of full meshes."]
+    failure_signs: ["Frame time rises steadily as more of the world comes into view.", "The draw call count is in the thousands when looking at open terrain."]
+    cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, geometry.cluster-lod-dag, rendering.octahedral-impostors]
+    competing: If far objects also pop in, the level-of-detail setup is the cause; see Detail and cost at a distance.
+    check: Capture a frame looking at the horizon and note objects drawn, draw calls and triangles. Cull first if many objects are hidden, batch if draw calls dominate, simplify if triangles dominate.

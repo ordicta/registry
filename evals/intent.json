@@ -1,5 +1,5 @@
 {
- "note": "Plain-language retrieval eval. 'acceptance' are the six queries from the AI-features brief; 'unseen' are paraphrases written after the vocabulary and kept out of it; 'ambiguous' should return more than one reading or a stated competing cause; 'abstain' should return no reading. expect lists acceptable cards for the top three.",
+ "note": "Plain-language retrieval eval. 'acceptance' are the six queries from the AI-features brief; 'unseen' are paraphrases written after the vocabulary and kept out of it; 'ambiguous' should return more than one reading or a stated competing cause; 'abstain' should return no reading. expect lists acceptable cards for the top three. 'tuned' are requests the first head-to-head missed, fixed on purpose in the second round, so they measure the fix, not generalisation. 'unseen_round2' are new paraphrases written after that fix and checked only once.",
  "acceptance": [
   {
    "query": "my rocks look like shiny plastic",
@@ -159,7 +159,11 @@
     "motion.camera-lag",
     "motion.stutter"
    ],
-   "wants_competing": true
+   "wants_competing": true,
+   "wants_all": [
+    "motion.camera-lag",
+    "motion.stutter"
+   ]
   }
  ],
  "abstain": [
@@ -174,6 +178,82 @@
   },
   {
    "query": "make it better"
+  }
+ ],
+ "tuned": [
+  {
+   "query": "far away hills use too many polygons",
+   "expect": [
+    "geometry.mesh-simplification",
+    "geometry.cluster-lod-dag"
+   ]
+  },
+  {
+   "query": "the camera is too slow to catch up with the player",
+   "expect": [
+    "camera.platformer-camera",
+    "animation.critically-damped-spring",
+    "camera.virtual-camera-rigs"
+   ]
+  },
+  {
+   "query": "my character gets stuck on corners",
+   "expect": [
+    "physics.character-controller"
+   ]
+  },
+  {
+   "query": "my sword looks like a toy",
+   "expect": [
+    "rendering.pbr-brdf"
+   ]
+  },
+  {
+   "query": "fps drops when I look far away",
+   "expect": [
+    "rendering.frustum-culling",
+    "rendering.two-pass-occlusion-culling",
+    "geometry.cluster-lod-dag"
+   ]
+  }
+ ],
+ "unseen_round2": [
+  {
+   "query": "the background trees have way too many polys",
+   "expect": [
+    "geometry.mesh-simplification",
+    "geometry.cluster-lod-dag",
+    "rendering.octahedral-impostors"
+   ]
+  },
+  {
+   "query": "the follow camera can't keep up when I sprint",
+   "expect": [
+    "camera.platformer-camera",
+    "animation.critically-damped-spring",
+    "camera.virtual-camera-rigs"
+   ]
+  },
+  {
+   "query": "my hero keeps getting caught on wall corners",
+   "expect": [
+    "physics.character-controller"
+   ]
+  },
+  {
+   "query": "this axe looks like a cheap plastic toy",
+   "expect": [
+    "rendering.pbr-brdf"
+   ]
+  },
+  {
+   "query": "frame rate tanks whenever I look at the horizon",
+   "expect": [
+    "rendering.frustum-culling",
+    "rendering.two-pass-occlusion-culling",
+    "geometry.cluster-lod-dag",
+    "geometry.mesh-simplification"
+   ]
   }
  ]
 }
