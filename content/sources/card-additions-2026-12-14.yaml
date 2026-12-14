@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -229,3 +229,95 @@
   links:
     - title: "webgl-noise cellular2D.glsl: F1 and F2 from a 3x3 search"
       url: "https://github.com/stegu/webgl-noise/blob/22434e04d7753f7e949e8d724ab3da2864c17a0f/src/cellular2D.glsl#L30-L69"
+- key: R31
+  date: "Graphical Models 73(5), 2011 (DOI resolved 14 Dec 2026); Godot class reference consulted 14 Dec 2026"
+  licence: "journal paper and CC BY 3.0 documentation, no reuse assumed"
+  links:
+    - title: "Aristidou and Lasenby, FABRIK: A fast, iterative solver for the Inverse Kinematics problem (DOI)"
+      url: "https://doi.org/10.1016/j.gmod.2011.05.003"
+    - title: "Godot Engine documentation, FABRIK3D class reference"
+      url: "https://docs.godotengine.org/en/stable/classes/class_fabrik3d.html"
+    - title: "Godot Engine documentation, IterateIK3D class reference (max_iterations 4, min_distance 0.001, angular_delta_limit 0.0349)"
+      url: "https://docs.godotengine.org/en/stable/classes/class_iterateik3d.html"
+- key: R32
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE.txt)"
+  links:
+    - title: "Godot fabr_ik_3d.cpp: one backward and forward FABRIK iteration"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/3d/fabr_ik_3d.cpp#L33-L87"
+    - title: "Godot iterate_ik_3d.cpp: iterate until within min distance or max iterations"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/3d/iterate_ik_3d.cpp#L586-L615"
+    - title: "Godot skeleton_modifier_3d.cpp: limit_length, the core FABRIK step"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/3d/skeleton_modifier_3d.cpp#L270-L272"
+- key: R33
+  date: "SIGGRAPH 2002 paper and author tutorial; both consulted 14 Dec 2026"
+  licence: "paper and blog, no reuse assumed"
+  links:
+    - title: "Ju, Losasso, Schaefer and Warren, Dual Contouring of Hermite Data (SIGGRAPH 2002)"
+      url: "https://www.cs.rice.edu/~jwarren/papers/dualcontour.pdf"
+    - title: "Boris the Brave, Dual Contouring Tutorial"
+      url: "https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/"
+- key: R34
+  date: "commit of 14 Dec 2026 (last change 2017)"
+  licence: "Unlicense (public domain) checked at same revision (LICENSE)"
+  links:
+    - title: "fast_dual_contouring fast_dc.cpp: find crossed edges and active cells"
+      url: "https://github.com/nickgildea/fast_dual_contouring/blob/2dbe5c22900bf69e4ae3f4dcfb54e126e8a0f22f/fast_dc.cpp#L197-L251"
+    - title: "fast_dual_contouring fast_dc.cpp: one QEF vertex per active cell"
+      url: "https://github.com/nickgildea/fast_dual_contouring/blob/2dbe5c22900bf69e4ae3f4dcfb54e126e8a0f22f/fast_dc.cpp#L255-L305"
+    - title: "fast_dual_contouring fast_dc.cpp: quads from the four cells around each edge"
+      url: "https://github.com/nickgildea/fast_dual_contouring/blob/2dbe5c22900bf69e4ae3f4dcfb54e126e8a0f22f/fast_dc.cpp#L309-L378"
+- key: R35
+  date: "Game AI Pro (2013) free chapter and GDC 2010 talk page; both consulted 14 Dec 2026"
+  licence: "book chapter and talk, no reuse assumed"
+  links:
+    - title: "Graham, An Introduction to Utility Theory (Game AI Pro, chapter 9)"
+      url: "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf"
+    - title: "Mark and Dill, Improving AI Decision Modeling Through Utility Theory (GDC 2010, GDC Vault)"
+      url: "https://www.gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through"
+- key: R36
+  date: "commit of 14 Dec 2026"
+  licence: "Apache-2.0 checked at same revision (LICENSE.md)"
+  links:
+    - title: "big-brain thinker.rs: re-pick every tick while executing"
+      url: "https://github.com/zkat/big-brain/blob/12ffd46498f4703dd80b0121c9b964b413f887ee/src/thinker.rs#L381-L427"
+    - title: "big-brain pickers.rs: Highest picker"
+      url: "https://github.com/zkat/big-brain/blob/12ffd46498f4703dd80b0121c9b964b413f887ee/src/pickers.rs#L70-L85"
+    - title: "big-brain evaluators.rs: power response curve"
+      url: "https://github.com/zkat/big-brain/blob/12ffd46498f4703dd80b0121c9b964b413f887ee/src/evaluators.rs#L96-L101"
+    - title: "big-brain measures.rs: WeightedProduct (fold starts at 0)"
+      url: "https://github.com/zkat/big-brain/blob/12ffd46498f4703dd80b0121c9b964b413f887ee/src/measures.rs#L33-L39"
+- key: R37
+  date: "Game AI Pro (2013) free chapter and Red Blob Games article (updated Jul 2020); both consulted 14 Dec 2026"
+  licence: "book chapter and article, no reuse assumed"
+  links:
+    - title: "Emerson, Crowd Pathfinding and Steering Using Flow Field Tiles (Game AI Pro, chapter 23)"
+      url: "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf"
+    - title: "Patel, Flow Field Pathfinding for Tower Defense (Red Blob Games)"
+      url: "https://www.redblobgames.com/pathfinding/tower-defense/"
+- key: R38
+  date: "commit of 14 Dec 2026 (last change 2021)"
+  licence: "MIT checked at same revision (LICENSE)"
+  links:
+    - title: "flow-field-pathfinding DijkstraGrid.cs: breadth-first flood fill from the goal"
+      url: "https://github.com/danjm-dev/flow-field-pathfinding/blob/bf8ffbd72111a8d23548759d33fd2456397417ed/FlowField/Assets/Scenes/Scripts/DijkstraGrid.cs#L8-L36"
+    - title: "flow-field-pathfinding FlowFieldGrid.cs: direction to the lowest neighbour"
+      url: "https://github.com/danjm-dev/flow-field-pathfinding/blob/bf8ffbd72111a8d23548759d33fd2456397417ed/FlowField/Assets/Scenes/Scripts/FlowFieldGrid.cs#L7-L41"
+- key: R39
+  date: "VMV 2003 paper and Ten Minute Physics slides; both consulted 14 Dec 2026"
+  licence: "paper and slides, no reuse assumed"
+  links:
+    - title: "Teschner, Heidelberger, Müller, Pomeranets and Gross, Optimized Spatial Hashing for Collision Detection of Deformable Objects (VMV 2003)"
+      url: "https://matthias-research.github.io/pages/publications/tetraederCollision.pdf"
+    - title: "Müller, Blazing Fast Neighbor Search with Spatial Hashing (Ten Minute Physics)"
+      url: "https://matthias-research.github.io/pages/tenMinutePhysics/11-hashing.pdf"
+- key: R40
+  date: "tag 0.17.1, commit ff01209 (Grid later deprecated in favour of Matter.Detector)"
+  licence: "MIT checked at same revision (LICENSE)"
+  links:
+    - title: "matter.js Grid.js: bounding box to column and row range"
+      url: "https://github.com/liabru/matter-js/blob/ff01209be07b74f89219efafc6eeb4dc55b607e9/src/collision/Grid.js#L166-L174"
+    - title: "matter.js Grid.js: counting candidate pairs when adding to a bucket"
+      url: "https://github.com/liabru/matter-js/blob/ff01209be07b74f89219efafc6eeb4dc55b607e9/src/collision/Grid.js#L229-L251"
+    - title: "matter.js Grid.js: active pairs list, dropping pairs that share no bucket"
+      url: "https://github.com/liabru/matter-js/blob/ff01209be07b74f89219efafc6eeb4dc55b607e9/src/collision/Grid.js#L285-L307"

@@ -1,0 +1,23 @@
+import { run, C, text, slider, type Demo } from "./kit.ts";
+// Dual contouring in 2D: sample a signed distance field (a rotating square joined with a circle) on a grid, find sign changes on cell edges, take the normal there, place one vertex per crossed cell by solving a small least-squares fit (QEF) with a weak pull to the average crossing, clamp it to the cell, and join the vertices of the two cells either side of each crossed edge. Sharp corners survive.
+type V = [number, number];
+export default (el: HTMLElement, animated: boolean) => {
+  let res = 14;
+  const sdf = (x: number, y: number, a: number) => { const c = Math.cos(a), s = Math.sin(a); const qx = Math.abs(c * (x - 0.38) + s * (y - 0.5)) - 0.2, qy = Math.abs(-s * (x - 0.38) + c * (y - 0.5)) - 0.2; const box = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0); const circ = Math.hypot(x - 0.7, y - 0.52) - 0.17; return Math.min(box, circ); };
+  const grad = (x: number, y: number, a: number): V => { const e = 1e-3; const gx = sdf(x + e, y, a) - sdf(x - e, y, a), gy = sdf(x, y + e, a) - sdf(x, y - e, a), m = Math.hypot(gx, gy) || 1; return [gx / m, gy / m]; };
+  const d: Demo = { frames: 300, fps: 30, aspect: 0.72, caption: "A shape is turned into a mesh: orange dots mark where cell edges cross the surface, one white vertex per crossed cell is fitted to the surface directions, and neighbours are joined", render(ctx, w, h, k) {
+    const c = C(); ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h); const a = (k / 300) * Math.PI * 2 * 0.25 + 0.3, S = Math.min(w, h - 24), ox = (w - S) / 2, oy = 4, n = res, cs = 1 / n;
+    const P = (x: number, y: number): V => [ox + x * S, oy + y * S];
+    const f: number[][] = []; for (let j = 0; j <= n; j++) { f.push([]); for (let i = 0; i <= n; i++) f[j].push(sdf(i * cs, j * cs, a)); }
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const [x, y] = P(i * cs, j * cs); ctx.fillStyle = f[j][i] < 0 ? "rgba(92,200,255,0.10)" : "rgba(0,0,0,0)"; ctx.fillRect(x, y, S * cs, S * cs); }
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i <= n; i++) { const [x0, y0] = P(i * cs, 0), [x1, y1] = P(i * cs, 1); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); const [u0, v0] = P(0, i * cs), [u1, v1] = P(1, i * cs); ctx.moveTo(u0, v0); ctx.lineTo(u1, v1); } ctx.stroke();
+    const cross: { p: V; nrm: V }[][][] = Array.from({ length: n }, () => Array.from({ length: n }, () => [])); const edges: [number, number, number, number][] = [];
+    const addEdge = (i0: number, j0: number, i1: number, j1: number) => { const d0 = f[j0][i0], d1 = f[j1][i1]; if ((d0 < 0) === (d1 < 0)) return; const t = d0 / (d0 - d1), p: V = [(i0 + (i1 - i0) * t) * cs, (j0 + (j1 - j0) * t) * cs], nrm = grad(p[0], p[1], a); const cellsTouch: V[] = i0 === i1 ? [[i0 - 1, j0], [i0, j0]] : [[i0, j0 - 1], [i0, j0]]; for (const [ci, cj] of cellsTouch) if (ci >= 0 && cj >= 0 && ci < n && cj < n) cross[cj][ci].push({ p, nrm }); edges.push([cellsTouch[0][0], cellsTouch[0][1], cellsTouch[1][0], cellsTouch[1][1]]); const [x, y] = P(p[0], p[1]); ctx.fillStyle = c.a2; ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 6.283); ctx.fill(); };
+    for (let j = 0; j <= n; j++) for (let i = 0; i < n; i++) addEdge(i, j, i + 1, j); for (let j = 0; j < n; j++) for (let i = 0; i <= n; i++) addEdge(i, j, i, j + 1);
+    const vert: (V | null)[][] = cross.map((row, cj) => row.map((L, ci) => { if (!L.length) return null; let mx = 0, my = 0; for (const q of L) { mx += q.p[0]; my += q.p[1]; } mx /= L.length; my /= L.length; const b = 0.05; let A = b, B = 0, D = b, r0 = b * mx, r1 = b * my; for (const { p, nrm } of L) { const dd = nrm[0] * p[0] + nrm[1] * p[1]; A += nrm[0] * nrm[0]; B += nrm[0] * nrm[1]; D += nrm[1] * nrm[1]; r0 += nrm[0] * dd; r1 += nrm[1] * dd; } const det = A * D - B * B; let x = (D * r0 - B * r1) / det, y = (A * r1 - B * r0) / det; x = Math.min((ci + 1) * cs, Math.max(ci * cs, x)); y = Math.min((cj + 1) * cs, Math.max(cj * cs, y)); return [x, y] as V; }));
+    ctx.strokeStyle = c.a1; ctx.lineWidth = 2.5; ctx.beginPath(); for (const [ai, aj, bi, bj] of edges) { const A = vert[aj]?.[ai], B = vert[bj]?.[bi]; if (!A || !B) continue; const [x0, y0] = P(A[0], A[1]), [x1, y1] = P(B[0], B[1]); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); } ctx.stroke();
+    ctx.fillStyle = c.ink; for (const row of vert) for (const v of row) if (v) { const [x, y] = P(v[0], v[1]); ctx.beginPath(); ctx.arc(x, y, 2.5, 0, 6.283); ctx.fill(); }
+    text(ctx, "orange: crossings  white: cell vertices  blue: mesh", 10, h - 6, c.mut, 11); },
+    extra(bar, refresh) { slider(bar, "grid cells", 6, 28, 1, res, (v) => { res = v; refresh(); }); } };
+  return run(el, d, animated);
+};

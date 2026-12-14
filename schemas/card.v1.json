@@ -252,7 +252,12 @@
             "spring",
             "fluid",
             "goap",
-            "worley"
+            "worley",
+            "fabrik",
+            "dualcontour",
+            "utility",
+            "flowfield",
+            "spatialhash"
           ]
         },
         "animated": {

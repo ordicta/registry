@@ -7,4 +7,5 @@ import { D as G } from "./d6.ts";
 import { D as H } from "./d7.ts";
 import { D as I } from "./d8.ts";
 import { D as J } from "./d9.ts";
-export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J };
+import { D as K } from "./d10.ts";
+export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K };

@@ -138,5 +138,25 @@
  {
   "query": "cell pattern texture from distance to random points",
   "expect": "procedural.worley-noise"
+ },
+ {
+  "query": "make an arm or tail reach a target point by moving joints along lines",
+  "expect": "animation.fabrik-inverse-kinematics"
+ },
+ {
+  "query": "mesh a voxel density field and keep sharp corners",
+  "expect": "voxels.dual-contouring"
+ },
+ {
+  "query": "score each possible action with curves and pick the best one",
+  "expect": "ai.utility-ai"
+ },
+ {
+  "query": "move hundreds of units to one goal without pathfinding each unit",
+  "expect": "ai.flow-field-pathfinding"
+ },
+ {
+  "query": "find nearby objects quickly with a hashed grid for broad phase collision",
+  "expect": "physics.spatial-hash-grid"
  }
 ]

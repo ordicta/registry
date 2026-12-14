@@ -1,0 +1,33 @@
+{
+  "id": "voxels.dual-contouring",
+  "generator": "content/cards/voxels/dual-contouring.visual.ts",
+  "generator_sha256": "cdaf9802d32d84997a21279032011625cef57199bad7f28a1a0c8636faca1a42",
+  "seed": 9,
+  "params": {
+    "grid": 18,
+    "qefBias": 0.02,
+    "clampToCell": true
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.15,
+  "alt": "Two square panels show the same shape, a tilted square joined to a circle, turned into an outline on an 18 by 18 grid. Orange dots mark where grid edges cross the shape's boundary. In the left panel, surface nets put each vertex at the average of its crossings, so the square's corners are cut off and rounded. In the right panel, dual contouring fits each vertex to the boundary directions, so the square's corners come out sharp. The shape slowly rotates.",
+  "domain": "voxels",
+  "hero": {
+    "file": "dual-contouring.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 49948
+  },
+  "thumb": {
+    "file": "dual-contouring.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15168
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

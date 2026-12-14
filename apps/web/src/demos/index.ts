@@ -33,4 +33,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   fluid: () => import("./fluid.ts").then((m) => m.default),
   goap: () => import("./goap.ts").then((m) => m.default),
   worley: () => import("./worley.ts").then((m) => m.default),
+  fabrik: () => import("./fabrik.ts").then((m) => m.default),
+  dualcontour: () => import("./dualcontour.ts").then((m) => m.default),
+  utility: () => import("./utility.ts").then((m) => m.default),
+  flowfield: () => import("./flowfield.ts").then((m) => m.default),
+  spatialhash: () => import("./spatialhash.ts").then((m) => m.default),
 };
