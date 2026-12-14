@@ -1,0 +1,25 @@
+version: 1
+card: geometry.ray-triangle-intersection
+summary: A two-sided ray and triangle test must report hits, misses, barycentric u and v, and t in units of the direction's length.
+source: "Card test vectors: glm at the cited commit, compiled and run."
+runner: ray-triangle
+claims:
+  - id: hits-and-misses
+    text: Front and back hits, a miss outside the triangle, and a parallel miss all match glm.
+    kind: automated
+    cases: [front-hit, back-hit, outside-miss, parallel-miss]
+  - id: t-quirks
+    text: "t can be negative (the triangle is behind the ray) and is measured in direction lengths, so callers must check t > 0 and normalise if they want distance."
+    kind: automated
+    cases: [behind-ray, long-direction]
+cases:
+  - { id: front-hit, about: "Ray along +z hits the unit right triangle at (0.25, 0.25).", input: { origin: [0.25, 0.25, -1], direction: [0, 0, 1], triangle: [[0, 0, 0], [1, 0, 0], [0, 1, 0]] }, expect: { hit: true, u: 0.25, v: 0.25, t: 1 } }
+  - { id: back-hit, about: "Ray along -z hits from the other side (two-sided).", input: { origin: [0.25, 0.25, 1], direction: [0, 0, -1], triangle: [[0, 0, 0], [1, 0, 0], [0, 1, 0]] }, expect: { hit: true, t: 1 } }
+  - { id: behind-ray, about: "Ray pointing away still reports a hit, with t = -1.", input: { origin: [0.25, 0.25, 1], direction: [0, 0, 1], triangle: [[0, 0, 0], [1, 0, 0], [0, 1, 0]] }, expect: { hit: true, t: -1 } }
+  - { id: outside-miss, about: "Point (1, 1) is outside the triangle (u + v > 1).", input: { origin: [1, 1, -1], direction: [0, 0, 1], triangle: [[0, 0, 0], [1, 0, 0], [0, 1, 0]] }, expect: { hit: false } }
+  - { id: long-direction, about: "Direction of length 2 gives t = 1, half the distance travelled.", input: { origin: [0.2, 0.2, -2], direction: [0, 0, 2], triangle: [[0, 0, 0], [1, 0, 0], [0, 1, 0]] }, expect: { hit: true, t: 1 } }
+  - { id: parallel-miss, about: "Ray parallel to the triangle's plane misses (det = 0).", input: { origin: [0, 0, -1], direction: [1, 0, 0], triangle: [[0, 0, 0], [1, 0, 0], [0, 1, 0]] }, expect: { hit: false } }
+broken:
+  about: Claims the parallel ray hits. This must fail.
+  input: { origin: [0, 0, -1], direction: [1, 0, 0], triangle: [[0, 0, 0], [1, 0, 0], [0, 1, 0]] }
+  expect: { hit: true }

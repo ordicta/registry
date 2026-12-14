@@ -7,12 +7,18 @@ import { validateAll } from "../packages/checker/src/check.ts";
 import { cardJsonSchema, packJsonSchema } from "../packages/core/src/schema.ts";
 import { implementationsOf } from "../packages/core/src/compare.ts";
 import { conceptView } from "../packages/core/src/vocabulary.ts";
+import { runTestSpec, CLAIM_LABEL } from "../packages/core/src/cardtests.ts";
 import { buildChangelog } from "../packages/core/src/changelog.ts";
 import { cover, DOMAIN_COLORS } from "../packages/diagrams/src/cover.ts";
 
-const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts } = await validateAll();
+const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts, tests } = await validateAll();
 const changelog = buildChangelog(cards);
 if (errors.length) { for (const e of errors) console.error(e.code, e.file, e.field ?? "", e.message); process.exit(1); }
+// Run every agent-runnable test spec with its reference runner. A failing case, or a broken case that passes, stops the build.
+const commit = await (async () => { const { execFileSync } = await import("node:child_process"); let c = process.env.WORKERS_CI_COMMIT_SHA ?? ""; if (!c) { try { c = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch { c = "unknown"; } } return c.slice(0, 12); })();
+const testRuns = tests.map((spec) => ({ spec, run: runTestSpec(spec) }));
+for (const { spec, run } of testRuns) if (run.status !== "passed") { console.error("E_TEST_FAILED", spec.card, JSON.stringify({ cases: run.cases.filter((c) => c.status === "failed"), broken: run.broken })); process.exit(1); }
+const testsFor = (id: string) => { const t = testRuns.find((x) => x.spec.card === id); if (!t) return null; return { status: t.run.status, counts: t.run.counts, claims: t.run.claims.map((c) => ({ text: c.text, status: c.status, label: CLAIM_LABEL[c.status], ...(c.how_to_look ? { how_to_look: c.how_to_look } : {}) })), url: "/v1/cards/" + id + "/tests" }; };
 const q = (s: unknown) => s == null ? "NULL" : "'" + String(s).replace(/'/g, "''") + "'";
 // Visual fields agents get with every card. URLs are relative to the API base; the Worker prefixes them.
 const descOf = (svg: string) => (svg.match(/<desc[^>]*>([\s\S]*?)<\/desc>/)?.[1] ?? "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
@@ -23,7 +29,7 @@ const shaderLinks = (id: string) => shaders.filter((s) => s.related.includes(id)
 const skillsFor = (id: string) => skills.filter((s) => s.cards.includes(id));
 const goalsFor = (id: string) => goals.filter((g) => g.cards.includes(id)).map((g) => ({ id: g.id, title: g.title }));
 const conceptsFor = (id: string) => concepts.filter((k) => k.cards.includes(id)).map((k) => ({ id: k.id, label: k.label }));
-const extra = (c: any) => { const impl = implementationsOf(c); return { concepts: conceptsFor(c.id), shaders: shaderLinks(c.id), agent_skills: skillsFor(c.id), goals: goalsFor(c.id), compare: impl.length >= 2 ? { count: impl.length, url: "/v1/cards/" + c.id + "/compare", page: "/compare/" + c.id } : null, prompts: { modes: ["research", "implement", "improve", "verify"], url: "/v1/cards/" + c.id + "/prompts" }, render_pending: !!c.render_pending }; };
+const extra = (c: any) => { const impl = implementationsOf(c); return { concepts: conceptsFor(c.id), tests: testsFor(c.id), shaders: shaderLinks(c.id), agent_skills: skillsFor(c.id), goals: goalsFor(c.id), compare: impl.length >= 2 ? { count: impl.length, url: "/v1/cards/" + c.id + "/compare", page: "/compare/" + c.id } : null, prompts: { modes: ["research", "implement", "improve", "verify"], url: "/v1/cards/" + c.id + "/prompts" }, render_pending: !!c.render_pending }; };
 const shaderJson = (s: any) => { const { sources, glsl_es, slug, ...m } = s; return { ...m, languages: ["slang", "wgsl", "hlsl", "msl", "glsl"], links: { page: "/shaders/" + slug, source: Object.fromEntries(["slang", "wgsl", "hlsl", "msl", "glsl"].map((l) => [l, "/v1/shaders/" + s.id + "/source/" + l])) }, related_cards: s.related, agent_skills: skills.filter((k) => k.shaders.includes(s.id)).map((k) => ({ id: k.id, name: k.name, url: k.source.url })) }; };
 const index = cards.map(({ file, diagramSvg, ...c }) => ({ ...c, ...visual({ ...c, diagramSvg, file }), ...extra(c), path: file }));
 const sql: string[] = [
@@ -66,14 +72,14 @@ for (const c of cards) { const p = visualPaths(c.file); if (!loadVisual(c.file))
 const seed = sql.join("\n") + "\n";
 await writeFile("build/seed.sql", seed);
 await writeFile("build/index.json", JSON.stringify({ cards: index, packs, goals, changelog }, null, 1));
-await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, goals, changelog, shaders: shaders.map(shaderJson), skills, rejected_skills: rejectedSkills, vocabulary: concepts.map(conceptView) }));
+await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, goals, changelog, shaders: shaders.map(shaderJson), skills, rejected_skills: rejectedSkills, vocabulary: concepts.map(conceptView), tests: testRuns.map(({ spec, run }) => ({ ...spec, result: run })) }));
 await mkdir("apps/api/src/generated", { recursive: true });
 // Data the Worker bundles directly: the vocabulary for plain-language matching.
 await writeFile("apps/api/src/generated/ai.ts", "export const CONCEPTS = " + JSON.stringify(concepts) + ";\n");
+await writeFile("apps/api/src/generated/tests.ts", "export const TESTS = " + JSON.stringify(testRuns.map(({ spec, run }) => ({ spec, run }))) + ";\n");
 await writeFile("apps/api/src/generated/schemas.ts", "export const cardSchema = " + JSON.stringify(cardJsonSchema()) + ";\nexport const packSchema = " + JSON.stringify(packJsonSchema()) + ";\n");
-{ const { execFileSync } = await import("node:child_process"); let commit = process.env.WORKERS_CI_COMMIT_SHA ?? ""; if (!commit) { try { commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch { commit = "unknown"; } }
-  await writeFile("apps/api/src/generated/buildinfo.ts", "export const BUILD = " + JSON.stringify({ commit: commit.slice(0, 12), built: new Date().toISOString() }) + ";\n"); }
+await writeFile("apps/api/src/generated/buildinfo.ts", "export const BUILD = " + JSON.stringify({ commit, built: new Date().toISOString() }) + ";\n");
 await mkdir("schemas", { recursive: true });
 await writeFile("schemas/card.v1.json", JSON.stringify(cardJsonSchema(), null, 2) + "\n");
 await writeFile("schemas/pack.v1.json", JSON.stringify(packJsonSchema(), null, 2) + "\n");
-console.log("built", cards.length, "cards,", packs.length, "packs,", goals.length, "goals,", changelog.length, "changelog entries,", cards.filter((c) => implementationsOf(c).length >= 2).length, "compare entries, seed sha256", createHash("sha256").update(seed).digest("hex").slice(0, 16));
+console.log("built", cards.length, "cards,", packs.length, "packs,", goals.length, "goals,", changelog.length, "changelog entries,", cards.filter((c) => implementationsOf(c).length >= 2).length, "compare entries,", testRuns.length, "test specs passed, seed sha256", createHash("sha256").update(seed).digest("hex").slice(0, 16));

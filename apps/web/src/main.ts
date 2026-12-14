@@ -236,11 +236,20 @@ function cardExtrasHtml(c: any) {
     (c.concepts?.length ? '<div class="meta goals-of">Words for this: ' + c.concepts.map((k: any) => '<a class="chip-link" href="/vocabulary#' + esc(k.id) + '">' + esc(k.label) + '</a>').join("") + '</div>' : "") +
     (c.goals?.length ? '<div class="meta goals-of">Goals: ' + c.goals.map((g: any) => '<a class="chip-link" href="/goals/' + esc(g.id) + '">' + esc(g.title) + '</a>').join("") + '</div>' : "") +
     (c.compare ? '<section class="impls"><div class="impls-head"><h2>' + c.compare.count + ' implementations</h2><a class="btn primary" href="/compare/' + esc(c.id) + '">Compare side by side</a></div><ul>' + [...(c.implementations ?? [])].slice(0, 6).map((i: any) => '<li><b>' + esc(i.variant) + '</b><span>' + esc(i.repo) + ' &middot; ' + esc(i.tech) + '</span></li>').join("") + '</ul></section>' : "") +
+    testsHtml(c) +
     '<section class="prompts" aria-labelledby="ph"><h2 id="ph">Prompts for your coding agent</h2><label class="ptarget">Your engine or stack<input id="ptarget" type="text" placeholder="e.g. Rust + wgpu" autocomplete="off" enterkeyhint="done"></label><div class="plist">' +
     ["research", "implement", "improve", "verify"].map((m) => '<div class="prow"><div><b>' + m[0].toUpperCase() + m.slice(1) + '</b><span>' + esc(PROMPT_HELP[m]) + '</span></div><button class="btn" data-pm="' + m + '" aria-label="Copy the ' + m + ' prompt">Copy</button><button class="btn ghost" data-pv="' + m + '" aria-label="Preview the ' + m + ' prompt" aria-expanded="false">View</button><pre class="pview" hidden></pre></div>').join("") + '</div></section>' +
     (dv ? '<p class="credit">Technique discovered via <a href="' + esc(dv.url) + '" target="_blank" rel="noopener">' + esc(dv.name) + '</a> (blueprintbin.com). The source is the upstream code cited below; the text here is the registry\'s own.</p>' : "");
 }
+const TEST_HELP = "Each case has an input, the expected output and a tolerance. The registry runs the automated ones with its own reference code every time it is built, and will not ship if one fails or if the deliberately broken case passes.";
+function testsHtml(c: any) {
+  const t = c.tests; if (!t) return "";
+  return '<section class="ctests" aria-labelledby="tsh"><h2 id="tsh">Tests your agent can run</h2><p class="note">' + esc(TEST_HELP) + '</p><ul>' +
+    t.claims.map((k: any) => '<li class="ct-' + esc(k.status) + '"><span class="ct-badge">' + esc(k.label) + '</span><span>' + esc(k.text) + (k.how_to_look ? '<small>How to look: ' + esc(k.how_to_look) + '</small>' : '') + '</span></li>').join("") +
+    '</ul><div class="actions"><button class="btn" data-copytests>Copy tests for my agent</button><a class="btn ghost" href="' + esc(t.url) + '" target="_blank" rel="noopener">Open as JSON</a></div></section>';
+}
 function bindCardExtras(id: string) {
+  main.querySelector<HTMLButtonElement>("button[data-copytests]")?.addEventListener("click", async () => { try { await navigator.clipboard.writeText(JSON.stringify(await api("/v1/cards/" + encodeURIComponent(id) + "/tests"), null, 2)); toast("Tests copied"); } catch { toast("Copy failed. Use Open as JSON instead."); } });
   const tgt = () => (main.querySelector<HTMLInputElement>("#ptarget")?.value.trim() || "");
   const get = async (m: string) => (await api("/v1/cards/" + encodeURIComponent(id) + "/prompts?mode=" + m + (tgt() ? "&target=" + encodeURIComponent(tgt()) : ""))).text as string;
   main.querySelectorAll<HTMLButtonElement>("button[data-pm]").forEach((b) => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(await get(b.dataset.pm!)); toast("Copied " + b.dataset.pm + " prompt"); } catch { toast("Copy failed"); } }));

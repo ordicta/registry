@@ -1,0 +1,19 @@
+version: 1
+card: voxels.dda-grid-traversal
+summary: Walking a ray through unit voxels must visit every cell it touches, in order, with the right crossing times.
+source: "Card test vectors; the entry times for the other cells follow from the same ray and were worked out by hand."
+runner: grid-walk-3d
+claims:
+  - id: cell-order
+    text: The ray from (0.5, 0.5, 0.5) along (1, 0.5, 0) visits (0,0,0), (1,0,0), (1,1,0), (2,1,0), (3,1,0) and steps into (1,1,0) at t = 1.0.
+    kind: automated
+    cases: [shallow-ray]
+cases:
+  - id: shallow-ray
+    about: Five cells along (1, 0.5, 0); enter_t lists when the ray enters each cell after the first.
+    input: { origin: [0.5, 0.5, 0.5], direction: [1, 0.5, 0], cells: 5 }
+    expect: { cells: [[0, 0, 0], [1, 0, 0], [1, 1, 0], [2, 1, 0], [3, 1, 0]], enter_t: [0.5, 1, 1.5, 2.5] }
+broken:
+  about: Skips the step up in y. This must fail.
+  input: { origin: [0.5, 0.5, 0.5], direction: [1, 0.5, 0], cells: 3 }
+  expect: { cells: [[0, 0, 0], [1, 0, 0], [2, 0, 0]] }

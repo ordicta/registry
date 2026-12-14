@@ -21,7 +21,7 @@ The goal: someone can say "my rocks look like shiny plastic" or "the jump feels 
 | 2 | Search in the player's words | Done: curated vocabulary, deterministic matching, readings with a competing explanation and one check; abstains when unsure. Website, API (`/v1/interpret`), MCP (`interpret_request`), CLI (`subreg interpret`). Eval in `evals/intent.json`. |
 | 3 | Copy the exact demo state | Done for the voxel ray walk (DDA), simplex noise and fractal noise demos: Copy state (plain description plus exact numbers), Copy replay link, and Use in my game, which carries the state into the brief. Replay links are checked and fall back to the default view with a message. Briefs accept `demo_state` over the API, MCP and CLI. |
 | 4 | Visual and gameplay vocabulary | Done: concepts with phrases, opposites, controls with units, constraints, examples, failure signs and cards. Website (/vocabulary), API (`/v1/vocabulary`), MCP (`list_vocabulary`, `get_concept`), CLI (`subreg vocab`). |
-| 5 | Tests an agent can run | Planned (wave 1) |
+| 5 | Tests an agent can run | Done for six cards (PCG random, Oklab, ray and triangle, voxel ray walk, fixed timestep, platformer jump): specs in `content/tests` with inputs, expected outputs, tolerances and a deliberately broken case. The build runs them with reference code and will not ship on a failure. Each claim is marked tested and run, written but not run, or needing a human eye. Website (card pages), API (`/v1/tests`, `/v1/cards/{id}/tests`), MCP (`get_tests`), CLI (`subreg tests`), and briefs link to them. |
 | 6 | Compare two looks | Later |
 | 7 | Tune game feel by playing | Later |
 | 8 | Remember my project locally | Later |

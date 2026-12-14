@@ -1,0 +1,33 @@
+version: 1
+card: gameplay.platformer-game-feel
+summary: "Celeste-style jump numbers: a tap gives a short hop, a held jump goes about four times higher, and coyote time forgives late presses up to 0.1 s."
+source: "Card test vectors, worked from Celeste's constants: jump speed 105 px/s, gravity 900 px/s squared, 0.2 s hold, half gravity within 40 px/s of the apex, 0.1 s grace."
+runner: jump-apex
+claims:
+  - id: tap-and-hold
+    text: A tap reaches about 6.1 px and a full hold about 28 px, using the continuous formulas.
+    kind: automated
+    cases: [tap, full-hold]
+  - id: coyote
+    text: A jump pressed 0.08 s after walking off a ledge still happens; at 0.12 s it does not.
+    kind: automated
+    cases: [coyote-in-time, coyote-too-late]
+  - id: stepped-heights
+    text: A 60 Hz step that updates speed before position lands a little lower, about 5.3 px for a tap and 23.8 px for a hold.
+    kind: automated
+    cases: [stepped-60hz]
+  - id: feels-responsive
+    text: The jump feels snappy at take-off and briefly hangs at the top without feeling floaty.
+    kind: human-eye
+    how_to_look: Play it. Tap and hold jump a few times each and watch the top of the arc. The hang should be short and only when jump is held.
+cases:
+  - { id: tap, about: "Jump released at once: apex is 105 squared over 2 times 900.", input: { jump_speed: 105, gravity: 900, hold_time: 0, apex_band: 40, held: false }, expect: { apex: 6.1 }, tolerance: 0.05 }
+  - { id: full-hold, about: "Jump held: 21 px at constant speed, then about 5.2 px, then about 1.8 px at half gravity.", input: { jump_speed: 105, gravity: 900, hold_time: 0.2, apex_band: 40, held: true }, expect: { apex: 28 }, tolerance: 0.05 }
+  - { id: coyote-in-time, about: "Pressed 0.08 s after leaving the ledge, with 0.1 s grace.", runner: coyote-time, input: { grace: 0.1, pressed_after: 0.08 }, expect: { jumps: true } }
+  - { id: coyote-too-late, about: "Pressed 0.12 s after leaving the ledge, with 0.1 s grace.", runner: coyote-time, input: { grace: 0.1, pressed_after: 0.12 }, expect: { jumps: false } }
+  - { id: stepped-60hz, about: "Heights from a 60 Hz semi-implicit step, as measured from the card's render. No reference runner yet; port the step into your engine to check it.", runner: null, input: { step_hz: 60, jump_speed: 105, gravity: 900, hold_time: 0.2, apex_band: 40 }, expect: { tap_apex: 5.3, hold_apex: 23.8 }, tolerance: 0.1 }
+broken:
+  about: Claims a tap reaches the full-hold height. This must fail.
+  input: { jump_speed: 105, gravity: 900, hold_time: 0, apex_band: 40, held: false }
+  expect: { apex: 28 }
+  tolerance: 0.05

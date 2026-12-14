@@ -138,3 +138,16 @@ test("plain-language search, vocabulary and briefs agree across HTTP, MCP and th
   assert.equal((await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ intent: "hi there", cards: ["rendering.nope"] }) })).status, 404);
   assert.equal((await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ intent: "<script>x<\/script>", cards: [] }) })).status, 400);
 });
+
+test("agent-runnable tests agree across HTTP, MCP and the CLI", async () => {
+  const list = (await j("/v1/tests")).body; assert.ok(list.count >= 6); assert.ok(list.items.every((x: any) => x.status === "passed"));
+  const t = (await j("/v1/cards/procedural.pcg-random/tests")).body;
+  assert.equal(t.cases[0].status, "passed"); assert.equal(t.broken.failed_as_expected, true); assert.ok(t.ran.commit.length > 0);
+  assert.equal((await j("/v1/cards/rendering.pbr-brdf/tests")).status, 404);
+  const card = (await j("/v1/cards/gameplay.platformer-game-feel")).body; assert.ok(card.tests.claims.some((c: any) => c.status === "needs-human-eye"));
+  const client = new Client({ name: "e2e-tests", version: "1" }); await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const m: any = await client.callTool({ name: "get_tests", arguments: { card: "procedural.pcg-random" } }); assert.deepEqual(m.structuredContent.cases, t.cases);
+  await client.close();
+  const c = cli(["tests", "procedural.pcg-random"]); assert.equal(c.code, 0); assert.deepEqual(JSON.parse(c.out).cases, t.cases);
+});
+

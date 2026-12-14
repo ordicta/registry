@@ -10,6 +10,7 @@ const COMMANDS = {
   interpret: { args: "<plain words>", does: "Read a plain-language request (e.g. \"the jump feels floaty\") as concepts with suggested cards, a competing explanation and a check" },
   get: { args: "<id> [--format brief|full|checklist|skill|md]", does: "Read one card" },
   brief: { args: "--intent text [--cards a,b] [--pack id] [--concepts c] [--engine e] [--version v] [--preserve \"x|y\"] [--check \"x|y\"] [--change \"x|y\"] [--json]", does: "Compose a brief for your own assistant (plain text, or JSON with --json)" },
+  tests: { args: "[card-id]", does: "List cards with agent-runnable tests, or read one card's cases (inputs, expected outputs, tolerances, a broken case)" },
   vocab: { args: "[concept-id] [--kind look|motion|feel|behaviour|performance|sound]", does: "List the visual and gameplay vocabulary, or read one concept" },
   packs: { args: "", does: "List packs" },
   goals: { args: "", does: "List developer goals" },
@@ -49,6 +50,7 @@ switch (cmd) {
   case "search": { if (!pos[1]) fail("usage", "search needs a query"); const u = new URLSearchParams({ q: pos.slice(1).join(" "), limit: opt("limit") ?? "10" }); if (opt("domain")) u.set("domain", opt("domain")!); if (opt("licence")) u.set("licence", opt("licence")!); out(await call("/v1/cards?" + u)); break; }
   case "interpret": { if (!pos[1]) fail("usage", "interpret needs some words"); out(await call("/v1/interpret?q=" + encodeURIComponent(pos.slice(1).join(" ")))); break; }
   case "brief": { const u = new URLSearchParams(); for (const k of ["intent", "cards", "pack", "concepts", "engine", "version", "preserve", "check", "change"]) if (opt(k)) u.set(k, opt(k)!); if (!u.get("intent")) fail("usage", "brief needs --intent"); const r = await call("/v1/brief?" + u); out(argv.includes("--json") ? r : r.text); break; }
+  case "tests": out(pos[1] ? await call("/v1/cards/" + encodeURIComponent(pos[1]) + "/tests") : await call("/v1/tests")); break;
   case "vocab": out(pos[1] ? await call("/v1/vocabulary/" + encodeURIComponent(pos[1])) : await call("/v1/vocabulary" + (opt("kind") ? "?kind=" + encodeURIComponent(opt("kind")!) : ""))); break;
   case "get": { if (!pos[1]) fail("usage", "get needs an id"); const f = opt("format") ?? "full"; out(f === "md" ? await call("/cards/" + pos[1] + ".md") : await call("/v1/cards/" + pos[1] + "?format=" + f)); break; }
   case "packs": out(await call("/v1/packs")); break;

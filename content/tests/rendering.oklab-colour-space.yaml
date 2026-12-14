@@ -1,0 +1,25 @@
+version: 1
+card: rendering.oklab-colour-space
+summary: Converting sRGB colours to Oklab must match color.js to four decimal places.
+source: "Card test vectors: color.js at the cited commit, sRGB to Oklab."
+runner: oklab-from-srgb
+claims:
+  - id: reference-colours
+    text: White, red, green, blue and mid grey convert to the same Oklab values as color.js, within 0.0001.
+    kind: automated
+    cases: [white, red, green, blue, mid-grey]
+  - id: even-blend
+    text: A gradient from blue to white blended in Oklab stays blue and does not drift towards purple.
+    kind: human-eye
+    how_to_look: Draw the blue-to-white gradient blended in Oklab next to the same gradient blended in sRGB. The sRGB one should look purple in the middle; the Oklab one should not.
+cases:
+  - { id: white, about: "White (1, 1, 1).", input: { srgb: [1, 1, 1] }, expect: { L: 1, a: 0, b: 0 }, tolerance: 0.0001 }
+  - { id: red, about: "Red (1, 0, 0).", input: { srgb: [1, 0, 0] }, expect: { L: 0.628, a: 0.2249, b: 0.1258 }, tolerance: 0.0001 }
+  - { id: green, about: "Green (0, 1, 0).", input: { srgb: [0, 1, 0] }, expect: { L: 0.8664, a: -0.2339, b: 0.1795 }, tolerance: 0.0001 }
+  - { id: blue, about: "Blue (0, 0, 1).", input: { srgb: [0, 0, 1] }, expect: { L: 0.452, a: -0.0325, b: -0.3115 }, tolerance: 0.0001 }
+  - { id: mid-grey, about: "Mid grey (0.5, 0.5, 0.5) has no colour, only lightness.", input: { srgb: [0.5, 0.5, 0.5] }, expect: { L: 0.5982, a: 0, b: 0 }, tolerance: 0.0001 }
+broken:
+  about: Red with a wrong a value. This must fail.
+  input: { srgb: [1, 0, 0] }
+  expect: { L: 0.628, a: 0.2349, b: 0.1258 }
+  tolerance: 0.0001

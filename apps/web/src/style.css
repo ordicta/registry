@@ -139,3 +139,16 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em
 .brief-dlg [hidden]{display:none!important}
 .demo-state{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.demo-state-note{margin:6px 0 0}.demo-state-text{display:block;width:100%;margin-top:6px;font:inherit;font-size:.8rem;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;box-sizing:border-box}
 main{min-height:100vh}
+
+/* Agent-runnable tests on card pages */
+.ctests { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); }
+.ctests h2 { margin-top: .25rem; }
+.ctests ul { list-style: none; padding: 0; margin: .75rem 0; display: grid; gap: .6rem; }
+.ctests li { display: grid; grid-template-columns: 11rem 1fr; gap: .75rem; align-items: start; }
+.ctests li small { display: block; opacity: .75; margin-top: .25rem; }
+.ct-badge { font-size: .8rem; font-weight: 600; padding: .2rem .55rem; border-radius: 999px; text-align: center; white-space: nowrap; }
+.ct-tested-and-run .ct-badge { background: #1f3b2c; color: #8fe0b0; }
+.ct-written-not-run .ct-badge { background: #3a3320; color: #f0d38a; }
+.ct-needs-human-eye .ct-badge { background: #22304a; color: #9cc3ff; }
+.ct-failed .ct-badge { background: #4a2020; color: #ff9c9c; }
+@media (max-width: 640px) { .ctests li { grid-template-columns: 1fr; gap: .3rem; } .ct-badge { justify-self: start; } }

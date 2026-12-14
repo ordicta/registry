@@ -4,6 +4,9 @@ import { ApiError, getCard, type Env } from "./index.ts";
 import { BriefInput, composeBrief, briefText, briefInputFromQuery } from "../../../packages/core/src/brief.ts";
 
 import { CONCEPTS } from "./generated/ai.ts";
+import { TESTS } from "./generated/tests.ts";
+import { BUILD } from "./generated/buildinfo.ts";
+import { TESTS_FORMAT, CLAIM_LABEL, type TestSpec, type TestRun } from "../../../packages/core/src/cardtests.ts";
 import { interpret, suggestedCards, conceptView, VOCABULARY_VERSION, type Concept } from "../../../packages/core/src/vocabulary.ts";
 
 const concepts = CONCEPTS as unknown as Concept[];
@@ -69,7 +72,29 @@ export async function composeBriefRequest(env: Env, raw: unknown) {
   for (const id of ids) { try { cards.push((await getCard(env, id)).card); } catch { missing.push(id); } }
   if (missing.length || unknownConcepts.length) throw new ApiError(404, "E_UNKNOWN_SELECTION", "some ids do not exist", { unknown_cards: missing, unknown_concepts: unknownConcepts });
   if (input.demo_state?.card && !input.cards.includes(input.demo_state.card)) input.cards.push(input.demo_state.card);
-  const brief = composeBrief(input, { cards, pack, concepts, base: env.PUBLIC_BASE });
+  const brief = composeBrief(input, { cards, pack, concepts, base: env.PUBLIC_BASE, tests: Object.fromEntries(tests.map((t) => [t.spec.card, t.spec.cases.length])) });
   return { brief, text: briefText(brief), untrusted_content: true };
 }
 export const briefFromQuery = (env: Env, q: Record<string, string | undefined>) => composeBriefRequest(env, briefInputFromQuery(q));
+
+// Agent-runnable tests. Results come from the build that produced this Worker, which runs every case with the
+// registry's reference code and refuses to ship if a case fails or a deliberately broken case passes.
+const tests = TESTS as unknown as { spec: TestSpec; run: TestRun }[];
+const ran = () => ({ by: "the registry build, with its own reference code", commit: BUILD.commit, at: BUILD.built });
+const HOW_TO_USE = "Turn each case into a test in your own project: feed input to your implementation and compare every field in expect, within tolerance (exact when there is none; floats within 1e-9). Claims marked needs-human-eye cannot be checked by code, so follow how_to_look and say you did. Cases marked not-run have no reference code yet, so treat their numbers as targets to confirm. Add the broken case too: it must fail, and if it passes your comparison is not checking anything.";
+export function listTests() {
+  return { format: TESTS_FORMAT, ran: ran(), count: tests.length, items: tests.map(({ spec, run }) => ({ card: spec.card, summary: spec.summary, status: run.status, counts: run.counts, url: "/v1/cards/" + spec.card + "/tests" })) };
+}
+export function getCardTests(id: string) {
+  const t = tests.find((x) => x.spec.card === id);
+  if (!t) throw new ApiError(404, "E_NO_TESTS", "no agent-runnable tests for " + id + " yet; the card's Test vectors section may still have numbers to check", { see: "/v1/tests" });
+  const { spec, run } = t; const res = new Map(run.cases.map((c) => [c.id, c]));
+  return {
+    format: TESTS_FORMAT, card: spec.card, summary: spec.summary, source: spec.source, status: run.status, ran: ran(), how_to_use: HOW_TO_USE,
+    claims: run.claims.map((c) => ({ ...c, label: CLAIM_LABEL[c.status], cases: spec.claims.find((x) => x.id === c.id)?.cases ?? [] })),
+    cases: spec.cases.map((c) => ({ id: c.id, about: c.about, input: c.input, expect: c.expect, tolerance: c.tolerance ?? null, status: res.get(c.id)!.status, reference_runner: res.get(c.id)!.runner })),
+    broken: { about: spec.broken.about, input: spec.broken.input, expect: spec.broken.expect, tolerance: spec.broken.tolerance ?? null, failed_as_expected: run.broken.failed_as_expected, why_it_fails: run.broken.problems },
+    counts: run.counts,
+  };
+}
+export const testCountFor = (id: string) => { const t = tests.find((x) => x.spec.card === id); return t ? t.spec.cases.length : 0; };

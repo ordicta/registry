@@ -1,0 +1,19 @@
+version: 1
+card: procedural.pcg-random
+summary: PCG32 seeded with initstate 42 and initseq 54 must give the same six outputs as the reference demo.
+source: "Card test vectors: pcg-c-basic's own pcg32-demo, built from the cited commit."
+runner: pcg32
+claims:
+  - id: reference-sequence
+    text: Seeding with initstate 42 and initseq 54 gives the reference demo's first six outputs, bit for bit.
+    kind: automated
+    cases: [seed-42-54]
+cases:
+  - id: seed-42-54
+    about: First six 32-bit outputs after seeding with initstate 42, initseq 54.
+    input: { initstate: 42, initseq: 54, count: 6 }
+    expect: { outputs: ["0xa15c02b7", "0x7b47f409", "0xba1d3330", "0x83d2f293", "0xbfa4784b", "0xcbed606e"] }
+broken:
+  about: Same seed, but the first output is off by one. This must fail, which shows the check can catch a wrong answer.
+  input: { initstate: 42, initseq: 54, count: 1 }
+  expect: { outputs: ["0xa15c02b8"] }

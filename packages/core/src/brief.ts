@@ -57,7 +57,7 @@ export interface Brief {
 }
 
 /** Assembles a brief. Throws a list of problems when the selection cannot be resolved. */
-export function composeBrief(input: BriefInput, ctx: { cards: BriefCard[]; pack?: BriefPack | null; concepts: Concept[]; base?: string }): Brief {
+export function composeBrief(input: BriefInput, ctx: { cards: BriefCard[]; pack?: BriefPack | null; concepts: Concept[]; base?: string; tests?: Record<string, number> }): Brief {
   const base = (ctx.base ?? "").replace(/\/$/, "");
   const concepts = input.concepts.map((id) => ctx.concepts.find((c) => c.id === id)).filter((c): c is Concept => !!c);
   const order = [...new Set([...(ctx.pack?.cards ?? []), ...input.cards])];
@@ -70,6 +70,7 @@ export function composeBrief(input: BriefInput, ctx: { cards: BriefCard[]; pack?
     for (const s of listItems(c.sections["Pitfalls and failure modes"], 4)) pitfalls.push({ from: c.id, text: clip(s, 280) });
     const tv = (c.sections["Test vectors"] ?? "").trim();
     if (tv && !/^none yet\.?$/i.test(tv)) checks.push({ from: c.id, text: clip(tv, 500), kind: "card-test-vector" });
+    const nt = ctx.tests?.[c.id]; if (nt) checks.push({ from: c.id, text: "Port the registry's " + nt + (nt === 1 ? " test case" : " test cases") + " (inputs, expected outputs, tolerances, and a broken case that must fail): " + base + "/v1/cards/" + c.id + "/tests", kind: "card-test-vector" });
   }
   for (const k of input.checks) checks.unshift({ from: "you", text: k, kind: "user" });
   for (const c of concepts) checks.push({ from: c.id, text: c.check, kind: "concept" });

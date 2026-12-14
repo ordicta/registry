@@ -1,0 +1,17 @@
+version: 1
+card: tooling.fixed-timestep
+summary: A fixed-timestep loop must run whole steps only, carry the remainder, and report the blend fraction.
+source: "Card test vectors, from Bevy's own test at the cited commit."
+runner: fixed-timestep
+claims:
+  - id: steps-and-remainder
+    text: Time shorter than one step runs nothing and is carried over; a 35 ms frame at 10 ms steps runs three steps and carries 5 ms, with alpha 0.5.
+    kind: automated
+    cases: [short-frame, three-steps]
+cases:
+  - { id: short-frame, about: "Timestep 2 s, 1 s accumulated: no step, 1 s carried, fraction 0.5.", input: { timestep: 2, frame_time: 1 }, expect: { steps: 0, overstep: 1, alpha: 0.5 } }
+  - { id: three-steps, about: "Timestep 10 ms, 35 ms frame: three steps, 5 ms carried, alpha 0.5.", input: { timestep: 0.01, frame_time: 0.035 }, expect: { steps: 3, overstep: 0.005, alpha: 0.5 } }
+broken:
+  about: Claims four steps run in a 35 ms frame. This must fail.
+  input: { timestep: 0.01, frame_time: 0.035 }
+  expect: { steps: 4 }
