@@ -1,0 +1,33 @@
+{
+  "id": "geometry.convex-brush-subtraction",
+  "generator": "content/cards/geometry/convex-brush-subtraction.visual.ts",
+  "generator_sha256": "7f82961698b251196cca6fc8682fdbf34c4a465812d45945d49786bc01d3a76f",
+  "seed": 8,
+  "params": {
+    "cutterHalfW": 0.2,
+    "cutterHalfH": 0.12,
+    "spinDegrees": 90
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.8,
+  "alt": "Two panels each show the same convex brush, a hexagon, with a rotating rectangular cutter passing through it. The pieces left after the cut are filled in different colours and numbered by the cutter plane that produced them. The left panel splits along planes ordered by axis, with opposite walls first, and produces fewer, larger pieces. The right panel splits in stored plane order and often produces more, thinner pieces. A caption reports the piece counts and that piece area plus cut area equals the brush area.",
+  "domain": "geometry",
+  "hero": {
+    "file": "convex-brush-subtraction.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 38374
+  },
+  "thumb": {
+    "file": "convex-brush-subtraction.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14480
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

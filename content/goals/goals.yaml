@@ -42,12 +42,12 @@
 - id: frame-budget
   title: "Draw far more without missing the frame"
   summary: "Cull what cannot be seen, let the GPU build its own draws and keep memory and threads busy."
-  cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, rendering.multi-draw-batching, engine.gpu-radix-sort, tooling.duplicate-frame-suppression, rendering.edge-adaptive-upscaling, geometry.cluster-lod-dag, engine.frame-budgeted-work, tooling.adaptive-resolution-governor, tooling.scripted-flythrough-benchmark, engine.channel-lane-asset-streaming, atmosphere.temporal-cloud-reprojection]
+  cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, rendering.multi-draw-batching, engine.gpu-radix-sort, tooling.duplicate-frame-suppression, rendering.edge-adaptive-upscaling, geometry.cluster-lod-dag, engine.frame-budgeted-work, tooling.adaptive-resolution-governor, tooling.scripted-flythrough-benchmark, engine.channel-lane-asset-streaming, atmosphere.temporal-cloud-reprojection, physics.physics-worker-transfer-buffers]
   packs: [frame-budget]
 - id: collisions-and-physics
   title: "Make things collide, stack and bend"
   summary: "Broad phase, exact contact tests, solvers and soft constraints."
-  cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints, physics.mesh-fracture, physics.sph-particle-fluid, physics.traffic-collision-handoff, physics.wave-probe-buoyancy, gameplay.plate-armour-penetration, physics.cross-platform-deterministic-math]
+  cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints, physics.mesh-fracture, physics.sph-particle-fluid, physics.traffic-collision-handoff, physics.wave-probe-buoyancy, gameplay.plate-armour-penetration, physics.cross-platform-deterministic-math, physics.physics-worker-transfer-buffers]
   packs: []
 - id: controls-that-feel-good
   title: "Make a character or vehicle nice to control"
@@ -72,7 +72,7 @@
 - id: online-play
   title: "Make online play feel instant"
   summary: "Reliable messages over UDP, prediction, interpolation and rollback."
-  cards: [networking.reliable-udp, networking.client-side-prediction, networking.snapshot-interpolation, networking.rollback, tooling.fixed-timestep, networking.deterministic-lockstep, networking.lag-compensation, networking.interest-management, networking.state-replication, physics.cross-platform-deterministic-math]
+  cards: [networking.reliable-udp, networking.client-side-prediction, networking.snapshot-interpolation, networking.rollback, tooling.fixed-timestep, networking.deterministic-lockstep, networking.lag-compensation, networking.interest-management, networking.state-replication, physics.cross-platform-deterministic-math, networking.webrtc-mesh-signalling, networking.ticket-matchmaker, networking.token-routed-udp-relay]
   packs: [multiplayer-core, rollback-versus, authoritative-server, rts-lockstep]
 - id: sound
   title: "Add sound and music that react to play"
@@ -87,12 +87,12 @@
 - id: engine-foundations
   title: "Lay down the core of an engine"
   summary: "A stable update loop, data layout for entities, threads and memory."
-  cards: [tooling.fixed-timestep, ecs.archetype-storage, ecs.sparse-set-storage, tooling.job-system, engine.offset-allocator, ecs.system-scheduling, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, engine.save-load-serialization, engine.hot-reload, engine.gpu-radix-sort, animation.clip-compression-bit-rates, engine.channel-lane-asset-streaming, engine.floating-origin-rebasing, engine.shareable-state-codes]
+  cards: [tooling.fixed-timestep, ecs.archetype-storage, ecs.sparse-set-storage, tooling.job-system, engine.offset-allocator, ecs.system-scheduling, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, engine.save-load-serialization, engine.hot-reload, engine.gpu-radix-sort, animation.clip-compression-bit-rates, engine.channel-lane-asset-streaming, engine.floating-origin-rebasing, engine.shareable-state-codes, engine.embedded-script-vm, physics.physics-worker-transfer-buffers]
   packs: [frame-budget]
 - id: sprites-and-text
   title: "Draw sprites and crisp text"
   summary: "Pack images into atlases and render text that stays sharp at any size."
-  cards: [tooling.rectangle-packing, rendering.sdf-text, ui.accessibility-tree-updates]
+  cards: [tooling.rectangle-packing, rendering.sdf-text, ui.accessibility-tree-updates, tooling.pixel-perfect-strokes]
   packs: [sprites-and-text]
 - id: shader-effects
   title: "Write shader effects that look striking"
@@ -102,7 +102,7 @@
 - id: tools-and-debug-views
   title: "Build in-game tools and debug views"
   summary: "Panels, profilers and inspectors that help you see what the game is doing while it runs."
-  cards: [ui.immediate-mode-ui, tooling.frame-profiler, ecs.system-scheduling, engine.hot-reload, gameplay.input-rebinding, tooling.camera-capture-hooks, tooling.headless-balance-bots, tooling.scripted-flythrough-benchmark, tooling.adaptive-resolution-governor, rendering.node-graph-material-compiler, tooling.transform-gizmo]
+  cards: [ui.immediate-mode-ui, tooling.frame-profiler, ecs.system-scheduling, engine.hot-reload, gameplay.input-rebinding, tooling.camera-capture-hooks, tooling.headless-balance-bots, tooling.scripted-flythrough-benchmark, tooling.adaptive-resolution-governor, rendering.node-graph-material-compiler, tooling.transform-gizmo, geometry.convex-brush-subtraction, tooling.pixel-perfect-strokes]
   packs: []
 - id: cities-and-towns
   title: "Generate cities and towns"

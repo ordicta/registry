@@ -1,0 +1,32 @@
+{
+  "id": "engine.embedded-script-vm",
+  "generator": "content/cards/engine/embedded-script-vm.visual.ts",
+  "generator_sha256": "32eae7ff21113098c08f1d562d953fe2289e383069e7bbc0ef245d0661b29b06",
+  "seed": 3,
+  "params": {
+    "nodes": 8,
+    "sites": 3
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.78,
+  "alt": "Left: three rows of dots for three script call sites reading the field hp. The first site sees tables of one shape: one red miss then all green hits. The second alternates between two table shapes: every dot is red. The third sees mostly one shape with an occasional other: green with a few red. Right: a heap-size chart in megabytes that climbs as garbage accumulates, with a dashed goal line and a trigger line; after the trigger a blue mark band, a short atomic mark, an amber sweep band, then a drop in heap size, repeating.",
+  "domain": "engine",
+  "hero": {
+    "file": "embedded-script-vm.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 63104
+  },
+  "thumb": {
+    "file": "embedded-script-vm.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19876
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.7
+  }
+}

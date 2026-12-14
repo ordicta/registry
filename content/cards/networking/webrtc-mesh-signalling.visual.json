@@ -1,0 +1,32 @@
+{
+  "id": "networking.webrtc-mesh-signalling",
+  "generator": "content/cards/networking/webrtc-mesh-signalling.visual.ts",
+  "generator_sha256": "35cb74b88c5eb2cad153a1daba429362370a9056a3ffe816d4d8e360a40f0e0e",
+  "seed": 5,
+  "params": {
+    "peers": 4,
+    "latencyOneWaySeconds": 0.15
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.7,
+  "alt": "A server box at the top and four player nodes below it. Players join one after another. For each new player the server sends a new-peer notice to the players already in the room, each of those sends an offer through the server, the newcomer answers, candidates are exchanged, and then a solid direct link appears between the two players. Handshake messages are small coloured dots that travel up to the server and back down. After the server turns red and goes offline the direct links stay solid and small data packets keep moving along them, while a fifth player's attempt to join fails.",
+  "domain": "networking",
+  "hero": {
+    "file": "webrtc-mesh-signalling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 33536
+  },
+  "thumb": {
+    "file": "webrtc-mesh-signalling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11670
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

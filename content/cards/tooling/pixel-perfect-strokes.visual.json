@@ -1,0 +1,32 @@
+{
+  "id": "tooling.pixel-perfect-strokes",
+  "generator": "content/cards/tooling/pixel-perfect-strokes.visual.ts",
+  "generator_sha256": "a865318e3c5b76bb3510c4365fb6ccf3fda8f8bb28a923e9e0cf5ee89d6fb921",
+  "seed": 12,
+  "params": {
+    "cells": 24,
+    "samples": 27
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.95,
+  "alt": "Two pixel grids show the same freehand pencil stroke being drawn. On the left every pixel is kept, so the line has many L-shaped corners where one pixel sticks out to the side. On the right the pixel-perfect rule has removed the middle pixel of each L, leaving a clean one-pixel-wide line; the removed pixels are drawn as hollow red squares. A caption counts the pixels written and removed.",
+  "domain": "tooling",
+  "hero": {
+    "file": "pixel-perfect-strokes.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 35438
+  },
+  "thumb": {
+    "file": "pixel-perfect-strokes.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11018
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}
