@@ -23,3 +23,5 @@ Every card has a picture made by running its technique, not an icon. The checker
 4. If the visual is animated, keep a live frame under 25 ms at 480x270 (recorded in the JSON); slower generators are shown as stills.
 
 Changing a generator without re-rendering fails the checker (`E_VISUAL_STALE`).
+
+Provenance for agent-written cards: `author: agent` and `agent: Ordicta Agent` (the name every existing card uses), with `review: unreviewed` until someone checks it.
