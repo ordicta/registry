@@ -1,10 +1,11 @@
 id: planet-sky-and-terrain
 title: Terrain, water and sky
 summary: Landforms from erosion, ocean waves and a physically based sky with clouds.
-cards: [procedural.fractal-noise, terrain.drainage-graph-erosion, terrain.particle-hydraulic-erosion, water.fft-ocean, atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, rendering.cascaded-shadow-maps]
+cards: [procedural.fractal-noise, terrain.drainage-graph-erosion, terrain.particle-hydraulic-erosion, water.fft-ocean, atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, rendering.cascaded-shadow-maps, rendering.aces-filmic-tone-mapping]
 order_of_work:
   - Start from fractal noise as the base height.
   - Shape large landforms with drainage-graph erosion, then add droplet detail.
   - Add the ocean.
   - Add sky and aerial perspective, then clouds.
   - Add cascaded sun shadows over the terrain.
+  - Finish with ACES tone mapping so bright sky and sun fit the screen.

@@ -1,0 +1,34 @@
+{
+  "id": "rendering.frustum-culling",
+  "generator": "content/cards/rendering/frustum-culling.visual.ts",
+  "generator_sha256": "b0e36df4a850d516b2881eaeb6fcac100752935415f49c5e33821143f70f7ef8",
+  "seed": 12,
+  "params": {
+    "boxes": 400,
+    "fovDeg": 70,
+    "near": 8,
+    "far": 150
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.15,
+  "alt": "Top-down view of 400 small squares scattered around a camera at the centre. A bright wedge marks the camera's view as it turns through a full circle. Squares inside the wedge glow and are counted as drawn; squares outside are dim and counted as skipped, and the count is shown in the corner.",
+  "domain": "rendering",
+  "hero": {
+    "file": "frustum-culling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 36126
+  },
+  "thumb": {
+    "file": "frustum-culling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16274
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

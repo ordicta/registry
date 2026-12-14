@@ -23,4 +23,7 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   boids: () => import("./boids.ts").then((m) => m.default),
   morton: () => import("./morton.ts").then((m) => m.default),
   octa: () => import("./octa.ts").then((m) => m.default),
+  mcubes: () => import("./mcubes.ts").then((m) => m.default),
+  frustum: () => import("./frustum.ts").then((m) => m.default),
+  tonemap: () => import("./tonemap.ts").then((m) => m.default),
 };

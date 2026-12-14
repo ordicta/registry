@@ -1,0 +1,33 @@
+{
+  "id": "rendering.aces-filmic-tone-mapping",
+  "generator": "content/cards/rendering/aces-filmic-tone-mapping.visual.ts",
+  "generator_sha256": "08e5a8cca26c5bd04b58516a12b9124205c118e65b2bfb1f391532b266e0a195",
+  "seed": 3,
+  "params": {
+    "curve": "Narkowicz ACES fit",
+    "peak": 60,
+    "exposureStops": "-2..+2"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.25,
+  "alt": "Two copies of the same bright test scene side by side: a dark blue gradient with a glowing sun and two coloured lights. On the left a hard clamp turns the sun and the lights into flat white and saturated blobs with hard edges. On the right the ACES curve keeps a soft falloff around the sun and keeps colour in the lights. The exposure slowly rises and falls.",
+  "domain": "rendering",
+  "hero": {
+    "file": "aces-filmic-tone-mapping.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 12706
+  },
+  "thumb": {
+    "file": "aces-filmic-tone-mapping.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 4492
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 6
+  }
+}

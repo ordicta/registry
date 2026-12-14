@@ -4,4 +4,5 @@ import { D as C } from "./d3.ts";
 import { D as E } from "./d4.ts";
 import { D as F } from "./d5.ts";
 import { D as G } from "./d6.ts";
-export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G };
+import { D as H } from "./d7.ts";
+export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H };

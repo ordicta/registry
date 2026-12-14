@@ -1,4 +1,4 @@
-# Sources for the five cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -79,3 +79,45 @@
       url: "https://github.com/bevyengine/bevy/blob/b039963388d3c4d6c6e786b6186909941f125671/crates/bevy_render/src/utils.wesl#L36-L43"
     - title: "Bevy octahedral_decode_signed"
       url: "https://github.com/bevyengine/bevy/blob/b039963388d3c4d6c6e786b6186909941f125671/crates/bevy_render/src/utils.wesl#L19-L25"
+- key: R11
+  date: "May 1994; page consulted 14 Dec 2026"
+  licence: "author page, no reuse assumed"
+  links:
+    - title: "Bourke, Polygonising a scalar field"
+      url: "https://paulbourke.net/geometry/polygonise/"
+- key: R12
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js MarchingCubes: corner case index and edge-table early exit"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/objects/MarchingCubes.js#L238-L260"
+    - title: "three.js MarchingCubes: vertex placed by linear interpolation along an edge"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/objects/MarchingCubes.js#L147-L155"
+- key: R13
+  date: "2021 guest article; page consulted 14 Dec 2026"
+  licence: "LearnOpenGL article, no reuse assumed"
+  links:
+    - title: "LearnOpenGL, Frustum Culling"
+      url: "https://learnopengl.com/Guest-Articles/2021/Scene/Frustum-Culling"
+- key: R14
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Frustum.setFromProjectionMatrix: six planes from the projection-view matrix"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/math/Frustum.js#L97-L138"
+    - title: "three.js Frustum.intersectsBox: furthest-corner test per plane"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/math/Frustum.js#L232-L256"
+- key: R15
+  date: "6 Jan 2016; page consulted 14 Dec 2026"
+  licence: "author blog, no reuse assumed"
+  links:
+    - title: "Narkowicz, ACES Filmic Tone Mapping Curve"
+      url: "https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/"
+- key: R16
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js RRTAndODTFit rational fit"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js#L35-L41"
+    - title: "three.js ACESFilmicToneMapping: exposure / 0.6, input matrix, fit, output matrix, clamp"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js#L46-L74"

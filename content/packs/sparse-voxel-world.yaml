@@ -1,7 +1,7 @@
 id: sparse-voxel-world
 title: Sparse voxel world rendering
 summary: How to store and ray cast a large voxel world, from grid stepping to sparse trees and lighting.
-cards: [voxels.dda-grid-traversal, voxels.sparse-brick-map, voxels.wide-64-tree, voxels.sparse-voxel-octree-traversal, voxels.distance-field-skipping, voxels.voxel-ambient-occlusion, lighting.voxel-cone-tracing, rendering.temporal-antialiasing, voxels.morton-codes]
+cards: [voxels.dda-grid-traversal, voxels.sparse-brick-map, voxels.wide-64-tree, voxels.sparse-voxel-octree-traversal, voxels.distance-field-skipping, voxels.voxel-ambient-occlusion, lighting.voxel-cone-tracing, rendering.temporal-antialiasing, voxels.morton-codes, voxels.marching-cubes]
 order_of_work:
   - Get exact grid stepping working and tested first.
   - Add a sparse structure (brick map for frequent edits, 64-tree for depth).
@@ -9,3 +9,4 @@ order_of_work:
   - Add ambient occlusion and indirect light.
   - Finish with temporal anti-aliasing to clean up edges.
   - Lay out bricks and chunks in Morton order so neighbours share cache lines.
+  - For smooth terrain, mesh the density field with marching cubes.

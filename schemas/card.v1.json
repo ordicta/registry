@@ -242,7 +242,10 @@
             "skinning",
             "boids",
             "morton",
-            "octa"
+            "octa",
+            "mcubes",
+            "frustum",
+            "tonemap"
           ]
         },
         "animated": {

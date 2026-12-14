@@ -98,5 +98,17 @@
  {
   "query": "compress normals into two channels for a g-buffer",
   "expect": "rendering.octahedral-normal-encoding"
+ },
+ {
+  "query": "smooth mesh from a density field or metaballs",
+  "expect": "voxels.marching-cubes"
+ },
+ {
+  "query": "skip drawing objects outside the camera view",
+  "expect": "rendering.frustum-culling"
+ },
+ {
+  "query": "map hdr colours to the screen with a filmic curve",
+  "expect": "rendering.aces-filmic-tone-mapping"
  }
 ]

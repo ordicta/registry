@@ -13,6 +13,7 @@ export const DEMO_FOR: Record<string, string> = {
   "procedural.poisson-disk-sampling": "poisson", "animation.ccd-inverse-kinematics": "ccd",
   "rendering.cascaded-shadow-maps": "csm", "animation.linear-blend-skinning": "skinning", "ai.boids-flocking": "boids",
   "voxels.morton-codes": "morton", "rendering.octahedral-normal-encoding": "octa",
+  "voxels.marching-cubes": "mcubes", "rendering.frustum-culling": "frustum", "rendering.aces-filmic-tone-mapping": "tonemap",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }
