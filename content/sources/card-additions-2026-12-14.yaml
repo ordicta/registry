@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -240,7 +240,7 @@
     - title: "Godot Engine documentation, IterateIK3D class reference (max_iterations 4, min_distance 0.001, angular_delta_limit 0.0349)"
       url: "https://docs.godotengine.org/en/stable/classes/class_iterateik3d.html"
 - key: R32
-  date: "commit of 14 Dec 2026"
+  date: "commit of 11 Dec 2026 (latest on 14 Dec 2026)"
   licence: "MIT checked at same revision (LICENSE.txt)"
   links:
     - title: "Godot fabr_ik_3d.cpp: one backward and forward FABRIK iteration"
@@ -372,7 +372,7 @@
     - title: "Asirvatham and Hoppe, Terrain Rendering Using GPU-Based Geometry Clipmaps (GPU Gems 2, chapter 2)"
       url: "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry"
 - key: R46
-  date: "commit of 14 Dec 2026"
+  date: "commit of 11 Dec 2026 (latest on 14 Dec 2026)"
   licence: "MIT checked at same revision (LICENSE.txt)"
   links:
     - title: "Terrain3D terrain_3d_mesher.cpp: snapping each level to twice its cell size"
@@ -448,7 +448,7 @@
     - title: "Godot documentation, Standard Material 3D and ORM Material 3D"
       url: "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
 - key: R54
-  date: "commit of 14 Dec 2026"
+  date: "commit of 11 Dec 2026 (latest on 14 Dec 2026)"
   licence: "MIT checked at same revision (LICENSE.txt)"
   links:
     - title: "Godot material.cpp: generated deep parallax shader code"
@@ -651,3 +651,115 @@
       url: "https://github.com/nylki/lindenmayer/blob/94939c5f9de8de886665f382b4ea55b75192f3bf/docs/examples/tree.html#L30-L52"
     - title: "lindenmayer README (library usage, classic syntax, parametric L-systems)"
       url: "https://github.com/nylki/lindenmayer/blob/94939c5f9de8de886665f382b4ea55b75192f3bf/README.md"
+- key: R71
+  date: "AAAI 2011 paper; blog post 7 Sep 2011 (both consulted 14 Dec 2026)"
+  licence: "paper and blog text, no reuse assumed"
+  links:
+    - title: "Harabor and Grastien, Online Graph Pruning for Pathfinding on Grid Maps (AAAI 2011, author PDF)"
+      url: "https://users.cecs.anu.edu.au/~dharabor/data/papers/harabor-grastien-aaai11.pdf"
+    - title: "Harabor, Jump Point Search (blog post, 2011)"
+      url: "https://harablog.wordpress.com/2011/09/07/jump-point-search/"
+- key: R72
+  date: "commit of 16 Jul 2023 (latest on 14 Dec 2026)"
+  licence: "MIT stated in package.json and README at same revision"
+  links:
+    - title: "PathFinding.js JumpPointFinderBase.js: the search loop"
+      url: "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/src/finders/JumpPointFinderBase.js#L26-L59"
+    - title: "PathFinding.js JumpPointFinderBase.js: identifying successors"
+      url: "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/src/finders/JumpPointFinderBase.js#L67-L112"
+    - title: "PathFinding.js JPFAlwaysMoveDiagonally.js: jumping"
+      url: "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/src/finders/JPFAlwaysMoveDiagonally.js#L25-L70"
+    - title: "PathFinding.js JPFAlwaysMoveDiagonally.js: pruned neighbours"
+      url: "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/src/finders/JPFAlwaysMoveDiagonally.js#L78-L147"
+    - title: "PathFinding.js Util.js: expanding jump points into a full path"
+      url: "https://github.com/qiao/PathFinding.js/blob/2904a9afba483c02b5a61eb60fefd63e9b2db78c/src/core/Util.js#L101-L126"
+- key: R73
+  date: "GPU Gems 3, 2007; articles and docs consulted 14 Dec 2026"
+  licence: "NVIDIA book chapter, article and docs text, no reuse assumed"
+  links:
+    - title: "Geiss, Generating Complex Procedural Terrains Using the GPU (GPU Gems 3, chapter 1)"
+      url: "https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-1-generating-complex-procedural-terrains-using-gpu"
+    - title: "Quilez, Biplanar mapping"
+      url: "https://iquilezles.org/articles/biplanar/"
+    - title: "Godot docs, Standard Material 3D (Triplanar Mapping)"
+      url: "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+- key: R74
+  date: "commit of 11 Dec 2026 (latest on 14 Dec 2026)"
+  licence: "MIT checked at same revision (LICENSE.txt)"
+  links:
+    - title: "Godot material.cpp: vertex code for the triplanar position and normal-based weights"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/resources/material.cpp#L1371-L1424"
+    - title: "Godot material.cpp: triplanar_texture, three samples weighted by axis"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/resources/material.cpp#L1485-L1491"
+    - title: "Godot material.cpp: blend sharpness uniform and weight varying"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/resources/material.cpp#L1167-L1168"
+- key: R75
+  date: "PCGames workshop paper, 2010; wiki article consulted 14 Dec 2026"
+  licence: "paper and wiki text, no reuse assumed"
+  links:
+    - title: "Johnson, Yannakakis and Togelius, Cellular automata for real-time generation of infinite cave levels (PCGames 2010, University of Malta repository)"
+      url: "https://www.um.edu.mt/library/oar/bitstream/123456789/22895/1/Cellular_automata_for_real-time_generation_of.pdf"
+    - title: "RogueBasin, Cellular Automata Method for Generating Random Cave-Like Levels"
+      url: "https://www.roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels"
+- key: R76
+  date: "commit of 13 Nov 2024 (latest on 14 Dec 2026)"
+  licence: "BSD-3-Clause checked at same revision (license.txt)"
+  links:
+    - title: "rot.js cellular.ts: constructor and default options"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/map/cellular.ts#L31-L42"
+    - title: "rot.js cellular.ts: random fill"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/map/cellular.ts#L48-L55"
+    - title: "rot.js cellular.ts: one generation of the born/survive rule"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/map/cellular.ts#L65-L93"
+    - title: "rot.js cellular.ts: neighbour counting"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/map/cellular.ts#L112-L124"
+    - title: "rot.js cellular.ts: connect, finding regions and joining them"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/map/cellular.ts#L132-L189"
+    - title: "rot.js cellular.ts: choosing which pair of cells to join"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/map/cellular.ts#L195-L214"
+    - title: "rot.js cellular.ts: digging the L-shaped tunnel"
+      url: "https://github.com/ondras/rot.js/blob/46782e248c2db9d379a5e4f13bb8323f18dff04b/src/map/cellular.ts#L265-L305"
+- key: R77
+  date: "arXiv preprint 2016; guide and README consulted 14 Dec 2026"
+  licence: "paper and docs text, no reuse assumed"
+  links:
+    - title: "Sinclair, S-hull, a fast radial sweep-hull routine for Delaunay triangulation (arXiv 1604.01428)"
+      url: "https://arxiv.org/abs/1604.01428"
+    - title: "Delaunator guide to data structures (half-edges, triangles, Voronoi)"
+      url: "https://mapbox.github.io/delaunator/"
+    - title: "Delaunator README (API, example, papers, robustness)"
+      url: "https://github.com/mapbox/delaunator"
+- key: R78
+  date: "commit of 31 Oct 2026 (latest on 14 Dec 2026)"
+  licence: "ISC checked at same revision (LICENSE)"
+  links:
+    - title: "Delaunator index.js: seed triangle and sort"
+      url: "https://github.com/mapbox/delaunator/blob/74849d00b0de00c71219e33b634695d6c8b1383a/index.js#L109-L190"
+    - title: "Delaunator index.js: the sweep"
+      url: "https://github.com/mapbox/delaunator/blob/74849d00b0de00c71219e33b634695d6c8b1383a/index.js#L213-L282"
+    - title: "Delaunator index.js: legalising with edge flips"
+      url: "https://github.com/mapbox/delaunator/blob/74849d00b0de00c71219e33b634695d6c8b1383a/index.js#L312-L395"
+    - title: "Delaunator index.js: in-circle test"
+      url: "https://github.com/mapbox/delaunator/blob/74849d00b0de00c71219e33b634695d6c8b1383a/index.js#L473-L488"
+- key: R79
+  date: "The Visual Computer journal paper (Stanford course copy); articles consulted 14 Dec 2026"
+  licence: "paper and article text, no reuse assumed"
+  links:
+    - title: "Hart, Sphere Tracing, a geometric method for the antialiased ray tracing of implicit surfaces (DOI 10.1007/s003710050084, Stanford course copy)"
+      url: "https://graphics.stanford.edu/courses/cs348b-20-spring-content/uploads/hart.pdf"
+    - title: "Quilez, Normals for an SDF"
+      url: "https://iquilezles.org/articles/normalsSDF/"
+    - title: "Quilez, Smooth minimum for SDFs"
+      url: "https://iquilezles.org/articles/smin/"
+    - title: "Quilez, Distance functions"
+      url: "https://iquilezles.org/articles/distfunctions/"
+- key: R80
+  date: "commits of 14 Feb, 27 Mar and 28 Mar 2015 (latest on 14 Dec 2026)"
+  licence: "MIT checked at same revisions (LICENSE.md in each repo)"
+  links:
+    - title: "glsl-raytrace index.glsl: the march loop"
+      url: "https://github.com/stackgl/glsl-raytrace/blob/b3bc4b0967bd69cc730edee6cc38634e706ac115/index.glsl#L4-L25"
+    - title: "glsl-sdf-normal index.glsl: normal from the distance field"
+      url: "https://github.com/stackgl/glsl-sdf-normal/blob/ec81d5898ba6a680181e58fefc37e4d24a973efc/index.glsl#L4-L14"
+    - title: "glsl-smooth-min poly.glsl: polynomial smooth minimum"
+      url: "https://github.com/stackgl/glsl-smooth-min/blob/8d3de0da55e375b2d907cfe33caf79a11fa7258e/poly.glsl#L1-L4"

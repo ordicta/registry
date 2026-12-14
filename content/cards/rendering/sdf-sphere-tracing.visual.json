@@ -1,0 +1,34 @@
+{
+  "id": "rendering.sdf-sphere-tracing",
+  "generator": "content/cards/rendering/sdf-sphere-tracing.visual.ts",
+  "generator_sha256": "d2e63b81a5da6a368c0bc1f3727732278dd810c5bb77943f8e6953582d727409",
+  "seed": 3,
+  "params": {
+    "steps": 128,
+    "epsilon": 0.001,
+    "far": 20,
+    "smin_k": 0.25
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two renders of the same scene side by side. On the left, a soft-shaded image of two spheres melted smoothly into one blob, a ring floating beside it and a ground plane with soft shadows, all drawn from distance functions with no triangles. On the right, the same view as a heatmap of how many steps each ray needed: open sky and flat faces are dark blue, while the outlines of the shapes and the far horizon glow orange and white because rays there creep along close to a surface.",
+  "domain": "rendering",
+  "hero": {
+    "file": "sdf-sphere-tracing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 40392
+  },
+  "thumb": {
+    "file": "sdf-sphere-tracing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14494
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 167.5
+  }
+}

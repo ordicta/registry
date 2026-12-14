@@ -1,0 +1,33 @@
+{
+  "id": "ai.jump-point-search",
+  "generator": "content/cards/ai/jump-point-search.visual.ts",
+  "generator_sha256": "3289a7f1a998e7b84034fe16897c6239ff5f4f605973e9ec6267892c7a10405a",
+  "seed": 21,
+  "params": {
+    "grid": "44 x 26",
+    "diagonal": "always",
+    "heuristic": "octile"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.92,
+  "alt": "Two copies of the same walled grid side by side. On the left, A* has filled most of the open space between a start dot on the left and a goal dot on the right with green cells it stored. On the right, jump point search has only a scatter of pale orange scanned lines and a handful of bright ringed jump points, yet both draw the same orange shortest path around the walls. Labels give the count of stored cells for each.",
+  "domain": "ai",
+  "hero": {
+    "file": "jump-point-search.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 92714
+  },
+  "thumb": {
+    "file": "jump-point-search.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 33052
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

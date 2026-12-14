@@ -272,7 +272,12 @@
             "sap",
             "impostor",
             "gerstner",
-            "lsystem"
+            "lsystem",
+            "jps",
+            "triplanar",
+            "cave",
+            "delaunay",
+            "spheretrace"
           ]
         },
         "animated": {

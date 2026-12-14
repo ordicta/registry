@@ -15,13 +15,13 @@ skills:
     stars: 941
     last_push: "2026-12-13"
     reviewed: "2026-12-13"
-    safety: "Read SKILL.md, the references and all 16 scripts at the pinned commit. Scripts are local Python and JavaScript; the only process they start is a local glslangValidator, found on PATH, to check shaders. No network calls, no remote downloads, no credential access, and no text that tries to override the user. GLSL only, so treat other languages as out of scope. The marketplace install follows the latest version; the pinned copy is the one we reviewed."
+    safety: "Read SKILL.md, the references and all 16 scripts at the pinned commit. Scripts are local Python and JavaScript; the only process they start is a local glslangValidator, found on PATH, to check shaders. No network calls, no remote downloads, no credential access, and no text that tries to override the user. GLSL only, so treat other languages as out of scope. The marketplace install follows the latest version; the pinned copy is the one we reviewed. Listed on the sphere tracing card (14 Dec 2026) because its SKILL.md is built around SDF ray marching: a map function, a march loop, normals from the distance field, and scaling the step down when a distance is not exact."
     install:
       - label: "Claude Code plugin marketplace"
         command: "/plugin marketplace add gokayfem/shader-skills"
       - label: "Any agent (pinned copy)"
         command: "git clone https://github.com/gokayfem/shader-skills /tmp/shader-skills && git -C /tmp/shader-skills checkout c6b9cbd0deab && cp -r /tmp/shader-skills/skills/shader-art-coding ~/.claude/skills/"
-    cards: [procedural.noise-simplex, procedural.fractal-noise, voxels.distance-field-skipping, atmosphere.volumetric-clouds, terrain.particle-hydraulic-erosion, water.fft-ocean, rendering.pbr-brdf]
+    cards: [procedural.noise-simplex, procedural.fractal-noise, voxels.distance-field-skipping, atmosphere.volumetric-clouds, terrain.particle-hydraulic-erosion, water.fft-ocean, rendering.pbr-brdf, rendering.sdf-sphere-tracing]
     shaders: [shader.aurora, shader.bayer-dither, shader.caustics, shader.checker-warp, shader.domain-warp-marble, shader.fbm-clouds, shader.flow-streaks, shader.glass-orb, shader.gyroid, shader.heightfield-terrain, shader.hex-pulse, shader.ink-bloom, shader.isoline-noise, shader.julia-morph, shader.kaleidoscope, shader.lava-lamp, shader.lightning, shader.mandelbrot-zoom, shader.metaball-raymarch, shader.moire, shader.noise-flame, shader.palette-rings, shader.plasma, shader.polar-tunnel, shader.repeated-boxes, shader.ripple-interference, shader.rose-curves, shader.snowfall, shader.spiral-galaxy, shader.star-warp, shader.sunset-waves, shader.torus-rings, shader.truchet, shader.voronoi-cells]
   - id: cloudai-x/threejs-shaders
     name: "threejs-shaders"
@@ -37,13 +37,13 @@ skills:
     stars: 5210
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
-    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the parallax occlusion mapping card (14 Dec 2026) because it covers extending a built-in material with onBeforeCompile and declaring the tangent attribute yourself, which is where a parallax loop and its tangent-space view direction go; it does not implement parallax mapping itself. Listed on the Gerstner waves card (14 Dec 2026) because its vertex displacement sections show moving vertices in a vertex shader on a subdivided plane, which is where a Gerstner wave sum goes; it does not implement Gerstner waves itself."
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the parallax occlusion mapping card (14 Dec 2026) because it covers extending a built-in material with onBeforeCompile and declaring the tangent attribute yourself, which is where a parallax loop and its tangent-space view direction go; it does not implement parallax mapping itself. Listed on the Gerstner waves card (14 Dec 2026) because its vertex displacement sections show moving vertices in a vertex shader on a subdivided plane, which is where a Gerstner wave sum goes; it does not implement Gerstner waves itself. Listed on the triplanar mapping card (14 Dec 2026) because it shows passing the world-space normal and position from the vertex to the fragment shader, which is the input triplanar mapping needs; it does not implement triplanar mapping itself."
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-shaders ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-shaders .agents/skills/"
-    cards: [rendering.pbr-brdf, procedural.noise-simplex, rendering.parallax-occlusion-mapping, water.gerstner-waves]
+    cards: [rendering.pbr-brdf, procedural.noise-simplex, rendering.parallax-occlusion-mapping, water.gerstner-waves, rendering.triplanar-mapping]
     shaders: []
   - id: cloudai-x/threejs-lighting
     name: "threejs-lighting"
@@ -191,13 +191,13 @@ skills:
     stars: 207735
     last_push: "2026-12-04"
     reviewed: "2026-12-13"
-    safety: "SKILL.md, an Apache-2.0 LICENSE.txt and two templates (HTML and JavaScript). The JavaScript runs only in the page it builds; no network calls, no shell commands, no instructions that override the user. The repository has no top-level licence, so the per-skill LICENSE.txt is what applies. The marketplace install follows the latest version; the pinned copy is the one we reviewed. Listed on the L-systems card (14 Dec 2026) because one of its worked styles grows branching, tree-like forms with L-systems or recursive subdivision in a seeded canvas sketch; it does not give a rewriting engine or turtle rules itself."
+    safety: "SKILL.md, an Apache-2.0 LICENSE.txt and two templates (HTML and JavaScript). The JavaScript runs only in the page it builds; no network calls, no shell commands, no instructions that override the user. The repository has no top-level licence, so the per-skill LICENSE.txt is what applies. The marketplace install follows the latest version; the pinned copy is the one we reviewed. Listed on the L-systems card (14 Dec 2026) because one of its worked styles grows branching, tree-like forms with L-systems or recursive subdivision in a seeded canvas sketch; it does not give a rewriting engine or turtle rules itself. Listed on the Delaunay triangulation card (14 Dec 2026) because it names Voronoi tessellation among its generative patterns, and the Voronoi diagram is built directly from a Delaunay triangulation."
     install:
       - label: "Claude Code plugin marketplace"
         command: "/plugin marketplace add anthropics/skills"
       - label: "Any agent (pinned copy)"
         command: "git clone https://github.com/anthropics/skills /tmp/anthropic-skills && git -C /tmp/anthropic-skills checkout c82f95bc9d46 && cp -r /tmp/anthropic-skills/skills/algorithmic-art ~/.claude/skills/"
-    cards: [procedural.fractal-noise, procedural.noise-simplex, procedural.wave-function-collapse, procedural.l-systems]
+    cards: [procedural.fractal-noise, procedural.noise-simplex, procedural.wave-function-collapse, procedural.l-systems, geometry.delaunay-triangulation]
     shaders: [shader.domain-warp-marble, shader.flow-streaks, shader.kaleidoscope, shader.rose-curves, shader.truchet]
 rejected:
   - name: "openai/skills playwright (curated)"

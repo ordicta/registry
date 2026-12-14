@@ -25,6 +25,8 @@ export const DEMO_FOR: Record<string, string> = {
   "lighting.restir": "restir", "rendering.gpu-driven-indirect-draws": "indirect",
   "rendering.screen-space-reflections": "ssr", "physics.sweep-and-prune": "sap", "rendering.octahedral-impostors": "impostor",
   "water.gerstner-waves": "gerstner", "procedural.l-systems": "lsystem",
+  "ai.jump-point-search": "jps", "rendering.triplanar-mapping": "triplanar", "procedural.cellular-automata-caves": "cave",
+  "geometry.delaunay-triangulation": "delaunay", "rendering.sdf-sphere-tracing": "spheretrace",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

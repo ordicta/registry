@@ -53,4 +53,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   impostor: () => import("./impostor.ts").then((m) => m.default),
   gerstner: () => import("./gerstner.ts").then((m) => m.default),
   lsystem: () => import("./lsystem.ts").then((m) => m.default),
+  jps: () => import("./jps.ts").then((m) => m.default),
+  triplanar: () => import("./triplanar.ts").then((m) => m.default),
+  cave: () => import("./cave.ts").then((m) => m.default),
+  delaunay: () => import("./delaunay.ts").then((m) => m.default),
+  spheretrace: () => import("./spheretrace.ts").then((m) => m.default),
 };

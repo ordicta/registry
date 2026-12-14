@@ -1,0 +1,33 @@
+{
+  "id": "geometry.delaunay-triangulation",
+  "generator": "content/cards/geometry/delaunay-triangulation.visual.ts",
+  "generator_sha256": "358d1e6ea7348e3c5b9b7969a510426f4f2ba91da2a040cb9d22866105f69c4b",
+  "seed": 31,
+  "params": {
+    "points": "about 200",
+    "spacing": "minimum distance",
+    "order": "Delaunator sweep"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.97,
+  "alt": "Around two hundred white points scattered across a dark frame are joined into a mesh of triangles that is revealed outwards from the middle inside a dashed circle, the newest triangles glowing. When the sweep reaches the edge, a pale blue Voronoi pattern of cells is drawn over the mesh, one cell around each point, and a label reports that a brute-force check found no triangle whose circumcircle contains another point.",
+  "domain": "geometry",
+  "hero": {
+    "file": "delaunay-triangulation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 266126
+  },
+  "thumb": {
+    "file": "delaunay-triangulation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 82006
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

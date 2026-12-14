@@ -1,0 +1,33 @@
+{
+  "id": "rendering.triplanar-mapping",
+  "generator": "content/cards/rendering/triplanar-mapping.visual.ts",
+  "generator_sha256": "b94eda2e41c2eea53a158e76866f4ee2d688e3f444676df3e304a0caefb1e95a",
+  "seed": 5,
+  "params": {
+    "views": 4,
+    "sharpness": "1 and 8",
+    "texture": "procedural brick"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Four views of the same lumpy rock shape made from a sphere melted into a box, lit from the upper left, with a brick texture applied without any texture coordinates. In the first, bricks are projected only from above, so the sides show long vertical streaks. In the second and third, the bricks are projected along all three axes and blended by the surface normal, looking even on every side, with a softer blend at sharpness 1 and crisp seams at sharpness 8. The fourth paints the three blend weights as red, green and blue.",
+  "domain": "rendering",
+  "hero": {
+    "file": "triplanar-mapping.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 52028
+  },
+  "thumb": {
+    "file": "triplanar-mapping.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17908
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 29.6
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "procedural.cellular-automata-caves",
+  "generator": "content/cards/procedural/cellular-automata-caves.visual.ts",
+  "generator_sha256": "94f2853fded0f16dc911efd067709d2da40508c87bafaed649a99ecfe2e80ffc",
+  "seed": 9,
+  "params": {
+    "grid": "128 x 64",
+    "fill": 0.5,
+    "passes": 5,
+    "rule": "4-5",
+    "edges": "rock"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.95,
+  "alt": "A wide cave map made from square cells. Early in the loop it is speckled random noise; with each pass the noise clumps into smooth grey rock masses around winding open caverns. Then each separate open area is tinted its own colour, violet, green, orange and so on, and finally short white tunnels are cut through the rock so every cavern joins the largest one, which takes over a single colour. A label names the current stage.",
+  "domain": "procedural",
+  "hero": {
+    "file": "cellular-automata-caves.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 48818
+  },
+  "thumb": {
+    "file": "cellular-automata-caves.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 26170
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.1
+  }
+}

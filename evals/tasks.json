@@ -218,5 +218,25 @@
  {
   "query": "grow branching plants from rewriting rules read by a turtle with push and pop",
   "expect": "procedural.l-systems"
+ },
+ {
+  "query": "faster grid pathfinding that skips straight runs and only stores cells where the path has to turn",
+  "expect": "ai.jump-point-search"
+ },
+ {
+  "query": "texture rocks and cliffs without UVs by projecting along three axes and blending by the normal",
+  "expect": "rendering.triplanar-mapping"
+ },
+ {
+  "query": "turn random noise into natural caves by repeatedly counting rock neighbours, then join the separate pockets",
+  "expect": "procedural.cellular-automata-caves"
+ },
+ {
+  "query": "connect scattered points into well-shaped triangles where no circle through a triangle holds another point",
+  "expect": "geometry.delaunay-triangulation"
+ },
+ {
+  "query": "render shapes defined by distance functions by stepping each ray forward by the distance to the nearest surface",
+  "expect": "rendering.sdf-sphere-tracing"
  }
 ]

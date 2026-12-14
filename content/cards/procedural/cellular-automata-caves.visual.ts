@@ -1,0 +1,26 @@
+import { define, backdrop, tag, pal } from "../../../packages/visuals/src/kit.ts";
+// Cellular automata caves, run for real on a 128 x 64 grid. Seeded random fill at 50% rock, then five passes of the
+// 4-5 rule with eight neighbours (rock stays with 4+ rock neighbours, empty fills with 5+; cells past the edge count as
+// rock), each pass computed from the previous grid. The open regions are then found by flood fill and each gets its
+// own colour; finally every smaller region is joined to the largest by an L-shaped tunnel between a near-closest
+// pair of cells (every third cell is checked). The loop steps through the stages; the still shows the joined cave.
+const GW = 128, GH = 64;
+type St = { g: Uint8Array; label: string; reg?: Int32Array; dug?: number[] };
+export default define<{ st: St[]; hues: string[] }>({ domain: "procedural", seed: 9, params: { grid: GW + " x " + GH, fill: 0.5, passes: 5, rule: "4-5", edges: "rock" }, illustrative: false, animated: true, seconds: 12, stillAt: 0.95,
+  alt: "A wide cave map made from square cells. Early in the loop it is speckled random noise; with each pass the noise clumps into smooth grey rock masses around winding open caverns. Then each separate open area is tinted its own colour, violet, green, orange and so on, and finally short white tunnels are cut through the rock so every cavern joins the largest one, which takes over a single colour. A label names the current stage.",
+  setup(rand) { let g = new Uint8Array(GW * GH); for (let i = 0; i < g.length; i++) g[i] = rand() < 0.5 ? 1 : 0; const st: St[] = [{ g: g.slice(), label: "random fill, 50% rock" }];
+    for (let p = 1; p <= 5; p++) { const n = new Uint8Array(g.length); for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) { let c = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const X = x + dx, Y = y + dy; c += X < 0 || Y < 0 || X >= GW || Y >= GH ? 1 : g[Y * GW + X]; } n[y * GW + x] = g[y * GW + x] ? (c >= 4 ? 1 : 0) : (c >= 5 ? 1 : 0); } g = n; st.push({ g: g.slice(), label: "pass " + p + " of the 4-5 rule" }); }
+    const reg = new Int32Array(g.length).fill(-1); const size: number[] = []; let nr = 0; for (let i = 0; i < g.length; i++) if (!g[i] && reg[i] < 0) { const s = [i]; reg[i] = nr; let z = 0; while (s.length) { const q = s.pop()!; z++; const x = q % GW, y = (q / GW) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= GW || Y >= GH) continue; const j = Y * GW + X; if (!g[j] && reg[j] < 0) { reg[j] = nr; s.push(j); } } } size.push(z); nr++; }
+    st.push({ g: g.slice(), reg: reg.slice(), label: nr + " separate open regions" });
+    const main = size.indexOf(Math.max(...size)); const gg = g.slice(), r2 = reg.slice(), dug: number[] = [];
+    const cells = (want: (r: number) => boolean) => { const o: number[] = []; for (let i = 0; i < gg.length; i++) if (!gg[i] && r2[i] >= 0 && want(r2[i])) o.push(i); return o; };
+    for (let guard = 0; guard < nr; guard++) { const inM = cells((r) => r === main), out = cells((r) => r !== main); if (!out.length) break; let bd = 1e9, a = 0, b = 0; for (let k = 0; k < out.length; k += 3) { const ax = out[k] % GW, ay = (out[k] / GW) | 0; for (let j = 0; j < inM.length; j += 3) { const d = (ax - (inM[j] % GW)) ** 2 + (ay - ((inM[j] / GW) | 0)) ** 2; if (d < bd) { bd = d; a = out[k]; b = inM[j]; } } }
+      const r = r2[a]; let x = a % GW, y = (a / GW) | 0; const tx = b % GW, ty = (b / GW) | 0; while (x !== tx) { x += Math.sign(tx - x); const q = y * GW + x; if (gg[q]) { gg[q] = 0; dug.push(q); r2[q] = main; } } while (y !== ty) { y += Math.sign(ty - y); const q = y * GW + x; if (gg[q]) { gg[q] = 0; dug.push(q); r2[q] = main; } }
+      for (let i = 0; i < r2.length; i++) if (r2[i] === r) r2[i] = main; }
+    st.push({ g: gg, reg: r2, dug, label: "joined: " + dug.length + " cells dug" });
+    return { st, hues: ["#a78bfa", "#34d399", "#f59e0b", "#5ce1e6", "#ff6fa8", "#facc15", "#7ad7ff", "#ff7a59"] }; },
+  draw(g, S) { backdrop(g, "procedural", false); const { ctx } = g; const p = pal("procedural"); const cs = 4.4, x0 = (640 - GW * cs) / 2, y0 = 52; const k = Math.min(S.st.length - 1, Math.floor(g.t * (S.st.length + 0.6))); const F = S.st[k];
+    const ids = F.reg ? Array.from(new Set(Array.from(F.reg).filter((v) => v >= 0))) : [];
+    for (let i = 0; i < F.g.length; i++) { const x = x0 + (i % GW) * cs, y = y0 + ((i / GW) | 0) * cs; if (F.g[i]) { ctx.fillStyle = "#3a4250"; ctx.globalAlpha = 1; } else if (F.reg) { ctx.fillStyle = S.hues[ids.indexOf(F.reg[i]) % S.hues.length]; ctx.globalAlpha = 0.5; } else { ctx.fillStyle = p.a; ctx.globalAlpha = 0.14; } ctx.fillRect(x, y, cs + 0.2, cs + 0.2); }
+    ctx.globalAlpha = 1; if (F.dug) { ctx.fillStyle = "#ffffff"; F.dug.forEach((i) => ctx.fillRect(x0 + (i % GW) * cs, y0 + ((i / GW) | 0) * cs, cs, cs)); }
+    tag(g, F.label, x0, 30, { maxW: 300 }); tag(g, "rock stays with 4+ rock neighbours, empty fills with 5+", x0 + GW * cs, 30, { align: "right", size: 10, maxW: 300 }); tag(g, "128 x 64 cells, seed 9, five passes, then flood fill and tunnels", 320, y0 + GH * cs + 15, { align: "center", size: 10, maxW: 600 }); } });
