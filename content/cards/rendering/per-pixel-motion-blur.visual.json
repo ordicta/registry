@@ -1,0 +1,33 @@
+{
+  "id": "rendering.per-pixel-motion-blur",
+  "generator": "content/cards/rendering/per-pixel-motion-blur.visual.ts",
+  "generator_sha256": "9bac658ad73ff02b467406f6ee0e88f555f0071cdeb0ed38e1f367582524b82f",
+  "seed": 5,
+  "params": {
+    "shutter": 0.5,
+    "samples": 4,
+    "pan_px": 14
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A synthetic street scene rendered twice. In the upper band everything is sharp: a skyline of coloured buildings with lit windows, a white car with dark wheels in the middle, and a red ball to the left. In the lower band the same frame has per-pixel motion blur: the camera is panning with the car, so the buildings and windows smear into horizontal streaks, the red ball is stretched into a streak the other way, the spinning wheels blur in a ring, and the car body stays crisp. A thin strip at the bottom repeats the blurred row with the sample weighting turned off, and there the car's white edges smear out into the street.",
+  "domain": "rendering",
+  "hero": {
+    "file": "per-pixel-motion-blur.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 87530
+  },
+  "thumb": {
+    "file": "per-pixel-motion-blur.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 28722
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "rendering.bc1-block-compression",
+  "generator": "content/cards/rendering/bc1-block-compression.visual.ts",
+  "generator_sha256": "935855fd0d80f3c1784a885d953a6f30e298d94365feae2b8804d7441f8e49f5",
+  "seed": 21,
+  "params": {
+    "width": 128,
+    "height": 72,
+    "block": 4,
+    "refinements": 1
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two copies of a small landscape texture side by side: a blue sky fading to pale at the horizon, a yellow sun, green and brown rolling hills, a red and green striped flag and a row of small dark marks. The left copy is the original; the right copy has been compressed to BC1 at 4 bits per pixel and decoded, and looks almost the same at this size. Below, a 4x zoom of the flag and marks from each copy shows the BC1 blocks: smooth areas survive, while blocks that mix red, green and sky take on muddy in-between colours. A strip at the bottom maps the error per 4 x 4 block, bright around the flag and the marks and dark in the sky.",
+  "domain": "rendering",
+  "hero": {
+    "file": "bc1-block-compression.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51112
+  },
+  "thumb": {
+    "file": "bc1-block-compression.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23898
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 9.6
+  }
+}

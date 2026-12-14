@@ -38,6 +38,8 @@ export const DEMO_FOR: Record<string, string> = {
   "lighting.spherical-harmonics-irradiance": "shirradiance", "rendering.percentage-closer-soft-shadows": "pcss",
   "engine.generational-slot-map": "slotmap", "geometry.ray-triangle-intersection": "raytri", "procedural.pcg-random": "pcg",
   "rendering.oklab-colour-space": "oklab", "engine.spsc-ring-buffer": "spsc",
+  "rendering.bc1-block-compression": "bc1", "rendering.per-pixel-motion-blur": "motionblur", "rendering.depth-of-field-hexagonal-bokeh": "bokeh",
+  "geometry.parallel-transport-frames": "ptframes", "geometry.vertex-tangent-generation": "tangents",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

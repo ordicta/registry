@@ -1,0 +1,33 @@
+{
+  "id": "geometry.vertex-tangent-generation",
+  "generator": "content/cards/geometry/vertex-tangent-generation.visual.ts",
+  "generator_sha256": "a4c8794d8baa5dca1f5ec9f56db058912372fbc455c1ae8230de8be795bfb9c3",
+  "seed": 2,
+  "params": {
+    "columns": 48,
+    "rows": 24,
+    "mirrored": true
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two warm grey spheres covered in a grid of small round studs from a normal map, lit from the upper left. On the left sphere every stud is lit on its upper-left side and shadowed on its lower-right, across both halves of the sphere, even though the right half uses the texture mirrored. On the right sphere the shader ignores the tangent's handedness sign, and on its mirrored half the studs are lit from the opposite side, so they look like dents, with a visible change where the two halves meet down the middle.",
+  "domain": "geometry",
+  "hero": {
+    "file": "vertex-tangent-generation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 54158
+  },
+  "thumb": {
+    "file": "vertex-tangent-generation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19510
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 32.6
+  }
+}

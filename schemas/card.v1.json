@@ -306,7 +306,12 @@
             "raytri",
             "pcg",
             "oklab",
-            "spsc"
+            "spsc",
+            "bc1",
+            "motionblur",
+            "bokeh",
+            "ptframes",
+            "tangents"
           ]
         },
         "animated": {

@@ -83,4 +83,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   pcg: () => import("./pcg.ts").then((m) => m.default),
   oklab: () => import("./oklab.ts").then((m) => m.default),
   spsc: () => import("./spsc.ts").then((m) => m.default),
+  bc1: () => import("./bc1.ts").then((m) => m.default),
+  motionblur: () => import("./motionblur.ts").then((m) => m.default),
+  bokeh: () => import("./bokeh.ts").then((m) => m.default),
+  ptframes: () => import("./ptframes.ts").then((m) => m.default),
+  tangents: () => import("./tangents.ts").then((m) => m.default),
 };

@@ -74,10 +74,9 @@ concepts:
     constraints: ["Motion vectors must cover everything that moves, including skinned and animated objects, or they will ghost."]
     examples: ["Temporal antialiasing with colour clipping in YCoCg space.", "A camera-only motion blur that ignores object motion."]
     failure_signs: ["Trails appear only behind objects with missing motion vectors.", "Trails stay when the camera is still and only the object moves."]
-    cards: [rendering.temporal-antialiasing, rendering.upscaling-reactive-mask]
-    competing: It may be deliberate motion blur rather than temporal history. Motion blur has no card here yet.
+    cards: [rendering.temporal-antialiasing, rendering.upscaling-reactive-mask, rendering.per-pixel-motion-blur]
+    competing: It may be deliberate motion blur rather than temporal history; the per-pixel motion blur card covers that.
     check: Turn off temporal antialiasing with motion blur unchanged. If the trail disappears, it is temporal history; if it stays, turn off motion blur next.
-    gap: No card covers per-object motion blur yet.
 
   - id: look.jagged-edges
     label: Jagged or shimmering edges

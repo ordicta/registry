@@ -1,0 +1,32 @@
+{
+  "id": "geometry.parallel-transport-frames",
+  "generator": "content/cards/geometry/parallel-transport-frames.visual.ts",
+  "generator_sha256": "837a0cac81c74e48ae8beac57a9e00021b998ac5c192cf21f75b6c55a0ae1544",
+  "seed": 8,
+  "params": {
+    "segments": 256,
+    "ribbon_width": 0.34
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two trefoil knots drawn as flat ribbons with alternating bands of pink and blue, lit from the upper left. On the left the ribbon's frames come from parallel transport with the closed-curve correction, so the ribbon turns smoothly all the way round and meets itself cleanly. On the right the same transport runs without the correction, and where the ribbon's end meets its start there is a sudden twist, marked with a ring and labelled with the angle between the first and last normals.",
+  "domain": "geometry",
+  "hero": {
+    "file": "parallel-transport-frames.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41600
+  },
+  "thumb": {
+    "file": "parallel-transport-frames.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15456
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.8
+  }
+}

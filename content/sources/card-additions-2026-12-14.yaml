@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer; later BC1 block compression, per-pixel motion blur, hexagonal bokeh depth of field, parallel transport frames, vertex tangents).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -1349,3 +1349,107 @@
       url: "https://github.com/rigtorp/SPSCQueue/blob/cd49c7cb430fbb298d981c1793c0d46348c4c9d5/include/rigtorp/SPSCQueue.h#L215-L241"
     - title: "SPSCQueue.h: cache-line layout"
       url: "https://github.com/rigtorp/SPSCQueue/blob/cd49c7cb430fbb298d981c1793c0d46348c4c9d5/include/rigtorp/SPSCQueue.h#L326-L377"
+- key: R131
+  date: "consulted 14 Dec 2026"
+  licence: "Microsoft documentation text, no reuse assumed; Khronos extension specification text, no reuse assumed"
+  links:
+    - title: "EXT_texture_compression_s3tc, the DXT1 block layout and decode rules (OpenGL Registry)"
+      url: "https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/extensions/EXT/EXT_texture_compression_s3tc.txt#L675-L717"
+    - title: "Microsoft, Texture block compression in Direct3D 10 (BC1)"
+      url: "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-block-compression"
+- key: R132
+  date: "commit of 14 Dec 2026"
+  licence: "MIT or public domain checked at same revision"
+  links:
+    - title: "stb stb_dxt.h: Header"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_dxt.h#L1-L61"
+    - title: "stb stb_dxt.h: 565 packing and unpacking, and the one-third and two-thirds blends"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_dxt.h#L166-L219"
+    - title: "stb stb_dxt.h: Index choice"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_dxt.h#L222-L262"
+    - title: "stb stb_dxt.h: First guess at the endpoints"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_dxt.h#L265-L369"
+    - title: "stb stb_dxt.h: Refinement"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_dxt.h#L404-L478"
+    - title: "stb stb_dxt.h: The whole block"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_dxt.h#L481-L546"
+- key: R133
+  date: "DOI record (title, authors) checked through Crossref on 14 Dec 2026; the publisher page returned 403 to a scripted fetch"
+  licence: "paper, no reuse assumed"
+  links:
+    - title: "McGuire, Hennessy, Bukowski, Osman, A Reconstruction Filter for Plausible Motion Blur (I3D 2012)"
+      url: "https://doi.org/10.1145/2159616.2159639"
+- key: R134
+  date: "commit of 14 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "bevy mod.rs: The MotionBlur camera component"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/motion_blur/mod.rs#L42-L116"
+    - title: "bevy motion_blur.wesl: exposure vector and jittered sample positions"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/motion_blur/motion_blur.wesl#L53-L76"
+    - title: "bevy motion_blur.wesl: Sample weighting"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/motion_blur/motion_blur.wesl#L94-L141"
+    - title: "bevy mod.rs: Scheduling"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/motion_blur/mod.rs#L177-L180"
+    - title: "bevy utils.wesl: Interleaved gradient noise with a per-frame offset, used to jitter the sample positions"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/render/utils.wesl#L43-L46"
+- key: R135
+  date: "consulted 14 Dec 2026"
+  licence: "article text and images, no reuse assumed"
+  links:
+    - title: "Barré-Brisebois, Hexagonal Bokeh Blur Revisited, part 2 (improved 2-pass version)"
+      url: "https://colinbarrebrisebois.com/2017/04/18/hexagonal-bokeh-blur-revisited-part-2-improved-2-pass-version/"
+- key: R136
+  date: "commit of 14 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "bevy dof.wesl: Overview"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/dof/dof.wesl#L1-L16"
+    - title: "bevy dof.wesl: Circle of confusion per pixel"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/dof/dof.wesl#L96-L140"
+    - title: "bevy dof.wesl: One-direction box blur"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/dof/dof.wesl#L142-L165"
+    - title: "bevy dof.wesl: The two bokeh passes"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/dof/dof.wesl#L207-L241"
+    - title: "bevy mod.rs: The CPU side"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/dof/mod.rs#L702-L734"
+    - title: "bevy mod.rs: The DepthOfField settings"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/dof/mod.rs#L72-L167"
+    - title: "bevy mod.rs: Defaults"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/dof/mod.rs#L330-L342"
+    - title: "bevy camera.rs: PhysicalCameraParameters defaults"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_camera/src/camera.rs#L320-L329"
+    - title: "bevy projection.rs: Default perspective field of view, pi / 4 (45 degrees vertical), used in the card's worked numbers"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_camera/src/projection.rs#L416-L426"
+    - title: "bevy mod.rs: Scheduling"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/dof/mod.rs#L257-L257"
+    - title: "bevy mod.rs: Pass wiring"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_post_process/src/dof/mod.rs#L851-L921"
+- key: R137
+  date: "DOI record (title, authors) checked through Crossref on 14 Dec 2026; the publisher page returned 403 to a scripted fetch"
+  licence: "paper, no reuse assumed"
+  links:
+    - title: "Wang, Jüttler, Zheng, Liu, Computation of rotation minimizing frames (ACM Transactions on Graphics, 2008)"
+      url: "https://doi.org/10.1145/1330511.1330513"
+- key: R138
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Curve.js: computeFrenetFrames"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/extras/core/Curve.js#L338-L450"
+    - title: "three.js TubeGeometry.js: Using the frames"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/geometries/TubeGeometry.js#L152-L191"
+- key: R139
+  date: "consulted 14 Dec 2026"
+  licence: "card cites the repository page only; no code reused"
+  links:
+    - title: "MikkTSpace, the reference tangent-space implementation by Morten Mikkelsen"
+      url: "https://github.com/mmikk/MikkTSpace"
+- key: R140
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js BufferGeometry.js: computeTangents"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/core/BufferGeometry.js#L840-L1010"
+    - title: "three.js BufferGeometryUtils.js: computeMikkTSpaceTangents and its documentation"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/utils/BufferGeometryUtils.js#L24-L44"

@@ -1,0 +1,34 @@
+{
+  "id": "rendering.depth-of-field-hexagonal-bokeh",
+  "generator": "content/cards/rendering/depth-of-field-hexagonal-bokeh.visual.ts",
+  "generator_sha256": "a9b6f5e9ef40776c21ec6d7d759240683b29a428894df9b72aee560c156a7c16",
+  "seed": 12,
+  "params": {
+    "focus_m": 6,
+    "f_stops": 1,
+    "near_m": 1.5,
+    "far_m": 40
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A night scene through a lens focused on a glowing sign in the middle distance. The sign's letters-like stripes are sharp. Warm string lights close to the camera at the top have spread into large soft hexagons, and the small blue and pink city lights far behind the sign have become smaller hexagons, all with flat sides at the same angles. A small inset at the left shows the same scene with no blur, where every light is a pinpoint.",
+  "domain": "rendering",
+  "hero": {
+    "file": "depth-of-field-hexagonal-bokeh.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 37020
+  },
+  "thumb": {
+    "file": "depth-of-field-hexagonal-bokeh.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14744
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.3
+  }
+}

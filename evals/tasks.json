@@ -338,5 +338,25 @@
  {
   "query": "send sound events from the game thread to the audio thread without locks",
   "expect": "engine.spsc-ring-buffer"
+ },
+ {
+  "query": "shrink texture memory on the GPU by storing each 4x4 block of pixels in 8 bytes",
+  "expect": "rendering.bc1-block-compression"
+ },
+ {
+  "query": "smear fast moving objects along their direction of travel using the motion vectors",
+  "expect": "rendering.per-pixel-motion-blur"
+ },
+ {
+  "query": "blur out-of-focus parts of the image with six-sided camera bokeh based on depth",
+  "expect": "rendering.depth-of-field-hexagonal-bokeh"
+ },
+ {
+  "query": "orient a tube or ribbon along a curve without it suddenly flipping or twisting",
+  "expect": "geometry.parallel-transport-frames"
+ },
+ {
+  "query": "generate tangents for normal mapping when the uv layout is mirrored",
+  "expect": "geometry.vertex-tangent-generation"
  }
 ]
