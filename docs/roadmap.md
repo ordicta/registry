@@ -25,7 +25,7 @@ The goal: someone can say "my rocks look like shiny plastic" or "the jump feels 
 | 6 | Compare two looks | Later |
 | 7 | Tune game feel by playing | Later |
 | 8 | Remember my project locally | Later |
-| 9 | Start from a familiar assistant | Planned (wave 1) |
+| 9 | Start from a familiar assistant | Done: a Start page with four routes (starter text to paste, a small SKILL.md that loads references on demand, MCP configs for Claude Code, Cursor and Codex, and CLI steps) and a read-only connection test that lists the MCP tools. API (`/v1/start`), CLI (`subreg doctor`, plus Cloudflare Access service-token headers for private copies). |
 | 10 | Build a playable slice | Later |
 | 11 | Show my agent what went wrong | Later |
 | 12 | Translate for my engine | Later |

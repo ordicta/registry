@@ -151,3 +151,10 @@ test("agent-runnable tests agree across HTTP, MCP and the CLI", async () => {
   const c = cli(["tests", "procedural.pcg-random"]); assert.equal(c.code, 0); assert.deepEqual(JSON.parse(c.out).cases, t.cases);
 });
 
+
+test("starter kit and doctor: the start page data is served and the CLI can check the connection", async () => {
+  const k = (await j("/v1/start")).body; assert.equal(k.format, "subsystem-registry.start.v1"); assert.ok(k.mcp.tools.includes("get_tests")); assert.match(k.file.text, /^---\nname: subsystem-registry/);
+  const d = cli(["doctor"]); assert.equal(d.code, 0); const r = JSON.parse(d.out); assert.equal(r.ready, true); assert.ok(r.mcp.tool_count >= 20); assert.equal(r.api.ok, true);
+  const bad = cli(["doctor"], { SUBREG_URL: "http://127.0.0.1:9" }); assert.equal(bad.code, 6); assert.equal(JSON.parse(bad.out).ready, false);
+});
+

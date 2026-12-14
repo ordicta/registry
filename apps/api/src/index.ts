@@ -4,7 +4,8 @@ import { parse as parseYaml } from "yaml";
 import { CardFrontMatter, SECTIONS, DOMAINS } from "../../../packages/core/src/schema.ts";
 import { cardSchema, packSchema } from "./generated/schemas.ts";
 import { openapi } from "./openapi.ts";
-import { handleMcp } from "./mcp.ts";
+import { handleMcp, TOOLS } from "./mcp.ts";
+import { starterKit } from "../../../packages/core/src/start.ts";
 import { listGoals, getGoal, compareCard, listComparable, cardPrompts, getChangelog, changelogAtom } from "./extras.ts";
 import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest, briefFromQuery, listTests, getCardTests } from "./ai.ts";
 export { RateLimiter } from "./limiter.ts";
@@ -229,6 +230,7 @@ app.get("/v1/brief", async (c) => { const r = await briefFromQuery(c.env, c.req.
 app.get("/v1/vocabulary", (c) => c.json(listVocabulary(c.req.query("kind"))));
 app.get("/v1/vocabulary/:id", (c) => c.json(getConcept(c.req.param("id"))));
 app.get("/v1/tests", (c) => c.json(listTests()));
+app.get("/v1/start", (c) => c.json(starterKit(c.env.PUBLIC_BASE, TOOLS.map((t) => t.name))));
 app.get("/v1/cards/:id/tests", (c) => c.json(getCardTests(c.req.param("id"))));
 app.get("/v1/cards/:id", async (c) => c.json(formatCard((await getCard(c.env, c.req.param("id"))).card, c.req.query("format") ?? "full")));
 app.get("/cards/:file{.+\\.(md|json)}", async (c) => {
@@ -283,7 +285,7 @@ app.get("/llms.txt", async (c) => {
   return c.text(lines.join("\n") + "\n");
 });
 app.get("/llms-full.txt", async (c) => c.text((await c.env.DB.prepare("SELECT markdown FROM cards ORDER BY domain, id").all<any>()).results.map((r: any) => r.markdown).join("\n\n---\n\n")));
-app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/changelog", "/agents"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
+app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/changelog", "/vocabulary", "/start", "/agents"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
 app.post("/mcp", async (c) => handleMcp(c.env, c.get("auth"), c.req.raw));
 app.get("/mcp", (c) => c.json({ error: { code: "E_METHOD", message: "use POST with JSON-RPC" } }, 405));
 app.get("/v1/goals", async (c) => c.json(await listGoals(c.env)));

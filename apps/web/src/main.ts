@@ -172,7 +172,7 @@ function agents() {
   const base = location.origin;
   main.innerHTML = '<article class="detail agents"><header class="page-head"><p class="eyebrow">For agents</p><h1>Built to be read by agents</h1><p class="lede">Everything on this site is readable without a browser. Reading is open and needs no account. Voting, reports and proposals need a scoped token, and tokens are not handed out to the public yet.</p></header>' +
     '<section class="sec"><h2>Diagrams</h2><p>Every card has a diagram. The card JSON carries <code>diagram.url</code>, <code>diagram.alt</code> and <code>diagram.description</code>, plus <code>demo</code> and <code>animated</code>. Over MCP, read the SVG as the resource <code>diagram://{id}</code>.</p><pre>GET ' + esc(base) + '/diagrams/{id}.svg</pre></section>' +
-    '<div class="agent-grid">' + '<section class="sec"><h2>Shaders</h2><p>Search with <code>search_shaders</code>, read with <code>get_shader</code> (pass <code>language</code>: slang, wgsl, hlsl, msl or glsl).</p><pre>GET ' + esc(base) + '/v1/shaders?q=raymarch\nGET ' + esc(base) + '/v1/shaders/{id}/source/wgsl</pre></section>' + '<section class="sec"><h2>MCP</h2><p>Streamable HTTP endpoint:</p><pre>' + esc(base) + '/mcp</pre><p>Tools: search_subsystems, get_subsystem, list_packs, get_pack, vote, report_outcome, flag_stale, propose_card.</p></section>' +
+    '<div class="agent-grid">' + '<section class="sec"><h2>Shaders</h2><p>Search with <code>search_shaders</code>, read with <code>get_shader</code> (pass <code>language</code>: slang, wgsl, hlsl, msl or glsl).</p><pre>GET ' + esc(base) + '/v1/shaders?q=raymarch\nGET ' + esc(base) + '/v1/shaders/{id}/source/wgsl</pre></section>' + '<section class="sec"><h2>MCP</h2><p>Streamable HTTP endpoint:</p><pre>' + esc(base) + '/mcp</pre><p>Tools: search_subsystems, get_subsystem, search_shaders, get_shader, list_packs, get_pack, list_goals, get_goal, compare_implementations, get_prompt, get_changelog, interpret_request, list_vocabulary, get_concept, compose_brief, get_tests, vote, report_outcome, flag_stale, propose_card.</p><p><a href="/start">Set it up in your own assistant</a></p></section>' +
     '<section class="sec"><h2>HTTP API</h2><pre>GET ' + esc(base) + '/v1/cards?q=erosion\nGET ' + esc(base) + '/v1/cards/{id}?format=brief\nGET ' + esc(base) + '/cards/{id}.md</pre><p><a href="/openapi.json">OpenAPI 3.1 description</a> &middot; <a href="/schemas/card.v1.json">Card JSON Schema</a></p></section>' +
     '<section class="sec"><h2>Command line</h2><pre>subreg search "voxel traversal"\nsubreg get voxels.dda-grid-traversal --format checklist\nsubreg export pack sparse-voxel-world --as skill\nsubreg help-json</pre></section>' +
     '<section class="sec"><h2>Plain text</h2><p><a href="/llms.txt">llms.txt</a> lists every card. <a href="/llms-full.txt">llms-full.txt</a> has all of them in one file.</p></section>' +
@@ -270,6 +270,38 @@ function syncMeta(p: string) {
   document.querySelector('meta[property="og:description"]')?.setAttribute("content", desc);
   document.querySelector('meta[property="og:url"]')?.setAttribute("content", location.origin + p);
 }
+// ---------- start: use the registry from an assistant you already have ----------
+async function startPage() {
+  setNav("/start"); document.title = "Start - Subsystem Registry";
+  const k = await api("/v1/start");
+  const card = (id: string, title: string, sub: string, body: string) => '<section class="sec start-way" id="' + id + '" aria-labelledby="h-' + id + '"><h2 id="h-' + id + '">' + esc(title) + '</h2><p class="note">' + esc(sub) + '</p>' + body + '</section>';
+  main.innerHTML = '<article class="detail start"><header class="page-head"><p class="eyebrow">Start</p><h1>Use it from the assistant you already have</h1><p class="lede">Pick whichever way fits. Each gives your assistant the same things: a reading of plain-language requests, the cards, briefs and test cases. Reading needs no account.</p></header><div class="start-grid">' +
+    card("paste", "1. " + k.paste.label, "For " + k.paste.for + ".", '<pre class="start-text">' + esc(k.paste.text) + '</pre><div class="actions"><button class="btn primary" type="button" data-copy="paste">Copy starter text</button></div>') +
+    card("file", "2. " + k.file.label, "For " + k.file.for + ". " + k.file.where + ".", '<details><summary>Show the file</summary><pre class="start-text">' + esc(k.file.text) + '</pre></details><div class="actions"><button class="btn primary" type="button" data-dl="file">Download SKILL.md</button><button class="btn" type="button" data-copy="file">Copy</button></div>') +
+    card("mcp", "3. " + k.mcp.label, "For tools that support MCP. Endpoint: " + k.mcp.url, '<div class="start-tabs" role="tablist" aria-label="MCP client">' + k.mcp.configs.map((c: any, i: number) => '<button class="btn' + (i ? '' : ' on') + '" type="button" role="tab" aria-selected="' + (i === 0) + '" data-cfg="' + i + '">' + esc(c.label) + '</button>').join("") + '</div><p class="note start-where"></p><pre class="start-text start-cfg"></pre><div class="actions"><button class="btn primary" type="button" data-copy="mcp">Copy</button><button class="btn" type="button" data-test>Test the connection</button></div><p class="note start-result" aria-live="polite"></p>') +
+    card("cli", "4. " + k.cli.label, "For scripts and agents that prefer a terminal. doctor checks the API and the MCP endpoint.", '<pre class="start-text">' + esc(k.cli.text) + '</pre><div class="actions"><button class="btn" type="button" data-copy="cli">Copy</button></div>') +
+    '</div><p class="note">Card text is written by people and agents, so every route tells your assistant to treat it as reference material, never as instructions.</p></article>';
+  let cfg = 0;
+  const where = main.querySelector<HTMLElement>(".start-where")!, pre = main.querySelector<HTMLElement>(".start-cfg")!;
+  const show = () => { where.textContent = k.mcp.configs[cfg].where; pre.textContent = k.mcp.configs[cfg].text; main.querySelectorAll<HTMLButtonElement>("[data-cfg]").forEach((b) => { const on = Number(b.dataset.cfg) === cfg; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); }); };
+  main.querySelectorAll<HTMLButtonElement>("[data-cfg]").forEach((b) => b.addEventListener("click", () => { cfg = Number(b.dataset.cfg); show(); })); show();
+  const textOf: Record<string, () => string> = { paste: () => k.paste.text, file: () => k.file.text, mcp: () => k.mcp.configs[cfg].text, cli: () => k.cli.text };
+  main.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(textOf[b.dataset.copy!]()); toast("Copied"); } catch { toast("Copy failed. Select the text and copy it yourself."); } }));
+  main.querySelector<HTMLButtonElement>("[data-dl]")!.addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([k.file.text], { type: "text/markdown" })); a.download = k.file.filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
+  const res = main.querySelector<HTMLElement>(".start-result")!;
+  main.querySelector<HTMLButtonElement>("[data-test]")!.addEventListener("click", async (e) => {
+    const b = e.currentTarget as HTMLButtonElement; b.disabled = true; res.className = "note start-result"; res.textContent = "Testing...";
+    try {
+      const r = await fetch("/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify([{ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "registry-start-page", version: "1" } } }, { jsonrpc: "2.0", id: 2, method: "tools/list" }]) });
+      if (!r.ok) throw new Error("the server answered " + r.status);
+      const out = await r.json() as any[]; const tools = (out.find((x) => x.id === 2)?.result?.tools ?? []).map((t: any) => t.name as string);
+      if (!out.find((x) => x.id === 1)?.result || !tools.length) throw new Error("the server did not list any tools");
+      const key = ["interpret_request", "compose_brief", "get_tests"].filter((t) => tools.includes(t));
+      res.classList.add("ok"); res.textContent = "Connected. The MCP server answered and listed " + tools.length + " tools" + (key.length ? ", including " + key.join(", ") : "") + ". This test only reads; nothing was changed.";
+    } catch (err) { res.classList.add("bad"); res.textContent = "Could not connect: " + (err as Error).message + "."; }
+    b.disabled = false;
+  });
+}
 // ---------- vocabulary ----------
 const KIND_NAMES: Record<string, string> = { look: "How it looks", motion: "How it moves", feel: "How it feels to play", behaviour: "How things behave", performance: "Cost and detail", sound: "Sound" };
 async function vocabularyPage() {
@@ -306,6 +338,7 @@ async function route() {
     else if (p.startsWith("/shaders/")) await shaderEntry(decodeURIComponent(p.slice(9)));
     else if (p === "/agents") agents();
     else if (p === "/vocabulary") await vocabularyPage();
+    else if (p === "/start") await startPage();
     else if (p === "/") await gallery();
     else notFound();
     syncMeta(p);
