@@ -33,16 +33,6 @@ references:
     commit: a2207c4bd6f1be51d426684cf58f11668def7579
     path: addons/procedural_creatures/Core/Families/QuadrupedFamily.cs
     lines:
-      - 243
-      - 298
-    sha256: 95879d63c2751eec73a043bfbe23f7e6c4b8223f9cb264c57e0eb963b82d60c5
-    licence: MIT
-    note: SampleAnatomy in QuadrupedFamily.cs
-  - kind: code
-    repo: idlerunner00/procedural-pixel-creatures
-    commit: a2207c4bd6f1be51d426684cf58f11668def7579
-    path: addons/procedural_creatures/Core/Families/QuadrupedFamily.cs
-    lines:
       - 393
       - 451
     sha256: 3603a88956b0b5a2d878dafcd652923d128aab629d0dbe07caeb8dd3e34f728f
@@ -58,16 +48,6 @@ references:
     sha256: 014ccc164ae75b8b1c85f63332ad19ffba8b7e502a41afdc15cc34644ed1598d
     licence: MIT
     note: LegSpec in QuadrupedFamily.cs
-  - kind: code
-    repo: idlerunner00/procedural-pixel-creatures
-    commit: a2207c4bd6f1be51d426684cf58f11668def7579
-    path: addons/procedural_creatures/Core/Genetics/GenomeOps.cs
-    lines:
-      - 27
-      - 64
-    sha256: 73b8d48602d3baf09172d563b18dc31317c9910e2e413dcf445e9196115a25af
-    licence: MIT
-    note: IsStreamTouched in GenomeOps.cs
   - kind: code
     repo: idlerunner00/procedural-pixel-creatures
     commit: a2207c4bd6f1be51d426684cf58f11668def7579
@@ -118,16 +98,6 @@ references:
     sha256: d1f9faab5a3e12fb1e22468cf76f0a17c9d951ae63daf1f0d44a740605e8f7e9
     licence: MIT
     note: Render in CreatureRenderer.cs
-  - kind: code
-    repo: idlerunner00/procedural-pixel-creatures
-    commit: a2207c4bd6f1be51d426684cf58f11668def7579
-    path: addons/procedural_creatures/Core/Rendering/CreatureRenderer.cs
-    lines:
-      - 274
-      - 329
-    sha256: 6c31869523423846a089925a86346d1e311a36255baf5fed14c2a81b8145b56e
-    licence: MIT
-    note: PreparePrimitives in CreatureRenderer.cs
   - kind: code
     repo: idlerunner00/procedural-pixel-creatures
     commit: a2207c4bd6f1be51d426684cf58f11668def7579
@@ -395,19 +365,19 @@ A creature family (for example four-legged land animals) that supplies a gene sc
 
 Schema. A schema is an ordered list of genes grouped for a user interface. Each gene has a stable id such as legs.length, a group, one of four streams (anatomy, colour, pattern, motion), a kind (float, integer, choice, boolean), its range, a default, a step to snap to, a mutation sigma and an inheritance mode (circular for values that wrap, like hue). The four-legged family declares about forty anatomy genes: body size, mass, torso length, chest, belly and hump, neck, head and snout, eyes, ears, horns, legs, tail and back, plus shared colour, pattern and motion genes. A genome is the schema, one seed per stream, the value vector and a lineage record (how it was made, generation number, parents, strength).
 
-Sampling. Rerolling a creature starts from an archetype prior: a table of centre values per float gene and weighted option lists for each choice gene (a bovine prior favours curved horns, hoofed stance and a tufted tail). Each float is drawn near its prior with a small spread (0.12 of the range, 0.14 for overall size) and each choice is a weighted pick, so a roll is recognisably a cow or a wolf without being a copy.
+Sampling. Rerolling a creature starts from an archetype prior: a table of centre values per float gene and weighted option lists for each choice gene. Each float is drawn near its prior with a small spread (0.12 of the range, 0.14 for overall size) and each choice is a weighted pick, so a roll is recognisably a cow or a wolf without being a copy.
 
 Building. A deterministic builder turns genes into measurements in pixels. Overall size sets a base length from 11 to 40 pixels, and torso length, mass and chest bias scale from it. Leg length sets the hip height. Impossible bodies are repaired and the repair is recorded as a readable note: if the hips would be too low for the belly to clear the ground, hip height is raised to the minimum and the note says by how much. The builder creates bones (a parent always comes earlier in the list), then primitives attached to bones: ellipsoids for rump, chest, belly, head, and rounded cones for neck, tail and limbs, with blend radii inside a group so parts merge smoothly. Legs follow a stance gene (flat-footed, toe-walking or hoofed) that changes how the leg's length is split between upper, lower and foot, and each leg gets a gait phase (0, 0.5, 0.25 and 0.75 for a lateral-sequence walk).
 
 Mutating. Mutation is a pure function of the parent, a seed and a settings object, and it seeds its generator from the seed combined with the parent's content hash. For every gene it first draws three numbers, a uniform, a gaussian and another uniform, and only then checks whether the gene's stream is switched off or the gene or its group is locked. Drawing first means locking a gene never shifts the random numbers the other genes see, so the same seed gives the same child for the unlocked genes whatever is locked. A float moves by gaussian times sigma times strength times range; a circular float (hue) wraps and now and then jumps; an integer steps by one with a probability; a choice switches to a different option with a probability, picking uniformly from the others; a boolean flips with a probability. Colour genes mutate faster by a boost factor. Each stream's seed, which drives details such as feather or fur noise, is rerolled with its own chance (the anatomy seed rarely, the colour seed never, pattern and motion seeds more often), and only if the stream is allowed and has no locked gene. The child's lineage records the parent and generation plus one.
 
-Posing. A skeleton solve walks the bones in order. Each bone has a rest rotation and offset and the pose adds a local rotation, offset and scale; the world transform is the parent's world transform times the bone's local one. A bone can instead be overridden with a world transform, which is how foot placement or look-at solutions plug in.
+Posing. A skeleton solve walks the bones in order. Each bone has a rest rotation and offset and the pose adds a local rotation, offset and scale; the world transform is the parent's world transform times the bone's local one. A bone can instead be overridden with a world transform.
 
-Rasterising. The renderer works on a low-resolution frame in stages: clear, prepare, raster, cleanup, stylise, shade cleanup, compose, features and shadow. Preparation moves bones to view space with an orthographic camera (elevation and yaw), then reduces each primitive to a 2D test. For an ellipsoid it builds the matrix that maps the unit sphere to the ellipsoid, inverts it, forms the quadratic form and eliminates the depth axis by subtracting the cross terms divided by the depth term, which leaves a 2D ellipse to test pixels against; primitives with non-finite or degenerate matrices are dropped and counted. Primitives are bucketed by group. Each pixel keeps the nearest depth, primitive id, group, flags and normal, so overlapping parts are correct. Cleanup removes stray pixels from the silhouette, stylise quantises lighting into a few shade levels, and compose maps levels to palette colours with outlines, eyes and other features added last. If any primitive falls outside the frame, the renderer reports how many pixels overflow on each side so the caller can choose a bigger frame.
+Rasterising. The renderer works on a low-resolution frame in stages: clear, prepare, raster, cleanup, stylise, shade cleanup, compose, features and shadow. Preparation moves bones to view space with an orthographic camera (elevation and yaw), then reduces each primitive to a 2D test. For an ellipsoid it builds the matrix that maps the unit sphere to the ellipsoid, inverts it, forms the quadratic form and eliminates the depth axis by subtracting the cross terms divided by the depth term, which leaves a 2D ellipse to test pixels against; primitives with non-finite or degenerate matrices are dropped and counted. Primitives are bucketed by group. Each pixel keeps the nearest depth, primitive id, group, flags and normal, so overlapping parts are correct. Later stages clean the silhouette, quantise lighting into a few shade levels, map levels to palette colours, and add outlines and features such as eyes. If any primitive falls outside the frame, the renderer reports how many pixels overflow on each side so the caller can choose a bigger frame.
 
 ## Data contract
 
-Gene = { id, group, stream, kind, min, max, default, step, sigma, inheritance }. Genome = { schema, seeds[4], values[], lineage }. Mutate(parent, settings, seed, locks) = Genome, rng = seeded(combine(seed, parent.contentHash)); per gene: draw (u1, gauss, u2), then skip if the stream is off or the gene is locked. Float: v + gauss * sigma * strength * range. Choice: if u1 < sigma * strength * 1.5, pick uniformly among the other options using u2. Stream seed reroll chance by stream (anatomy, colour, pattern, motion) = (0.10, 0, 0.35, 0.50) * strength. Build(genome) returns bones, primitives, repair notes. Render(anatomy, palette, pose, view, frame) returns pixels plus stats (primitives drawn, rejected, overflow per side).
+Gene = { id, group, stream, kind, min, max, default, step, sigma, inheritance }. Genome = { schema, seeds[4], values[], lineage }. Mutate(parent, settings, seed, locks) = Genome, rng = seeded(combine(seed, parent.contentHash)); per gene: draw (u1, gauss, u2), then skip if the stream is off or the gene is locked. Float: v + gauss * sigma * strength * range. Choice: if u1 < sigma * strength * 1.5, pick uniformly among the other options using u2. Stream seed reroll chance by stream (anatomy, colour, pattern, motion) = (0.10, 0, 0.35, 0.50) * strength. Build(genome) returns bones, primitives, repair notes.
 
 ## Implementation sequence
 
@@ -421,7 +391,7 @@ Gene = { id, group, stream, kind, min, max, default, step, sigma, inheritance }.
 
 ## Pitfalls and failure modes
 
-If random numbers are drawn only for unlocked genes, locking one gene changes every later gene's mutation, so a user's lock appears to reshuffle the creature. Mutations that ignore the range or step produce unreadable or out-of-range proportions. Genes that interact (leg length against belly radius) need a repair step, and the repair must be visible or the genome does not match the creature. Orthographic ellipsoid rasterising with floats near the edge pixel centre can flicker between frames if the sampling point is not fixed. Without a content hash in the seed, two different parents given the same seed produce correlated children. Giving every family its own schema avoids one huge gene list but means a clone-and-edit of a creature across families needs a mapping.
+If random numbers are drawn only for unlocked genes, locking one gene changes every later gene's mutation, so a user's lock appears to reshuffle the creature. Mutations that ignore the range or step produce unreadable or out-of-range proportions. Genes that interact (leg length against belly radius) need a repair step, and the repair must be visible or the genome does not match the creature. Without a content hash in the seed, two different parents given the same seed produce correlated children.
 
 ## Performance notes
 
@@ -433,7 +403,7 @@ Base length = 11 + 29 * size^1.05, so size 0 gives 11 px, size 0.5 gives 25.0 px
 
 ## Alternatives
 
-A sprite sheet drawn by hand has the best look and no variety. Layered sprite parts swapped at random give cheap variety but visible seams. A fully 3D model with a toon shader keeps one asset for every angle but costs more per creature. Interpolating between a few authored creatures gives smooth variety with little control. Breeding by crossing two parents (taking each gene from one of them) is a natural extension of the same schema.
+A sprite sheet drawn by hand has the best look and no variety. Layered sprite parts swapped at random give cheap variety but visible seams. A fully 3D model with a toon shader keeps one asset for every angle but costs more per creature.
 
 ## Credits
 

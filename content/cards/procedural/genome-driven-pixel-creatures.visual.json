@@ -1,7 +1,7 @@
 {
   "id": "procedural.genome-driven-pixel-creatures",
   "generator": "content/cards/procedural/genome-driven-pixel-creatures.visual.ts",
-  "generator_sha256": "5fd21beda60e654ee4aac7f9aa219617db17a9fb44969ccbc6cfd9a3c34cec35",
+  "generator_sha256": "0162790bc43f58f495b5b04227865ee1cb71abb9af3e268968364357064731f5",
   "seed": 23,
   "params": {
     "frame": "64x40",
@@ -19,16 +19,16 @@
     "file": "genome-driven-pixel-creatures.visual.webp",
     "width": 1440,
     "height": 810,
-    "bytes": 44296
+    "bytes": 43038
   },
   "thumb": {
     "file": "genome-driven-pixel-creatures.visual.thumb.webp",
     "width": 640,
     "height": 360,
-    "bytes": 16090
+    "bytes": 15562
   },
   "timings_ms": {
     "setup": 0,
-    "live_frame_480x270": 2.8
+    "live_frame_480x270": 2.9
   }
 }
