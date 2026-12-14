@@ -1,0 +1,36 @@
+{
+  "id": "procedural.scatter-modifier-stack",
+  "generator": "content/cards/procedural/scatter-modifier-stack.visual.ts",
+  "generator_sha256": "c2b4017a3bc718f2f8531858e84b7c3c70a25d27f4e64acec05cef681d5250aa",
+  "seed": 21,
+  "params": {
+    "radius": 0.1,
+    "tries": 24,
+    "relaxPasses": 4,
+    "stepShrink": 0.6,
+    "itemProportions": "1:2:1",
+    "chunks": "3x3"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Four panels of the same blob-shaped area seen from above, one per modifier in the stack: a Poisson-disk point set with even spacing, the same points after relaxation with fewer close pairs, the points with a pond and a winding path cleared out, and the final result, where the remaining points are split between three kinds of object as trees, bushes and rocks at random sizes over a chunk grid.",
+  "domain": "procedural",
+  "hero": {
+    "file": "scatter-modifier-stack.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 47474
+  },
+  "thumb": {
+    "file": "scatter-modifier-stack.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17618
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

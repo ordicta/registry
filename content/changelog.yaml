@@ -32,3 +32,8 @@
   title: "Four more cards: floating boats, wanted levels, armour tracing and a black hole"
   detail: "New cards cover floating objects on a spectral ocean using a few long waves kept on the CPU, a wanted level driven by witnesses, police sight lines and a search area, shell hits traced through layered armour plates, and a ray-marched black hole with bent rays and an accretion disc. Techniques discovered via Blueprintbin (blueprintbin.com); every card is written by the registry from the upstream code at a pinned commit, with its own rendered visual."
   cards: [physics.wave-probe-buoyancy, gameplay.wanted-level, gameplay.plate-armour-penetration, rendering.black-hole-lensing]
+- date: 2026-12-14
+  kind: cards
+  title: "Five more cards: animation compression, baked vertex animation, scatter stacks, vehicle tracks and planets"
+  detail: "New cards cover shrinking animation clips with segments, range reduction and error-driven bit counts, playing baked vertex animation from a texture on many instances at once, placing objects with a stack of modifiers that relax and exclude points, pressing vehicle tracks into snow from a position history, and building planets from cube-face quadtrees or subdivided spheres with one shared height function. Technique discovered via Blueprintbin (blueprintbin.com)."
+  cards: [animation.clip-compression-bit-rates, animation.vertex-animation-textures, procedural.scatter-modifier-stack, terrain.vehicle-track-deformation, terrain.cube-sphere-planet-patches]

@@ -1,0 +1,34 @@
+{
+  "id": "terrain.cube-sphere-planet-patches",
+  "generator": "content/cards/terrain/cube-sphere-planet-patches.visual.ts",
+  "generator_sha256": "1712637ae42448d81b1438ec2a68e70bcbf36fb8fd34d8fe78cde3a995f0eca2",
+  "seed": 33,
+  "params": {
+    "K": 1.15,
+    "maxDepth": 4,
+    "vertsPerEdge": 5,
+    "faces": 6
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.3,
+  "alt": "A planet with blue sea, green and brown land and white peaks, built from square patches. Away from a small ring marking the viewer the patches are large; near it they are split into smaller and smaller squares, shown with different shades and thin outlines, so the mesh visibly gets finer under the viewer. A label counts how many patches are drawn.",
+  "domain": "terrain",
+  "hero": {
+    "file": "cube-sphere-planet-patches.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 59514
+  },
+  "thumb": {
+    "file": "cube-sphere-planet-patches.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20132
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 20
+  }
+}

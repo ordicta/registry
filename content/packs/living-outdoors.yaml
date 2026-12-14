@@ -1,7 +1,7 @@
 id: living-outdoors
 title: An outdoor scene that feels alive
 summary: Sky and clouds, wind-blown grass, rain that respects cover, and a soundscape of birds and insects that sits in the space.
-cards: [atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, vegetation.grass-blade-fields, atmosphere.collision-aware-rain, audio.procedural-creature-calls, audio.reverb-time-estimation]
+cards: [atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, vegetation.grass-blade-fields, atmosphere.collision-aware-rain, audio.procedural-creature-calls, audio.reverb-time-estimation, procedural.scatter-modifier-stack, terrain.vehicle-track-deformation]
 order_of_work:
   - Get the sky and sun right first, since every other layer is lit by them.
   - Add clouds that move with the same wind settings the grass will use.

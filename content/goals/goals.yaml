@@ -17,17 +17,17 @@
 - id: large-terrain
   title: "Make terrain that stretches to the horizon"
   summary: "Heightfields that erode naturally and stay cheap to draw at any distance."
-  cards: [terrain.geometry-clipmaps, terrain.particle-hydraulic-erosion, terrain.drainage-graph-erosion, procedural.fractal-noise, rendering.triplanar-mapping, terrain.cdlod-quadtree]
+  cards: [terrain.geometry-clipmaps, terrain.particle-hydraulic-erosion, terrain.drainage-graph-erosion, procedural.fractal-noise, rendering.triplanar-mapping, terrain.cdlod-quadtree, terrain.cube-sphere-planet-patches, terrain.vehicle-track-deformation]
   packs: [planet-sky-and-terrain]
 - id: procedural-worlds
   title: "Generate levels and landscapes from rules"
   summary: "Noise, tile constraints, scattering and grammars that produce content instead of hand-placing it."
-  cards: [procedural.noise-simplex, procedural.fractal-noise, procedural.worley-noise, procedural.wave-function-collapse, procedural.poisson-disk-sampling, procedural.cellular-automata-caves, procedural.l-systems, procedural.marching-squares, geometry.delaunay-triangulation, procedural.dungeon-architect, procedural.markov-rewrite-rules, procedural.rule-based-autotiling, procedural.name-generation, geometry.irregular-quad-grid, terrain.world-map-generation, procedural.physarum-slime-mold, procedural.tensor-field-streets, procedural.lot-and-facade-buildings]
+  cards: [procedural.noise-simplex, procedural.fractal-noise, procedural.worley-noise, procedural.wave-function-collapse, procedural.poisson-disk-sampling, procedural.cellular-automata-caves, procedural.l-systems, procedural.marching-squares, geometry.delaunay-triangulation, procedural.dungeon-architect, procedural.markov-rewrite-rules, procedural.rule-based-autotiling, procedural.name-generation, geometry.irregular-quad-grid, terrain.world-map-generation, procedural.physarum-slime-mold, procedural.tensor-field-streets, procedural.lot-and-facade-buildings, procedural.scatter-modifier-stack, terrain.cube-sphere-planet-patches]
   packs: [procedural-worlds]
 - id: plants-and-forests
   title: "Cover the ground with trees and plants"
   summary: "Grow trees from rules and keep thousands of them cheap at a distance."
-  cards: [vegetation.procedural-tree, procedural.l-systems, rendering.octahedral-impostors, procedural.poisson-disk-sampling, vegetation.grass-blade-fields]
+  cards: [vegetation.procedural-tree, procedural.l-systems, rendering.octahedral-impostors, procedural.poisson-disk-sampling, vegetation.grass-blade-fields, procedural.scatter-modifier-stack]
   packs: [living-outdoors]
 - id: lighting-quality
   title: "Light scenes the way real light behaves"
@@ -62,7 +62,7 @@
 - id: character-animation
   title: "Animate characters that move naturally"
   summary: "Skinning, blending, motion matching and limbs that reach their targets."
-  cards: [animation.linear-blend-skinning, animation.dual-quaternion-skinning, animation.motion-matching, animation.inertialization, animation.two-bone-ik, animation.fabrik-inverse-kinematics, animation.ccd-inverse-kinematics, animation.quaternion-slerp, animation.catmull-rom-splines, animation.procedural-leg-stepping, animation.verlet-secondary-motion]
+  cards: [animation.linear-blend-skinning, animation.dual-quaternion-skinning, animation.motion-matching, animation.inertialization, animation.two-bone-ik, animation.fabrik-inverse-kinematics, animation.ccd-inverse-kinematics, animation.quaternion-slerp, animation.catmull-rom-splines, animation.procedural-leg-stepping, animation.verlet-secondary-motion, animation.clip-compression-bit-rates, animation.vertex-animation-textures]
   packs: [character-motion]
 - id: npc-brains
   title: "Give enemies and NPCs believable behaviour"
@@ -87,7 +87,7 @@
 - id: engine-foundations
   title: "Lay down the core of an engine"
   summary: "A stable update loop, data layout for entities, threads and memory."
-  cards: [tooling.fixed-timestep, ecs.archetype-storage, ecs.sparse-set-storage, tooling.job-system, engine.offset-allocator, ecs.system-scheduling, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, engine.save-load-serialization, engine.hot-reload, engine.gpu-radix-sort]
+  cards: [tooling.fixed-timestep, ecs.archetype-storage, ecs.sparse-set-storage, tooling.job-system, engine.offset-allocator, ecs.system-scheduling, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, engine.save-load-serialization, engine.hot-reload, engine.gpu-radix-sort, animation.clip-compression-bit-rates]
   packs: [frame-budget]
 - id: sprites-and-text
   title: "Draw sprites and crisp text"
@@ -97,7 +97,7 @@
 - id: shader-effects
   title: "Write shader effects that look striking"
   summary: "Ray marching, distance fields and screen-space tricks, with compiled shader examples."
-  cards: [rendering.sdf-sphere-tracing, rendering.parallax-occlusion-mapping, rendering.triplanar-mapping, procedural.worley-noise, rendering.screen-space-reflections, rendering.black-hole-lensing]
+  cards: [rendering.sdf-sphere-tracing, rendering.parallax-occlusion-mapping, rendering.triplanar-mapping, procedural.worley-noise, rendering.screen-space-reflections, rendering.black-hole-lensing, animation.vertex-animation-textures, terrain.vehicle-track-deformation]
   packs: []
 - id: tools-and-debug-views
   title: "Build in-game tools and debug views"

@@ -1,7 +1,7 @@
 id: character-motion
 title: Characters that move well
 summary: From skinned meshes to motion matching and foot placement.
-cards: [animation.linear-blend-skinning, animation.motion-matching, animation.inertialization, animation.two-bone-ik, physics.character-controller]
+cards: [animation.linear-blend-skinning, animation.motion-matching, animation.inertialization, animation.two-bone-ik, physics.character-controller, animation.clip-compression-bit-rates, animation.vertex-animation-textures]
 order_of_work:
   - Get skinning right on one mesh.
   - Drive it with a character controller.

@@ -1,0 +1,33 @@
+{
+  "id": "animation.vertex-animation-textures",
+  "generator": "content/cards/animation/vertex-animation-textures.visual.ts",
+  "generator_sha256": "78d1df17ba8bc1d0f946f33fe4a79dcb723b1e3bdb279944b84c64d957c76cf6",
+  "seed": 11,
+  "params": {
+    "columns": 140,
+    "frames": 48,
+    "instances": 8
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 6,
+  "stillAt": 0.35,
+  "alt": "On the left, the baked texture: each pixel column is one vertex of a small flag mesh and each row is one animation frame, with the red, green and blue of a pixel holding that vertex's movement. On the right, eight copies of the flag wave in the wind at different phases and speeds, each drawn by reading two neighbouring rows of the texture and blending them, with one copy marked as playing once and holding its last frame.",
+  "domain": "animation",
+  "hero": {
+    "file": "vertex-animation-textures.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 67550
+  },
+  "thumb": {
+    "file": "vertex-animation-textures.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 24068
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 6.3
+  }
+}
