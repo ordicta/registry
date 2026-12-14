@@ -1,0 +1,33 @@
+{
+  "id": "animation.quaternion-slerp",
+  "generator": "content/cards/animation/quaternion-slerp.visual.ts",
+  "generator_sha256": "16381ce15f01b2e7daf87a6ee9034bffaca2183064cda43d64c91670438088ea",
+  "seed": 1,
+  "params": {
+    "turn_degrees": 170,
+    "steps": 9,
+    "cutover_dot": 0.9995
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two rows of nine small glowing paper-plane shapes turning from facing right to facing almost back the other way. In the top row, placed by slerp, each plane has turned the same amount more than the one before. In the bottom row, placed by a straight blend that is then normalised, the planes barely turn at the ends and swing quickly in the middle. A strip at the bottom marks the angle turned at each step: green marks evenly spaced for slerp, pink marks bunched towards the centre for the straight blend.",
+  "domain": "animation",
+  "hero": {
+    "file": "quaternion-slerp.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 44438
+  },
+  "thumb": {
+    "file": "quaternion-slerp.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16264
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

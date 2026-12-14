@@ -258,5 +258,25 @@
  {
   "query": "smooth camera or path curve through every waypoint without loops or overshoot when points are close together",
   "expect": "animation.catmull-rom-splines"
+ },
+ {
+  "query": "collision between two rotated boxes in 2D: find the axis of least overlap and get up to two contact points with depths",
+  "expect": "physics.separating-axis-test"
+ },
+ {
+  "query": "blend between two rotations at constant angular speed without the long way round flip",
+  "expect": "animation.quaternion-slerp"
+ },
+ {
+  "query": "place a character's foot on the ground by bending the knee with a pole vector so the leg reaches the target",
+  "expect": "animation.two-bone-ik"
+ },
+ {
+  "query": "turn a 2D grid of heights or densities into contour lines or filled outline polygons",
+  "expect": "procedural.marching-squares"
+ },
+ {
+  "query": "torches in a block world spreading light that drops by one per block and goes round walls",
+  "expect": "voxels.flood-fill-lighting"
  }
 ]

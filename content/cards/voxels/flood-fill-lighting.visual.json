@@ -1,0 +1,33 @@
+{
+  "id": "voxels.flood-fill-lighting",
+  "generator": "content/cards/voxels/flood-fill-lighting.visual.ts",
+  "generator_sha256": "986362c20f2536956fa51b5d35bd826c7dc5b99bbe1433ea4bb1f6bba907a570",
+  "seed": 5,
+  "params": {
+    "grid": "80x45",
+    "lamps": 5,
+    "max_level": 15
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A side-on slice through a blocky underground cave beneath a strip of grass. Five glowing lamps sit inside the cave; around each, the air glows warm yellow and fades step by step into darkness in a diamond-like pattern, bending round rock corners into side passages but stopping at solid rock. Rock faces next to lit air catch the light, and passages far from any lamp stay black. Labels give the grid size and how many cells are lit.",
+  "domain": "voxels",
+  "hero": {
+    "file": "flood-fill-lighting.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51592
+  },
+  "thumb": {
+    "file": "flood-fill-lighting.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 18060
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.4
+  }
+}

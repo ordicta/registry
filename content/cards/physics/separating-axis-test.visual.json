@@ -1,0 +1,33 @@
+{
+  "id": "physics.separating-axis-test",
+  "generator": "content/cards/physics/separating-axis-test.visual.ts",
+  "generator_sha256": "f06d96cdbeb724f09c7f7c21d532cfabd9573a3f0645b46c84f4d340c6efa0b3",
+  "seed": 4,
+  "params": {
+    "shapes": 9,
+    "speculative": 2,
+    "pair_test": "aabb then SAT"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A small pile of flat shapes on a ground slab: four boxes, a pentagon, a hexagon, a triangle and a long plank resting across two of the boxes, all in soft orange outlines. Wherever two shapes press together, the edge chosen as the reference face glows white, the facing edge glows blue, and one or two bright dots mark the contact points, each with a short line showing the push direction. Labels count the pairs tested and the contact points found.",
+  "domain": "physics",
+  "hero": {
+    "file": "separating-axis-test.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 37180
+  },
+  "thumb": {
+    "file": "separating-axis-test.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13138
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

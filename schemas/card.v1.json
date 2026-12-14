@@ -282,7 +282,12 @@
             "sdftext",
             "shadowcast",
             "fxaa",
-            "catmullrom"
+            "catmullrom",
+            "sat",
+            "slerp",
+            "twobone",
+            "msquares",
+            "floodlight"
           ]
         },
         "animated": {

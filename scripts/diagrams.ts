@@ -29,6 +29,8 @@ export const DEMO_FOR: Record<string, string> = {
   "geometry.delaunay-triangulation": "delaunay", "rendering.sdf-sphere-tracing": "spheretrace",
   "ai.orca-collision-avoidance": "orca", "rendering.sdf-text": "sdftext", "ai.shadowcasting-fov": "shadowcast",
   "rendering.fxaa": "fxaa", "animation.catmull-rom-splines": "catmullrom",
+  "physics.separating-axis-test": "sat", "animation.quaternion-slerp": "slerp", "animation.two-bone-ik": "twobone",
+  "procedural.marching-squares": "msquares", "voxels.flood-fill-lighting": "floodlight",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

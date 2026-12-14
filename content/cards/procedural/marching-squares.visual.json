@@ -1,0 +1,33 @@
+{
+  "id": "procedural.marching-squares",
+  "generator": "content/cards/procedural/marching-squares.visual.ts",
+  "generator_sha256": "4b11cb451772f8e38199f5cacbafce3a35e30d3a9baf47919931e3511baa8bab",
+  "seed": 11,
+  "params": {
+    "grid": "96x54",
+    "levels": 12,
+    "octaves": 5
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A topographic map of rolling hills drawn as nested contour lines over colour bands, deep violet in the valleys through teal and green to pale tops. Every outline is a smooth closed ring traced from a coarse grid of heights, with heavier lines every fourth level. Several hilltops show as small closed rings, and some bands have holes where a dip sits inside a rise. Labels give the grid size and how many rings and holes were traced.",
+  "domain": "procedural",
+  "hero": {
+    "file": "marching-squares.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 165844
+  },
+  "thumb": {
+    "file": "marching-squares.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 54938
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}

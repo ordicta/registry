@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -883,3 +883,115 @@
       url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/extras/core/Curve.js#L153-L182"
     - title: "three.js Curve.js: mapping distance to t"
       url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/extras/core/Curve.js#L208-L281"
+- key: R91
+  date: "GDC 2007 and 2013 talks and Box2D documentation, consulted 14 Dec 2026"
+  licence: "slides and documentation text, no reuse assumed"
+  links:
+    - title: "Catto, Contact Manifolds (GDC 2007 slides)"
+      url: "https://box2d.org/files/ErinCatto_ContactManifolds_GDC2007.pdf"
+    - title: "Box2D documentation, Collision (contact manifolds)"
+      url: "https://box2d.org/documentation/md_collision.html"
+    - title: "Gregorius, Physics for Game Programmers: The Separating Axis Test between Convex Polyhedra (GDC 2013, GDC Vault)"
+      url: "https://www.gdcvault.com/play/1017646/Physics-for-Game-Programmers-The"
+- key: R92
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Box2D manifold.c: separation along one polygon's edge normals (scalar path of b2FindMaxSeparation)"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/manifold.c#L721-L748"
+    - title: "Box2D manifold.c: b2CollidePolygons"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/manifold.c#L802-L860"
+    - title: "Box2D manifold.c: b2ClipPolygons"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/manifold.c#L515-L603"
+    - title: "Box2D manifold.c: shapes that are close but not touching"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/manifold.c#L862-L899"
+- key: R93
+  date: "SIGGRAPH 1985 paper and Geometric Tools note, consulted 14 Dec 2026"
+  licence: "paper text, no reuse assumed"
+  links:
+    - title: "Shoemake, Animating Rotation with Quaternion Curves (SIGGRAPH 1985; copy hosted on a CMU course page)"
+      url: "https://www.cs.cmu.edu/~kiranb/animation/p245-shoemake.pdf"
+    - title: "Eberly, A Fast and Accurate Estimate for SLERP (Geometric Tools)"
+      url: "https://www.geometrictools.com/Documentation/FastAndAccurateSlerp.pdf"
+- key: R94
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Quaternion.js: Quaternion.slerp"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/math/Quaternion.js#L709-L758"
+    - title: "three.js Quaternion.js: slerpFlat"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/math/Quaternion.js#L60-L127"
+    - title: "three.js Quaternion.js: angleTo and rotateTowards"
+      url: "https://github.com/mrdoob/three.js/blob/3eef2517c827711aaa13dbd77d857ab018c4a1d7/src/math/Quaternion.js#L512-L536"
+- key: R95
+  date: "sample page and articles, consulted 14 Dec 2026"
+  licence: "article text, no reuse assumed"
+  links:
+    - title: "ozz-animation, Two bone IK sample"
+      url: "https://guillaumeblanc.github.io/ozz-animation/samples/two_bone_ik/"
+    - title: "Holden, Simple Two Joint IK"
+      url: "https://theorangeduck.com/page/simple-two-joint"
+    - title: "Juckett, Analytic Two-Bone IK in 2D"
+      url: "https://www.ryanjuckett.com/analytic-two-bone-ik-in-2d/"
+- key: R96
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "ozz-animation ik_two_bone_job.cc: SoftenTarget"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/runtime/ik_two_bone_job.cc#L113-L178"
+    - title: "ozz-animation ik_two_bone_job.cc: ComputeMidJoint"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/runtime/ik_two_bone_job.cc#L181-L222"
+    - title: "ozz-animation ik_two_bone_job.cc: ComputeStartJoint"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/runtime/ik_two_bone_job.cc#L225-L298"
+    - title: "ozz-animation ik_two_bone_job.cc: WeightOutput"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/runtime/ik_two_bone_job.cc#L301-L331"
+- key: R97
+  date: "README and article, consulted 14 Dec 2026"
+  licence: "article text, no reuse assumed"
+  links:
+    - title: "d3-contour README"
+      url: "https://github.com/d3/d3-contour"
+    - title: "Wong, Metaballs and Marching Squares"
+      url: "https://jamie-wong.com/2014/08/19/metaballs-and-marching-squares/"
+- key: R98
+  date: "commit of 14 Dec 2026"
+  licence: "ISC checked at same revision"
+  links:
+    - title: "d3-contour contours.js: the 16-case table"
+      url: "https://github.com/d3/d3-contour/blob/6e2fa9cd2eaa064ac44a671961d4a375373e5469/src/contours.js#L9-L26"
+    - title: "d3-contour contours.js: isorings"
+      url: "https://github.com/d3/d3-contour/blob/6e2fa9cd2eaa064ac44a671961d4a375373e5469/src/contours.js#L81-L120"
+    - title: "d3-contour contours.js: stitch"
+      url: "https://github.com/d3/d3-contour/blob/6e2fa9cd2eaa064ac44a671961d4a375373e5469/src/contours.js#L122-L161"
+    - title: "d3-contour contours.js: smoothLinear"
+      url: "https://github.com/d3/d3-contour/blob/6e2fa9cd2eaa064ac44a671961d4a375373e5469/src/contours.js#L168-L182"
+    - title: "d3-contour contours.js: smooth1"
+      url: "https://github.com/d3/d3-contour/blob/6e2fa9cd2eaa064ac44a671961d4a375373e5469/src/contours.js#L220-L225"
+    - title: "d3-contour contours.js: contour"
+      url: "https://github.com/d3/d3-contour/blob/6e2fa9cd2eaa064ac44a671961d4a375373e5469/src/contours.js#L52-L79"
+- key: R99
+  date: "wiki page and README, consulted 14 Dec 2026"
+  licence: "wiki and README text, no reuse assumed"
+  links:
+    - title: "Minecraft Wiki, Light"
+      url: "https://minecraft.wiki/w/Light"
+    - title: "Craft README (Michael Fogleman)"
+      url: "https://github.com/fogleman/Craft"
+- key: R100
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Craft main.c: light_fill"
+      url: "https://github.com/fogleman/Craft/blob/d6888a6e1e54340358ce25b1220f410541360b6b/src/main.c#L930-L956"
+    - title: "Craft main.c: compute_chunk"
+      url: "https://github.com/fogleman/Craft/blob/d6888a6e1e54340358ce25b1220f410541360b6b/src/main.c#L1008-L1024"
+    - title: "Craft main.c: working array size"
+      url: "https://github.com/fogleman/Craft/blob/d6888a6e1e54340358ce25b1220f410541360b6b/src/main.c#L923-L928"
+    - title: "Craft main.c: occlusion"
+      url: "https://github.com/fogleman/Craft/blob/d6888a6e1e54340358ce25b1220f410541360b6b/src/main.c#L879-L921"
+    - title: "Craft main.c: toggle_light"
+      url: "https://github.com/fogleman/Craft/blob/d6888a6e1e54340358ce25b1220f410541360b6b/src/main.c#L1509-L1521"
+    - title: "Craft main.c: dirty_chunk"
+      url: "https://github.com/fogleman/Craft/blob/d6888a6e1e54340358ce25b1220f410541360b6b/src/main.c#L865-L877"
+    - title: "Craft block_fragment.glsl: shading"
+      url: "https://github.com/fogleman/Craft/blob/d6888a6e1e54340358ce25b1220f410541360b6b/shaders/block_fragment.glsl#L29-L34"

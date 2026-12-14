@@ -63,4 +63,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   shadowcast: () => import("./shadowcast.ts").then((m) => m.default),
   fxaa: () => import("./fxaa.ts").then((m) => m.default),
   catmullrom: () => import("./catmullrom.ts").then((m) => m.default),
+  sat: () => import("./sat.ts").then((m) => m.default),
+  slerp: () => import("./slerp.ts").then((m) => m.default),
+  twobone: () => import("./twobone.ts").then((m) => m.default),
+  msquares: () => import("./msquares.ts").then((m) => m.default),
+  floodlight: () => import("./floodlight.ts").then((m) => m.default),
 };
