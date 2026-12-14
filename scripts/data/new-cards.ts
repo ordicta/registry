@@ -82,3 +82,6 @@ export const NEW_CARDS: any[] = [
   },
 },
 ];
+
+import { B01 } from "./cards/batch-01.ts";
+NEW_CARDS.push(...B01);

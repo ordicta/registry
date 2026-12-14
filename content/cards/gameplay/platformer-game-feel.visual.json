@@ -1,0 +1,35 @@
+{
+  "id": "gameplay.platformer-game-feel",
+  "generator": "content/cards/gameplay/platformer-game-feel.visual.ts",
+  "generator_sha256": "dfcb1c84067c922682c0ad8a464d25b4c12f0b22acd5bbc68ba6fd54edcedbb0",
+  "seed": 1,
+  "params": {
+    "gravity": 900,
+    "jump": "105 px/s",
+    "varJump": "0.2 s",
+    "grace": "0.1 s",
+    "corner": "4 px"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.98,
+  "alt": "Three side-view panels with a small square player. Left: two jump arcs from the same spot, a low short hop from a tap and a much higher arc from holding the button, with their heights labelled. Middle: the player runs off a ledge; a green arc shows a jump pressed just after leaving the edge still working, while a red path shows a slightly later press falling. Right: a jump whose top corner clips the edge of a ceiling block gets nudged sideways a few pixels and carries on upward past it.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "platformer-game-feel.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 36806
+  },
+  "thumb": {
+    "file": "platformer-game-feel.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12954
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "procedural.name-generation",
+  "generator": "content/cards/procedural/name-generation.visual.ts",
+  "generator_sha256": "9be1ef38831856bec34a6761bf50a967f6132c1f3d3bd35c6efc001aaeb78934",
+  "seed": 8,
+  "params": {
+    "corpus": "24 names",
+    "order": 2,
+    "length": "5-10",
+    "redraw": "copies"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.98,
+  "alt": "On the left, a column of real Welsh town names used as the training list. On the right, new invented names type out one letter at a time, such as names that sound Welsh but are not on the list; under each letter a small two-letter label shows which pair of letters chose it. Below, a few of the names are dropped into short phrases like a ford or a hill of a given name.",
+  "domain": "procedural",
+  "hero": {
+    "file": "name-generation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 65670
+  },
+  "thumb": {
+    "file": "name-generation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23502
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

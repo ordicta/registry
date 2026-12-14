@@ -1,0 +1,34 @@
+{
+  "id": "procedural.rule-based-autotiling",
+  "generator": "content/cards/procedural/rule-based-autotiling.visual.ts",
+  "generator_sha256": "58fa21f6c4874a1a7130a0ae355bffce2ba4164a050d395254479ab3ea166fa3",
+  "seed": 12,
+  "params": {
+    "grid": "40 x 20",
+    "rules": 5,
+    "chance": 0.35,
+    "hash": "seed + coords"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.97,
+  "alt": "A side-on tile map. It starts as a plain grid of numbered cells, 1 for ground and 2 for water. One rule at a time, the cells turn into tiles: grass caps appear on every ground cell with air above, edge tiles on the sides of each ledge, dirt fills the insides, water turns blue, and finally small flowers sprout on some of the grass, the same ones every rebuild.",
+  "domain": "procedural",
+  "hero": {
+    "file": "rule-based-autotiling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 36282
+  },
+  "thumb": {
+    "file": "rule-based-autotiling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14836
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.6
+  }
+}

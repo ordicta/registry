@@ -1,0 +1,33 @@
+{
+  "id": "procedural.dungeon-architect",
+  "generator": "content/cards/procedural/dungeon-architect.visual.ts",
+  "generator_sha256": "e6d9e83633f34c7ff066e5c7318ff8ebd48172d06e882d30305c2eaec6f248f1",
+  "seed": 21,
+  "params": {
+    "grid": "72 x 36",
+    "rooms": "up to 14",
+    "shortcut": "route > 4x length"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.97,
+  "alt": "A top-down dungeon grid. First a dozen rectangular rooms appear in a dark field. Then rock fills in around them tile by tile, leaving thin winding passages that keep every room connected. A few straight shortcut corridors are punched through walls in a brighter colour. In the last stage, cells that lie on loops glow teal and the corridor cells that are the only way into part of the map are marked red as chokepoints.",
+  "domain": "procedural",
+  "hero": {
+    "file": "dungeon-architect.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 75896
+  },
+  "thumb": {
+    "file": "dungeon-architect.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 28404
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.9
+  }
+}

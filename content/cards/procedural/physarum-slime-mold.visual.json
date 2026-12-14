@@ -1,0 +1,36 @@
+{
+  "id": "procedural.physarum-slime-mold",
+  "generator": "content/cards/procedural/physarum-slime-mold.visual.ts",
+  "generator_sha256": "149d57fa3a0278f8feba2c227821854c4f8b29315ad2173f359b42330b2443e9",
+  "seed": 3,
+  "params": {
+    "agents": 7000,
+    "map": "240 x 135",
+    "sensorOffset": 9,
+    "angle": "22.5 deg",
+    "decay": 0.02,
+    "blur": "3x3"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.98,
+  "alt": "A dark field where a cloud of glowing particles starts as uniform static, then within moments organises into a web of bright yellow-green veins joined at nodes, like a slime mould network. The veins thicken, merge and slowly reorganise into larger cells as the loop runs.",
+  "domain": "procedural",
+  "hero": {
+    "file": "physarum-slime-mold.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 45092
+  },
+  "thumb": {
+    "file": "physarum-slime-mold.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17092
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 23.6
+  }
+}

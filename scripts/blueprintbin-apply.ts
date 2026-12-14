@@ -6,7 +6,10 @@
 import { readFile, writeFile, readdir, mkdir } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { parse, stringify } from "yaml";
-import { NEW_CARDS } from "./data/new-cards.ts";
+import { NEW_CARDS as ALL_NEW } from "./data/new-cards.ts";
+// --only id,id writes just those new cards and skips the implementation merge (used for later batches).
+const onlyArg = process.argv.indexOf("--only"); const ONLY = onlyArg > 0 ? new Set(process.argv[onlyArg + 1].split(",")) : null;
+const NEW_CARDS = ONLY ? ALL_NEW.filter((c: any) => ONLY.has(c.id)) : ALL_NEW;
 const VIA = { name: "Blueprintbin", url: "https://blueprintbin.com" };
 const P = new Map<string, any>((JSON.parse(await readFile("content/sources/blueprintbin-pointers.json", "utf8")).pointers as any[]).map((p) => [p.pointer, p]));
 const MERGE: Record<string, string> = JSON.parse(await readFile("scripts/data/blueprintbin-merge.json", "utf8"));
@@ -27,7 +30,7 @@ const files = new Map<string, string>(); for (const d of await readdir("content/
 // 1. merges
 const byCard = new Map<string, any[]>();
 for (const [pointer, [variant, summary]] of Object.entries(IMPL)) { const p = P.get(pointer)!; const card = MERGE[pointer] ?? MERGE[p.technique]; if (!card || !files.has(card)) continue; if (!byCard.has(card)) byCard.set(card, []); byCard.get(card)!.push(implOf(pointer, variant, summary)); }
-for (const [card, impls] of byCard) {
+for (const [card, impls] of ONLY ? [] : byCard) {
   const f = files.get(card)!; const raw = await readFile(f, "utf8"); const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!; const fm = parse(m[1]);
   const ids = new Set<string>(); fm.implementations = impls.filter((i: any) => !fm.references.some((r: any) => r.kind === "code" && r.repo === i.repo)).map((i: any) => { let id = i.id, n = 2; while (ids.has(id)) id = i.id + "-" + n++; ids.add(id); return { ...i, id }; });
   fm.updated = "2026-12-14"; await writeFile(f, dump(fm) + m[2]);
