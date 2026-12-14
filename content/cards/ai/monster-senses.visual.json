@@ -1,0 +1,34 @@
+{
+  "id": "ai.monster-senses",
+  "generator": "content/cards/ai/monster-senses.visual.ts",
+  "generator_sha256": "0a3ff19c424ca2f7acd6a0f99e35504e5a9ed7a7b7fbdffdcf101236a8d29dbd",
+  "seed": 7,
+  "params": {
+    "maxDistance": 16,
+    "doorCost": 4,
+    "wallCost": 12,
+    "turns": 120
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.42,
+  "alt": "A top-down dungeon of rooms joined by doors. A white hero dot walks through the rooms, surrounded by a warm glow showing how loud its footsteps are on each tile: the glow spreads through open floor and doorways but barely through walls. Three monsters show alertness bars that rise when the hero is close by path or in sight on a lit tile, and their labels switch between asleep and awake.",
+  "domain": "ai",
+  "hero": {
+    "file": "monster-senses.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 31138
+  },
+  "thumb": {
+    "file": "monster-senses.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13922
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.7
+  }
+}

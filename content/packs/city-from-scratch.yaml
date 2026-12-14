@@ -1,0 +1,10 @@
+id: city-from-scratch
+title: A generated city from roads to rooftops
+summary: Streets that follow a designed flow, blocks cut into lots, buildings with planned fronts and roofs, and names for every district.
+cards: [terrain.world-map-generation, procedural.tensor-field-streets, procedural.lot-and-facade-buildings, geometry.ear-clipping-triangulation, procedural.name-generation]
+order_of_work:
+  - Start from the land, since coastlines and rivers decide where roads may go.
+  - Place a few grid and radial fields and trace major roads, then minor roads, along them.
+  - Turn the road network into a graph, find the blocks between roads and pull them back from the kerb.
+  - Cut blocks into lots, give each lot a height, and plan facades and roofs per wall.
+  - Triangulate footprints and roofs for rendering, and name districts and streets from a seeded generator.

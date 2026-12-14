@@ -1,0 +1,34 @@
+{
+  "id": "physics.sph-particle-fluid",
+  "generator": "content/cards/physics/sph-particle-fluid.visual.ts",
+  "generator_sha256": "fddfe7a3d6683b509cb9041df1dc41714804e1df6ce9d3c2f706e1f11a8473bd",
+  "seed": 4,
+  "params": {
+    "particles": 500,
+    "radius": 0.35,
+    "substeps": 3,
+    "frames": 360
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 6,
+  "stillAt": 0.22,
+  "alt": "A wide tank seen from the side. A block of blue particles stacked in the left corner collapses, surges across the floor as a wave, splashes up the right wall in bright fast-moving particles and sloshes back, settling into a flat pool.",
+  "domain": "physics",
+  "hero": {
+    "file": "sph-particle-fluid.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 50588
+  },
+  "thumb": {
+    "file": "sph-particle-fluid.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17664
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.2
+  }
+}

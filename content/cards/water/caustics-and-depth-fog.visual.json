@@ -1,0 +1,34 @@
+{
+  "id": "water.caustics-and-depth-fog",
+  "generator": "content/cards/water/caustics-and-depth-fog.visual.ts",
+  "generator_sha256": "a7fb0a7e13d44445ac4fd281b4bb0075578c2a4142aa50bfb9ec863fdfacbef3",
+  "seed": 2,
+  "params": {
+    "cells": 256,
+    "texture": 128,
+    "depth": 6,
+    "eta": 0.75
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.3,
+  "alt": "Left: a square of blue sea floor covered in a shifting web of bright wavy lines where refracted sunlight concentrates. Right: a side view of a wavy water surface with sun rays bending as they enter and bunching into bright spots on a sloping floor, which fades to deep blue-green as the water gets deeper.",
+  "domain": "water",
+  "hero": {
+    "file": "caustics-and-depth-fog.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 91562
+  },
+  "thumb": {
+    "file": "caustics-and-depth-fog.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 27780
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 45.7
+  }
+}

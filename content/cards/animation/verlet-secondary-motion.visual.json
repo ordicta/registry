@@ -1,0 +1,34 @@
+{
+  "id": "animation.verlet-secondary-motion",
+  "generator": "content/cards/animation/verlet-secondary-motion.visual.ts",
+  "generator_sha256": "ef2b8a36a7fa136041fd35f2ef7d06c8d1c6990af2e16b7562650067afe019c5",
+  "seed": 10,
+  "params": {
+    "stepHz": 240,
+    "twistHz": 1.6,
+    "sleepSeconds": 0.35,
+    "frames": 600
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.25,
+  "alt": "Three charms on strings of different lengths hang from a horizontal ring. The ring swings left and right, the charms lag, swing and twist on their strings, then the ring stops; the charms sway less and less, come to a complete stop, and a label switches to sleeping. A small plot along the bottom shows their speed falling to zero.",
+  "domain": "animation",
+  "hero": {
+    "file": "verlet-secondary-motion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 14210
+  },
+  "thumb": {
+    "file": "verlet-secondary-motion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5426
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

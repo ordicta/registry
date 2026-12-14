@@ -1,0 +1,35 @@
+{
+  "id": "lighting.radiance-cascades",
+  "generator": "content/cards/lighting/radiance-cascades.visual.ts",
+  "generator_sha256": "05c84a4650e68a3d4b5df1a89cca4dfc0a9e041271181aef92a30b6a9317302f",
+  "seed": 1,
+  "params": {
+    "width": 128,
+    "height": 72,
+    "cascades": 5,
+    "baseRays": 4,
+    "baseInterval": 2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.95,
+  "alt": "A dark 2D room with three glowing coloured discs and several black wall segments. At first only a thin halo of light surrounds each disc; as more cascades are merged in, the light spreads across the whole room, walls cast long soft-edged shadows, and the colours of the three lights blend where they overlap.",
+  "domain": "lighting",
+  "hero": {
+    "file": "radiance-cascades.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 25452
+  },
+  "thumb": {
+    "file": "radiance-cascades.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9218
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.3
+  }
+}
