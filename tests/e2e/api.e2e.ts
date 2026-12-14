@@ -185,3 +185,20 @@ test("the platformer card has the playable jump, and a tuned jump state gives a 
   const m: any = await client.callTool({ name: "compose_brief", arguments: body }); await client.close();
   assert.equal(m.structuredContent.brief.selected_values.find((v: any) => v.name === "gravity").unit, "px/s^2");
 });
+
+test("a handoff is the same over HTTP, MCP and the CLI, and carries the brief", async () => {
+  const input = { goal: "A jump that feels snappy", from: "Agent A", next: ["Port the jump tests"], decisions: [{ text: "Hold height stays at 28 px", locked: true }], tests: [{ name: "tap 6.1 px", status: "passed" }, { name: "coyote", status: "not-run" }], brief: { intent: "Make my jump snappy", cards: ["gameplay.platformer-game-feel"] } };
+  const h = await j("/v1/handoff", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) });
+  assert.equal(h.status, 200); assert.equal(h.body.handoff.format, "subsystem-registry.handoff.v1"); assert.equal(h.body.handoff.brief.sources[0].id, "gameplay.platformer-game-feel");
+  assert.match(h.body.text, /## Locked decisions \(do not change\)\n- Hold height stays at 28 px/); assert.match(h.body.text, /\[not run\] coyote/);
+  const txt = await (await fetch(BASE + "/v1/handoff?format=text", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) })).text(); assert.equal(txt, h.body.text);
+  const bad = await j("/v1/handoff", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...input, files: ["/home/me/a.gd"] }) });
+  assert.equal(bad.status, 400); assert.equal(bad.body.error.code, "E_BAD_HANDOFF"); assert.equal(bad.body.error.issues[0].field, "files.0");
+  const client = new Client({ name: "e2e", version: "1" }); await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const m: any = await client.callTool({ name: "compose_handoff", arguments: input }); await client.close();
+  assert.equal(m.content[0].text, h.body.text);
+  const fs = await import("node:fs"); const os = await import("node:os"); const path = await import("node:path");
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "subreg-")), "handoff.json"); fs.writeFileSync(f, JSON.stringify(h.body.handoff));
+  const c = cli(["handoff", "--file", f]); assert.equal(c.code, 0); assert.equal(c.out.trim(), h.body.text.trim());
+  assert.equal(cli(["handoff"]).code, 2);
+});

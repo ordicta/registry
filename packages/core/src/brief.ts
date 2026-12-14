@@ -12,6 +12,8 @@ const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
 const UNSAFE = /<\s*\/?\s*(script|iframe|object|embed|style)\b|javascript:/i;
 const text = (max: number) => z.string().max(max).refine((s) => !CONTROL.test(s), "control characters are not allowed").refine((s) => !UNSAFE.test(s), "markup such as <script> is not allowed").transform((s) => s.trim());
 const lines = (n: number, max = 240) => z.array(text(max)).max(n).default([]).transform((xs) => xs.filter(Boolean));
+/** The same text rules briefs use, for other formats built on briefs (handoff files). */
+export const safeText = text, safeLines = lines;
 
 export const ValueOrigin = z.enum(["user-choice", "illustrative-preset", "measured", "hypothesis"]);
 export const SelectedValue = z.object({ name: text(60).pipe(z.string().min(1)), value: z.union([z.number().finite(), text(80)]), unit: text(40).default(""), origin: ValueOrigin.default("user-choice"), source: text(120).optional() }).strict();

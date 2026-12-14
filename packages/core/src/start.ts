@@ -34,6 +34,7 @@ export function skillFile(base: string) {
     "3. Brief: GET /v1/brief?format=text&intent=...&cards=a,b (add &preserve=x|y and &check=x|y from the user). Follow its steps, pitfalls and checks.",
     "4. Tests: GET /v1/cards/{id}/tests when the card has them. Port every case, including the broken one, which must fail.",
     "5. Report which checks you ran and the evidence the brief asks for.",
+    "6. Ending a session: POST /v1/handoff with the goal, done, next, the user's locked decisions and each test's real status. Offer the Markdown to the user to save as HANDOFF.md; do not write it into the project without asking.",
     "",
     "## Load only when needed",
     "",

@@ -2,6 +2,7 @@
 // The shared logic lives in packages/core; this file only resolves card data from D1 and shapes responses.
 import { ApiError, getCard, type Env } from "./index.ts";
 import { BriefInput, composeBrief, briefText, briefInputFromQuery } from "../../../packages/core/src/brief.ts";
+import { HandoffInput, composeHandoff, handoffText } from "../../../packages/core/src/handoff.ts";
 
 import { CONCEPTS } from "./generated/ai.ts";
 import { TESTS } from "./generated/tests.ts";
@@ -74,6 +75,15 @@ export async function composeBriefRequest(env: Env, raw: unknown) {
   if (input.demo_state?.card && !input.cards.includes(input.demo_state.card)) input.cards.push(input.demo_state.card);
   const brief = composeBrief(input, { cards, pack, concepts, base: env.PUBLIC_BASE, tests: Object.fromEntries(tests.map((t) => [t.spec.card, t.spec.cases.length])) });
   return { brief, text: briefText(brief), untrusted_content: true };
+}
+// ---------- hand off between agents ----------
+export async function composeHandoffRequest(env: Env, raw: unknown) {
+  const r = HandoffInput.safeParse(raw);
+  if (!r.success) throw new ApiError(400, "E_BAD_HANDOFF", "the handoff is not valid", { issues: r.error.issues.map((i) => ({ field: i.path.join("."), message: i.message })) });
+  const input = r.data;
+  const brief = input.brief ? (await composeBriefRequest(env, { ...input.brief, ...(input.brief.project || !input.project ? {} : { project: input.project }) })).brief : null;
+  const handoff = composeHandoff(input, brief);
+  return { handoff, text: handoffText(handoff), untrusted_content: !!brief };
 }
 export const briefFromQuery = (env: Env, q: Record<string, string | undefined>) => composeBriefRequest(env, briefInputFromQuery(q));
 

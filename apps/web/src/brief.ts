@@ -1,6 +1,7 @@
 // "Use in my game" editor: prefilled from the current selection, every field editable, the actual handoff text shown
 // and editable before copying, and JSON to download. Drafts are kept in this browser only (localStorage).
 import { loadProject, projectLabel } from "./project.ts";
+import { carryBrief } from "./handoff.ts";
 export interface Selection { title: string; intent: string; cards: string[]; pack?: string; concepts: string[]; demo_state?: any; values?: any[]; }
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
@@ -27,7 +28,7 @@ export function openBrief(sel: Selection) {
     '<label>How you will check it worked <span class="hint">one per line</span><textarea name="checks" rows="2" placeholder="e.g. apex reached at 0.40 s, within 0.02 s">' + esc(st.checks) + '</textarea></label>' +
     '<fieldset><legend>Selection</legend><ul class="bd-src">' + src + '</ul></fieldset></div>' +
     '<div class="bd-out"><label for="bd-text">The brief <span class="hint bd-status" aria-live="polite"></span></label><textarea id="bd-text" class="bd-text" rows="18" spellcheck="false"></textarea>' +
-    '<div class="actions"><button class="btn primary" type="button" data-act="copy">Copy brief</button><button class="btn" type="button" data-act="json">Download JSON</button><button class="btn ghost" type="button" data-act="reset" hidden>Rebuild from fields</button></div></div></div></form>';
+    '<div class="actions"><button class="btn primary" type="button" data-act="copy">Copy brief</button><button class="btn" type="button" data-act="json">Download JSON</button><a class="btn" href="/handoff" data-act="handoff">Hand off</a><button class="btn ghost" type="button" data-act="reset" hidden>Rebuild from fields</button></div></div></div></form>';
   document.body.append(dlg);
   const f = dlg.querySelector("form")!; const out = dlg.querySelector<HTMLTextAreaElement>("#bd-text")!; const status = dlg.querySelector<HTMLElement>(".bd-status")!; const reset = dlg.querySelector<HTMLButtonElement>("[data-act=reset]")!;
   let last: any = null; let t: number | undefined; let seq = 0;
@@ -54,6 +55,7 @@ export function openBrief(sel: Selection) {
     const data = { ...last, text: out.value, text_edited_by_user: !!st.edited };
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" })); a.download = "brief-" + (sel.cards[0] ?? sel.pack ?? sel.concepts[0] ?? "selection").replace(/[^a-z0-9.-]/gi, "-") + ".json"; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   });
+  dlg.querySelector("[data-act=handoff]")!.addEventListener("click", () => { read(); carryBrief(body()); dlg.close(); });
   dlg.addEventListener("close", () => dlg.remove());
   if (st.edited) { out.value = st.edited; reset.hidden = false; }
   dlg.showModal(); build();

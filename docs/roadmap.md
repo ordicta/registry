@@ -32,7 +32,7 @@ The goal: someone can say "my rocks look like shiny plastic" or "the jump feels 
 | 13 | A design board with locks | Later |
 | 14 | Plan a level in space | Later, once there is a demonstrated need |
 | 15 | Check an asset before import | Later |
-| 16 | Hand off between agents | Later |
+| 16 | Hand off between agents | Done: a handoff file (HANDOFF.md plus handoff.json) with the goal, what is done, in progress and next, the person's locked decisions kept apart from other decisions, every test with its real status (passed, failed, not run, needs a human eye; only passed counts), files touched, open questions, and rules for the next agent. It reuses the brief and the project profile, and a saved handoff.json imports back. Website (/handoff, and Hand off from the brief dialog), API (`POST /v1/handoff`, `?format=text`), MCP (`compose_handoff`), CLI (`subreg handoff --file`). Nothing is written into a project. |
 | 17 | Choose the affordable technique | Later |
 | 18 | Compare results in the editor | Later, once there is a demonstrated need |
 | 19 | Rank by real build outcomes | Later |
