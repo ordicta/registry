@@ -126,3 +126,7 @@ From Bevy's own test at the cited commit: timestep 2 s, accumulate 1 s: no step 
 ## Alternatives
 
 Variable timestep (step by the raw frame delta): simplest, but physics behaves differently at different frame rates. Semi-fixed timestep (step by min(delta, max_step) until the frame is consumed): stable at low frame rates without interpolation, but steps are not all equal. Lock-step with the display: only works when the refresh rate is known and fixed.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Paper Trails clamped frame loop (xikhar/papertrails). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.
