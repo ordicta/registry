@@ -1,0 +1,32 @@
+{
+  "id": "engine.generational-slot-map",
+  "generator": "content/cards/engine/generational-slot-map.visual.ts",
+  "generator_sha256": "a6dcbb2baffffae7f578f2f818b8895128e375f6d05f050115b7500afff25be8",
+  "seed": 21,
+  "params": {
+    "slots": 48,
+    "operations": 2000
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A grid of 48 slot cells, six rows of eight, after 2,000 random inserts and removes. Occupied cells are lit indigo with an odd version number; free cells are dark with an even version number and thin amber lines link them into the free list. Busier slots, reused more often, carry higher version numbers and glow brighter. A label reports how many keys were issued, how many are still valid and that every stale key was rejected by its version check.",
+  "domain": "engine",
+  "hero": {
+    "file": "generational-slot-map.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 62804
+  },
+  "thumb": {
+    "file": "generational-slot-map.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 22674
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -1255,3 +1255,97 @@
       url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/webgl_shadowmap_pcss.html#L97-L114"
     - title: "three.js webgl_shadowmap_pcss.html: Hook-up"
       url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/webgl_shadowmap_pcss.html#L230-L260"
+- key: R121
+  date: "crate documentation, consulted 14 Dec 2026"
+  licence: "documentation text, no reuse assumed"
+  links:
+    - title: "slotmap crate documentation (docs.rs)"
+      url: "https://docs.rs/slotmap/latest/slotmap/"
+- key: R122
+  date: "commit of 14 Dec 2026"
+  licence: "Zlib checked at same revision"
+  links:
+    - title: "slotmap basic.rs: Slot with version, even = vacant, odd = occupied"
+      url: "https://github.com/orlp/slotmap/blob/eccedefc5e09746944678ddcb854d1d709abb444/src/basic.rs#L20-L46"
+    - title: "slotmap basic.rs: sentinel slot 0, free list starts at 1"
+      url: "https://github.com/orlp/slotmap/blob/eccedefc5e09746944678ddcb854d1d709abb444/src/basic.rs#L199-L216"
+    - title: "slotmap basic.rs: try_insert_with_key"
+      url: "https://github.com/orlp/slotmap/blob/eccedefc5e09746944678ddcb854d1d709abb444/src/basic.rs#L436-L475"
+    - title: "slotmap basic.rs: remove_from_slot"
+      url: "https://github.com/orlp/slotmap/blob/eccedefc5e09746944678ddcb854d1d709abb444/src/basic.rs#L477-L492"
+    - title: "slotmap basic.rs: get"
+      url: "https://github.com/orlp/slotmap/blob/eccedefc5e09746944678ddcb854d1d709abb444/src/basic.rs#L700-L706"
+    - title: "slotmap lib.rs: KeyData (index and non-zero version)"
+      url: "https://github.com/orlp/slotmap/blob/eccedefc5e09746944678ddcb854d1d709abb444/src/lib.rs#L245-L259"
+- key: R123
+  date: "Journal of Graphics Tools, 1997, DOI consulted 14 Dec 2026"
+  licence: "publication text, no reuse assumed"
+  links:
+    - title: "Möller and Trumbore, Fast, Minimum Storage Ray/Triangle Intersection (Journal of Graphics Tools, 1997)"
+      url: "https://doi.org/10.1080/10867651.1997.10487468"
+- key: R124
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (GLM is offered under the Happy Bunny License or MIT)"
+  links:
+    - title: "glm gtx/intersect.inl: intersectRayTriangle, front-facing branch"
+      url: "https://github.com/g-truc/glm/blob/6f14f4792a0cde5d0cf2c910506724d61cb95834/glm/gtx/intersect.inl#L29-L65"
+    - title: "glm gtx/intersect.inl: back-facing branch and the single division"
+      url: "https://github.com/g-truc/glm/blob/6f14f4792a0cde5d0cf2c910506724d61cb95834/glm/gtx/intersect.inl#L66-L94"
+- key: R125
+  date: "technical report HMC-CS-2014-0905 and download page, consulted 14 Dec 2026"
+  licence: "publication text, no reuse assumed"
+  links:
+    - title: "O'Neill, PCG: A Family of Simple Fast Space-Efficient Statistically Good Algorithms for Random Number Generation"
+      url: "https://www.pcg-random.org/pdf/hmc-cs-2014-0905.pdf"
+    - title: "PCG, download page"
+      url: "https://www.pcg-random.org/download.html"
+- key: R126
+  date: "commit of 14 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "pcg-c-basic pcg_basic.c: pcg32_srandom_r"
+      url: "https://github.com/imneme/pcg-c-basic/blob/bc39cd76ac3d541e618606bcc6e1e5ba5e5e6aa3/pcg_basic.c#L42-L49"
+    - title: "pcg-c-basic pcg_basic.c: pcg32_random_r (XSH-RR)"
+      url: "https://github.com/imneme/pcg-c-basic/blob/bc39cd76ac3d541e618606bcc6e1e5ba5e5e6aa3/pcg_basic.c#L60-L67"
+    - title: "pcg-c-basic pcg_basic.c: pcg32_boundedrand_r"
+      url: "https://github.com/imneme/pcg-c-basic/blob/bc39cd76ac3d541e618606bcc6e1e5ba5e5e6aa3/pcg_basic.c#L79-L109"
+- key: R127
+  date: "blog post of 23 Dec 2020 (2025 introduction), consulted 14 Dec 2026"
+  licence: "article text and images, no reuse assumed"
+  links:
+    - title: "Ottosson, A perceptual color space for image processing"
+      url: "https://bottosson.github.io/posts/oklab/"
+- key: R128
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "color.js oklab.js: matrices"
+      url: "https://github.com/color-js/color.js/blob/50cffdd9b4335cd0ed1a3f583403627f98757f7d/src/spaces/oklab.js#L14-L37"
+    - title: "color.js oklab.js: fromBase and toBase"
+      url: "https://github.com/color-js/color.js/blob/50cffdd9b4335cd0ed1a3f583403627f98757f7d/src/spaces/oklab.js#L59-L80"
+    - title: "color.js srgb.js: transfer curve both ways"
+      url: "https://github.com/color-js/color.js/blob/50cffdd9b4335cd0ed1a3f583403627f98757f7d/src/spaces/srgb.js#L15-L44"
+    - title: "color.js lch.js: polar form (chroma and hue)"
+      url: "https://github.com/color-js/color.js/blob/50cffdd9b4335cd0ed1a3f583403627f98757f7d/src/spaces/lch.js#L26-L42"
+    - title: "color.js srgb-linear.js: linear sRGB to XYZ matrices (used by the card's demo and visual)"
+      url: "https://github.com/color-js/color.js/blob/50cffdd9b4335cd0ed1a3f583403627f98757f7d/src/spaces/srgb-linear.js#L14-L30"
+- key: R129
+  date: "article, consulted 14 Dec 2026; README at the cited commit"
+  licence: "article text, no reuse assumed"
+  links:
+    - title: "Rigtorp, Optimizing a ring buffer for throughput"
+      url: "https://rigtorp.se/ringbuffer/"
+    - title: "SPSCQueue README: cached indices and benchmark results (AMD Ryzen 7 8745HS)"
+      url: "https://github.com/rigtorp/SPSCQueue/blob/cd49c7cb430fbb298d981c1793c0d46348c4c9d5/README.md"
+- key: R130
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "SPSCQueue.h: constructor and slack slot"
+      url: "https://github.com/rigtorp/SPSCQueue/blob/cd49c7cb430fbb298d981c1793c0d46348c4c9d5/include/rigtorp/SPSCQueue.h#L64-L98"
+    - title: "SPSCQueue.h: try_emplace"
+      url: "https://github.com/rigtorp/SPSCQueue/blob/cd49c7cb430fbb298d981c1793c0d46348c4c9d5/include/rigtorp/SPSCQueue.h#L142-L164"
+    - title: "SPSCQueue.h: front and pop"
+      url: "https://github.com/rigtorp/SPSCQueue/blob/cd49c7cb430fbb298d981c1793c0d46348c4c9d5/include/rigtorp/SPSCQueue.h#L215-L241"
+    - title: "SPSCQueue.h: cache-line layout"
+      url: "https://github.com/rigtorp/SPSCQueue/blob/cd49c7cb430fbb298d981c1793c0d46348c4c9d5/include/rigtorp/SPSCQueue.h#L326-L377"

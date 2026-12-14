@@ -301,7 +301,12 @@
             "islands",
             "vcache",
             "shirradiance",
-            "pcss"
+            "pcss",
+            "slotmap",
+            "raytri",
+            "pcg",
+            "oklab",
+            "spsc"
           ]
         },
         "animated": {

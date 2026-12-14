@@ -1,0 +1,34 @@
+{
+  "id": "procedural.pcg-random",
+  "generator": "content/cards/procedural/pcg-random.visual.ts",
+  "generator_sha256": "235f606ad2dc790242db0e61a77cbef7250987ab74d2119e8ff8c9f43473a993",
+  "seed": 42,
+  "params": {
+    "initstate": 42,
+    "initseq": 54,
+    "pairs": 4000,
+    "rolls": 60000
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three panels on a dark background. Left, an orange scatter of pairs of low 8-bit values from a bare 64-bit linear congruential generator: the dots fall on a few diagonal lines with large empty gaps. Middle, a blue scatter of 4,000 pairs of successive PCG32 outputs that fills its square evenly with no visible pattern. Right, a bar chart of 60,000 dice rolls from PCG32 with rejection sampling, six bars of almost equal height.",
+  "domain": "procedural",
+  "hero": {
+    "file": "pcg-random.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 108994
+  },
+  "thumb": {
+    "file": "pcg-random.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 36740
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.1
+  }
+}

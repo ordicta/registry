@@ -1,0 +1,32 @@
+{
+  "id": "geometry.ray-triangle-intersection",
+  "generator": "content/cards/geometry/ray-triangle-intersection.visual.ts",
+  "generator_sha256": "7248a32ba1fdf1d44015ceec480b08d4af86d70d062cf89ee49a4d9de4f33736",
+  "seed": 3,
+  "params": {
+    "triangles": 82,
+    "subdivisions": 1
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A faceted ball made of 80 triangles resting above a dark ground, ray traced one ray per pixel with the Möller–Trumbore test. Every triangle is coloured by the barycentric coordinates of the hit point, so each facet blends from red at one corner through green to blue at the others, and the facets are lit from the upper left. The ground beneath is two large triangles showing the same corner blend.",
+  "domain": "geometry",
+  "hero": {
+    "file": "ray-triangle-intersection.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 33664
+  },
+  "thumb": {
+    "file": "ray-triangle-intersection.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11202
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 116.7
+  }
+}

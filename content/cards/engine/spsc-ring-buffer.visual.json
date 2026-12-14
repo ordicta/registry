@@ -1,0 +1,32 @@
+{
+  "id": "engine.spsc-ring-buffer",
+  "generator": "content/cards/engine/spsc-ring-buffer.visual.ts",
+  "generator_sha256": "159510b8e4253247843408fcf22e39aa8f8b2cccba52cf41a00a9921b35df23f",
+  "seed": 4,
+  "params": {
+    "capacity": 15,
+    "ticks": 600
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, a ring of 16 slots as it stood at tick 470, with lit indigo slots holding numbered items between an amber write arrow and a violet read arrow, and one slot always empty. Right, a timeline over 600 ticks, with that tick marked, of how many items were waiting: sawtooth peaks when the producer pushes a burst, falling as the consumer drains them, flattening at the full capacity of 15 during the biggest bursts. Thin amber and violet ticks beneath mark the ticks when either side had to reload the other's index; a label compares those reloads with the total pushes and pops.",
+  "domain": "engine",
+  "hero": {
+    "file": "spsc-ring-buffer.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 58318
+  },
+  "thumb": {
+    "file": "spsc-ring-buffer.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21896
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.6
+  }
+}

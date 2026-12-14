@@ -318,5 +318,25 @@
  {
   "query": "make shadows sharp where an object touches the ground and blurrier further away",
   "expect": "rendering.percentage-closer-soft-shadows"
+ },
+ {
+  "query": "keep handles to game objects that detect when the object was deleted and its slot reused",
+  "expect": "engine.generational-slot-map"
+ },
+ {
+  "query": "find where a ray hits a triangle and the barycentric coordinates for mouse picking",
+  "expect": "geometry.ray-triangle-intersection"
+ },
+ {
+  "query": "small fast seedable random number generator so a world seed always gives the same level",
+  "expect": "procedural.pcg-random"
+ },
+ {
+  "query": "blend colours and build gradients that keep hue and look evenly bright",
+  "expect": "rendering.oklab-colour-space"
+ },
+ {
+  "query": "send sound events from the game thread to the audio thread without locks",
+  "expect": "engine.spsc-ring-buffer"
  }
 ]

@@ -78,4 +78,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   vcache: () => import("./vcache.ts").then((m) => m.default),
   shirradiance: () => import("./shirradiance.ts").then((m) => m.default),
   pcss: () => import("./pcss.ts").then((m) => m.default),
+  slotmap: () => import("./slotmap.ts").then((m) => m.default),
+  raytri: () => import("./raytri.ts").then((m) => m.default),
+  pcg: () => import("./pcg.ts").then((m) => m.default),
+  oklab: () => import("./oklab.ts").then((m) => m.default),
+  spsc: () => import("./spsc.ts").then((m) => m.default),
 };

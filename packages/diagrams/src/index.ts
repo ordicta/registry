@@ -16,4 +16,5 @@ import { D as Q } from "./d15.ts";
 import { D as R } from "./d16.ts";
 import { D as S } from "./d17.ts";
 import { D as T } from "./d18.ts";
-export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T };
+import { D as U } from "./d19.ts";
+export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T, ...U };

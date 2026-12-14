@@ -1,0 +1,33 @@
+{
+  "id": "rendering.oklab-colour-space",
+  "generator": "content/cards/rendering/oklab-colour-space.visual.ts",
+  "generator_sha256": "7cc03b648b09fa7f4bb09a02ec6b53e1373ccc2ec14c65f9321e4018516adf46",
+  "seed": 9,
+  "params": {
+    "colours": 6,
+    "L": 0.72,
+    "C": 0.12
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Six horizontal bands, each blending a saturated colour (blue, red, green, yellow, violet, cyan) to white. In each band the upper half is mixed in sRGB and the lower half in Oklab; the sRGB blue drifts towards purple and lavender while the Oklab blue stays blue, and the Oklab halves brighten more evenly. Below, two rainbow strips: an HSV hue sweep with bright yellow and cyan patches and dark blue, and an OkLCh sweep at fixed lightness and chroma whose colours all look equally bright, with a white line tracing the uneven lightness of the HSV strip.",
+  "domain": "rendering",
+  "hero": {
+    "file": "oklab-colour-space.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 36498
+  },
+  "thumb": {
+    "file": "oklab-colour-space.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12976
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 6
+  }
+}

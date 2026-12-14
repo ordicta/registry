@@ -36,6 +36,8 @@ export const DEMO_FOR: Record<string, string> = {
   "voxels.palette-compression": "palette", "physics.time-of-impact": "toi",
   "geometry.ear-clipping-triangulation": "earclip", "physics.island-sleeping": "islands", "geometry.vertex-cache-optimization": "vcache",
   "lighting.spherical-harmonics-irradiance": "shirradiance", "rendering.percentage-closer-soft-shadows": "pcss",
+  "engine.generational-slot-map": "slotmap", "geometry.ray-triangle-intersection": "raytri", "procedural.pcg-random": "pcg",
+  "rendering.oklab-colour-space": "oklab", "engine.spsc-ring-buffer": "spsc",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }
