@@ -3,7 +3,7 @@ import { chromium } from "playwright-core";
 import { mkdirSync } from "node:fs";
 const [base = "http://127.0.0.1:8799", out = "screens"] = process.argv.slice(2); mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--disable-gpu"] });
-const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, extraHTTPHeaders: process.env.CF_ACCESS_CLIENT_ID ? { "CF-Access-Client-Id": process.env.CF_ACCESS_CLIENT_ID, "CF-Access-Client-Secret": process.env.CF_ACCESS_CLIENT_SECRET ?? "" } : {} });
 const page = await ctx.newPage();
 await page.goto(base + "/goals", { waitUntil: "networkidle" }); await page.waitForSelector(".goal img"); await page.waitForTimeout(400);
 await page.screenshot({ path: out + "/goals-iphone.png" });
