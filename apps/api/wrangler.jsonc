@@ -1,5 +1,5 @@
 {
-  // Production config for registry.ordicta.com. The site is private: a Cloudflare Access application allows only named emails.
+  // Config for registry.ordicta.com. To run your own copy, change the route, PUBLIC_BASE and the D1 database id.
   // Auto-deploy: Workers Builds runs "pnpm install && pnpm check && pnpm build && pnpm web:build", then "pnpm deploy:ci". See docs/deploy.md.
   "name": "subsystem-registry",
   "main": "src/index.ts",

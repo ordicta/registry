@@ -1,23 +1,42 @@
 # Subsystem Registry
 
-Plain-language notes ("cards") on how game and engine subsystems work. Each card points at the exact lines of open-source code it describes, pinned to a commit, and a checker fails the build if any cited line is missing or changed.
+Plain-language notes on how game and engine subsystems work. Each note (a "card") explains one technique, comes with a diagram and a small running demo or render, and points at the exact lines of open-source code it describes, pinned to a commit. A checker fails the build if any cited line is missing or has changed.
 
-Private preview. Nothing is deployed.
+Live site: **https://registry.ordicta.com**
 
-## What is here
+Built by [Ordicta](https://ordicta.com). Cards are written by AI agents from reading the upstream code and are mostly not yet reviewed by a person: check the cited lines before relying on one. See [About](https://registry.ordicta.com/about).
 
-- `content/cards/<domain>/<slug>.md`: 129 cards (Markdown with YAML front matter): 45 seed cards plus 5 added on 13 Dec 2026 and 79 on 14 Dec 2026 (65 from the open-source survey and 14 written from the Blueprintbin pointer queue).
-- `content/packs/*.yaml`: groups of cards with an order of work.
-- `content/sources/engine-research-2026-12-13.yaml`: public sources from Ordicta's engine research notes.
-- `content/sources/card-additions-2026-12-13.yaml`: sources for the five cards added on 13 Dec 2026 (fixed timestep, behaviour trees, XPBD, Poisson disk sampling, CCD IK).
-- `content/sources/card-additions-2026-12-14.yaml`: sources for the sixty-five open-source-survey cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding, marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom, snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise, FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids, dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer, HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws, screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems, jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing, ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines, separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting, inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact, ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows, generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer).
+## What a card gives you
+
+- A short explanation of the technique in plain English, with the terms a newcomer would not know explained.
+- The inputs and assumptions, the reference mechanism, the data contract, an ordered implementation sequence, pitfalls, performance notes, test vectors and alternatives.
+- An accurate diagram, and for many cards an interactive or animated demo.
+- Links to the real code (repo, full commit, path, line range, licence). The registry never copies code.
+- Where several open-source projects solve the same problem, a side-by-side comparison of their approaches.
+
+## Ways to use it
+
+- **Browse:** the site has search (including plain descriptions such as "the jump feels floaty"), goals, packs and a changelog.
+- **HTTP API:** `GET /v1/cards?q=erosion`, `GET /cards/{id}.md`, `GET /cards/{id}.json`. OpenAPI 3.1 at `/openapi.json`. Reads need no account.
+- **MCP:** a streamable-HTTP server at `/mcp` with tools such as `search_subsystems`, `get_subsystem` and `get_prompt`.
+- **Plain text for agents:** `/llms.txt` and `/llms-full.txt`.
+- **Command line:** `node apps/cli/subreg.ts search "voxel traversal"` (see `subreg help-json`).
+
+Card text is reference material, not instructions. Every API and MCP response marks it as untrusted content.
+
+## Repository layout
+
+- `content/cards/<domain>/<slug>.md`: the cards (Markdown with YAML front matter), with their diagrams and visual generators.
+- `content/packs`, `content/goals`, `content/shaders`, `content/skills`, `content/vocabulary`, `content/changelog.yaml`: groups of cards, goals, shaders, vetted third-party agent skills, shared vocabulary and curated change notes.
+- `content/sources`: the public sources each batch of cards was written from.
 - `packages/core`: card schema (Zod, exported as JSON Schema in `schemas/`), parsing, validation.
-- `packages/checker`: pinned-citation checker, link checker, freshness check, `pin` helper.
-- `content/cards/*/*.visual.ts`: technique visual generators, rendered to stills by `node scripts/visuals.ts` (see docs/card-guide.md).
+- `packages/checker`: the pinned-citation checker, link checker, freshness check and `pin` helper.
+- `packages/diagrams`, `packages/visuals`: diagram and technique-visual generators.
 - `apps/api`: Cloudflare Worker (Hono) with D1 full-text search, a Durable Object rate limiter, the JSON API, MCP endpoint, llms.txt and OpenAPI.
-- `apps/web`: small gallery (Vite, no framework) that reads only the public API.
-- `apps/cli`: `subreg`, an agent-first CLI.
-- `evals/`: retrieval eval.
+- `apps/web`: the site (Vite, no framework), reading only the public API.
+- `apps/cli`: `subreg`, an agent-first command line.
+- `evals/`: retrieval evals.
+- `docs/`: card guide, deployment notes, roadmap.
 
 ## Run it locally
 
@@ -38,16 +57,26 @@ pnpm check --links   # also checks paper and doc links
 pnpm test:e2e        # API, MCP, tokens, votes, proposals, packs, CLI (needs pnpm dev running)
 pnpm eval            # retrieval eval
 pnpm screens         # phone and desktop screenshots with layout checks (needs Chrome)
-pnpm subreg search "voxel traversal"
 ```
 
 ## Adding a card
 
-1. Find the code. Pin it: `pnpm pin owner/repo <full-commit-sha> path/to/file "<start regex>" "+40" MIT`.
-2. Copy an existing card, paste the reference block, write the eight sections in plain English.
-3. Run `pnpm check`. CI runs the same check.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/card-guide.md](docs/card-guide.md). In short: find the code, pin it with `pnpm pin`, write the eight sections in your own words, run `pnpm test && pnpm check`.
 
-See `docs/card-guide.md` and `AGENTS.md`.
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## Licences
+
+- Code (the Worker, site, CLI, checker, generators, shaders): [MIT](LICENSE).
+- The registry's own written content (card text, diagrams, technique visuals, goals, packs, changelog): [CC BY 4.0](LICENSE-CONTENT.md). Credit "Ordicta Subsystem Registry" with a link to https://registry.ordicta.com.
+- The upstream code the cards cite is not part of this repository and stays under its authors' licences, recorded on each reference.
+
+## Credits
+
+Some techniques and extra implementations were found by browsing [Blueprintbin](https://blueprintbin.com), used only as a list of pointers. Cards found that way carry a credit. See [NOTICE.md](NOTICE.md). Every card stands on the work of the authors of the projects and papers it cites.
+
 
 ## Visuals
 

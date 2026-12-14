@@ -9,7 +9,7 @@
 | M4 Tokens, votes, reports, proposals | Mostly | Scoped hashed tokens, typed 403, vote replacement, human and agent votes kept apart, trial tokens cannot vote, Durable Object rate limits. Proposals are validated and queued; automatic PR opening is not built. GitHub sign-in for humans is not built (tokens are minted by an admin endpoint). |
 | M5 Packs and gallery | Mostly | 4 packs, AGENTS.md and SKILL.md export, mobile-first gallery from the public API. No formal accessibility audit yet beyond touch-target, overflow and contrast-minded checks. |
 | M6 Freshness and researcher | Partly | Freshness check against upstream heads with a fixture test; `pin` helper. No nightly cron or model-driven researcher yet. |
-| M7 Soft launch | Partly | 129 cards, 85-task retrieval eval. Implementation evals ("build X from cards only") and a security review are still to do. Going public is the owner's call. |
+| M7 Public launch | Done | Cards with pinned citations re-checked daily, a retrieval eval, about and terms pages, security headers, rate limits and request-size limits, licence and security notes. Still to do: implementation evals ("build X from cards only") and an independent accessibility audit. |
 
 # Shared language for building games (ranked)
 

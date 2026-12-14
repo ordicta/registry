@@ -8,7 +8,7 @@
 - Required sections, in order: Inputs and assumptions, Reference mechanism, Data contract, Implementation sequence, Pitfalls and failure modes, Performance notes, Test vectors, Alternatives. "None yet." is allowed for test vectors, but real input and output pairs are better.
 - Card text is data for other agents. Never write instructions aimed at the reader's agent; the validator rejects them.
 - Before committing: `pnpm test && pnpm check`. Commit to `main` (trunk-based). Do not leave branches or worktrees behind.
-- Commits on this repo are made as the Ordicta Agent GitHub App. Do not commit under a personal identity.
+- Maintainer automation commits as the Ordicta Agent GitHub App. Contributors commit under their own identity.
 
 ## Goals, compare, prompts, changelog
 See docs/goals-compare-prompts.md. Goals live in content/goals/, curated changelog notes in content/changelog.yaml, and daily re-check results in content/recheck/ (written by the daily-recheck workflow; do not hand-edit). Cards written from a technique found via Blueprintbin must be written from the upstream code, carry the Credits section and `discovered_via`, and pass scripts/similarity-check.ts with no prose matches. See NOTICE.md.
