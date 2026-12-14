@@ -1,13 +1,13 @@
 import { loadShaders, loadSkills } from "../../core/src/shaders.ts";
 import { checkVisuals } from "../../core/src/visuals.ts";
 import { readdirSync, existsSync } from "node:fs";
-import { loadCards, loadPacks, type Card, type CardError } from "../../core/src/cards.ts";
+import { loadCards, loadPacks, loadGoals, allCodeRefs, type Card, type CardError } from "../../core/src/cards.ts";
 import { githubFetcher, sliceLines, hashLines, type Fetcher } from "./source.ts";
 
 export interface CitationResult { card: string; repo: string; path: string; lines: [number, number]; ok: boolean; code?: "E_FILE_MISSING" | "E_LINES_OUT_OF_RANGE" | "E_HASH_MISMATCH"; message?: string; }
 
 export async function checkCitations(cards: Card[], fetcher: Fetcher = githubFetcher, concurrency = 8): Promise<CitationResult[]> {
-  const jobs = cards.flatMap((c) => c.references.filter((r) => r.kind === "code").map((r) => ({ c, r: r as Extract<Card["references"][number], { kind: "code" }> })));
+  const jobs = cards.flatMap((c) => allCodeRefs(c).map((r) => ({ c, r })));
   const out: CitationResult[] = new Array(jobs.length);
   let i = 0;
   await Promise.all(Array.from({ length: concurrency }, async () => {
@@ -47,7 +47,8 @@ export async function validateAll(root = "content") {
   const ids = new Set(cards.map((c) => c.id));
   const sh = await loadShaders(ids, root + "/shaders");
   const sk = await loadSkills(ids, new Set(sh.shaders.map((s) => s.id)), root + "/skills/skills.yaml");
-  return { cards, packs: p.packs, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, errors: [...errors, ...p.errors, ...sh.errors, ...sk.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
+  const g = await loadGoals(cards, p.packs, root + "/goals");
+  return { cards, packs: p.packs, goals: g.goals, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, errors: [...errors, ...p.errors, ...g.errors, ...sh.errors, ...sk.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
 }
 
 // The technique-visual rule applies to any content tree that has adopted visuals (the real registry always has).

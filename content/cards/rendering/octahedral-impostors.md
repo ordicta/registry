@@ -94,6 +94,129 @@ references:
   - kind: doc
     title: Godot Octahedral Impostors README
     url: https://github.com/wojtekpil/Godot-Octahedral-Impostors
+implementations:
+  - id: corporateshark-lightweightvk-ai
+    variant: Hemi-octahedral tree impostors (Vulkan)
+    repo: corporateshark/lightweightvk_ai
+    commit: e077457f78351d70b6c51c20d8af9a565775c576
+    tech: C++ / Vulkan / GLSL
+    licence: MIT
+    summary: A Vulkan grass and forest demo that renders each tree into a grid of views over the upper hemisphere and draws distant trees as camera-facing cards that pick and blend views.
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: corporateshark/lightweightvk_ai
+        commit: e077457f78351d70b6c51c20d8af9a565775c576
+        path: samples/001_GrassField.cpp
+        lines:
+          - 151
+          - 153
+        sha256: a84b11f301a666fc17ba463ec6c8d8af6cd12291049d141d735dbdff47b9577f
+        licence: MIT
+        note: kImpostorFrames in 001_GrassField.cpp
+      - kind: code
+        repo: corporateshark/lightweightvk_ai
+        commit: e077457f78351d70b6c51c20d8af9a565775c576
+        path: samples/001_GrassField.cpp
+        lines:
+          - 276
+          - 289
+        sha256: 32af6c4e3247229b7dc34778766c9bc8b5fabea7639298b0e3d387f64354098d
+        licence: MIT
+        note: coverageMask in 001_GrassField.cpp
+      - kind: code
+        repo: corporateshark/lightweightvk_ai
+        commit: e077457f78351d70b6c51c20d8af9a565775c576
+        path: samples/001_GrassField.cpp
+        lines:
+          - 4465
+          - 4481
+        sha256: 47ea8002c7774683d8c903eb40750a081a0d0f9944aa91ae97c5fa33f408b071
+        licence: MIT
+        note: hemiOctEncode in 001_GrassField.cpp
+      - kind: code
+        repo: corporateshark/lightweightvk_ai
+        commit: e077457f78351d70b6c51c20d8af9a565775c576
+        path: samples/001_GrassField.cpp
+        lines:
+          - 4575
+          - 4620
+        sha256: ff07c80be2c2fb18db2c94051139b267d6ce946a639344b0f76a2f8f17bac96e
+        licence: MIT
+        note: hemiOctDecode in 001_GrassField.cpp
+      - kind: code
+        repo: corporateshark/lightweightvk_ai
+        commit: e077457f78351d70b6c51c20d8af9a565775c576
+        path: samples/001_GrassField.cpp
+        lines:
+          - 4675
+          - 4727
+        sha256: bdda4e17d9e4c24b0ad168c086cff74e0fe5a7e0ee88585d6425fe20d5102206
+        licence: MIT
+        note: coverageMask in 001_GrassField.cpp
+      - kind: code
+        repo: corporateshark/lightweightvk_ai
+        commit: e077457f78351d70b6c51c20d8af9a565775c576
+        path: samples/001_GrassField.cpp
+        lines:
+          - 8001
+          - 8024
+        sha256: 5810a3612ff96138d6fa19e4107270e57c332944ad5987421281801672ddba22
+        licence: MIT
+        note: hemiOctDecode in 001_GrassField.cpp
+      - kind: code
+        repo: corporateshark/lightweightvk_ai
+        commit: e077457f78351d70b6c51c20d8af9a565775c576
+        path: samples/001_GrassField.cpp
+        lines:
+          - 8031
+          - 8068
+        sha256: c01050c73532a70f73ed1243370bb0d8b3cdccf548280bf321194b20fe51ee84
+        licence: MIT
+        note: cmdGenerateMipmap in 001_GrassField.cpp
+  - id: samg-coder-procthreetree
+    variant: three.js tree impostor atlas
+    repo: SamG-Coder/ProcThreeTree
+    commit: b50623b6e55085abba9e2a9d97c7e3e65eb26c4c
+    tech: JavaScript (three.js)
+    licence: MIT
+    summary: ProcThreeTree renders a tree from a ring of directions into an atlas and swaps distant trees for billboards that choose the nearest captured direction.
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: SamG-Coder/ProcThreeTree
+        commit: b50623b6e55085abba9e2a9d97c7e3e65eb26c4c
+        path: src/impostor.js
+        lines:
+          - 12
+          - 38
+        sha256: 465e8a1510425a903dd7e235f956f04d7a4afcd71ad275c2e423681b834418b7
+        licence: MIT
+        note: captureDirection in impostor.js
+      - kind: code
+        repo: SamG-Coder/ProcThreeTree
+        commit: b50623b6e55085abba9e2a9d97c7e3e65eb26c4c
+        path: src/impostor.js
+        lines:
+          - 39
+          - 64
+        sha256: fbe406ab3ce9d9890c3c470e7ad0b2e939337830937441295a9c776e2aaa8642
+        licence: MIT
+        note: atlasInfo in impostor.js
+      - kind: code
+        repo: SamG-Coder/ProcThreeTree
+        commit: b50623b6e55085abba9e2a9d97c7e3e65eb26c4c
+        path: src/impostor.js
+        lines:
+          - 138
+          - 184
+        sha256: 14c0acf7fcca96031aaddc3aab002889642971ea99b44e0cfe8db43c2aefce5c
+        licence: MIT
+        note: cursor in impostor.js
 related:
   - rendering.octahedral-normal-encoding
   - vegetation.procedural-tree

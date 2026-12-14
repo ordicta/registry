@@ -1,0 +1,101 @@
+# Developer goals, written by the registry. Each points at the cards and packs that get you there.
+- id: voxel-world
+  title: "Build a world out of voxels"
+  summary: "Store, mesh, light and trace a block or smooth voxel world."
+  cards: [voxels.sparse-voxel-octree-traversal, voxels.sparse-brick-map, voxels.sparse-voxel-dag, voxels.wide-64-tree, voxels.palette-compression, voxels.binary-greedy-meshing, voxels.marching-cubes, voxels.dual-contouring, procedural.transvoxel, voxels.dda-grid-traversal, voxels.distance-field-skipping, voxels.voxel-ambient-occlusion, voxels.flood-fill-lighting, voxels.morton-codes]
+  packs: [sparse-voxel-world]
+- id: oceans-and-rivers
+  title: "Put convincing water in the game"
+  summary: "Animated open sea, simple waves and fluid that moves."
+  cards: [water.fft-ocean, water.gerstner-waves, physics.stable-fluids, terrain.drainage-graph-erosion]
+  packs: [ocean-and-sky]
+- id: skies-and-weather
+  title: "Give the world a sky that changes"
+  summary: "Physically based sky colour, aerial haze and clouds you can fly through."
+  cards: [atmosphere.sky-atmosphere-luts, atmosphere.precomputed-scattering, atmosphere.volumetric-clouds]
+  packs: [ocean-and-sky, planet-sky-and-terrain]
+- id: large-terrain
+  title: "Make terrain that stretches to the horizon"
+  summary: "Heightfields that erode naturally and stay cheap to draw at any distance."
+  cards: [terrain.geometry-clipmaps, terrain.particle-hydraulic-erosion, terrain.drainage-graph-erosion, procedural.fractal-noise, rendering.triplanar-mapping]
+  packs: [planet-sky-and-terrain]
+- id: procedural-worlds
+  title: "Generate levels and landscapes from rules"
+  summary: "Noise, tile constraints, scattering and grammars that produce content instead of hand-placing it."
+  cards: [procedural.noise-simplex, procedural.fractal-noise, procedural.worley-noise, procedural.wave-function-collapse, procedural.poisson-disk-sampling, procedural.cellular-automata-caves, procedural.l-systems, procedural.marching-squares, geometry.delaunay-triangulation]
+  packs: [procedural-worlds]
+- id: plants-and-forests
+  title: "Cover the ground with trees and plants"
+  summary: "Grow trees from rules and keep thousands of them cheap at a distance."
+  cards: [vegetation.procedural-tree, procedural.l-systems, rendering.octahedral-impostors, procedural.poisson-disk-sampling]
+  packs: []
+- id: lighting-quality
+  title: "Light scenes the way real light behaves"
+  summary: "Shadows, bounced light, ambient occlusion and many lights at once."
+  cards: [rendering.cascaded-shadow-maps, rendering.clustered-light-culling, lighting.ddgi-probes, lighting.voxel-cone-tracing, lighting.restir, rendering.screen-space-ambient-occlusion, rendering.screen-space-reflections, rendering.pbr-brdf]
+  packs: [lighting-at-scale]
+- id: image-quality
+  title: "Make the final image clean and sharp"
+  summary: "Anti-aliasing, upscaling, tone mapping and post effects."
+  cards: [rendering.temporal-antialiasing, rendering.fxaa, rendering.upscaling-reactive-mask, rendering.aces-filmic-tone-mapping, rendering.mip-chain-bloom, rendering.dual-kawase-blur]
+  packs: []
+- id: frame-budget
+  title: "Draw far more without missing the frame"
+  summary: "Cull what cannot be seen, let the GPU build its own draws and keep memory and threads busy."
+  cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors]
+  packs: [frame-budget]
+- id: collisions-and-physics
+  title: "Make things collide, stack and bend"
+  summary: "Broad phase, exact contact tests, solvers and soft constraints."
+  cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints]
+  packs: []
+- id: controls-that-feel-good
+  title: "Make a character or vehicle nice to control"
+  summary: "Movement that does not stick to walls, cars that grip and cameras that cooperate."
+  cards: [physics.character-controller, physics.vehicle-suspension, camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring]
+  packs: [camera-kit]
+- id: camera-work
+  title: "Keep the camera where the player needs it"
+  summary: "Follow modes for 2D and 3D games and keeping the camera out of walls."
+  cards: [camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring]
+  packs: [camera-kit]
+- id: character-animation
+  title: "Animate characters that move naturally"
+  summary: "Skinning, blending, motion matching and limbs that reach their targets."
+  cards: [animation.linear-blend-skinning, animation.dual-quaternion-skinning, animation.motion-matching, animation.inertialization, animation.two-bone-ik, animation.fabrik-inverse-kinematics, animation.ccd-inverse-kinematics, animation.quaternion-slerp, animation.catmull-rom-splines]
+  packs: [character-motion]
+- id: npc-brains
+  title: "Give enemies and NPCs believable behaviour"
+  summary: "Deciding what to do, finding a way there and not bumping into each other."
+  cards: [ai.behaviour-trees, ai.utility-ai, ai.goal-oriented-action-planning, ai.htn-planning, ai.monte-carlo-tree-search, ai.navmesh-pathfinding, ai.navmesh-building, ai.flow-field-pathfinding, ai.jump-point-search, ai.orca-collision-avoidance, ai.boids-flocking, ai.shadowcasting-fov]
+  packs: [game-ai-toolkit]
+- id: online-play
+  title: "Make online play feel instant"
+  summary: "Reliable messages over UDP, prediction, interpolation and rollback."
+  cards: [networking.reliable-udp, networking.client-side-prediction, networking.snapshot-interpolation, networking.rollback, tooling.fixed-timestep]
+  packs: [multiplayer-core, rollback-versus]
+- id: sound
+  title: "Add sound and music that react to play"
+  summary: "Scheduling on the audio clock, mixing graphs and 3D sound."
+  cards: [audio.lookahead-scheduling, audio.adaptive-music-as-code, audio.node-graph-mixing, audio.binaural-hrtf]
+  packs: []
+- id: turn-based-games
+  title: "Run a turn-based or roguelike game"
+  summary: "Fair turn order across speeds, field of view and generated dungeons."
+  cards: [gameplay.energy-turn-system, ai.shadowcasting-fov, procedural.cellular-automata-caves, ai.jump-point-search]
+  packs: [turn-based-roguelike]
+- id: engine-foundations
+  title: "Lay down the core of an engine"
+  summary: "A stable update loop, data layout for entities, threads and memory."
+  cards: [tooling.fixed-timestep, ecs.archetype-storage, ecs.sparse-set-storage, tooling.job-system, engine.offset-allocator]
+  packs: [frame-budget]
+- id: sprites-and-text
+  title: "Draw sprites and crisp text"
+  summary: "Pack images into atlases and render text that stays sharp at any size."
+  cards: [tooling.rectangle-packing, rendering.sdf-text]
+  packs: [sprites-and-text]
+- id: shader-effects
+  title: "Write shader effects that look striking"
+  summary: "Ray marching, distance fields and screen-space tricks, with compiled shader examples."
+  cards: [rendering.sdf-sphere-tracing, rendering.parallax-occlusion-mapping, rendering.triplanar-mapping, procedural.worley-noise, rendering.screen-space-reflections]
+  packs: []

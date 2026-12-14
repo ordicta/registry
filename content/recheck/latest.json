@@ -1,0 +1,447 @@
+{
+ "date": "2026-12-14",
+ "refs": 1365,
+ "repos": 102,
+ "repos_moved_on": 9,
+ "broken": [],
+ "moved": [
+  {
+   "card": "ai.behaviour-trees",
+   "repo": "BehaviorTree/BehaviorTree.CPP",
+   "path": "src/bt_factory.cpp",
+   "lines": [
+    659,
+    709
+   ],
+   "pinned": "1cdc824e832d9499d34d46442c9207c026ac23e3",
+   "head": "4a4d1ca18c2fba690e950ec2ef0a883c49162346",
+   "state": "changed"
+  },
+  {
+   "card": "ai.behaviour-trees",
+   "repo": "BehaviorTree/BehaviorTree.CPP",
+   "path": "src/bt_factory.cpp",
+   "lines": [
+    739,
+    752
+   ],
+   "pinned": "1cdc824e832d9499d34d46442c9207c026ac23e3",
+   "head": "4a4d1ca18c2fba690e950ec2ef0a883c49162346",
+   "state": "changed"
+  },
+  {
+   "card": "ai.behaviour-trees",
+   "repo": "BehaviorTree/BehaviorTree.CPP",
+   "path": "src/bt_factory.cpp",
+   "lines": [
+    787,
+    836
+   ],
+   "pinned": "1cdc824e832d9499d34d46442c9207c026ac23e3",
+   "head": "4a4d1ca18c2fba690e950ec2ef0a883c49162346",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    1893,
+    1941
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    2476,
+    2494
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    2583,
+    2591
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    2640,
+    2645
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    2733,
+    2790
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    2791,
+    2800
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    2852,
+    2885
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    7368,
+    7369
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    8812,
+    8812
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    658,
+    706
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    710,
+    742
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    852,
+    900
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    902,
+    955
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    967,
+    1003
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    1007,
+    1065
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    1067,
+    1104
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    1239,
+    1258
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    1274,
+    1313
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    1372,
+    1388
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.voxel-cone-tracing",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "lines": [
+    1396,
+    1440
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "state": "changed"
+  },
+  {
+   "card": "physics.spatial-hash-grid",
+   "repo": "liabru/matter-js",
+   "path": "src/collision/Grid.js",
+   "lines": [
+    166,
+    174
+   ],
+   "pinned": "ff01209be07b74f89219efafc6eeb4dc55b607e9",
+   "head": "b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5",
+   "state": "changed"
+  },
+  {
+   "card": "physics.spatial-hash-grid",
+   "repo": "liabru/matter-js",
+   "path": "src/collision/Grid.js",
+   "lines": [
+    285,
+    307
+   ],
+   "pinned": "ff01209be07b74f89219efafc6eeb4dc55b607e9",
+   "head": "b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5",
+   "state": "changed"
+  },
+  {
+   "card": "physics.spatial-hash-grid",
+   "repo": "liabru/matter-js",
+   "path": "src/collision/Grid.js",
+   "lines": [
+    229,
+    251
+   ],
+   "pinned": "ff01209be07b74f89219efafc6eeb4dc55b607e9",
+   "head": "b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    4465,
+    4481
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    151,
+    153
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    276,
+    289
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    4675,
+    4727
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    4575,
+    4620
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    8001,
+    8024
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    8031,
+    8068
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "SamG-Coder/ProcThreeTree",
+   "path": "src/impostor.js",
+   "lines": [
+    138,
+    184
+   ],
+   "pinned": "b50623b6e55085abba9e2a9d97c7e3e65eb26c4c",
+   "head": "33bc436d0e555c9f73a86585f663b07fb98b8978",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.procedural-tree",
+   "repo": "SamG-Coder/ProcThreeTree",
+   "path": "src/grow.js",
+   "lines": [
+    132,
+    172
+   ],
+   "pinned": "b50623b6e55085abba9e2a9d97c7e3e65eb26c4c",
+   "head": "33bc436d0e555c9f73a86585f663b07fb98b8978",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.procedural-tree",
+   "repo": "SamG-Coder/ProcThreeTree",
+   "path": "src/grow.js",
+   "lines": [
+    1303,
+    1332
+   ],
+   "pinned": "b50623b6e55085abba9e2a9d97c7e3e65eb26c4c",
+   "head": "33bc436d0e555c9f73a86585f663b07fb98b8978",
+   "state": "changed"
+  }
+ ],
+ "stale_cards": [],
+ "meaning": {
+  "broken": "the pinned lines no longer verify at the pinned commit (repo or file gone); the card needs fixing",
+  "changed": "upstream edited the cited lines after the pinned commit; the card is still accurate for its commit but may be behind upstream",
+  "moved-or-deleted": "the file is gone at upstream head; a re-pin is needed to follow upstream"
+ }
+}

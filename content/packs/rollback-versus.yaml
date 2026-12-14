@@ -1,0 +1,8 @@
+id: rollback-versus
+title: Rollback for head-to-head games
+summary: Deterministic stepping and rollback for low-latency one-on-one play.
+cards: [tooling.fixed-timestep, networking.reliable-udp, networking.rollback]
+order_of_work:
+  - Make the simulation step fixed and deterministic.
+  - Send inputs reliably over UDP.
+  - Predict remote input and roll back on mismatch.

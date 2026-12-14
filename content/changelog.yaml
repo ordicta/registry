@@ -1,0 +1,14 @@
+# Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
+- date: 2026-12-14
+  kind: feature
+  title: Goals, side-by-side compare, ready-made prompts and this changelog
+  detail: Cards can now be found by what you are trying to build (goals), techniques with more than one open-source implementation can be compared side by side, and every card has research, implement, improve and verify prompts for a coding agent. The same features are in the API, MCP server and CLI. A daily job re-checks every pinned citation against upstream and records the result here.
+- date: 2026-12-14
+  kind: cards
+  title: More implementations per technique, and new camera, gameplay and engine cards
+  detail: 30 existing cards gained a second (or third) open-source implementation from a different codebase to compare against, and new cards cover turn scheduling by energy, follow cameras for 2D and 3D, GPU buffer sub-allocation and atlas packing. Technique discovered via Blueprintbin (blueprintbin.com); every card is written by the registry from the upstream code at a pinned commit.
+  cards: [gameplay.energy-turn-system, camera.third-person-camera, camera.platformer-camera, engine.offset-allocator, tooling.rectangle-packing]
+- date: 2026-12-14
+  kind: feature
+  title: Ten new packs
+  detail: Ocean under an open sky, lighting with many lights and bounce, keeping the frame inside budget, enemies that think and move, characters that move well, a camera kit, rule-driven world generation, a roguelike core, sprites and text, and rollback for head-to-head games.

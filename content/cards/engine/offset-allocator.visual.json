@@ -1,0 +1,33 @@
+{
+  "id": "engine.offset-allocator",
+  "generator": "content/cards/engine/offset-allocator.visual.ts",
+  "generator_sha256": "8c7b428ba317578ca5f3663dd9189f4f8db7a30efd7664ed5fe9eb273d893a5b",
+  "seed": 21,
+  "params": {
+    "bufferBytes": 65536,
+    "mantissaBits": 3,
+    "batches": 16
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 1,
+  "alt": "Sixteen horizontal strips, each the same 64 KB buffer after another batch of random allocations and frees. Coloured blocks are live allocations, dark gaps are free ranges that merge back together as neighbours are freed. A bar at the bottom shows which of the size bins currently hold a free block, as the allocator's bitmask sees them.",
+  "domain": "engine",
+  "hero": {
+    "file": "offset-allocator.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 64252
+  },
+  "thumb": {
+    "file": "offset-allocator.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 26582
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

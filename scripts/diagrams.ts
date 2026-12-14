@@ -2,6 +2,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { parse, stringify } from "yaml";
 import { DIAGRAMS } from "../packages/diagrams/src/index.ts";
+import { outline } from "../packages/diagrams/src/outline.ts";
 import { loadCards } from "../packages/core/src/cards.ts";
 // Interactive demos (apps/web/src/demos). animated: the technique unfolds over time, so the demo plays by default.
 export const DEMO_FOR: Record<string, string> = {
@@ -40,13 +41,14 @@ const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }
 let n = 0;
 for (const c of cards) {
-  const d = (DIAGRAMS as any)[c.id]; if (!d) { console.error("NO DIAGRAM", c.id); continue; }
+  // Cards written from the discovery pointer queue get an outline diagram until a hand-drawn one is added to packages/diagrams.
+  const d = (DIAGRAMS as any)[c.id] ?? (c.provenance.seed?.startsWith("blueprintbin") ? outline(c) : null); if (!d) { console.error("NO DIAGRAM", c.id); continue; }
   const slug = c.id.split(".").slice(1).join(".");
   await writeFile(c.file.replace(/\.md$/, ".svg"), d.svg() + "\n");
   const raw = await readFile(c.file, "utf8"); const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
   const fm = parse(m[1]); fm.diagram = { file: slug + ".svg", alt: d.alt };
   const demo = DEMO_FOR[c.id]; if (demo) fm.demo = { id: demo, animated: demo !== "sparse-set" }; else delete fm.demo;
-  const order = ["id","title","summary","domain","tags","status","diagram","demo","references","related","provenance","updated","stale"]; const out: any = {}; for (const k of order) if (fm[k] !== undefined) out[k] = fm[k];
-  await writeFile(c.file, "---\n" + stringify(out, { lineWidth: 0 }) + "---\n" + m[2]); n++;
+  const order = ["id","title","summary","domain","tags","status","render_pending","diagram","demo","references","implementations","related","attribution","provenance","updated","stale"]; const out: any = {}; for (const k of order) if (fm[k] !== undefined) out[k] = fm[k];
+  await writeFile(c.file, "---\n" + stringify(out, { lineWidth: 0, aliasDuplicateObjects: false }) + "---\n" + m[2]); n++;
 }
 console.log("diagrams written", n, "of", cards.length);

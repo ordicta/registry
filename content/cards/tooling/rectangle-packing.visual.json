@@ -1,0 +1,33 @@
+{
+  "id": "tooling.rectangle-packing",
+  "generator": "content/cards/tooling/rectangle-packing.visual.ts",
+  "generator_sha256": "c0e6ad16da47ac7f0c88a109f6fed826008e4d0fe58db5d9a8f24531a84a10d3",
+  "seed": 9,
+  "params": {
+    "bin": "300x300",
+    "rects": 70,
+    "order": "area, descending"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 1,
+  "alt": "A square bin filling up with 70 coloured rectangles, largest first, as the packer places each one in the first empty space that fits and splits what is left into two smaller spaces. Thin outlines mark the remaining empty spaces, and a counter shows how much of the bin is used.",
+  "domain": "tooling",
+  "hero": {
+    "file": "rectangle-packing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41040
+  },
+  "thumb": {
+    "file": "rectangle-packing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17572
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

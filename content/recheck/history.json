@@ -1,0 +1,17 @@
+[
+ {
+  "date": "2026-12-14",
+  "kind": "recheck",
+  "refs": 1365,
+  "broken": [],
+  "moved": [
+   "ai.behaviour-trees",
+   "atmosphere.volumetric-clouds",
+   "lighting.voxel-cone-tracing",
+   "physics.spatial-hash-grid",
+   "rendering.octahedral-impostors",
+   "vegetation.procedural-tree"
+  ],
+  "stale_cards": []
+ }
+]

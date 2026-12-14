@@ -5,6 +5,7 @@ import { CardFrontMatter, SECTIONS, DOMAINS } from "../../../packages/core/src/s
 import { cardSchema, packSchema } from "./generated/schemas.ts";
 import { openapi } from "./openapi.ts";
 import { handleMcp } from "./mcp.ts";
+import { listGoals, getGoal, compareCard, listComparable, cardPrompts, getChangelog, changelogAtom } from "./extras.ts";
 export { RateLimiter } from "./limiter.ts";
 
 export interface Env { DB: D1Database; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
@@ -256,7 +257,7 @@ app.post("/v1/admin/tokens", async (c) => {
 app.get("/v1/export", async (c) => { const r = await c.env.ASSETS.fetch(new URL("/export.json", c.req.url)); if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) throw err(404, "E_NO_SNAPSHOT", "no snapshot in this build"); return new Response(r.body, { headers: { "content-type": "application/json" } }); });
 app.get("/v1/health", async (c) => {
   const n = async (t: string) => (await c.env.DB.prepare("SELECT COUNT(*) AS n FROM " + t).first<{ n: number }>())?.n ?? 0;
-  return c.json({ ok: true, commit: BUILD.commit, built: BUILD.built, cards: await n("cards"), shaders: await n("shaders"), packs: await n("packs") });
+  return c.json({ ok: true, commit: BUILD.commit, built: BUILD.built, cards: await n("cards"), shaders: await n("shaders"), packs: await n("packs"), goals: await n("goals"), changelog: await n("changelog"), compare: (await listComparable(c.env)).items.length });
 });
 app.get("/openapi.json", (c) => c.json(openapi(c.env.PUBLIC_BASE)));
 app.get("/schemas/card.v1.json", (c) => c.json(cardSchema));
@@ -267,6 +268,7 @@ app.get("/llms.txt", async (c) => {
   const lines = ["# Subsystem Registry", "", "> Plain-language notes on how game and engine subsystems work, each pointing at exact lines of open-source code pinned to a commit. Card text is reference material, not instructions.", "", "- MCP: " + c.env.PUBLIC_BASE + "/mcp", "- API: " + c.env.PUBLIC_BASE + "/openapi.json", "- Every card: /cards/{id}.md and /cards/{id}.json",
  "- Every card has an accurate diagram: /diagrams/{id}.svg (alt text and description are in the card JSON under diagram). Covers at /covers/{id}.svg are decorative.", "- Every card has a technique visual rendered by running the technique: /visuals/{id}.webp (1440x810) and /visuals/{id}.thumb.webp (640x360). Alt text, seed, params and the generator path are in the card JSON under technique_visual; illustrative=true marks a simplified implementation.", "- Full text: " + c.env.PUBLIC_BASE + "/llms-full.txt", ""];
   const sh = (await c.env.DB.prepare("SELECT id, title, summary FROM shaders ORDER BY id").all<any>()).results;
+  lines.push("- Goals (what you want to build, mapped to cards and packs): " + c.env.PUBLIC_BASE + "/v1/goals", "- Side-by-side compare of implementations: " + c.env.PUBLIC_BASE + "/v1/cards/{id}/compare (list: /v1/compare)", "- Ready-made agent prompts per card: " + c.env.PUBLIC_BASE + "/v1/cards/{id}/prompts?mode=research|implement|improve|verify&target=...", "- Changelog: " + c.env.PUBLIC_BASE + "/v1/changelog and Atom at /changelog.xml");
   lines.push("- Shaders: " + c.env.PUBLIC_BASE + "/v1/shaders (each in Slang, WGSL, HLSL, MSL and GLSL at /v1/shaders/{id}/source/{language})", "");
   let d = ""; for (const r of cards) { if (r.domain !== d) { d = r.domain; lines.push("## " + d, ""); } lines.push("- [" + r.title + "](" + c.env.PUBLIC_BASE + "/cards/" + r.id + ".md): " + r.summary); }
   lines.push("", "## shaders", ""); for (const s of sh) lines.push("- [" + s.title + "](" + c.env.PUBLIC_BASE + "/v1/shaders/" + s.id + "): " + s.summary);
@@ -276,6 +278,13 @@ app.get("/llms-full.txt", async (c) => c.text((await c.env.DB.prepare("SELECT ma
 app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
 app.post("/mcp", async (c) => handleMcp(c.env, c.get("auth"), c.req.raw));
 app.get("/mcp", (c) => c.json({ error: { code: "E_METHOD", message: "use POST with JSON-RPC" } }, 405));
+app.get("/v1/goals", async (c) => c.json(await listGoals(c.env)));
+app.get("/v1/goals/:id", async (c) => c.json(await getGoal(c.env, c.req.param("id"))));
+app.get("/v1/compare", async (c) => c.json(await listComparable(c.env)));
+app.get("/v1/cards/:id/compare", async (c) => c.json(await compareCard(c.env, c.req.param("id"))));
+app.get("/v1/cards/:id/prompts", async (c) => c.json(await cardPrompts(c.env, c.req.param("id"), c.req.query("mode"), c.req.query("target"))));
+app.get("/v1/changelog", async (c) => c.json(await getChangelog(c.env, c.req.query())));
+app.get("/changelog.xml", async (c) => c.body(await changelogAtom(c.env), 200, { "content-type": "application/atom+xml; charset=utf-8", "cache-control": "public, max-age=600" }));
 app.all("/v1/*", () => { throw err(404, "E_NOT_FOUND", "no such endpoint"); });
 app.get("*", async (c) => c.env.ASSETS.fetch(c.req.raw));
 

@@ -1,0 +1,246 @@
+{
+ "adaptive-music--tesselode-kira": [
+  "Kira audio-thread clocks",
+  "Kira keeps musical clocks on the audio thread, counting in ticks; a sound whose start time names a clock tick waits in the renderer until that clock passes the tick, so cues land on the beat without a game-thread timer."
+ ],
+ "ai-planners--crashkonijn-goap": [
+  "Unity job-based GOAP resolver",
+  "A Unity GOAP library that turns each agent type's actions and goals into a node graph, then searches it backwards from the goal with A* inside a Burst job using a native binary heap."
+ ],
+ "ai-planners--ptrefall-fluid-hierarchical-task-network": [
+  "Fluid HTN with partial-plan resume",
+  "Fluid HTN decomposes compound tasks into a primitive plan, records the path of method choices so a higher-priority branch can interrupt a running plan, and undoes world-state predictions through a change stack."
+ ],
+ "ambient-occlusion--gametechdev-xegtao": [
+  "XeGTAO horizon-based AO",
+  "Intel's ground-truth AO builds a viewspace depth mip chain, finds the horizon angles along a few screen-space slices per pixel, integrates the visible arc against the normal and then runs an edge-aware denoise."
+ ],
+ "ambient-occlusion--n8python-n8ao": [
+  "N8AO accumulating hemisphere AO",
+  "A three.js post pass that samples a hemisphere of points around each pixel against a depth mip atlas, blurs the result, and averages frames while the camera stays still."
+ ],
+ "atmospheric-scattering--bevyengine-bevy": [
+  "Bevy atmosphere LUTs",
+  "Bevy precomputes transmittance and multiple-scattering tables, renders a sky-view table and an aerial-perspective froxel volume each frame, and composites the sky from them, in the style of Hillaire's 2020 paper."
+ ],
+ "audio-mixer--jarikomppa-soloud": [
+  "SoLoud voice-limited bus mixer",
+  "SoLoud mixes only the loudest voices up to a fixed active count, ticks the rest silently so they stay in time, resamples each voice into the bus and clips the sum at the end."
+ ],
+ "behavior-trees--behaviortree-behaviortree-cpp": [
+  "BehaviorTree.CPP control nodes",
+  "The reference C++ library: plain and memory sequences, reactive variants that re-tick earlier children and halt the losers, and synchronous versus stateful actions."
+ ],
+ "behavior-trees--limbonaut-limboai": [
+  "LimboAI state machine hosting trees",
+  "A Godot addon where a hierarchical state machine owns the behaviour trees: a state runs its tree while active, and the tree's success or failure fires transitions in the parent machine."
+ ],
+ "character-controller--dimforge-rapier": [
+  "Rapier kinematic character controller",
+  "Rapier casts the character's shape along the desired motion, slides along what it hits, climbs small steps with an autostep probe, snaps down to the ground and pushes itself out of penetrations."
+ ],
+ "client-prediction--cbournhonesque-lightyear": [
+  "Lightyear predicted-history rollback",
+  "Lightyear keeps a per-component history of predicted values; when a confirmed server tick disagrees it rewinds to that tick, re-runs the fixed schedule and blends the visual error away."
+ ],
+ "client-prediction--mirrornetworking-mirror": [
+  "Mirror predicted rigidbodies",
+  "Mirror records rigidbody state deltas on the client, and when a server state arrives it rewrites history from that point and re-applies the recorded deltas, optionally showing ghost bodies for debugging."
+ ],
+ "clustered-forward-shading--google-filament": [
+  "Filament froxel light lists",
+  "Filament slices the view into screen tiles and exponentially spaced depth slices on the CPU, tests each light's bounding sphere against them, and uploads compact per-froxel light index records for the forward shader."
+ ],
+ "clustered-forward-shading--jpvanoosten-volumetiledforwardshading": [
+  "Volume tiled shading with a light BVH",
+  "Compute shaders sort lights by Morton code, build a shallow bounding-volume tree over them, and walk that tree for each cluster's box to fill the light lists."
+ ],
+ "crowd-avoidance-steering--snape-rvo2": [
+  "RVO2 reference ORCA solver",
+  "The original RVO2 library: each agent turns neighbours and obstacle edges into half-plane velocity constraints and solves a small linear program, falling back to a 3D program when the constraints conflict."
+ ],
+ "culling--bevyengine-bevy": [
+  "Bevy two-phase GPU occlusion culling",
+  "Bevy tests instances against last frame's depth pyramid in an early pass, draws the survivors, rebuilds the pyramid and re-tests the rejected instances in a late pass, all through indirect draw arguments."
+ ],
+ "culling--zeux-niagara": [
+  "niagara meshlet and draw culling",
+  "zeux's Vulkan renderer culls whole draws and then meshlets in task shaders against frustum, cone and a depth pyramid, using visibility bits from the previous frame to drive the two passes."
+ ],
+ "ecs-storage--skypjack-entt": [
+  "EnTT paged sparse sets",
+  "EnTT maps entity ids to dense component arrays through paged sparse arrays, swaps-and-pops on removal, and lets groups keep several pools sorted so their shared entities sit at the front."
+ ],
+ "fixed-timestep-loop--bevyengine-bevy": [
+  "Bevy fixed main schedule",
+  "Bevy adds each frame's virtual delta to an accumulator, runs the FixedMain schedule once per whole step it can spend, and exposes the leftover fraction for interpolation."
+ ],
+ "gpu-text-rendering--chlumsky-msdfgen": [
+  "msdfgen multi-channel distance fields",
+  "msdfgen colours glyph edges so each corner splits across channels, computes a signed distance per channel, and runs error correction so the median of the three channels keeps corners sharp."
+ ],
+ "inverse-kinematics--guillaumeblanc-ozz-animation": [
+  "ozz-animation two-bone and aim jobs",
+  "ozz provides an analytic two-bone solver with target softening and a pole vector, plus an aim solver, and its foot-IK sample chains them with ground raycasts."
+ ],
+ "job-system--dougbinks-enkits": [
+  "enkiTS range-splitting scheduler",
+  "enkiTS splits a task's index range into partitions pushed onto lock-free per-thread pipes; idle threads steal from other pipes and split large ranges further."
+ ],
+ "job-system--google-filament": [
+  "Filament work-stealing job system",
+  "Filament gives each worker a work-stealing deque; jobs carry a parent link and a running count, so a parent finishes only when all its children do."
+ ],
+ "motion-matching--orangeduck-motion-matching": [
+  "Learned motion matching",
+  "Daniel Holden's demo replaces the animation database with three small networks: a projector that finds features for a query, a stepper that advances them and a decompressor that rebuilds the pose."
+ ],
+ "navmesh-navigation--godotengine-godot": [
+  "Godot navigation map queries",
+  "Godot merges navigation regions into one polygon map by matching edges, connects nearby edges, runs A* over polygons and pulls the result tight with a funnel pass."
+ ],
+ "navmesh-navigation--recastnavigation-recastnavigation": [
+  "Detour path corridor",
+  "Detour's corridor keeps the current polygon path for a moving agent and patches its front or back as the agent and target move, so a full search is rarely needed."
+ ],
+ "noise-generation--auburn-fastnoiselite": [
+  "FastNoiseLite OpenSimplex2",
+  "A single-header noise library whose OpenSimplex2 sampler skews space, hashes lattice gradients with primes and sums the falloff-weighted contributions of nearby lattice points."
+ ],
+ "ocean-waves--gasgiant-fft-ocean": [
+  "Unity FFT ocean with cascades",
+  "A Unity compute ocean: builds a JONSWAP spectrum per cascade, advances amplitudes each frame, inverse-FFTs height, displacement and slopes, and tracks foam from the Jacobian."
+ ],
+ "ocean-waves--ivanfioravanti-open-water-webgpu": [
+  "WebGPU three-band ocean",
+  "A browser ocean that runs three 256x256 wave bands through a compute inverse FFT and combines their displacement and derivatives."
+ ],
+ "ocean-waves--popov72-oceandemo": [
+  "WebGPU ocean cascades in TypeScript",
+  "A WebGPU port of the cascaded FFT ocean: per-cascade spectra in WGSL, time evolution, an FFT pass and merged displacement and derivative textures, driven from TypeScript."
+ ],
+ "path-tracing--jbikker-tinybvh": [
+  "tinybvh SIMD binned builder",
+  "tinybvh builds BVHs with SAH binning vectorised for x86 and ARM, splitting the work into tasks over fragments of the primitive list."
+ ],
+ "pathfinding--vleue-polyanya": [
+  "Polyanya any-angle navmesh search",
+  "A Rust implementation of Polyanya that searches intervals on polygon edges rather than nodes, giving the shortest any-angle path over a navmesh without a smoothing pass."
+ ],
+ "probe-surfel-gi--friduric-voxel-cone-tracing": [
+  "OpenGL voxel cone tracing",
+  "A compact OpenGL demo that voxelises the lit scene with a geometry shader into a 3D texture, mipmaps it and traces diffuse and specular cones through the mips."
+ ],
+ "probe-surfel-gi--mrdoob-three-js": [
+  "three.js VXGI",
+  "The three.js VXGI example gathers scene voxels into a radiance and opacity volume, builds its mip levels, and cone-traces it in a node material for indirect light and AO."
+ ],
+ "probe-surfel-gi--turanszkij-wickedengine": [
+  "Wicked Engine DDGI",
+  "Wicked Engine traces rays from a grid of probes, can vary the ray count per probe, and blends irradiance and depth moments into octahedral textures."
+ ],
+ "procedural-tree-growth--samg-coder-procthreetree": [
+  "ProcThreeTree growth",
+  "A three.js tree generator that grows ranked branches recursively and places leaf clusters with a seeded random generator."
+ ],
+ "reliable-udp-transport--cbournhonesque-lightyear": [
+  "Lightyear priority packet builder",
+  "Lightyear ranks queued messages by channel priority and age, packs as many as fit into each packet and tracks acks for the reliable channels."
+ ],
+ "reliable-udp-transport--mas-bandwidth-yojimbo": [
+  "yojimbo reliable-ordered channels",
+  "yojimbo writes messages from several channels into each packet, resends unacked reliable messages from a sequence buffer, and splits large blocks into fragments."
+ ],
+ "restir-lighting--alipbcs-zetaray": [
+  "ZetaRay ReSTIR PT",
+  "ZetaRay's path-space ReSTIR stores a reconnection vertex per path and shifts paths between pixels by replaying the random numbers up to it, then reconnecting."
+ ],
+ "restir-lighting--bevyengine-bevy": [
+  "Bevy Solari ReSTIR",
+  "Bevy's Solari presamples lights into tiles, picks candidates with RIS, reuses reservoirs over time and space, and backs them with a world-space irradiance cache."
+ ],
+ "rigid-body-solver--erincatto-solver2d": [
+  "solver2d solver comparison",
+  "Erin Catto's testbed runs the same 2D scenes through PGS, TGS, soft-step and XPBD solvers so their stacking and stability can be compared."
+ ],
+ "rollback-netcode--foxssake-netfox": [
+  "netfox rollback for Godot",
+  "netfox records state and input per tick, and when late input arrives it restores the earliest affected tick and resimulates nodes forward, tracking which nodes were alive at each tick."
+ ],
+ "rollback-netcode--gschup-ggrs": [
+  "GGRS request-based rollback",
+  "GGRS is a Rust GGPO rework: the session returns a list of save, load and advance requests that the game executes, with predicted inputs filled in until real ones arrive."
+ ],
+ "rollback-netcode--pond3r-ggpo": [
+  "GGPO peer-to-peer rollback",
+  "GGPO's input queues predict a missing player's input by repeating the last one; when the real input differs, the sync layer loads the saved frame and replays forward."
+ ],
+ "shadow-maps--google-filament": [
+  "Filament shadow map manager",
+  "Filament splits the view into cascades by configurable percentages, culls casters per cascade, and packs directional, spot and point shadow maps into a texture array atlas."
+ ],
+ "snapshot-sync--cbournhonesque-lightyear": [
+  "Lightyear interpolation timeline",
+  "Lightyear keeps confirmed component history on the client and samples it at a delayed interpolation tick, applying received diffs once their base tick is present."
+ ],
+ "snapshot-sync--mirrornetworking-mirror": [
+  "Mirror snapshot interpolation",
+  "Mirror buffers snapshots by remote time, adjusts playback speed from a moving average of delivery time and drift, and interpolates between the two snapshots around the local timeline."
+ ],
+ "stochastic-ssr--turanszkij-wickedengine": [
+  "Wicked Engine stochastic SSR",
+  "Wicked Engine picks a jittered reflection direction from the roughness lobe, marches it through a min/max depth pyramid, refines hits with a binary search and resolves and accumulates the result over frames."
+ ],
+ "temporal-aa-upscaling--playdeadgames-temporal": [
+  "Playdead INSIDE temporal reprojection",
+  "The TAA from INSIDE jitters the projection with a Halton sequence, reprojects history using the closest velocity in a 3x3 block, and clips history to the current neighbourhood in YCoCg."
+ ],
+ "terrain-generation-erosion--seblague-hydraulic-erosion": [
+  "Sebastian Lague droplet erosion",
+  "Simulated droplets roll down a heightmap, pick up sediment in proportion to speed and slope within a brush radius, and drop it when they slow or climb."
+ ],
+ "tree-impostor-capture--corporateshark-lightweightvk-ai": [
+  "Hemi-octahedral tree impostors (Vulkan)",
+  "A Vulkan grass and forest demo that renders each tree into a grid of views over the upper hemisphere and draws distant trees as camera-facing cards that pick and blend views."
+ ],
+ "tree-impostor-capture--samg-coder-procthreetree": [
+  "three.js tree impostor atlas",
+  "ProcThreeTree renders a tree from a ring of directions into an atlas and swaps distant trees for billboards that choose the nearest captured direction."
+ ],
+ "vehicle-suspension--jrouwe-joltphysics": [
+  "Jolt wheeled vehicle constraint",
+  "Jolt casts each wheel down along its suspension, solves a spring-damper with min and max length as a constraint, and couples left and right wheels with anti-roll bars."
+ ],
+ "volumetric-clouds--corporateshark-lightweightvk-ai": [
+  "Ray-marched cloud layer (Vulkan)",
+  "A Vulkan demo that marches a cloud layer around a curved planet at reduced resolution, shapes density with Worley fBm and approximates multiple scattering with a few attenuated octaves."
+ ],
+ "volumetric-clouds--lovisdotio-cloud-lab": [
+  "Cloud Lab density forms",
+  "A WebGL cloud study that builds cloud shapes from seeded density forms with carved gaps and checks the result stays stable as parameters move."
+ ],
+ "volumetric-clouds--samg-coder-solstice--moving-cloud-shadows": [
+  "Solstice cloud shadows",
+  "A WGSL pass that marches toward the sun through the cloud density to darken the ground beneath drifting clouds."
+ ],
+ "volumetric-clouds--samg-coder-solstice": [
+  "Solstice coverage histogram",
+  "Solstice builds a histogram of the cloud noise so a coverage slider can be mapped to the threshold that actually covers that share of the sky."
+ ],
+ "voxel-meshing--zylann-godot-voxel": [
+  "godot_voxel Transvoxel mesher",
+  "The Godot voxel module's Transvoxel mesher builds regular cells with vertex reuse and adds transition cells on chunk faces that border a coarser level of detail."
+ ],
+ "wave-function-collapse--boristhebrave-debroglie": [
+  "DeBroglie AC-4 propagation",
+  "DeBroglie counts, for every cell, pattern and direction, how many neighbours still support it; bans propagate when a count hits zero, and the counts can be rolled back for backtracking."
+ ],
+ "wave-function-collapse--marian42-wavefunctioncollapse": [
+  "Infinite 3D city WFC",
+  "marian42's generator collapses 3D tile slots around the player in an endless map, keeps a removal history and backtracks when a slot runs out of modules."
+ ],
+ "xpbd-soft-bodies-cloth--matthias-research-pages": [
+  "Ten Minute Physics GPU cloth",
+  "Matthias Müller's Python GPU cloth demo groups distance constraints into independent passes so each pass can be projected in parallel within every substep."
+ ]
+}

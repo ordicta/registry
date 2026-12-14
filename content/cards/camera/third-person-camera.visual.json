@@ -1,0 +1,33 @@
+{
+  "id": "camera.third-person-camera",
+  "generator": "content/cards/camera/third-person-camera.visual.ts",
+  "generator_sha256": "186f328fdc37d92a973f3bc259ceadd1d06a20c27ff2be8d71b9bfaeff21f065",
+  "seed": 11,
+  "params": {
+    "armLength": 120,
+    "probeRadius": 12,
+    "steps": 48
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0,
+  "alt": "Top-down room with five pillars. A player walks a closed loop; a dashed line shows where the spring arm wants the camera, 120 units behind the player. Where a pillar is in the way the solid arm stops short at the swept-circle hit, the camera sits there with its view cone, and the shortened length is labelled.",
+  "domain": "camera",
+  "hero": {
+    "file": "third-person-camera.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 23480
+  },
+  "thumb": {
+    "file": "third-person-camera.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8568
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

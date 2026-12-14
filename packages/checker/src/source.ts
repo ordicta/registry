@@ -1,6 +1,6 @@
 // Fetches source files at a pinned commit. Two backends: GitHub raw (default) and a local git repo (tests, fixtures).
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile, rename } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 
@@ -19,7 +19,9 @@ export const githubFetcher: Fetcher = async (repo, commit, file) => {
     if (res.ok) {
       const text = await res.text();
       await mkdir(CACHE, { recursive: true });
-      await writeFile(cached, text);
+      // write then rename, so a concurrent reader of the same file never sees a half-written copy
+      const tmp = cached + "." + process.pid + "." + Math.random().toString(36).slice(2) + ".tmp";
+      await writeFile(tmp, text); await rename(tmp, cached);
       return text;
     }
     await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));

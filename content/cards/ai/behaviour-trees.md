@@ -53,6 +53,168 @@ references:
   - kind: doc
     title: Colledanchise and Ögren, Behavior Trees in Robotics and AI (arXiv 1709.00084)
     url: https://arxiv.org/abs/1709.00084
+implementations:
+  - id: limbonaut-limboai
+    variant: LimboAI state machine hosting trees
+    repo: limbonaut/limboai
+    commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+    tech: C++
+    licence: MIT
+    summary: "A Godot addon where a hierarchical state machine owns the behaviour trees: a state runs its tree while active, and the tree's success or failure fires transitions in the parent machine."
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: hsm/limbo_hsm.cpp
+        lines:
+          - 25
+          - 74
+        sha256: 77fa75e5d7634265e7ad1f7dc18583221495eae37df870d083ddd2f52f5b24cd
+        licence: MIT
+        note: _change_active_state in limbo_hsm.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: hsm/limbo_hsm.cpp
+        lines:
+          - 76
+          - 115
+        sha256: 2982016021171af3b6f5ea25b55369433fc3ce49830cc8017806e6a52dd850d7
+        licence: MIT
+        note: next_active in limbo_hsm.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: hsm/limbo_hsm.cpp
+        lines:
+          - 117
+          - 151
+        sha256: 092ec32e3bb6986f3f2aad0e2dc0e8c0559d2a3796e50483da736cd9b2d3aff6
+        licence: MIT
+        note: _get_transition in limbo_hsm.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: hsm/limbo_hsm.cpp
+        lines:
+          - 165
+          - 201
+        sha256: 3e7acb6cdc9ea101092e3caad4319969ae9617d698f5f8be8793f9013c7aae87
+        licence: MIT
+        note: set_initial_state in limbo_hsm.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: hsm/limbo_hsm.cpp
+        lines:
+          - 202
+          - 244
+        sha256: 4219d32d31b81f1b70c01cb45e7e1804d6bb8d793ef0ff38d16fc202ac5d12b3
+        licence: MIT
+        note: guard_callable in limbo_hsm.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: hsm/limbo_hsm.cpp
+        lines:
+          - 246
+          - 277
+        sha256: 27e6ea28fe0ace1eace57230ce3f32b6b0f10e0b499461aaa44b0a01ad007d8f
+        licence: MIT
+        note: _initialize in limbo_hsm.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: hsm/limbo_hsm.cpp
+        lines:
+          - 329
+          - 339
+        sha256: dd9a99e1253252be0c693cfd853d78dbe252dbc5daca1289ec64e4f0f86cc8b9
+        licence: MIT
+        note: UpdateMode in limbo_hsm.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: hsm/limbo_hsm.cpp
+        lines:
+          - 361
+          - 380
+        sha256: 7b2f19a0fc719560ef8ca6735691b1d99fd8c669481663082cb027b037c3fee0
+        licence: MIT
+        note: previous_active in limbo_hsm.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: bt/bt_state.cpp
+        lines:
+          - 73
+          - 110
+        sha256: 9d49e01415b9accd2cec6ea854440a179a017d41490dbea20a3ac15f938aa510
+        licence: MIT
+        note: BTState in bt_state.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: bt/bt_state.cpp
+        lines:
+          - 163
+          - 166
+        sha256: 6912646211549b22cd6316ed63693e7e95e104ac98c011d7a74a360ca41a7c5e
+        licence: MIT
+        note: success_event in bt_state.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: bt/behavior_tree.cpp
+        lines:
+          - 81
+          - 96
+        sha256: 14d4e86c6138dd4ff91d9265eb0efcb6a8190734f70154addd4a493a814cd436
+        licence: MIT
+        note: instantiate in behavior_tree.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: bt/bt_instance.cpp
+        lines:
+          - 30
+          - 62
+        sha256: c88003ad43220a045207f98bd266d2e16c9683ee79a183d29e572c0e819d9d78
+        licence: MIT
+        note: last_status in bt_instance.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: bt/bt_instance.cpp
+        lines:
+          - 101
+          - 109
+        sha256: e26c584a4bc48a6fc9272a973274791adeeefdaf065b9a5ea03e6ade33bfedc5
+        licence: MIT
+        note: mean_time_msec in bt_instance.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: bt/tasks/bt_task.cpp
+        lines:
+          - 180
+          - 217
+        sha256: 7d164a2b618beacd40763c7962d14b8ff3d626920f2ec0541ba148ff4423335a
+        licence: MIT
+        note: clone in bt_task.cpp
+      - kind: code
+        repo: limbonaut/limboai
+        commit: 65dc1ac65c48bc7f283e3891a579eccbd1b4c209
+        path: bt/tasks/bt_task.cpp
+        lines:
+          - 219
+          - 258
+        sha256: b1421d593e572b96588c456bece52e9bc23bf1e518b96d4431abfd8c6f3d25ad
+        licence: MIT
+        note: abort in bt_task.cpp
 related:
   - ai.navmesh-pathfinding
   - tooling.fixed-timestep
@@ -62,7 +224,7 @@ provenance:
   written: 2026-12-13
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 ## Inputs and assumptions

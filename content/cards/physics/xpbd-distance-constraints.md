@@ -67,6 +67,128 @@ references:
   - kind: doc
     title: Jolt Physics documentation
     url: https://jrouwe.github.io/JoltPhysics/index.html
+implementations:
+  - id: matthias-research-pages
+    variant: Ten Minute Physics GPU cloth
+    repo: matthias-research/pages
+    commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+    tech: Python
+    licence: NOASSERTION
+    summary: Matthias Müller's Python GPU cloth demo groups distance constraints into independent passes so each pass can be projected in parallel within every substep.
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 34
+          - 64
+        sha256: f4e979ed9546fa28e13787b7e4399237cf655a4d86eddd22069eef61370ec1fc
+        licence: NOASSERTION
+        note: numSubsteps in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 70
+          - 120
+        sha256: 4f9acde7df307b48c23a082547bc079f47c4f5f797f9650cbb2c0f02ad8c5b4e
+        licence: NOASSERTION
+        note: computeRestLengths in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 128
+          - 160
+        sha256: f9572183e0173d7dc04be25d6f4f9b9ba76a60ba75ab4bd94e9b6861feec9a54
+        licence: NOASSERTION
+        note: passIndependent in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 162
+          - 192
+        sha256: 64b87aa8b79df57afe2569fe434545cd1f78350d2ecc365b3b2d1420738fbe9c
+        licence: NOASSERTION
+        note: distConstIds in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 194
+          - 217
+        sha256: 3d5ca6d30a5ca15707aa1b88b640f0976a3639eead06a239c9c23c0a95e5e203
+        licence: NOASSERTION
+        note: triIds in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 228
+          - 254
+        sha256: f2baa2818636ff201d323bf7e26e32f3f0a6f4cb22064c1a8dc9c751518cc910
+        licence: NOASSERTION
+        note: updateMesh in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 258
+          - 292
+        sha256: 8847dba0ee068e6084619e2cd506cc4a4dcb4b2602499ec4a3912853f3c152b7
+        licence: NOASSERTION
+        note: integrate in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 295
+          - 344
+        sha256: 9118d8b6748b322c4fbdb784e36e9aac98018adb90173277cf9a1c5d7a19ed49
+        licence: NOASSERTION
+        note: solveDistanceConstraints in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 347
+          - 395
+        sha256: bf9e74c4a08eafbabfb3627534cf002ef9c136340f4f1bd0ef3f4a567a5e0c04
+        licence: NOASSERTION
+        note: simulate in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 770
+          - 784
+        sha256: 455f5f26bcad63c18d2ea27657ae2a9b82e8498358c059e73b91c8fc50df8018
+        licence: NOASSERTION
+        note: handleKeyDown in 16-GPUCloth.py
+      - kind: code
+        repo: matthias-research/pages
+        commit: bfc4b63667c7e3ef683a7d6491c26f13c7e0d831
+        path: tenMinutePhysics/16-GPUCloth.py
+        lines:
+          - 794
+          - 816
+        sha256: e097ec9ca0e156867288f264ba576fe834f24a707a42e57de0f4bd7f85412727
+        licence: NOASSERTION
+        note: timerCallback in 16-GPUCloth.py
 related:
   - physics.contact-solver
   - tooling.fixed-timestep
@@ -77,7 +199,7 @@ provenance:
   written: 2026-12-13
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 ## Inputs and assumptions

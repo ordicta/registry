@@ -1,0 +1,9 @@
+id: turn-based-roguelike
+title: Roguelike core
+summary: Turn order, sight and cave generation for a grid-based game.
+cards: [gameplay.energy-turn-system, ai.shadowcasting-fov, procedural.cellular-automata-caves, ai.jump-point-search]
+order_of_work:
+  - Generate caves.
+  - Schedule turns by energy.
+  - Compute what each actor can see.
+  - Path monsters with jump point search.

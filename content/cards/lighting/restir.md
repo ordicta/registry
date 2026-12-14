@@ -97,6 +97,258 @@ references:
   - kind: doc
     title: Wyman et al., A Gentle Introduction to ReSTIR - Path Reuse in Real-Time (SIGGRAPH 2023 course notes)
     url: https://intro-to-restir.cwyman.org/presentations/2023ReSTIR_Course_Notes.pdf
+implementations:
+  - id: alipbcs-zetaray
+    variant: ZetaRay ReSTIR PT
+    repo: alipbcs/ZetaRay
+    commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+    tech: HLSL / HLSLI
+    licence: MIT
+    summary: ZetaRay's path-space ReSTIR stores a reconnection vertex per path and shifts paths between pixels by replaying the random numbers up to it, then reconnecting.
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 55
+          - 102
+        sha256: 067f586cbcf65bf16a3e0b988a6ed1ec0a22cf408083fc5f013fec28c01130ac
+        licence: MIT
+        note: MaybeSetCase2OrCase3 in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 104
+          - 143
+        sha256: 1cc3722217891632368f4c959888a950fa84badefc37f43bc8709c3eccb7e047
+        licence: MIT
+        note: EstimateDirectAndUpdateRC in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 145
+          - 192
+        sha256: 7bc9c17e439722aac57c3f0e74ed98cb98c14a16c209261de729dbe8c37dfc05
+        licence: MIT
+        note: nextBsdfSample in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 194
+          - 244
+        sha256: dc523663d7e715c14bb4b56d7ea2448a49a9f60cd467e1bcd0b66b42c009a42e
+        licence: MIT
+        note: PathTrace in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 250
+          - 293
+        sha256: acf8c8d55af693ce284db2f58480e87a78e62a2985ee5f9b1e8c04576f2dfeaa
+        licence: MIT
+        note: throughput_k in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 318
+          - 355
+        sha256: 387949745d263ec17a9dcd8a5437350d86325fc01355f8d5f43ac8642ef44293
+        licence: MIT
+        note: SetCase1 in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 360
+          - 379
+        sha256: c896d2588d22b4fc706899a1d28aac5e48957c77556b8e89069d88753abd73b9
+        licence: MIT
+        note: rngReplay in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 405
+          - 416
+        sha256: 375e681122092e2c83fa30bd2f495c7e1819ae36ad3a4333c90d54d11b47c5c3
+        licence: MIT
+        note: seed_replay in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 462
+          - 480
+        sha256: 91a5f96ad074c866cc021cdfbaa7fd3a1f448a42e6ff85b7376b12e39b860185
+        licence: MIT
+        note: WorldPosFromScreenSpace2 in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_PathTrace.hlsl
+        lines:
+          - 517
+          - 558
+        sha256: d515ed77b0f193b067b5d3832c99f6c1dee0b4401859c0ab350daf3610bb962e
+        licence: MIT
+        note: targetLum in ReSTIR_PT_PathTrace.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Reservoir.hlsli
+        lines:
+          - 9
+          - 45
+        sha256: 96797ef16e6bc6731ec7ad352437ef8def94c8220c52050a877c81d3d7c7dc63
+        licence: MIT
+        note: Update in Reservoir.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Shift.hlsli
+        lines:
+          - 65
+          - 117
+        sha256: 781e36b6246f58a25af3c8ac89412cb1cd12bc96208b70a4f5c78bf1f46fb35f
+        licence: MIT
+        note: SetCase2 in Shift.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Shift.hlsli
+        lines:
+          - 119
+          - 171
+        sha256: 279606f47bbf942a73a877c550c73f9724a1d88900171ce66010b27948c38a22
+        licence: MIT
+        note: SetCase3 in Shift.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Shift.hlsli
+        lines:
+          - 281
+          - 306
+        sha256: a24467a0b74fd40150cb240eec1453b1c0c227704a836fa8cf315a353f35e899
+        licence: MIT
+        note: Write in Shift.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Shift.hlsli
+        lines:
+          - 422
+          - 473
+        sha256: f3aebcee103b6c161b923df277c856b20d043122b34406184a829825b94fe1c9
+        licence: MIT
+        note: numBounces in Shift.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Shift.hlsli
+        lines:
+          - 476
+          - 535
+        sha256: 14f2db4d7dc19c1ff4a8a269fa91a0d2b64505b5f172d9f93545380ebda51be3
+        licence: MIT
+        note: StepPath in Shift.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Shift.hlsli
+        lines:
+          - 537
+          - 545
+        sha256: ce11008321e204474b1e342f8747994562b5f428ed2dec9200f575b26337275a
+        licence: MIT
+        note: partialJacobian in Shift.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Shift.hlsli
+        lines:
+          - 662
+          - 714
+        sha256: da171b044f3ec9a0c48bac06fdd176a6ef94e6f742296cf871688a89949d9bc1
+        licence: MIT
+        note: Shift2 in Shift.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Shift.hlsli
+        lines:
+          - 717
+          - 753
+        sha256: 2c0152a1e15de0f3375fc16eb8b9a015d05d4041dce8d35333c8266e83e7b8fa
+        licence: MIT
+        note: IsCase1 in Shift.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/Shift.hlsli
+        lines:
+          - 818
+          - 858
+        sha256: f4f91572f185e9ee4cb0127673d85781a5f40805447b23a273aee6f7e9585e2a
+        licence: MIT
+        note: Replay_kGt2 in Shift.hlsli
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_Replay.hlsl
+        lines:
+          - 362
+          - 412
+        sha256: 9a7d9da4a1aefd57b54c3a00872b27bd01fdbd05070f3d0dea9326751a2dbc76
+        licence: MIT
+        note: prevUV in ReSTIR_PT_Replay.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_Replay.hlsl
+        lines:
+          - 416
+          - 474
+        sha256: 1f7bd3a6cd1752637beb217047c24c80880f845d3eb3ca36ee167dc1d2822d69
+        licence: MIT
+        note: ctx_ntc in ReSTIR_PT_Replay.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_Replay.hlsl
+        lines:
+          - 476
+          - 533
+        sha256: 24d028902ca9a2a2c20b1d20ccc50b1cc8ec58d39eae1bf6861203a23203b3d9
+        licence: MIT
+        note: ctx_ctn in ReSTIR_PT_Replay.hlsl
+      - kind: code
+        repo: alipbcs/ZetaRay
+        commit: 6fd82f1e73360aa196e733e91b548bc95e19968a
+        path: Source/ZetaRenderPass/IndirectLighting/ReSTIR_PT/ReSTIR_PT_Reconnect_CtS.hlsl
+        lines:
+          - 179
+          - 229
+        sha256: 22ec7985c38d68b52eb9364ab08c58650fc338789ac6a44531d6b8af4905bbba
+        licence: MIT
+        note: m_curr in ReSTIR_PT_Reconnect_CtS.hlsl
 related:
   - lighting.ddgi-probes
   - rendering.temporal-antialiasing

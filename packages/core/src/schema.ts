@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const DEMOS = ["dda","greedy","ao","erosion","ocean","noise","fbm","wfc","gjk","rollback","navmesh","lookahead","sparse-set","brdf","tree","timestep","btree","xpbd","poisson","ccd","csm","skinning","boids","morton","octa","mcubes","frustum","tonemap","ssao","bloom","snapinterp","spring","fluid","goap","worley","fabrik","dualcontour","utility","flowfield","spatialhash","dqs","motionmatch","clipmap","prediction","visbuffer","htn","pom","kawase","restir","indirect","ssr","sap","impostor","gerstner","lsystem","jps","triplanar","cave","delaunay","spheretrace","orca","sdftext","shadowcast","fxaa","catmullrom","sat","slerp","twobone","msquares","floodlight","inertia","quickhull","mcts","palette","toi","earclip","islands","vcache","shirradiance","pcss"] as const;
-export const DOMAINS = ["voxels","rendering","lighting","atmosphere","water","terrain","vegetation","geometry","procedural","physics","audio","networking","ecs","ai","animation","tooling"] as const;
+export const DOMAINS = ["voxels","rendering","lighting","atmosphere","water","terrain","vegetation","geometry","procedural","physics","audio","networking","ecs","ai","animation","tooling","gameplay","camera","ui","engine"] as const;
 const id = z.string().regex(/^[a-z]+\.[a-z0-9]+(?:-[a-z0-9]+)*$/, "id must look like domain.slug-words");
 const sha40 = z.string().regex(/^[0-9a-f]{40}$/, "commit must be a full 40-character SHA");
 
@@ -17,6 +17,18 @@ export const CodeRef = z.object({
 }).strict();
 export const DocRef = z.object({ kind: z.literal("doc"), title: z.string().min(3).max(200), url: z.string().url().startsWith("http") }).strict();
 export const Reference = z.discriminatedUnion("kind", [CodeRef, DocRef]);
+
+// One implementation of the card's technique in one repository. A card can list several from different codebases;
+// the compare view lines them up. The card's own references count as the registry's implementation.
+export const Implementation = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9.-]*[a-z0-9]$/), variant: z.string().min(3).max(120), repo: z.string().regex(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/), commit: sha40,
+  tech: z.string().min(1).max(80), licence: z.string().min(1), summary: z.string().min(10).max(400),
+  approach: z.string().min(10).optional(), cost: z.string().optional(), risks: z.string().optional(),
+  /** where we learned this implementation exists; the upstream repo is the real source */
+  discovered_via: z.object({ name: z.string(), url: z.string().url() }).strict().optional(),
+  archived: z.boolean().optional(),
+  references: z.array(CodeRef).min(1),
+}).strict();
 
 export const SECTIONS = ["Inputs and assumptions","Reference mechanism","Data contract","Implementation sequence","Pitfalls and failure modes","Performance notes","Test vectors","Alternatives"] as const;
 
@@ -34,6 +46,10 @@ export const CardFrontMatter = z.object({
   demo: z.object({ id: z.enum(DEMOS), animated: z.boolean() }).strict().optional(),
   updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   stale: z.boolean().optional(),
+  /** true while the technique render is still to be made; the diagram stands in for it */
+  render_pending: z.boolean().optional(),
+  implementations: z.array(Implementation).optional(),
+  discovered_via: z.object({ name: z.string(), url: z.string().url() }).strict().optional(),
 }).strict();
 export type CardFrontMatter = z.infer<typeof CardFrontMatter>;
 
@@ -41,6 +57,13 @@ export const Pack = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/), title: z.string().min(3), summary: z.string().min(10),
   cards: z.array(id).min(2), order_of_work: z.array(z.string()).min(1),
 }).strict();
+
+// A goal names something a developer wants to build and points at the cards and packs that get them there.
+export const Goal = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/), title: z.string().min(8).max(120), summary: z.string().min(10).max(600),
+  cards: z.array(id).min(1), packs: z.array(z.string()).default([]),
+}).strict();
+export type Goal = z.infer<typeof Goal>;
 export type Pack = z.infer<typeof Pack>;
 
 export const cardJsonSchema = () => z.toJSONSchema(CardFrontMatter, { target: "draft-2020-12", io: "input" });

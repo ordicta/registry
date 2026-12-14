@@ -7,9 +7,11 @@ export const LIVE_BUDGET_MS = 25;
 export interface VisualMeta { id: string; generator: string; generator_sha256: string; seed: number; params: Record<string, unknown>; illustrative: boolean; animated: boolean; seconds: number | null; stillAt: number; alt: string; domain: string; hero: { file: string; width: number; height: number; bytes: number }; thumb: { file: string; width: number; height: number; bytes: number }; timings_ms: { setup: number; live_frame_480x270: number }; }
 export const visualPaths = (cardFile: string) => { const base = cardFile.replace(/\.md$/, ""); return { gen: base + ".visual.ts", meta: base + ".visual.json", hero: base + ".visual.webp", thumb: base + ".visual.thumb.webp" }; };
 export function loadVisual(cardFile: string): VisualMeta | null { const p = visualPaths(cardFile); return existsSync(p.meta) ? JSON.parse(readFileSync(p.meta, "utf8")) : null; }
-export function checkVisuals(cards: { id: string; file: string }[]): CardError[] {
+export function checkVisuals(cards: { id: string; file: string; render_pending?: boolean }[]): CardError[] {
   const e: CardError[] = [];
   for (const c of cards) { const p = visualPaths(c.file); const add = (code: string, message: string) => e.push({ file: c.file, code, field: "visual", message });
+    // A card may ship before its render, with render_pending: true. Once the stills exist the flag has to go.
+    if (c.render_pending) { if (existsSync(p.meta)) add("E_VISUAL_PENDING", "stills exist: remove render_pending from the card"); continue; }
     if (!existsSync(p.gen)) { add("E_VISUAL_GENERATOR", "missing technique visual generator " + p.gen + " (see docs/card-guide.md)"); continue; }
     if (!existsSync(p.meta) || !existsSync(p.hero) || !existsSync(p.thumb)) { add("E_VISUAL_MISSING", "stills not rendered: run node scripts/visuals.ts --card " + c.id); continue; }
     const m = JSON.parse(readFileSync(p.meta, "utf8")) as VisualMeta; const sha = createHash("sha256").update(readFileSync(p.gen)).digest("hex");

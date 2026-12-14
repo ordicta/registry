@@ -1,0 +1,9 @@
+id: game-ai-toolkit
+title: Enemies that think and move
+summary: Decision making, navigation and local avoidance for groups of agents.
+cards: [ai.navmesh-building, ai.navmesh-pathfinding, ai.behaviour-trees, ai.utility-ai, ai.orca-collision-avoidance]
+order_of_work:
+  - Build the navmesh from level geometry.
+  - Path across it with A* and string pulling.
+  - Choose actions with a behaviour tree, scoring options with utility where needed.
+  - Add ORCA so crowds do not collide.

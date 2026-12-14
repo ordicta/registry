@@ -104,6 +104,208 @@ references:
   - kind: doc
     title: Lettier, 3D Game Shaders for Beginners, Screen Space Reflection
     url: https://lettier.github.io/3d-game-shaders-for-beginners/screen-space-reflection.html
+implementations:
+  - id: turanszkij-wickedengine
+    variant: Wicked Engine stochastic SSR
+    repo: turanszkij/WickedEngine
+    commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+    tech: HLSL / HLSLI
+    licence: MIT
+    summary: Wicked Engine picks a jittered reflection direction from the roughness lobe, marches it through a min/max depth pyramid, refines hits with a binary search and resolves and accumulates the result over frames.
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_depthHierarchyCS.hlsl
+        lines:
+          - 11
+          - 41
+        sha256: dcbea478662b26154c292b23bd552ef16a64fbae8398c40b9326e707735675d4
+        licence: MIT
+        note: depthMax in ssr_depthHierarchyCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_raytraceCS.hlsl
+        lines:
+          - 24
+          - 75
+        sha256: f100a86a45f306ea2b35760ea669efd2e7734c281c86d431bc71b31f4760e5ff
+        licence: MIT
+        note: AdvanceRay in ssr_raytraceCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_raytraceCS.hlsl
+        lines:
+          - 77
+          - 130
+        sha256: e00383d312cbc8ce12aad6567ae5387a456ffbb72c9648b440cabcc073d9bfeb
+        licence: MIT
+        note: HierarchicalRaymarch in ssr_raytraceCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_raytraceCS.hlsl
+        lines:
+          - 132
+          - 191
+        sha256: e2055121d4c0456f5fa3a14b43b31b33d864e1a94e303ebd254c4ee31b02b605
+        licence: MIT
+        note: BinarySearch in ssr_raytraceCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_raytraceCS.hlsl
+        lines:
+          - 192
+          - 225
+        sha256: 9847fb01b49e38f5934e41a03f7ccfbb3a9581c3e0fe1b686e593bbf1dc31751
+        licence: MIT
+        note: ValidateHit in ssr_raytraceCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_raytraceCS.hlsl
+        lines:
+          - 227
+          - 282
+        sha256: 7784a519ef3955173ee775ab37e296c085fa5a8aa1224be753fa21be4ee00c20
+        licence: MIT
+        note: screenJitter in ssr_raytraceCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_raytraceCS.hlsl
+        lines:
+          - 313
+          - 353
+        sha256: f922903e30619d65093a57d295f364adba32bf6cd7b03d845911b72af5b386bb
+        licence: MIT
+        note: rayStartScreen in ssr_raytraceCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_raytraceCS.hlsl
+        lines:
+          - 355
+          - 376
+        sha256: bec3bd34d3872b59ab1a1af0aa04d9efb66e80e321aab6e9e3243bccecda0d5b
+        licence: MIT
+        note: prevHitUV in ssr_raytraceCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/stochasticSSRHF.hlsli
+        lines:
+          - 6
+          - 28
+        sha256: 5c8ee071a9c8c1a96dc8b8deb3d29bee85423ecb0860966ca43a5fcbe13e2c0b
+        licence: MIT
+        note: NeedReflection in stochasticSSRHF.hlsli
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/stochasticSSRHF.hlsli
+        lines:
+          - 56
+          - 115
+        sha256: 60ef5b96b60ade684ede5dc827ca76c6d43ae16da8d147d3183e5c6b5a7afbe2
+        licence: MIT
+        note: SampleDisk in stochasticSSRHF.hlsli
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/stochasticSSRHF.hlsli
+        lines:
+          - 112
+          - 148
+        sha256: d0d2a2275b9b234acd58de62e947d3a3cdd3d4e4d1c39192ec45352d01f04f81
+        licence: MIT
+        note: Luminance in stochasticSSRHF.hlsli
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_resolveCS.hlsl
+        lines:
+          - 16
+          - 50
+        sha256: 9847b9b18e388f2d01902e4f8aede5610a3d8263fd2bf86423a4dfe5c629f035
+        licence: MIT
+        note: GetWeight in ssr_resolveCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_resolveCS.hlsl
+        lines:
+          - 57
+          - 84
+        sha256: 96eb0f401fe2bfe0c40a4c8e6709263b18c8dd43956e324e6cbc4a2fca790f10
+        licence: MIT
+        note: hammersley2d_random in ssr_resolveCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_resolveCS.hlsl
+        lines:
+          - 105
+          - 163
+        sha256: 6b1a0f5964d790a7daf28e5d613163de3c2de6cf6909f162107d569229bde12e
+        licence: MIT
+        note: closestRayLength in ssr_resolveCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_temporalCS.hlsl
+        lines:
+          - 16
+          - 49
+        sha256: 3609f335122bbf296a57aba4192ccee7f70a0064dfb7e7e793e4978d73bca102
+        licence: MIT
+        note: GetDisocclusion in ssr_temporalCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_temporalCS.hlsl
+        lines:
+          - 51
+          - 105
+        sha256: 3e27c1efdffda1fa881b7c9bd291690c0943879ee1573057bc9fccc659194196
+        licence: MIT
+        note: SamplePreviousColor in ssr_temporalCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_temporalCS.hlsl
+        lines:
+          - 107
+          - 152
+        sha256: b89f89ffe43821ecd30604c8d93d1439495a8250efb09e472aea782dbc3f1259
+        licence: MIT
+        note: ssr_frame in ssr_temporalCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_temporalCS.hlsl
+        lines:
+          - 157
+          - 212
+        sha256: 220c5eb34ec6d76825e05100bec55460b977733b731617456cccb257ba583286
+        licence: MIT
+        note: prevUVReflectionHit in ssr_temporalCS.hlsl
+      - kind: code
+        repo: turanszkij/WickedEngine
+        commit: 42f03d3b89adf2afe6087555b8d96e6399a24dd2
+        path: WickedEngine/shaders/ssr_temporalCS.hlsl
+        lines:
+          - 220
+          - 235
+        sha256: 38e5a6d3a895cdee71588ef1a17c145e551b2e631ba176a261a9b74a266f6e01
+        licence: MIT
+        note: varianceResponse in ssr_temporalCS.hlsl
 related:
   - rendering.pbr-brdf
   - rendering.screen-space-ambient-occlusion

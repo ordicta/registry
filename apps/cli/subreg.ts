@@ -9,6 +9,11 @@ const COMMANDS = {
   search: { args: "<query> [--domain d] [--licence spdx] [--limit n]", does: "Search cards" },
   get: { args: "<id> [--format brief|full|checklist|skill|md]", does: "Read one card" },
   packs: { args: "", does: "List packs" },
+  goals: { args: "", does: "List developer goals" },
+  goal: { args: "<id>", does: "Read one goal with its cards and packs" },
+  compare: { args: "[<card-id>] [--table]", does: "Compare a technique's implementations side by side; with no id, list cards that have 2+" },
+  prompt: { args: "<card-id> [--mode research|implement|improve|verify] [--target text]", does: "Print a ready-made agent prompt (text) or all four (JSON)" },
+  changelog: { args: "[--kind cards|feature|recheck|audit|fix] [--since YYYY-MM-DD] [--limit n]", does: "Registry changes, newest first" },
   export: { args: "pack <id> --as agents-md|skill | card <id> --as skill", does: "Export a pack or card as AGENTS.md or SKILL.md text" },
   vote: { args: "<id> <1|-1|0>", does: "Vote (needs SUBREG_TOKEN with vote scope)" },
   report: { args: "<id> <worked|partly|failed> [--notes text] [--env text]", does: "Report an outcome (report scope)" },
@@ -41,6 +46,20 @@ switch (cmd) {
   case "search": { if (!pos[1]) fail("usage", "search needs a query"); const u = new URLSearchParams({ q: pos.slice(1).join(" "), limit: opt("limit") ?? "10" }); if (opt("domain")) u.set("domain", opt("domain")!); if (opt("licence")) u.set("licence", opt("licence")!); out(await call("/v1/cards?" + u)); break; }
   case "get": { if (!pos[1]) fail("usage", "get needs an id"); const f = opt("format") ?? "full"; out(f === "md" ? await call("/cards/" + pos[1] + ".md") : await call("/v1/cards/" + pos[1] + "?format=" + f)); break; }
   case "packs": out(await call("/v1/packs")); break;
+  case "goals": out(await call("/v1/goals")); break;
+  case "goal": if (!pos[1]) fail("usage", "goal <id>"); out(await call("/v1/goals/" + pos[1])); break;
+  case "compare": {
+    if (!pos[1]) { out(await call("/v1/compare")); break; }
+    const r = await call("/v1/cards/" + pos[1] + "/compare");
+    if (argv.includes("--table")) { const w = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s).padEnd(n); out([w("variant", 34) + w("repo", 32) + w("tech", 14) + "licence", ...r.items.map((i: any) => w(i.variant, 34) + w(i.repo, 32) + w(i.tech, 14) + i.licence)].join("\n")); }
+    else out(r); break;
+  }
+  case "prompt": {
+    if (!pos[1]) fail("usage", "prompt <card-id> [--mode m] [--target text]");
+    const u = new URLSearchParams(); if (opt("mode")) u.set("mode", opt("mode")!); if (opt("target")) u.set("target", opt("target")!);
+    const r = await call("/v1/cards/" + pos[1] + "/prompts?" + u); out(opt("mode") ? r.text : r); break;
+  }
+  case "changelog": { const u = new URLSearchParams(); for (const k of ["kind", "since", "limit"]) if (opt(k)) u.set(k, opt(k)!); out(await call("/v1/changelog?" + u)); break; }
   case "export": {
     const [, kind, id] = pos; const as = opt("as") ?? (kind === "card" ? "skill" : "agents-md");
     if (kind === "pack" && id) out((await call("/v1/packs/" + id + "/export?as=" + as)).content);

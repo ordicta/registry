@@ -37,7 +37,7 @@ provenance:
   written: 2026-12-13
   review: unreviewed
   seed: orvydra-research-2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 ## Inputs and assumptions

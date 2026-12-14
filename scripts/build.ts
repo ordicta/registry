@@ -5,9 +5,12 @@ import { loadVisual, visualPaths, LIVE_BUDGET_MS } from "../packages/core/src/vi
 import { createHash } from "node:crypto";
 import { validateAll } from "../packages/checker/src/check.ts";
 import { cardJsonSchema, packJsonSchema } from "../packages/core/src/schema.ts";
+import { implementationsOf } from "../packages/core/src/compare.ts";
+import { buildChangelog } from "../packages/core/src/changelog.ts";
 import { cover, DOMAIN_COLORS } from "../packages/diagrams/src/cover.ts";
 
-const { cards, packs, errors, shaders, skills, rejectedSkills } = await validateAll();
+const { cards, packs, goals, errors, shaders, skills, rejectedSkills } = await validateAll();
+const changelog = buildChangelog(cards);
 if (errors.length) { for (const e of errors) console.error(e.code, e.file, e.field ?? "", e.message); process.exit(1); }
 const q = (s: unknown) => s == null ? "NULL" : "'" + String(s).replace(/'/g, "''") + "'";
 // Visual fields agents get with every card. URLs are relative to the API base; the Worker prefixes them.
@@ -17,7 +20,8 @@ const visual = (c: any) => ({ technique_visual: tv(c), diagram: { url: "/diagram
 // Shaders and skills link to cards both ways.
 const shaderLinks = (id: string) => shaders.filter((s) => s.related.includes(id)).map((s) => ({ id: s.id, title: s.title }));
 const skillsFor = (id: string) => skills.filter((s) => s.cards.includes(id));
-const extra = (c: any) => ({ shaders: shaderLinks(c.id), agent_skills: skillsFor(c.id) });
+const goalsFor = (id: string) => goals.filter((g) => g.cards.includes(id)).map((g) => ({ id: g.id, title: g.title }));
+const extra = (c: any) => { const impl = implementationsOf(c); return { shaders: shaderLinks(c.id), agent_skills: skillsFor(c.id), goals: goalsFor(c.id), compare: impl.length >= 2 ? { count: impl.length, url: "/v1/cards/" + c.id + "/compare", page: "/compare/" + c.id } : null, prompts: { modes: ["research", "implement", "improve", "verify"], url: "/v1/cards/" + c.id + "/prompts" }, render_pending: !!c.render_pending }; };
 const shaderJson = (s: any) => { const { sources, glsl_es, slug, ...m } = s; return { ...m, languages: ["slang", "wgsl", "hlsl", "msl", "glsl"], links: { page: "/shaders/" + slug, source: Object.fromEntries(["slang", "wgsl", "hlsl", "msl", "glsl"].map((l) => [l, "/v1/shaders/" + s.id + "/source/" + l])) }, related_cards: s.related, agent_skills: skills.filter((k) => k.shaders.includes(s.id)).map((k) => ({ id: k.id, name: k.name, url: k.source.url })) }; };
 const index = cards.map(({ file, diagramSvg, ...c }) => ({ ...c, ...visual({ ...c, diagramSvg, file }), ...extra(c), path: file }));
 const sql: string[] = [
@@ -25,6 +29,8 @@ const sql: string[] = [
   "CREATE TABLE cards (id TEXT PRIMARY KEY, title TEXT NOT NULL, summary TEXT NOT NULL, domain TEXT NOT NULL, tags TEXT NOT NULL, status TEXT NOT NULL, licences TEXT NOT NULL, languages TEXT NOT NULL, content_hash TEXT NOT NULL, updated TEXT NOT NULL, json TEXT NOT NULL, markdown TEXT NOT NULL, diagram_svg TEXT NOT NULL, cover_svg TEXT NOT NULL, animated INTEGER NOT NULL DEFAULT 0, demo TEXT, visual TEXT);",
   "CREATE VIRTUAL TABLE cards_fts USING fts5(id UNINDEXED, title, summary, tags, body, tokenize = 'porter unicode61');",
   "CREATE TABLE packs (id TEXT PRIMARY KEY, title TEXT NOT NULL, json TEXT NOT NULL);",
+  "DROP TABLE IF EXISTS goals;", "CREATE TABLE goals (id TEXT PRIMARY KEY, title TEXT NOT NULL, json TEXT NOT NULL);",
+  "DROP TABLE IF EXISTS changelog;", "CREATE TABLE changelog (id TEXT PRIMARY KEY, date TEXT NOT NULL, kind TEXT NOT NULL, json TEXT NOT NULL);",
   "DROP TABLE IF EXISTS shaders_fts;", "DROP TABLE IF EXISTS shaders;",
   "CREATE TABLE shaders (id TEXT PRIMARY KEY, title TEXT NOT NULL, summary TEXT NOT NULL, techniques TEXT NOT NULL, json TEXT NOT NULL, slang TEXT NOT NULL, wgsl TEXT NOT NULL, hlsl TEXT NOT NULL, msl TEXT NOT NULL, glsl TEXT NOT NULL, glsl_es TEXT NOT NULL);",
   "CREATE VIRTUAL TABLE shaders_fts USING fts5(id UNINDEXED, title, summary, techniques, note, tokenize = 'porter unicode61');",
@@ -49,14 +55,16 @@ for (const s of shaders) {
   sql.push("INSERT INTO shaders VALUES (" + [s.id, s.title, s.summary, s.techniques.join(" "), JSON.stringify(shaderJson(s)), s.sources.slang, s.sources.wgsl, s.sources.hlsl, s.sources.msl, s.sources.glsl, s.glsl_es].map(q).join(", ") + ");");
   sql.push("INSERT INTO shaders_fts (id, title, summary, techniques, note) VALUES (" + [s.id, s.title, s.summary, s.techniques.join(" ").replace(/-/g, " "), s.note].map(q).join(", ") + ");");
 }
+for (const g of goals) sql.push("INSERT INTO goals VALUES (" + [g.id, g.title, JSON.stringify(g)].map(q).join(", ") + ");");
+for (const e of changelog) sql.push("INSERT INTO changelog VALUES (" + [e.id, e.date, e.kind, JSON.stringify(e)].map(q).join(", ") + ");");
 for (const p of packs) sql.push("INSERT INTO packs VALUES (" + [p.id, p.title, JSON.stringify(p)].map(q).join(", ") + ");");
 await mkdir("build", { recursive: true });
 await rm("apps/web/public/visuals", { recursive: true, force: true }); await mkdir("apps/web/public/visuals", { recursive: true });
 for (const c of cards) { const p = visualPaths(c.file); if (!loadVisual(c.file)) continue; await copyFile(p.hero, "apps/web/public/visuals/" + c.id + ".webp"); await copyFile(p.thumb, "apps/web/public/visuals/" + c.id + ".thumb.webp"); }
 const seed = sql.join("\n") + "\n";
 await writeFile("build/seed.sql", seed);
-await writeFile("build/index.json", JSON.stringify({ cards: index, packs }, null, 1));
-await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, shaders: shaders.map(shaderJson), skills, rejected_skills: rejectedSkills }));
+await writeFile("build/index.json", JSON.stringify({ cards: index, packs, goals, changelog }, null, 1));
+await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, goals, changelog, shaders: shaders.map(shaderJson), skills, rejected_skills: rejectedSkills }));
 await mkdir("apps/api/src/generated", { recursive: true });
 await writeFile("apps/api/src/generated/schemas.ts", "export const cardSchema = " + JSON.stringify(cardJsonSchema()) + ";\nexport const packSchema = " + JSON.stringify(packJsonSchema()) + ";\n");
 { const { execFileSync } = await import("node:child_process"); let commit = process.env.WORKERS_CI_COMMIT_SHA ?? ""; if (!commit) { try { commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch { commit = "unknown"; } }
@@ -64,4 +72,4 @@ await writeFile("apps/api/src/generated/schemas.ts", "export const cardSchema = 
 await mkdir("schemas", { recursive: true });
 await writeFile("schemas/card.v1.json", JSON.stringify(cardJsonSchema(), null, 2) + "\n");
 await writeFile("schemas/pack.v1.json", JSON.stringify(packJsonSchema(), null, 2) + "\n");
-console.log("built", cards.length, "cards,", packs.length, "packs, seed sha256", createHash("sha256").update(seed).digest("hex").slice(0, 16));
+console.log("built", cards.length, "cards,", packs.length, "packs,", goals.length, "goals,", changelog.length, "changelog entries,", cards.filter((c) => implementationsOf(c).length >= 2).length, "compare entries, seed sha256", createHash("sha256").update(seed).digest("hex").slice(0, 16));

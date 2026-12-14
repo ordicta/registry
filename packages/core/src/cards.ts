@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { parse as parseYaml } from "yaml";
-import { CardFrontMatter, Pack, SECTIONS } from "./schema.ts";
+import { CardFrontMatter, Pack, Goal, SECTIONS } from "./schema.ts";
 
 export interface Card extends CardFrontMatter { body: string; sections: Record<string, string>; file: string; contentHash: string; diagramSvg?: string; }
 
@@ -87,4 +87,29 @@ export async function loadPacks(cards: Card[], root = "content/packs") {
     packs.push(r.data);
   }
   return { packs, errors };
+}
+
+export async function loadGoals(cards: Card[], packs: Pack[], root = "content/goals") {
+  const goals: Goal[] = []; const errors: CardError[] = [];
+  const ids = new Set(cards.map((c) => c.id)); const pids = new Set(packs.map((p) => p.id)); const seen = new Set<string>();
+  for (const f of (await readdir(root).catch(() => [])).filter((f) => f.endsWith(".yaml")).sort()) {
+    const file = path.join(root, f); const list = parseYaml(await readFile(file, "utf8"));
+    if (!Array.isArray(list)) { errors.push({ file, code: "E_SCHEMA", message: "a goals file holds a list of goals" }); continue; }
+    for (const g of list) {
+      const r = Goal.safeParse(g);
+      if (!r.success) { for (const i of r.error.issues) errors.push({ file, code: "E_SCHEMA", field: String(g?.id ?? "") + "." + i.path.join("."), message: i.message }); continue; }
+      if (seen.has(r.data.id)) errors.push({ file, code: "E_DUPLICATE_ID", field: "id", message: "duplicate goal " + r.data.id }); seen.add(r.data.id);
+      for (const c of r.data.cards) if (!ids.has(c)) errors.push({ file, code: "E_GOAL_CARD", field: r.data.id, message: "unknown card " + c });
+      for (const p of r.data.packs) if (!pids.has(p)) errors.push({ file, code: "E_GOAL_PACK", field: r.data.id, message: "unknown pack " + p });
+      goals.push(r.data);
+    }
+  }
+  return { goals, errors };
+}
+
+/** Every pinned code reference on a card, its own and its implementations', without duplicates. */
+export function allCodeRefs(c: Card) {
+  const seen = new Set<string>(); const out: any[] = [];
+  for (const r of [...c.references, ...(c.implementations ?? []).flatMap((i) => i.references)]) { if (r.kind !== "code") continue; const k = r.repo + "@" + r.commit + ":" + r.path + "#" + r.lines.join("-"); if (seen.has(k)) continue; seen.add(k); out.push(r); }
+  return out as Extract<Card["references"][number], { kind: "code" }>[];
 }

@@ -25,6 +25,88 @@ references:
   - kind: doc
     title: A Scalable and Production Ready Sky and Atmosphere Rendering Technique (Sebastien Hillaire, EGSR 2020)
     url: https://sebh.github.io/publications/egsr2020.pdf
+implementations:
+  - id: bevyengine-bevy
+    variant: Bevy atmosphere LUTs
+    repo: bevyengine/bevy
+    commit: 68a10d402d5b0c3a16ca110e34e5dcd54a14f484
+    tech: WESL
+    licence: Apache-2.0
+    summary: Bevy precomputes transmittance and multiple-scattering tables, renders a sky-view table and an aerial-perspective froxel volume each frame, and composites the sky from them, in the style of Hillaire's 2020 paper.
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: bevyengine/bevy
+        commit: 68a10d402d5b0c3a16ca110e34e5dcd54a14f484
+        path: crates/bevy_pbr/src/atmosphere/transmittance_lut.wesl
+        lines:
+          - 12
+          - 51
+        sha256: 6d6021dd3edcf0124ddaf390a5376c228cac5bf5b49b26bdc9e1d703aa5d8445
+        licence: Apache-2.0
+        note: ray_optical_depth in transmittance_lut.wesl
+      - kind: code
+        repo: bevyengine/bevy
+        commit: 68a10d402d5b0c3a16ca110e34e5dcd54a14f484
+        path: crates/bevy_pbr/src/atmosphere/multiscattering_lut.wesl
+        lines:
+          - 16
+          - 53
+        sha256: ae6a28d3124c96cb8bd155d416e60141d4447ec49e1d424b2869a76135e1ad5e
+        licence: Apache-2.0
+        note: s2_sequence in multiscattering_lut.wesl
+      - kind: code
+        repo: bevyengine/bevy
+        commit: 68a10d402d5b0c3a16ca110e34e5dcd54a14f484
+        path: crates/bevy_pbr/src/atmosphere/multiscattering_lut.wesl
+        lines:
+          - 55
+          - 77
+        sha256: bcaeeb4bfc42fb4b37c522a0995875bd9fa8b062940a475de64e9a01264f285a
+        licence: Apache-2.0
+        note: psi_ms in multiscattering_lut.wesl
+      - kind: code
+        repo: bevyengine/bevy
+        commit: 68a10d402d5b0c3a16ca110e34e5dcd54a14f484
+        path: crates/bevy_pbr/src/atmosphere/multiscattering_lut.wesl
+        lines:
+          - 84
+          - 137
+        sha256: e4073cadd5277d171a18c767a4751859a4f02a675b0e048f4ef8d3eb5341ced6
+        licence: Apache-2.0
+        note: sample_multiscattering_dir in multiscattering_lut.wesl
+      - kind: code
+        repo: bevyengine/bevy
+        commit: 68a10d402d5b0c3a16ca110e34e5dcd54a14f484
+        path: crates/bevy_pbr/src/atmosphere/sky_view_lut.wesl
+        lines:
+          - 18
+          - 40
+        sha256: 9d66921130c6a73c7fe24903296fd9bd78bf40a995c4377106727e1ad01034a8
+        licence: Apache-2.0
+        note: raymarch_atmosphere in sky_view_lut.wesl
+      - kind: code
+        repo: bevyengine/bevy
+        commit: 68a10d402d5b0c3a16ca110e34e5dcd54a14f484
+        path: crates/bevy_pbr/src/atmosphere/aerial_view_lut.wesl
+        lines:
+          - 12
+          - 63
+        sha256: 73a4f8b47802ebf6731eeb80bd99b8dfb810f9df65d448de0a3effadeef50636
+        licence: Apache-2.0
+        note: log_inscattering in aerial_view_lut.wesl
+      - kind: code
+        repo: bevyengine/bevy
+        commit: 68a10d402d5b0c3a16ca110e34e5dcd54a14f484
+        path: crates/bevy_pbr/src/atmosphere/render_sky.wesl
+        lines:
+          - 32
+          - 81
+        sha256: 39516618c2cd52bc0a485fe7cf9e1e4cf5d3a30d8eb8d4ef17784fd3361cf33a
+        licence: Apache-2.0
+        note: mean_transmittance in render_sky.wesl
 related:
   - atmosphere.precomputed-scattering
   - atmosphere.volumetric-clouds
@@ -34,7 +116,7 @@ provenance:
   written: 2026-12-13
   review: unreviewed
   seed: orvydra-research-2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 ## Inputs and assumptions

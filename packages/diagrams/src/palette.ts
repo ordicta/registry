@@ -16,4 +16,8 @@ export const DOMAIN_COLORS: Record<string, { hue: string; deep: string; glow: st
   animation: { hue: "#bef264", deep: "#1c2606", glow: "#ecfccb", alt: "#f472b6", label: "Animation" },
   ai: { hue: "#34d399", deep: "#06261b", glow: "#b0f5d8", alt: "#f59e0b", label: "AI" },
   tooling: { hue: "#94a3b8", deep: "#121821", glow: "#e2e8f0", alt: "#38bdf8", label: "Tooling" },
+  gameplay: { hue: "#fb923c", deep: "#2b1406", glow: "#ffd7b5", alt: "#22d3ee", label: "Gameplay" },
+  camera: { hue: "#2dd4bf", deep: "#06261f", glow: "#b4f7ea", alt: "#f472b6", label: "Camera" },
+  ui: { hue: "#e879f9", deep: "#2a0b2e", glow: "#f8ccff", alt: "#a3e635", label: "UI and text" },
+  engine: { hue: "#818cf8", deep: "#11143a", glow: "#d3d7ff", alt: "#fbbf24", label: "Engine" },
 };

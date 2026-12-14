@@ -53,6 +53,168 @@ references:
   - kind: doc
     title: Jeff Orkin, Three States and a Plan, The A.I. of F.E.A.R. (GDC 2006 paper, CiteSeerX)
     url: https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=012ef03d0f951092b8645b69aebdbce900ac03e4
+implementations:
+  - id: crashkonijn-goap
+    variant: Unity job-based GOAP resolver
+    repo: crashkonijn/GOAP
+    commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+    tech: C#
+    licence: Apache-2.0
+    summary: A Unity GOAP library that turns each agent type's actions and goals into a node graph, then searches it backwards from the goal with A* inside a Burst job using a native binary heap.
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/GraphBuilder.cs
+        lines:
+          - 16
+          - 74
+        sha256: dc1f093cedd55fbdade6d093f77871d0c1a67fd5dcb20cdf64e0fd1901d21e69
+        licence: Apache-2.0
+        note: ConnectNodes in GraphBuilder.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/GraphBuilder.cs
+        lines:
+          - 76
+          - 128
+        sha256: 2f17663549740c919cf0629fd5cbdce0192a5a9a8474aaa650b78be7a842bcb4
+        licence: Apache-2.0
+        note: AreConflicting in GraphBuilder.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/GraphResolverJob.cs
+        lines:
+          - 9
+          - 57
+        sha256: 9ee89bd52feedb4e8c51313a9a963f102408b4da8d4e17a949fa41589bd3204f
+        licence: Apache-2.0
+        note: NodeSorter in GraphResolverJob.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/GraphResolverJob.cs
+        lines:
+          - 60
+          - 114
+        sha256: 4e91609ec0b34719b1859d4c4a56407265aa488fcad9ace344867b2c903b66e1
+        licence: Apache-2.0
+        note: RunData in GraphResolverJob.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/GraphResolverJob.cs
+        lines:
+          - 116
+          - 145
+        sha256: c8f8c5b73aff895d422d6c1e404660b3e381d7d59d803fa55d4593888d6bef7f
+        licence: Apache-2.0
+        note: openList in GraphResolverJob.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/GraphResolverJob.cs
+        lines:
+          - 147
+          - 205
+        sha256: 682c6bcb55db02acd48e42f3d2496b3b8381bd24414f464ed02a33ae7245fd49
+        licence: Apache-2.0
+        note: AddConnections in GraphResolverJob.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/GraphResolverJob.cs
+        lines:
+          - 210
+          - 256
+        sha256: 20f3f3db9099ba0165f3d604f03a5a3fb1ac0fba4a6fe78cbe53d6c2bba7ce9b
+        licence: Apache-2.0
+        note: GetDistanceCost in GraphResolverJob.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/GraphResolverJob.cs
+        lines:
+          - 258
+          - 300
+        sha256: a843ef5baf69bb9fe71d61a3cfc166f4bc1eea2b7f85e74b75ea399f1029970e
+        licence: Apache-2.0
+        note: GetCheapestCostForCondition in GraphResolverJob.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/NativeHeap.cs
+        lines:
+          - 343
+          - 377
+        sha256: 4011d046b66c76aef86524ebe15bacccfa7202ebabde9eaa5191a03280d71b63
+        licence: Apache-2.0
+        note: TryPop in NativeHeap.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/ResolveHandle.cs
+        lines:
+          - 20
+          - 51
+        sha256: 6bcb892120d47189715ce4d92a2e5bc03afe9c866522c974b5024bd8fd92ff20
+        licence: Apache-2.0
+        note: Schedule in ResolveHandle.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Resolver/ResolveHandle.cs
+        lines:
+          - 54
+          - 87
+        sha256: c0e254724e83f407ce0dee7947d766481a585ede50a801ed7c92eefb03f0f988
+        licence: Apache-2.0
+        note: Complete in ResolveHandle.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Runtime/Classes/Runners/AgentTypeJobRunner.cs
+        lines:
+          - 41
+          - 90
+        sha256: dbc3df1718d0cfc54c8cc3d30fa894f1c6383e11e8dd83a78c0c4b7ee90d658c
+        licence: Apache-2.0
+        note: NoActionFound in AgentTypeJobRunner.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Runtime/Classes/Runners/AgentTypeJobRunner.cs
+        lines:
+          - 108
+          - 160
+        sha256: f439b7f55febd95339c43590cc6cc262952573ec8ec5578c93ffa2c387149872
+        licence: Apache-2.0
+        note: FillBuilders in AgentTypeJobRunner.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Runtime/Classes/Runners/AgentTypeJobRunner.cs
+        lines:
+          - 163
+          - 210
+        sha256: 1fca10e54611960d930fb5d976f440b2491ac72c5f053efece21ee33b4336561
+        licence: Apache-2.0
+        note: SetExecutable in AgentTypeJobRunner.cs
+      - kind: code
+        repo: crashkonijn/GOAP
+        commit: 7fb29cfe59dc61aa8cf1f69880d3ef95fc29126c
+        path: Package/Runtime/CrashKonijn.Goap.Runtime/Classes/Runners/AgentTypeJobRunner.cs
+        lines:
+          - 212
+          - 251
+        sha256: 939f6b4013a65ed069f33b7fd80835e69bad0d963db9fcf41b885f0a13eedea1
+        licence: Apache-2.0
+        note: MayResolve in AgentTypeJobRunner.cs
 related:
   - ai.behaviour-trees
   - ai.navmesh-pathfinding

@@ -38,6 +38,38 @@ references:
   - kind: doc
     title: Real-Time GPU Tree Generation (Kuth et al., 2025)
     url: https://coburggraphicslab.github.io/files/Kuth25RTG.pdf
+implementations:
+  - id: samg-coder-procthreetree
+    variant: ProcThreeTree growth
+    repo: SamG-Coder/ProcThreeTree
+    commit: b50623b6e55085abba9e2a9d97c7e3e65eb26c4c
+    tech: JavaScript (three.js)
+    licence: MIT
+    summary: A three.js tree generator that grows ranked branches recursively and places leaf clusters with a seeded random generator.
+    discovered_via:
+      name: Blueprintbin
+      url: https://blueprintbin.com
+    references:
+      - kind: code
+        repo: SamG-Coder/ProcThreeTree
+        commit: b50623b6e55085abba9e2a9d97c7e3e65eb26c4c
+        path: src/grow.js
+        lines:
+          - 132
+          - 172
+        sha256: fe259b9a82f924ebc52c5b00141177798b5b9294f87ab286bce4c20b74fcc605
+        licence: MIT
+        note: leafRand in grow.js
+      - kind: code
+        repo: SamG-Coder/ProcThreeTree
+        commit: b50623b6e55085abba9e2a9d97c7e3e65eb26c4c
+        path: src/grow.js
+        lines:
+          - 1303
+          - 1332
+        sha256: dd3793321bb8b8fbab45f99865f928a4289324321e9e99960c4b98e67b84406c
+        licence: MIT
+        note: rank in grow.js
 related:
   - procedural.noise-simplex
 provenance:
@@ -46,7 +78,7 @@ provenance:
   written: 2026-12-13
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 ## Inputs and assumptions
