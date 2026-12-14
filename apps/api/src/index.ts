@@ -7,7 +7,7 @@ import { openapi } from "./openapi.ts";
 import { handleMcp, TOOLS } from "./mcp.ts";
 import { starterKit } from "../../../packages/core/src/start.ts";
 import { listGoals, getGoal, compareCard, listComparable, cardPrompts, getChangelog, changelogAtom } from "./extras.ts";
-import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest, composeHandoffRequest, briefFromQuery, listTests, getCardTests, listLooks, getLook, compareLooksRequest } from "./ai.ts";
+import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest, composeHandoffRequest, briefFromQuery, listTests, getCardTests, listLooks, getLook, compareLooksRequest, listSlices, getSlice } from "./ai.ts";
 export { RateLimiter } from "./limiter.ts";
 
 export interface Env { DB: D1Database; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
@@ -230,6 +230,8 @@ app.post("/v1/handoff", async (c) => { let b: unknown; try { b = await c.req.jso
 app.get("/v1/looks", (c) => c.json(listLooks()));
 app.get("/v1/looks/:id", (c) => c.json(getLook(c.req.param("id"))));
 app.post("/v1/looks/compare", async (c) => { let b: unknown; try { b = await c.req.json(); } catch { throw err(400, "E_BAD_JSON", "request body must be JSON"); } const r = compareLooksRequest(b); return c.req.query("format") === "text" ? c.text(r.text) : c.json(r); });
+app.get("/v1/slices", (c) => c.json(listSlices()));
+app.get("/v1/slices/:id", (c) => c.json(getSlice(c.req.param("id"))));
 app.get("/v1/brief", async (c) => { const r = await briefFromQuery(c.env, c.req.query()); return c.req.query("format") === "text" ? c.text(r.text) : c.json(r); });
 app.get("/v1/vocabulary", (c) => c.json(listVocabulary(c.req.query("kind"))));
 app.get("/v1/vocabulary/:id", (c) => c.json(getConcept(c.req.param("id"))));
@@ -289,7 +291,7 @@ app.get("/llms.txt", async (c) => {
   return c.text(lines.join("\n") + "\n");
 });
 app.get("/llms-full.txt", async (c) => c.text((await c.env.DB.prepare("SELECT markdown FROM cards ORDER BY domain, id").all<any>()).results.map((r: any) => r.markdown).join("\n\n---\n\n")));
-app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/changelog", "/vocabulary", "/start", "/project", "/handoff", "/board", "/looks", "/agents"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
+app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/changelog", "/vocabulary", "/start", "/project", "/handoff", "/board", "/looks", "/slice", "/agents"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
 app.post("/mcp", async (c) => handleMcp(c.env, c.get("auth"), c.req.raw));
 app.get("/mcp", (c) => c.json({ error: { code: "E_METHOD", message: "use POST with JSON-RPC" } }, 405));
 app.get("/v1/goals", async (c) => c.json(await listGoals(c.env)));

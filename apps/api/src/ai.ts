@@ -1,8 +1,9 @@
 // Plain-language search, vocabulary, briefs, agent-runnable tests and the starter kit, for the HTTP API, MCP and CLI.
 // The shared logic lives in packages/core; this file only resolves card data from D1 and shapes responses.
 import { ApiError, getCard, type Env } from "./index.ts";
-import { BriefInput, composeBrief, briefText, briefInputFromQuery, withBoard, withLook, LookChoice } from "../../../packages/core/src/brief.ts";
+import { BriefInput, composeBrief, briefText, briefInputFromQuery, withBoard, withLook, withSlice, LookChoice } from "../../../packages/core/src/brief.ts";
 import { HandoffInput, composeHandoff, handoffText } from "../../../packages/core/src/handoff.ts";
+import { sliceList, sliceView, getSliceDef, SLICE_FORMAT } from "../../../packages/core/src/slice.ts";
 import { LOOKS_FORMAT, compareLooks, lookText, lookList } from "../../../packages/core/src/looks.ts";
 
 import { CONCEPTS } from "./generated/ai.ts";
@@ -64,8 +65,8 @@ export function getConcept(id: string) {
 export async function composeBriefRequest(env: Env, raw: unknown) {
   const r = BriefInput.safeParse(raw);
   if (!r.success) throw new ApiError(400, "E_BAD_BRIEF", "the brief request is not valid", { issues: r.error.issues.map((i) => ({ field: i.path.join("."), message: i.message })) });
-  const input = r.data; const merged = withBoard(withLook(input));
-  if (!merged.cards.length && !input.pack && !merged.concepts.length && !input.demo_state) throw new ApiError(400, "E_EMPTY_SELECTION", "choose at least one card, pack, concept, demo state, board item or look");
+  const input = r.data; const merged = withBoard(withLook(withSlice(input)));
+  if (!merged.cards.length && !input.pack && !merged.concepts.length && !input.demo_state) throw new ApiError(400, "E_EMPTY_SELECTION", "choose at least one card, pack, concept, demo state, board item, look or slice");
   const unknownConcepts = merged.concepts.filter((id) => !concepts.some((c) => c.id === id));
   let pack: any = null;
   if (input.pack) { const row = await env.DB.prepare("SELECT json FROM packs WHERE id = ?").bind(input.pack).first<{ json: string }>(); if (!row) throw new ApiError(404, "E_PACK_NOT_FOUND", "no pack with id " + input.pack); pack = JSON.parse(row.json); }
@@ -122,4 +123,12 @@ export function compareLooksRequest(raw: unknown) {
   if (!r.success) throw new ApiError(400, "E_BAD_LOOKS", "the comparison is not valid", { issues: r.error.issues.map((i) => ({ field: i.path.join("."), message: i.message })) });
   const comparison = compareLooks(r.data);
   return { comparison, text: lookText(comparison), brief_input: { look: r.data } };
+}
+
+// ---------- playable slice ----------
+export const listSlices = () => ({ format: SLICE_FORMAT, items: sliceList() });
+/** One slice with its pieces in build order, what covers each, and the gaps. */
+export function getSlice(id: string) {
+  const d = getSliceDef(id); if (!d) throw new ApiError(404, "E_SLICE_NOT_FOUND", "no slice with id " + String(id).slice(0, 60), { known: sliceList().map((s) => s.id) });
+  return sliceView(d);
 }

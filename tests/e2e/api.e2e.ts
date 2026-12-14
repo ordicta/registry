@@ -237,3 +237,20 @@ test("compare looks: the comparison, the brief and the handoff agree over HTTP, 
   const cc = cli(["looks", "compare", "--file", file]); assert.equal(cc.code, 0); assert.equal(cc.out.trim(), c.body.text.trim());
   assert.equal(JSON.parse(cli(["looks"]).out).items.length, list.items.length); assert.equal(cli(["looks", "nope"]).code, 3);
 });
+
+test("playable slice: the slice, its brief and its handoff agree over HTTP, MCP and the CLI, and bad values are named", async () => {
+  const slice = { slice: "hillside-delivery", jump: { jump_speed: 120, gravity: 900 }, camera_lag: 0.3, last_run: { seconds: 21.4, points: 345 } };
+  const post = (p: string, b: unknown) => j(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
+  const list = (await j("/v1/slices")).body; assert.equal(list.items[0].id, "hillside-delivery"); assert.equal(list.items[0].gaps, 5);
+  const one = (await j("/v1/slices/hillside-delivery")).body; assert.deepEqual(one.order.map((p: any) => p.id).slice(0, 3), ["terrain", "traversal", "camera"]); assert.deepEqual(one.gaps.map((g: any) => g.id), ["pickup", "delivery", "scoring", "sound", "restart"]);
+  assert.equal((await j("/v1/slices/nope")).status, 404);
+  const b = await post("/v1/brief", { intent: "Build the hillside delivery slice", slice }); assert.equal(b.status, 200); assert.equal(b.body.brief.slice.gaps.length, 5); assert.ok(b.body.brief.unknowns.some((u: string) => /^No card covers pickup/.test(u))); assert.match(b.body.text, /## Playable slice: Hillside delivery/);
+  assert.ok(b.body.brief.selected_values.some((v: any) => v.name === "camera lag" && v.value === 0.3));
+  const bad = await post("/v1/brief", { intent: "Build the slice", slice: { slice: "hillside-delivery", jump: { gravity: 99999 } } }); assert.equal(bad.status, 400); assert.equal(bad.body.error.issues[0].field, "slice.jump.gravity");
+  const client = new Client({ name: "e2e-slice", version: "1" }); await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const l: any = await client.callTool({ name: "list_slices", arguments: { id: "hillside-delivery" } }); assert.deepEqual(l.structuredContent, one);
+  const mb: any = await client.callTool({ name: "compose_brief", arguments: { intent: "Build the hillside delivery slice", slice } }); assert.equal(mb.content[0].text, b.body.text);
+  await client.close();
+  const h = await post("/v1/handoff", { goal: "Slice", brief: { intent: "Build the hillside delivery slice", slice } }); assert.ok(h.body.handoff.decisions.some((d: any) => /^Playable slice Hillside delivery/.test(d.text)));
+  assert.deepEqual(JSON.parse(cli(["slices", "hillside-delivery"]).out), one); assert.equal(cli(["slices", "nope"]).code, 3);
+});

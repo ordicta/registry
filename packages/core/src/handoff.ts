@@ -53,7 +53,7 @@ export function composeHandoff(input: HandoffInput, brief: Brief | null): Handof
   return {
     format: HANDOFF_FORMAT, goal: input.goal, from: input.from, to: input.to, project, brief,
     done: input.done, in_progress: input.in_progress, next: input.next,
-    locked: [...input.decisions.filter((d) => d.locked).map(({ text, why }) => ({ text, why })), ...(brief?.board?.locked ?? []).map((t) => ({ text: t, why: "locked on the design board" }))], decisions: [...input.decisions.filter((d) => !d.locked).map(({ text, why }) => ({ text, why })), ...(brief?.look ? [{ text: "Chose " + brief.look.chosen + " in the " + brief.look.title.toLowerCase() + " comparison. " + brief.look.differences.join(". "), why: "compared side by side with everything else held fixed" }] : [])],
+    locked: [...input.decisions.filter((d) => d.locked).map(({ text, why }) => ({ text, why })), ...(brief?.board?.locked ?? []).map((t) => ({ text: t, why: "locked on the design board" }))], decisions: [...input.decisions.filter((d) => !d.locked).map(({ text, why }) => ({ text, why })), ...(brief?.slice ? [{ text: "Playable slice " + brief.slice.title + ": build in this order. " + brief.slice.order.join("; "), why: brief.slice.gaps.length ? "no or partial card coverage for: " + brief.slice.gaps.join(", ") : "every piece has a card" }] : []), ...(brief?.look ? [{ text: "Chose " + brief.look.chosen + " in the " + brief.look.title.toLowerCase() + " comparison. " + brief.look.differences.join(". "), why: "compared side by side with everything else held fixed" }] : [])],
     tests: input.tests, test_counts: counts, files: input.files, open_questions: input.open_questions, notes: input.notes,
     unknowns: [...unknowns, ...(brief?.unknowns ?? [])], rules: HANDOFF_RULES, input,
   };
