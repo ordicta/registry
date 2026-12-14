@@ -55,6 +55,9 @@ export function requireScope(a: Auth | null, scope: string) {
 }
 
 // ---------- read model ----------
+// Up to 8 search terms. Common question words ("how do I ... a ...") are dropped first so they do not use up the 8 slots; a query made only of them is kept as typed.
+const STOPWORDS = new Set(["a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "how", "i", "in", "is", "it", "me", "my", "of", "on", "or", "should", "that", "the", "this", "to", "we", "what", "when", "which", "with"]);
+export function queryTerms(q?: string) { const all = (q ?? "").toLowerCase().match(/[a-z0-9]+/g) ?? []; const kept = all.filter((t) => !STOPWORDS.has(t)); return (kept.length ? kept : all).slice(0, 8); }
 export interface SearchArgs { q?: string; domain?: string; licence?: string; status?: string; limit?: number; cursor?: string; }
 export async function searchCards(env: Env, a: SearchArgs) {
   const limit = Math.min(Math.max(Number(a.limit) || 20, 1), 100);
@@ -66,7 +69,7 @@ export async function searchCards(env: Env, a: SearchArgs) {
   const votes = "(SELECT COALESCE(SUM(direction),0) FROM votes v WHERE v.card_id = c.id AND v.voter_kind = 'human')";
   const avotes = "(SELECT COALESCE(SUM(direction),0) FROM votes v WHERE v.card_id = c.id AND v.voter_kind = 'agent')";
   let sql: string;
-  const terms = (a.q ?? "").toLowerCase().match(/[a-z0-9]+/g)?.slice(0, 8) ?? [];
+  const terms = queryTerms(a.q);
   if (terms.length) {
     const match = terms.map((t) => '"' + t + '"*').join(" OR ");
     sql = "SELECT c.id, c.title, c.summary, c.domain, c.tags, c.status, c.licences, c.content_hash, c.animated, c.demo, c.visual, " + votes + " AS human_votes, " + avotes + " AS agent_votes, round(bm25(cards_fts, 0, 10.0, 5.0, 4.0, 1.0), 6) AS score FROM cards_fts JOIN cards c ON c.id = cards_fts.id WHERE cards_fts MATCH ?" + (where.length ? " AND " + where.join(" AND ") : "") + " ORDER BY score ASC, c.id ASC LIMIT ? OFFSET ?";
@@ -104,7 +107,7 @@ const svgResponse = (svg: string) => new Response(svg, { headers: { "content-typ
 export const SHADER_LANGS = ["slang", "wgsl", "hlsl", "msl", "glsl", "glsl-es"] as const;
 export async function searchShaders(env: Env, a: { q?: string; technique?: string; limit?: number | string }) {
   const limit = Math.min(Math.max(Number(a.limit) || 60, 1), 200);
-  const terms = (a.q ?? "").toLowerCase().match(/[a-z0-9]+/g)?.slice(0, 8) ?? [];
+  const terms = queryTerms(a.q);
   const where: string[] = []; const binds: unknown[] = [];
   if (a.technique) { where.push("(' ' || s.techniques || ' ') LIKE ?"); binds.push("% " + a.technique + " %"); }
   let sql: string;

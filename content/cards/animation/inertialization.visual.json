@@ -1,0 +1,34 @@
+{
+  "id": "animation.inertialization",
+  "generator": "content/cards/animation/inertialization.visual.ts",
+  "generator_sha256": "acc2e73b44623f8565f91048a7e208c520dd482e0821e1d1e166a2dfad5eb91a",
+  "seed": 3,
+  "params": {
+    "halflife": 0.12,
+    "dt": 0.016666666666666666,
+    "frames": 300,
+    "switches": "80,160,230"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A plot over five seconds of one animated value. A grey dashed line jumps sharply at three switch points marked with faint purple lines, as the source changes between a slow wave and a fast wave. A bright green line, the inertialized output, does not jump: at each switch it carries on in the direction it was moving and curves smoothly onto the new wave within a fraction of a second. A strip along the bottom shows the orange offset spiking at each switch and decaying to zero.",
+  "domain": "animation",
+  "hero": {
+    "file": "inertialization.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 43744
+  },
+  "thumb": {
+    "file": "inertialization.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16254
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

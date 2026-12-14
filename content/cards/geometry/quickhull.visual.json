@@ -1,0 +1,32 @@
+{
+  "id": "geometry.quickhull",
+  "generator": "content/cards/geometry/quickhull.visual.ts",
+  "generator_sha256": "321d3815f4795fc9b79f64e701c80a5b095961690f532208bbbea27bf3d2ca0a",
+  "seed": 21,
+  "params": {
+    "points": 160,
+    "stopAfter": 9
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A three-dimensional cloud of small pink dots around a partly built convex hull made of translucent rose-coloured triangles. One white point floats outside the hull; the triangles it can see are shaded orange, and a bright cream loop of edges marks the horizon where those faces meet the faces it cannot see. Quickhull will delete the orange faces and fan new triangles from the horizon to the white point. Dimmer dots inside the hull have already been discarded.",
+  "domain": "geometry",
+  "hero": {
+    "file": "quickhull.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 37074
+  },
+  "thumb": {
+    "file": "quickhull.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12262
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

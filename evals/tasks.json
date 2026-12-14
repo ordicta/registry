@@ -278,5 +278,25 @@
  {
   "query": "torches in a block world spreading light that drops by one per block and goes round walls",
   "expect": "voxels.flood-fill-lighting"
+ },
+ {
+  "query": "switch a character to a new animation instantly without blending two poses, letting the leftover difference fade out like a spring",
+  "expect": "animation.inertialization"
+ },
+ {
+  "query": "wrap a cloud of 3D points in the tightest convex shape for a collision shape",
+  "expect": "geometry.quickhull"
+ },
+ {
+  "query": "game AI that picks a move by playing lots of random games ahead and keeping a tree of the most promising moves",
+  "expect": "ai.monte-carlo-tree-search"
+ },
+ {
+  "query": "store a chunk of blocks using a small list of the block types it uses and a few bits per block",
+  "expect": "voxels.palette-compression"
+ },
+ {
+  "query": "stop a fast bullet passing through a thin wall by finding the moment during the step when they first touch",
+  "expect": "physics.time-of-impact"
  }
 ]

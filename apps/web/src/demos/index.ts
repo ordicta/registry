@@ -68,4 +68,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   twobone: () => import("./twobone.ts").then((m) => m.default),
   msquares: () => import("./msquares.ts").then((m) => m.default),
   floodlight: () => import("./floodlight.ts").then((m) => m.default),
+  inertia: () => import("./inertia.ts").then((m) => m.default),
+  quickhull: () => import("./quickhull.ts").then((m) => m.default),
+  mcts: () => import("./mcts.ts").then((m) => m.default),
+  palette: () => import("./palette.ts").then((m) => m.default),
+  toi: () => import("./toi.ts").then((m) => m.default),
 };

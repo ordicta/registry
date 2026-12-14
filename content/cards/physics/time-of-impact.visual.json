@@ -1,0 +1,33 @@
+{
+  "id": "physics.time-of-impact",
+  "generator": "content/cards/physics/time-of-impact.visual.ts",
+  "generator_sha256": "25fb6f011e0fc594da734a7c73f23e955c7ca32209f26afda104c4a3fbf54def",
+  "seed": 2,
+  "params": {
+    "spin": 8,
+    "slop": 0.005,
+    "steps": 1
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A thin vertical wall stands in the middle. A long thin bar sweeps from the left side to the right side in one physics step while spinning, shown as a fan of faint outlines. Its grey start pose is left of the wall and its grey end pose is right of it, so checking only those two would miss the collision. Purple outlines mark where the time-of-impact search advanced to, and a bright coral bar shows the pose where it first touches the wall, with a white dot at the contact point. A small graph below plots the distance to the wall over the step, dropping to zero at the impact time.",
+  "domain": "physics",
+  "hero": {
+    "file": "time-of-impact.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 43914
+  },
+  "thumb": {
+    "file": "time-of-impact.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15122
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

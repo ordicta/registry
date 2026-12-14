@@ -1,0 +1,33 @@
+{
+  "id": "ai.monte-carlo-tree-search",
+  "generator": "content/cards/ai/monte-carlo-tree-search.visual.ts",
+  "generator_sha256": "cfe06576adcf07eb53c0b113f095af58e5b759031b0cd6c476f4afaaa14fe429",
+  "seed": 11,
+  "params": {
+    "simulations": 3000,
+    "c": 1.4,
+    "depthShown": 3
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, a noughts and crosses board with X in the top-left corner and the centre and O in the top-right and bottom-left corners; X to move, and the empty bottom-right corner is outlined. Right, a search tree fanning down from a root node: the first row has one circle per legal move, the outlined one being the bottom-right square that completes X's diagonal. Circle size shows how often each move was simulated and colour shows its average result, green for good and red for bad. Lower rows show the replies explored most under the favoured moves, with many small, rarely tried branches.",
+  "domain": "ai",
+  "hero": {
+    "file": "monte-carlo-tree-search.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 49398
+  },
+  "thumb": {
+    "file": "monte-carlo-tree-search.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 18182
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

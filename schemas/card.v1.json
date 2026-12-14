@@ -287,7 +287,12 @@
             "slerp",
             "twobone",
             "msquares",
-            "floodlight"
+            "floodlight",
+            "inertia",
+            "quickhull",
+            "mcts",
+            "palette",
+            "toi"
           ]
         },
         "animated": {
