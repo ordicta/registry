@@ -257,7 +257,12 @@
             "dualcontour",
             "utility",
             "flowfield",
-            "spatialhash"
+            "spatialhash",
+            "dqs",
+            "motionmatch",
+            "clipmap",
+            "prediction",
+            "visbuffer"
           ]
         },
         "animated": {

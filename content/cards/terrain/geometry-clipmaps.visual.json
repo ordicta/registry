@@ -1,0 +1,33 @@
+{
+  "id": "terrain.geometry-clipmaps",
+  "generator": "content/cards/terrain/geometry-clipmaps.visual.ts",
+  "generator_sha256": "ea6605acb4c031fa45762e35a2575a8c891e6e910d0481b26c62369d4f31e05f",
+  "seed": 21,
+  "params": {
+    "levels": 5,
+    "cellsPerLevel": 16,
+    "heightmap": 192
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 16,
+  "stillAt": 0.3,
+  "alt": "A hill-shaded terrain map in greens, browns and snowy greys seen from above, with a bright camera dot near the middle. Around the dot sit five nested square grids: a fine dense grid at the centre and rings whose cells double in size at each level outwards, each ring drawn in a different colour with a thin orange band along its outer edge where the heights blend into the coarser level. A side panel shows a cross-section of the terrain under the camera with vertex dots spaced closely near the camera and further apart with distance, and a count of the vertices drawn compared with a full-detail grid.",
+  "domain": "terrain",
+  "hero": {
+    "file": "geometry-clipmaps.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 143558
+  },
+  "thumb": {
+    "file": "geometry-clipmaps.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 48876
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}

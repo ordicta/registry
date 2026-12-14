@@ -1,0 +1,35 @@
+{
+  "id": "rendering.visibility-buffer",
+  "generator": "content/cards/rendering/visibility-buffer.visual.ts",
+  "generator_sha256": "aaa658b37761cca8e414c5ab0fda427312626435045a392462b0a79da7729797",
+  "seed": 13,
+  "params": {
+    "width": 120,
+    "height": 68,
+    "objects": 2,
+    "trianglesPerObject": 20,
+    "idBits": "object << 7 | triangle"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.35,
+  "alt": "Two faceted spheres rendered as a coarse grid of visible square pixels. To the left of a glowing vertical divider every pixel is a flat colour standing for the id of the triangle it sees, so the facets look like a patchwork; to the right the same pixels are smoothly shaded in purple and teal after each triangle was looked up and its corner normals interpolated with barycentric weights. Labels give the bytes per pixel for the id buffer and for a typical g-buffer.",
+  "domain": "rendering",
+  "hero": {
+    "file": "visibility-buffer.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51834
+  },
+  "thumb": {
+    "file": "visibility-buffer.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 22190
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1
+  }
+}

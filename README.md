@@ -6,11 +6,11 @@ Private preview. Nothing is deployed.
 
 ## What is here
 
-- `content/cards/<domain>/<slug>.md`: 70 cards (Markdown with YAML front matter): 45 seed cards plus 5 added on 13 Dec 2026 and 20 on 14 Dec 2026.
+- `content/cards/<domain>/<slug>.md`: 75 cards (Markdown with YAML front matter): 45 seed cards plus 5 added on 13 Dec 2026 and 25 on 14 Dec 2026.
 - `content/packs/*.yaml`: groups of cards with an order of work.
 - `content/sources/orvydra-research-2026-12-13.yaml`: public sources from Ordicta's engine research register.
 - `content/sources/card-additions-2026-12-13.yaml`: sources for the five cards added on 13 Dec 2026 (fixed timestep, behaviour trees, XPBD, Poisson disk sampling, CCD IK).
-- `content/sources/card-additions-2026-12-14.yaml`: sources for the twenty cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding, marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom, snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise, FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids).
+- `content/sources/card-additions-2026-12-14.yaml`: sources for the twenty-five cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding, marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom, snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise, FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids, dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer).
 - `packages/core`: card schema (Zod, exported as JSON Schema in `schemas/`), parsing, validation.
 - `packages/checker`: pinned-citation checker, link checker, freshness check, `pin` helper.
 - `content/cards/*/*.visual.ts`: technique visual generators, rendered to stills by `node scripts/visuals.ts` (see docs/card-guide.md).
@@ -51,8 +51,8 @@ See `docs/card-guide.md` and `AGENTS.md`.
 
 ## Visuals
 
-- **Diagrams.** Every card has an SVG diagram built as code in `packages/diagrams` (`d1.ts` to `d10.ts`), written next to the card as `<slug>.svg` by `node scripts/diagrams.ts` and referenced from front matter (`diagram: {file, alt}`). Diagrams are themed through CSS variables (`--d-bg`, `--d-ink`, `--d-accent` and so on). The checker fails a card with no diagram (`E_DIAGRAM_MISSING`) or with an unsafe or inaccessible SVG (no script, handlers, external links or images; must have `<title>` and `<desc>`; under 40 KB).
-- **Demos.** 38 cards have a small canvas demo in `apps/web/src/demos` (one lazy-loaded chunk each, sharing `kit.ts`). Cards whose technique unfolds over time are marked `demo.animated: true`: they play by default with play/pause and a scrub bar, pause offscreen, and start paused on a still frame under reduced motion. `pnpm check` lists the animated cards.
+- **Diagrams.** Every card has an SVG diagram built as code in `packages/diagrams` (`d1.ts` to `d11.ts`), written next to the card as `<slug>.svg` by `node scripts/diagrams.ts` and referenced from front matter (`diagram: {file, alt}`). Diagrams are themed through CSS variables (`--d-bg`, `--d-ink`, `--d-accent` and so on). The checker fails a card with no diagram (`E_DIAGRAM_MISSING`) or with an unsafe or inaccessible SVG (no script, handlers, external links or images; must have `<title>` and `<desc>`; under 40 KB).
+- **Demos.** 43 cards have a small canvas demo in `apps/web/src/demos` (one lazy-loaded chunk each, sharing `kit.ts`). Cards whose technique unfolds over time are marked `demo.animated: true`: they play by default with play/pause and a scrub bar, pause offscreen, and start paused on a still frame under reduced motion. `pnpm check` lists the animated cards.
 - **Covers.** Abstract cover art per card, generated at build time from the card id and its domain colour and motif (`packages/diagrams/src/cover.ts`). Covers are decorative; the diagram carries the facts.
 - **For agents.** Card JSON has `diagram {url, alt, description}`, `cover`, `demo` and `animated`. SVGs are served at `/diagrams/{id}.svg` and `/covers/{id}.svg`, and over MCP as the resource `diagram://{id}`.
 - **Screens.** `node scripts/visual.ts <dir>` (with `pnpm dev` running) takes screenshots at 390, 430 and 1440 wide, checks for overflow and small touch targets, records demo clips and prints a performance read.

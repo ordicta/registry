@@ -1,0 +1,33 @@
+{
+  "id": "networking.client-side-prediction",
+  "generator": "content/cards/networking/client-side-prediction.visual.ts",
+  "generator_sha256": "7eacd85e8caa5b6ebdc89faf151bf70b6f650cae9e2fad7ba1f90f71f7788b1d",
+  "seed": 5,
+  "params": {
+    "roundTripMs": 240,
+    "tickHz": 30,
+    "gustEveryTicks": 120
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 14,
+  "stillAt": 0.55,
+  "alt": "A dark field with three traced paths of the same player. A thick grey line is the server's authoritative path, a pink line trails behind it showing a client that waits for the server, and a blue line runs slightly ahead, matching the grey path almost everywhere because it predicts its own moves. Small orange rings mark spots where a gust on the server pushed the player and the blue path snapped to the correction after replaying its unconfirmed inputs. On the right, a row of boxes shows the inputs the client has sent but the server has not yet confirmed.",
+  "domain": "networking",
+  "hero": {
+    "file": "client-side-prediction.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41218
+  },
+  "thumb": {
+    "file": "client-side-prediction.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14494
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "animation.motion-matching",
+  "generator": "content/cards/animation/motion-matching.visual.ts",
+  "generator_sha256": "4b8c7fa1d11d14fdc8e3bb745dca841e419cd12ccd3a535cfee988336aa4319e",
+  "seed": 9,
+  "params": {
+    "clips": 11,
+    "features": 7,
+    "searchEveryFrames": 3,
+    "excludeWindow": 8,
+    "frames": 720
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 24,
+  "stillAt": 0.62,
+  "alt": "Top-down view of a character's winding path drawn as a fading line over a dark grid, with the character as a bright dot. A dashed orange line ahead of it shows the path the stick is asking for and a solid lime line shows the future path of the matched capture frame, closely following it. Below, eleven rows of small cells, one row per recorded clip such as run, walk, turn left, pivot and stop, are lit brighter where a frame matched the latest query better, with the frame now playing outlined in pink. A label counts the jumps between clips so far.",
+  "domain": "animation",
+  "hero": {
+    "file": "motion-matching.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 38578
+  },
+  "thumb": {
+    "file": "motion-matching.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14274
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

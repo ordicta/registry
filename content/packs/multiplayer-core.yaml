@@ -1,10 +1,11 @@
 id: multiplayer-core
 title: Multiplayer core
 summary: Transport, rollback and a data layout that makes saving state cheap.
-cards: [tooling.fixed-timestep, networking.reliable-udp, networking.rollback, ecs.sparse-set-storage, ecs.archetype-storage, tooling.job-system, networking.snapshot-interpolation]
+cards: [tooling.fixed-timestep, networking.reliable-udp, networking.rollback, ecs.sparse-set-storage, ecs.archetype-storage, tooling.job-system, networking.snapshot-interpolation, networking.client-side-prediction]
 order_of_work:
   - Step the simulation at a fixed rate, separate from rendering.
   - Pick a transport with reliable and unreliable channels.
   - Make the simulation deterministic and its state easy to save.
   - Add rollback on top.
   - Show other players with snapshot interpolation.
+  - Predict your own player at once and reconcile with the server's replies.

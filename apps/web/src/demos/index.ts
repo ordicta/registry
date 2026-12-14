@@ -38,4 +38,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   utility: () => import("./utility.ts").then((m) => m.default),
   flowfield: () => import("./flowfield.ts").then((m) => m.default),
   spatialhash: () => import("./spatialhash.ts").then((m) => m.default),
+  dqs: () => import("./dqs.ts").then((m) => m.default),
+  motionmatch: () => import("./motionmatch.ts").then((m) => m.default),
+  clipmap: () => import("./clipmap.ts").then((m) => m.default),
+  prediction: () => import("./prediction.ts").then((m) => m.default),
+  visbuffer: () => import("./visbuffer.ts").then((m) => m.default),
 };

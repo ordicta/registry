@@ -158,5 +158,25 @@
  {
   "query": "find nearby objects quickly with a hashed grid for broad phase collision",
   "expect": "physics.spatial-hash-grid"
+ },
+ {
+  "query": "skinning that keeps volume when a joint twists, no candy wrapper",
+  "expect": "animation.dual-quaternion-skinning"
+ },
+ {
+  "query": "pick the best frame from a motion capture database to match the stick and pose",
+  "expect": "animation.motion-matching"
+ },
+ {
+  "query": "terrain level of detail with nested grids that follow the camera",
+  "expect": "terrain.geometry-clipmaps"
+ },
+ {
+  "query": "hide latency by moving the local player before the server replies and replaying unacknowledged inputs",
+  "expect": "networking.client-side-prediction"
+ },
+ {
+  "query": "store only triangle ids per pixel instead of a g-buffer",
+  "expect": "rendering.visibility-buffer"
  }
 ]

@@ -321,3 +321,101 @@
       url: "https://github.com/liabru/matter-js/blob/ff01209be07b74f89219efafc6eeb4dc55b607e9/src/collision/Grid.js#L229-L251"
     - title: "matter.js Grid.js: active pairs list, dropping pairs that share no bucket"
       url: "https://github.com/liabru/matter-js/blob/ff01209be07b74f89219efafc6eeb4dc55b607e9/src/collision/Grid.js#L285-L307"
+- key: R41
+  date: "ACM Transactions on Graphics, 2008 (author PDF consulted 14 Dec 2026)"
+  licence: "journal paper, no reuse assumed"
+  links:
+    - title: "Kavan, Collins, Žára and O'Sullivan, Geometric Skinning with Approximate Dual Quaternion Blending"
+      url: "https://users.cs.utah.edu/~ladislav/kavan08geometric/kavan08geometric.pdf"
+- key: R42
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE); the shader and conversion code carry Kavan's zlib-style notice"
+  links:
+    - title: "OGRE SGXLib_DualQuaternion.glsl: weighted dual quaternion blend with sign check and normalisation"
+      url: "https://github.com/OGRECave/ogre/blob/384a35b179d1c5a4f6ee981fbe779863856f9fa1/Media/RTShaderLib/SGXLib_DualQuaternion.glsl#L128-L158"
+    - title: "OGRE SGXLib_DualQuaternion.glsl: antipodality adjustment"
+      url: "https://github.com/OGRECave/ogre/blob/384a35b179d1c5a4f6ee981fbe779863856f9fa1/Media/RTShaderLib/SGXLib_DualQuaternion.glsl#L85-L90"
+    - title: "OGRE SGXLib_DualQuaternion.glsl: applying the blended dual quaternion to a position"
+      url: "https://github.com/OGRECave/ogre/blob/384a35b179d1c5a4f6ee981fbe779863856f9fa1/Media/RTShaderLib/SGXLib_DualQuaternion.glsl#L93-L100"
+    - title: "OGRE OgreDualQuaternion.cpp: dual quaternion from rotation and translation"
+      url: "https://github.com/OGRECave/ogre/blob/384a35b179d1c5a4f6ee981fbe779863856f9fa1/OgreMain/src/OgreDualQuaternion.cpp#L66-L80"
+- key: R43
+  date: "GDC 2016 talk page and SIGGRAPH 2020 project page; both consulted 14 Dec 2026"
+  licence: "talk and project page, no reuse assumed"
+  links:
+    - title: "Clavet, Motion Matching and The Road to Next-Gen Animation (GDC 2016, GDC Vault)"
+      url: "https://www.gdcvault.com/play/1023280/Motion-Matching-and-The-Road"
+    - title: "Holden, Learned Motion Matching"
+      url: "https://theorangeduck.com/page/learned-motion-matching"
+- key: R44
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE)"
+  links:
+    - title: "Motion-Matching database.h: building the 27-number feature vectors"
+      url: "https://github.com/orangeduck/Motion-Matching/blob/57b7250e0d34a4e456a34d47e24c2f05fdcc711e/database.h#L529-L562"
+    - title: "Motion-Matching database.h: trajectory feature 20, 40 and 60 frames ahead"
+      url: "https://github.com/orangeduck/Motion-Matching/blob/57b7250e0d34a4e456a34d47e24c2f05fdcc711e/database.h#L444-L467"
+    - title: "Motion-Matching database.h: inner search loop with early exit and exclusion window"
+      url: "https://github.com/orangeduck/Motion-Matching/blob/57b7250e0d34a4e456a34d47e24c2f05fdcc711e/database.h#L663-L692"
+    - title: "Motion-Matching controller.cpp: search, then inertialized jump to the best frame"
+      url: "https://github.com/orangeduck/Motion-Matching/blob/57b7250e0d34a4e456a34d47e24c2f05fdcc711e/controller.cpp#L1702-L1743"
+    - title: "Motion-Matching controller.cpp: forced search when input settles"
+      url: "https://github.com/orangeduck/Motion-Matching/blob/57b7250e0d34a4e456a34d47e24c2f05fdcc711e/controller.cpp#L1543-L1556"
+    - title: "Motion-Matching controller.cpp: 0.1 s search interval"
+      url: "https://github.com/orangeduck/Motion-Matching/blob/57b7250e0d34a4e456a34d47e24c2f05fdcc711e/controller.cpp#L1349-L1351"
+- key: R45
+  date: "SIGGRAPH 2004 paper and GPU Gems 2 (2005) chapter; both consulted 14 Dec 2026"
+  licence: "paper and book chapter, no reuse assumed"
+  links:
+    - title: "Losasso and Hoppe, Geometry Clipmaps: Terrain Rendering Using Nested Regular Grids"
+      url: "https://hhoppe.com/geomclipmap.pdf"
+    - title: "Asirvatham and Hoppe, Terrain Rendering Using GPU-Based Geometry Clipmaps (GPU Gems 2, chapter 2)"
+      url: "https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry"
+- key: R46
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE.txt)"
+  links:
+    - title: "Terrain3D terrain_3d_mesher.cpp: snapping each level to twice its cell size"
+      url: "https://github.com/TokisanGames/Terrain3D/blob/59ab115e145c98872286fcc1acda2d5060c971b0/src/terrain_3d_mesher.cpp#L331-L350"
+    - title: "Terrain3D terrain_3d_mesher.cpp: skip until the camera moves one vertex spacing"
+      url: "https://github.com/TokisanGames/Terrain3D/blob/59ab115e145c98872286fcc1acda2d5060c971b0/src/terrain_3d_mesher.cpp#L323-L329"
+    - title: "Terrain3D terrain_3d_mesher.cpp: the shared mesh pieces"
+      url: "https://github.com/TokisanGames/Terrain3D/blob/59ab115e145c98872286fcc1acda2d5060c971b0/src/terrain_3d_mesher.cpp#L12-L37"
+    - title: "Terrain3D terrain_3d_mesher.cpp: 16 tiles at the finest level, 12 elsewhere"
+      url: "https://github.com/TokisanGames/Terrain3D/blob/59ab115e145c98872286fcc1acda2d5060c971b0/src/terrain_3d_mesher.cpp#L118-L126"
+- key: R47
+  date: "articles consulted 14 Dec 2026"
+  licence: "articles, no reuse assumed"
+  links:
+    - title: "Gambetta, Fast-Paced Multiplayer (Part II): Client-Side Prediction and Server Reconciliation"
+      url: "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html"
+    - title: "Fiedler, What Every Programmer Needs To Know About Game Networking"
+      url: "https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/"
+- key: R48
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE)"
+  links:
+    - title: "Mirror PredictedRigidbody.cs: recording state and per-entry changes"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Components/PredictedRigidbody/PredictedRigidbody.cs#L596-L629"
+    - title: "Mirror PredictedRigidbody.cs: comparing a server state with interpolated history"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Components/PredictedRigidbody/PredictedRigidbody.cs#L798-L884"
+    - title: "Mirror Prediction.cs: CorrectHistory, replaying recorded changes"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Core/Prediction/Prediction.cs#L103-L192"
+    - title: "Mirror PredictedRigidbody.cs: history size and correction thresholds"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Components/PredictedRigidbody/PredictedRigidbody.cs#L51-L66"
+- key: R49
+  date: "Journal of Computer Graphics Techniques 2(2), 2013 (PDF consulted 14 Dec 2026)"
+  licence: "journal paper, no reuse assumed"
+  links:
+    - title: "Burns and Hunt, The Visibility Buffer: A Cache-Friendly Approach to Deferred Shading"
+      url: "https://jcgt.org/published/0002/02/04/paper.pdf"
+- key: R50
+  date: "commit of 14 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision (LICENSE-MIT, LICENSE-APACHE)"
+  links:
+    - title: "Bevy visibility_buffer_hardware_raster.wesl: packing ids and the 64-bit atomic max"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/meshlet/visibility_buffer_hardware_raster.wesl#L28-L65"
+    - title: "Bevy visibility_buffer_resolve.wesl: unpacking ids and rebuilding the triangle"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/meshlet/visibility_buffer_resolve.wesl#L102-L131"
+    - title: "Bevy visibility_buffer_resolve.wesl: analytic barycentrics and derivatives"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/meshlet/visibility_buffer_resolve.wesl#L39-L82"
