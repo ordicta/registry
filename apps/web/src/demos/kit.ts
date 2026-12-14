@@ -2,6 +2,8 @@
 // capture and restore (Copy state, replay links, Use in my game).
 import { makeDemoState, decodeReplay, type DemoState } from "../../../../packages/core/src/demostate.ts";
 import { openBrief } from "../brief.ts";
+import { pin } from "../board.ts";
+import { DEMO_SPECS } from "../../../../packages/core/src/demostate.ts";
 export interface DemoStateHooks { demo: string; get(): Record<string, number>; set(p: Record<string, number>): void; intent?: string; concepts?: string[]; }
 export interface Demo { frames: number; fps?: number; aspect?: number; loop?: boolean; caption?: string; render(ctx: CanvasRenderingContext2D, w: number, h: number, k: number): void; pointer?(x: number, y: number, kind: "down" | "move" | "up"): boolean; extra?(bar: HTMLElement, refresh: () => void): void; state?: DemoStateHooks; }
 export const css = (n: string, fb: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || fb;
@@ -47,6 +49,7 @@ export function stateBar(el: HTMLElement, st: DemoStateHooks, getK: () => number
   };
   btn(row, "Copy state", () => copy(JSON.stringify(cur(), null, 2), "Demo state copied"));
   btn(row, "Copy replay link", () => copy(cur().replay!, "Replay link copied"));
+  btn(row, "Pin values to board", () => { const s = cur(); const spec = DEMO_SPECS[s.demo]; const n = Object.keys(s.params).length; if (!n) { note(el, "This demo has no values to pin"); return; } pin(Object.entries(s.params).map(([k, v]) => ({ kind: "value" as const, name: spec?.params[k]?.label ?? k, value: v, unit: spec?.params[k]?.unit ?? "", note: "From the " + s.card + " demo", locked: false }))); note(el, n + " values pinned to your design board"); });
   const use = btn(row, "Use in my game", () => { const s = cur(); openBrief({ title: s.card, intent: st.intent ?? "Match this demo state in my game", cards: [s.card], concepts: st.concepts ?? [], demo_state: s }); }); use.classList.add("primary");
   el.append(row, msg);
   const tok = new URLSearchParams(location.search).get("demo");

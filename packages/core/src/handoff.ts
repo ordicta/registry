@@ -49,11 +49,11 @@ export function composeHandoff(input: HandoffInput, brief: Brief | null): Handof
   if (unverified.length) unknowns.push("Not verified yet: " + unverified.map((t) => t.name + " (" + STATUS_LABEL[t.status] + ")").join("; ") + ".");
   if (!input.tests.length) unknowns.push("No tests are recorded, so nothing here has been checked.");
   if (!input.next.length) unknowns.push("No next step is written. Ask the person what comes next before starting.");
-  if (!input.decisions.some((d) => d.locked)) unknowns.push("Nothing is locked. If something must not change, the person should lock it.");
+  if (!input.decisions.some((d) => d.locked) && !brief?.board?.locked.length) unknowns.push("Nothing is locked. If something must not change, the person should lock it.");
   return {
     format: HANDOFF_FORMAT, goal: input.goal, from: input.from, to: input.to, project, brief,
     done: input.done, in_progress: input.in_progress, next: input.next,
-    locked: input.decisions.filter((d) => d.locked).map(({ text, why }) => ({ text, why })), decisions: input.decisions.filter((d) => !d.locked).map(({ text, why }) => ({ text, why })),
+    locked: [...input.decisions.filter((d) => d.locked).map(({ text, why }) => ({ text, why })), ...(brief?.board?.locked ?? []).map((t) => ({ text: t, why: "locked on the design board" }))], decisions: input.decisions.filter((d) => !d.locked).map(({ text, why }) => ({ text, why })),
     tests: input.tests, test_counts: counts, files: input.files, open_questions: input.open_questions, notes: input.notes,
     unknowns: [...unknowns, ...(brief?.unknowns ?? [])], rules: HANDOFF_RULES, input,
   };

@@ -202,3 +202,16 @@ test("a handoff is the same over HTTP, MCP and the CLI, and carries the brief", 
   const c = cli(["handoff", "--file", f]); assert.equal(c.code, 0); assert.equal(c.out.trim(), h.body.text.trim());
   assert.equal(cli(["handoff"]).code, 2);
 });
+
+test("a design board in a brief gives the same keeps and checks over HTTP and MCP, and unknown board ids are reported", async () => {
+  const board = { format: "subsystem-registry.board.v1", title: "Hillside jump", items: [{ kind: "card", ref: "gameplay.platformer-game-feel", name: "Platformer game feel", locked: true }, { kind: "value", name: "full-hold height", value: 28, unit: "px", locked: true }, { kind: "note", name: "Make the fall quicker" }] };
+  const body = { intent: "Build the hillside jump", board };
+  const r = await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  assert.equal(r.status, 200); assert.equal(r.body.brief.sources[0].id, "gameplay.platformer-game-feel"); assert.ok(r.body.brief.preserve.includes("full-hold height stays at 28 px (locked on the design board)"));
+  assert.match(r.body.text, /## Design board: Hillside jump/);
+  const client = new Client({ name: "e2e", version: "1" }); await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const m: any = await client.callTool({ name: "compose_brief", arguments: body }); await client.close();
+  assert.equal(m.content[0].text, r.body.text);
+  const bad = await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ intent: "x board", board: { items: [{ kind: "card", ref: "nope.not-a-card", name: "n" }] } }) });
+  assert.equal(bad.status, 404); assert.deepEqual(bad.body.error.unknown_cards, ["nope.not-a-card"]);
+});

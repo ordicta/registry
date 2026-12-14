@@ -29,7 +29,7 @@ The goal: someone can say "my rocks look like shiny plastic" or "the jump feels 
 | 10 | Build a playable slice | Later |
 | 11 | Show my agent what went wrong | Later |
 | 12 | Translate for my engine | Later |
-| 13 | A design board with locks | Later |
+| 13 | A design board with locks | Done: a board kept only in the browser at /board. Pin a card from its page (Pin to board), pin a demo's values (Pin values to board), or add values, notes, card ids and concept ids by hand, and mark each item locked (keep exactly) or open. Briefs built from the board add its cards, concepts and values, list locked items under things to keep, add a check for each locked value, list open notes as things to change, and show a Design board section; handoffs list locked items as locked decisions. Export and import as JSON. API and MCP (`board` in `POST /v1/brief` and `compose_brief`). |
 | 14 | Plan a level in space | Later, once there is a demonstrated need |
 | 15 | Check an asset before import | Later |
 | 16 | Hand off between agents | Done: a handoff file (HANDOFF.md plus handoff.json) with the goal, what is done, in progress and next, the person's locked decisions kept apart from other decisions, every test with its real status (passed, failed, not run, needs a human eye; only passed counts), files touched, open questions, and rules for the next agent. It reuses the brief and the project profile, and a saved handoff.json imports back. Website (/handoff, and Hand off from the brief dialog), API (`POST /v1/handoff`, `?format=text`), MCP (`compose_handoff`), CLI (`subreg handoff --file`). Nothing is written into a project. |

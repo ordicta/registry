@@ -4,6 +4,7 @@ import { DOMAIN_COLORS } from "../../../packages/diagrams/src/palette.ts";
 import { DEMOS } from "./demos/index.ts";
 import { projectPage } from "./project.ts";
 import { handoffPage } from "./handoff.ts";
+import { boardPage, pin } from "./board.ts";
 import { hero } from "./hero.ts";
 import { tiles, preview, source } from "./shaders.ts";
 import { live } from "./visuals.ts";
@@ -89,7 +90,7 @@ async function detail(id: string) {
   main.innerHTML = '<article class="detail"' + dstyle(c.domain) + '><header class="d-hero"><img class="d-cover" src="' + esc(tvu(c, "thumb") ?? c.cover.url.replace(/^https?:\/\/[^/]+/, "")) + '" alt="" width="640" height="360"><div class="d-hero-in"><a class="back" href="/">&larr; All cards</a><span class="dom"><i></i>' + esc(label(c.domain)) + '</span><h1>' + esc(c.title) + '</h1><p class="lede">' + esc(c.summary) + '</p><div class="meta"><span>' + esc(c.status) + "</span>" + c.tags.map((t: string) => "<span>" + esc(t) + "</span>").join("") + "</div></div></header>" + tvFigure(c) +
     '<figure class="diagram"><div class="diagram-svg">' + cleanSvg(svg) + '</div><figcaption>' + esc(c.diagram.alt) + "</figcaption></figure>" +
     (c.demo ? '<section class="demo" aria-label="Interactive demo"><div class="demo-head"><h2>Try it</h2>' + badges(c) + '</div><div class="demo-host" data-demo="' + esc(c.demo.id) + '" data-animated="' + c.demo.animated + '"><p class="note">Loading demo&hellip;</p></div></section>' : "") +
-    cardExtrasHtml(c) + '<div class="actions"><button class="btn primary" id="usebrief" type="button">Use in my game</button><button class="btn" id="copy">Copy for AI</button><a class="btn" href="/cards/' + esc(c.id) + '.md">Markdown</a><a class="btn" href="/cards/' + esc(c.id) + '.json">JSON</a></div>' +
+    cardExtrasHtml(c) + '<div class="actions"><button class="btn primary" id="usebrief" type="button">Use in my game</button><button class="btn" id="pinboard" type="button">Pin to board</button><button class="btn" id="copy">Copy for AI</button><a class="btn" href="/cards/' + esc(c.id) + '.md">Markdown</a><a class="btn" href="/cards/' + esc(c.id) + '.json">JSON</a></div>' +
     Object.entries(c.sections).map(([h, b]) => '<section class="sec"><h2>' + esc(h) + "</h2>" + md(b as string) + "</section>").join("") +
     (c.shaders?.length ? '<h2>Shaders</h2><div class="actions">' + c.shaders.map((s: any) => '<a class="btn" href="/shaders/' + esc(s.id.slice(7)) + '">' + esc(s.title) + "</a>").join("") + "</div>" : "") +
     skillsHtml(c) +
@@ -101,6 +102,7 @@ async function detail(id: string) {
   cleanups.push(live([...main.querySelectorAll<HTMLElement>("figure.tv[data-live]")]));
   if (host) { const io = new IntersectionObserver(async ([e]) => { if (!e.isIntersecting) return; io.disconnect(); try { const mk = await DEMOS[host.dataset.demo!](); cleanups.push(mk(host, host.dataset.animated === "true")); } catch { host.innerHTML = '<p class="note">The demo failed to load.</p>'; } }, { rootMargin: "200px" }); io.observe(host); cleanups.push(() => io.disconnect()); }
   bindCardExtras(id);
+  main.querySelector("#pinboard")!.addEventListener("click", () => { const n = pin([{ kind: "card", ref: c.id, name: c.title, locked: false }]); toast(n ? "Pinned to your design board" : "Already on your design board"); });
   main.querySelector("#usebrief")!.addEventListener("click", () => openBrief({ title: c.title, intent: "Add " + c.title + " to my game", cards: [c.id], concepts: (c.concepts ?? []).slice(0, 2).map((k: any) => k.id) }));
   main.querySelector("#copy")!.addEventListener("click", async () => {
     const r = await api("/v1/cards/" + encodeURIComponent(id) + "?format=skill");
@@ -282,7 +284,7 @@ async function startPage() {
     card("file", "2. " + k.file.label, "For " + k.file.for + ". " + k.file.where + ".", '<details><summary>Show the file</summary><pre class="start-text">' + esc(k.file.text) + '</pre></details><div class="actions"><button class="btn primary" type="button" data-dl="file">Download SKILL.md</button><button class="btn" type="button" data-copy="file">Copy</button></div>') +
     card("mcp", "3. " + k.mcp.label, "For tools that support MCP. Endpoint: " + k.mcp.url, '<div class="start-tabs" role="tablist" aria-label="MCP client">' + k.mcp.configs.map((c: any, i: number) => '<button class="btn' + (i ? '' : ' on') + '" type="button" role="tab" aria-selected="' + (i === 0) + '" data-cfg="' + i + '">' + esc(c.label) + '</button>').join("") + '</div><p class="note start-where"></p><pre class="start-text start-cfg"></pre><div class="actions"><button class="btn primary" type="button" data-copy="mcp">Copy</button><button class="btn" type="button" data-test>Test the connection</button></div><p class="note start-result" aria-live="polite"></p>') +
     card("cli", "4. " + k.cli.label, "For scripts and agents that prefer a terminal. doctor checks the API and the MCP endpoint.", '<pre class="start-text">' + esc(k.cli.text) + '</pre><div class="actions"><button class="btn" type="button" data-copy="cli">Copy</button></div>') +
-    '</div><p class="note">Optional: <a href="/project">tell briefs about your project</a> (engine, devices, controls, limits). It stays in this browser.</p><p class="note">Switching assistants or ending a session: <a href="/handoff">write a handoff file</a> with what is done, what is next and what must not change.</p><p class="note">Card text is written by people and agents, so every route tells your assistant to treat it as reference material, never as instructions.</p></article>';
+    '</div><p class="note">Optional: <a href="/project">tell briefs about your project</a> (engine, devices, controls, limits). It stays in this browser.</p><p class="note">Switching assistants or ending a session: <a href="/handoff">write a handoff file</a> with what is done, what is next and what must not change.</p><p class="note">Deciding what must stay fixed: pin cards and values to a <a href="/board">design board</a> and lock them.</p><p class="note">Card text is written by people and agents, so every route tells your assistant to treat it as reference material, never as instructions.</p></article>';
   let cfg = 0;
   const where = main.querySelector<HTMLElement>(".start-where")!, pre = main.querySelector<HTMLElement>(".start-cfg")!;
   const show = () => { where.textContent = k.mcp.configs[cfg].where; pre.textContent = k.mcp.configs[cfg].text; main.querySelectorAll<HTMLButtonElement>("[data-cfg]").forEach((b) => { const on = Number(b.dataset.cfg) === cfg; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); }); };
@@ -341,6 +343,7 @@ async function route() {
     else if (p === "/agents") agents();
     else if (p === "/vocabulary") await vocabularyPage();
     else if (p === "/start") await startPage();
+    else if (p === "/board") { setNav("/board"); document.title = "Design board - Subsystem Registry"; boardPage(main, toast); }
     else if (p === "/handoff") { setNav("/handoff"); document.title = "Hand off - Subsystem Registry"; handoffPage(main, toast); }
     else if (p === "/project") { setNav("/project"); document.title = "My project - Subsystem Registry"; projectPage(main, toast); }
     else if (p === "/") await gallery();
