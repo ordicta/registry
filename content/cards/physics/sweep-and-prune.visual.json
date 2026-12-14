@@ -1,0 +1,32 @@
+{
+  "id": "physics.sweep-and-prune",
+  "generator": "content/cards/physics/sweep-and-prune.visual.ts",
+  "generator_sha256": "b0fc28cf7c3a71d1fe724c0f91a05fed829ee6757bb3c8e8e99c2bde1621adfc",
+  "seed": 17,
+  "params": {
+    "boxes": 40,
+    "axes": 2
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 16,
+  "stillAt": 0.3,
+  "alt": "Forty translucent boxes drift around the left two thirds of the frame. Boxes that overlap another glow orange and are joined by a thin line to each box they touch; the rest are outlined in dim blue. Along the bottom, a strip of short blue and orange ticks shows every box's left and right edge in one sorted list. A panel on the right counts the end-point swaps in this frame, the pairs kept, and confirms they match a brute-force check of all 780 pairs.",
+  "domain": "physics",
+  "hero": {
+    "file": "sweep-and-prune.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 49310
+  },
+  "thumb": {
+    "file": "sweep-and-prune.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 18040
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

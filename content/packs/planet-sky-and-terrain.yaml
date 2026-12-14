@@ -1,7 +1,7 @@
 id: planet-sky-and-terrain
 title: Terrain, water and sky
 summary: Landforms from erosion, ocean waves and a physically based sky with clouds.
-cards: [procedural.fractal-noise, terrain.drainage-graph-erosion, terrain.particle-hydraulic-erosion, water.fft-ocean, atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, rendering.cascaded-shadow-maps, rendering.mip-chain-bloom, rendering.aces-filmic-tone-mapping, terrain.geometry-clipmaps]
+cards: [procedural.fractal-noise, terrain.drainage-graph-erosion, terrain.particle-hydraulic-erosion, water.fft-ocean, atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, rendering.cascaded-shadow-maps, rendering.mip-chain-bloom, rendering.aces-filmic-tone-mapping, terrain.geometry-clipmaps, water.gerstner-waves, rendering.octahedral-impostors]
 order_of_work:
   - Start from fractal noise as the base height.
   - Shape large landforms with drainage-graph erosion, then add droplet detail.
@@ -11,3 +11,5 @@ order_of_work:
   - Add bloom in HDR so the sun and bright sky glow.
   - Finish with ACES tone mapping so bright sky and sun fit the screen.
   - Draw large terrain with geometry clipmaps so detail stays dense near the camera.
+  - For a cheaper ocean than FFT, or on low-end devices, sum a handful of Gerstner waves instead.
+  - Draw far-off trees and rocks as octahedral impostors so the horizon stays full without the triangle cost.

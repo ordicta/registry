@@ -48,4 +48,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   kawase: () => import("./kawase.ts").then((m) => m.default),
   restir: () => import("./restir.ts").then((m) => m.default),
   indirect: () => import("./indirect.ts").then((m) => m.default),
+  ssr: () => import("./ssr.ts").then((m) => m.default),
+  sap: () => import("./sap.ts").then((m) => m.default),
+  impostor: () => import("./impostor.ts").then((m) => m.default),
+  gerstner: () => import("./gerstner.ts").then((m) => m.default),
+  lsystem: () => import("./lsystem.ts").then((m) => m.default),
 };

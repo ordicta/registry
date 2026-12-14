@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -527,3 +527,127 @@
       url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/render/mesh_preprocess.wesl#L361-L398"
     - title: "Bevy build_indirect_params.wesl: turning counts into indirect draw arguments"
       url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/render/build_indirect_params.wesl#L63-L145"
+- key: R61
+  date: "JCGT paper, 2014, and online tutorial (consulted 14 Dec 2026)"
+  licence: "journal article and tutorial text, no reuse assumed"
+  links:
+    - title: "McGuire and Mara, Efficient GPU Screen-Space Ray Tracing (JCGT 2014)"
+      url: "https://jcgt.org/published/0003/04/04/"
+    - title: "Lettier, 3D Game Shaders for Beginners, Screen Space Reflection"
+      url: "https://lettier.github.io/3d-game-shaders-for-beginners/screen-space-reflection.html"
+- key: R62
+  date: "commit of 14 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision (LICENSE-MIT, LICENSE-APACHE)"
+  links:
+    - title: "Bevy raymarch.wesl: the linear part of the search"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/ssr/raymarch.wesl#L117-L194"
+    - title: "Bevy raymarch.wesl: refining a hit"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/ssr/raymarch.wesl#L197-L245"
+    - title: "Bevy raymarch.wesl: the distance test"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/ssr/raymarch.wesl#L281-L331"
+    - title: "Bevy raymarch.wesl: setting up the march and choosing the step count"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/ssr/raymarch.wesl#L520-L560"
+    - title: "Bevy ssr.wesl: one reflection sample"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/ssr.wesl#L102-L124"
+    - title: "Bevy ssr.wesl: skipping and fading"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/ssr.wesl#L149-L191"
+    - title: "Bevy ssr/mod.rs: default settings"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/ssr/mod.rs#L225-L242"
+    - title: "Bevy ssr/mod.rs: documented limits"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/ssr/mod.rs#L52-L77"
+- key: R63
+  date: "technical note, 2007 (consulted 14 Dec 2026)"
+  licence: "article text, no reuse assumed"
+  links:
+    - title: "Terdiman, Sweep-and-prune (version 0.2, 2007)"
+      url: "https://www.codercorner.com/SAP.pdf"
+- key: R64
+  date: "commit of 14 Dec 2026"
+  licence: "Zlib checked at same revision (LICENSE.txt)"
+  links:
+    - title: "Bullet btAxisSweep3Internal.h: data layout"
+      url: "https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/src/BulletCollision/BroadphaseCollision/btAxisSweep3Internal.h#L45-L68"
+    - title: "Bullet btAxisSweep3Internal.h: moving a box"
+      url: "https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/src/BulletCollision/BroadphaseCollision/btAxisSweep3Internal.h#L708-L750"
+    - title: "Bullet btAxisSweep3Internal.h: insertion-sort step for a min edge moving down"
+      url: "https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/src/BulletCollision/BroadphaseCollision/btAxisSweep3Internal.h#L754-L799"
+    - title: "Bullet btAxisSweep3Internal.h: a min edge moving up past a max edge removes the pair"
+      url: "https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/src/BulletCollision/BroadphaseCollision/btAxisSweep3Internal.h#L803-L849"
+    - title: "Bullet btAxisSweep3Internal.h: the two-axis overlap test on edge indices"
+      url: "https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/src/BulletCollision/BroadphaseCollision/btAxisSweep3Internal.h#L693-L705"
+    - title: "Bullet btAxisSweep3Internal.h: adding a box"
+      url: "https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/src/BulletCollision/BroadphaseCollision/btAxisSweep3Internal.h#L480-L527"
+    - title: "Bullet btAxisSweep3Internal.h: quantising a point to integers inside the world bounds"
+      url: "https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/src/BulletCollision/BroadphaseCollision/btAxisSweep3Internal.h#L436-L454"
+    - title: "Bullet btAxisSweep3.h: the two variants"
+      url: "https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/src/BulletCollision/BroadphaseCollision/btAxisSweep3.h#L30-L45"
+    - title: "Bullet btAxisSweep3.cpp: the 16-bit and 32-bit constructors"
+      url: "https://github.com/bulletphysics/bullet3/blob/d3afe76132fc76b0f9b2359cbaef47a3766e7fbb/src/BulletCollision/BroadphaseCollision/btAxisSweep3.cpp#L21-L26"
+- key: R65
+  date: "blog article, 2018 (consulted 14 Dec 2026)"
+  licence: "article text and images, no reuse assumed"
+  links:
+    - title: "Brucks, Octahedral Impostors (ShaderBits blog, 2018)"
+      url: "https://shaderbits.com/blog/octahedral-impostors"
+- key: R66
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE)"
+  links:
+    - title: "Godot Octahedral Impostors ImpostorShader.shader: direction to grid for the full sphere"
+      url: "https://github.com/wojtekpil/Godot-Octahedral-Impostors/blob/706e9a5550e77844815c8608879514e702d77e84/addons/octahedral_impostors/materials/shaders/ImpostorShader.shader#L36-L50"
+    - title: "Godot Octahedral Impostors octahedral_utils.gd: grid to direction for baking, in hemisphere and full-sphere forms"
+      url: "https://github.com/wojtekpil/Godot-Octahedral-Impostors/blob/706e9a5550e77844815c8608879514e702d77e84/addons/octahedral_impostors/scripts/baking/utils/octahedral_utils.gd#L4-L29"
+    - title: "Godot Octahedral Impostors multi_bake_scene.gd: baking one frame"
+      url: "https://github.com/wojtekpil/Godot-Octahedral-Impostors/blob/706e9a5550e77844815c8608879514e702d77e84/addons/octahedral_impostors/scripts/baking/scene_bakers/multi_bake_scene.gd#L53-L74"
+    - title: "Godot Octahedral Impostors ImpostorShader.shader: vertex shader"
+      url: "https://github.com/wojtekpil/Godot-Octahedral-Impostors/blob/706e9a5550e77844815c8608879514e702d77e84/addons/octahedral_impostors/materials/shaders/ImpostorShader.shader#L246-L279"
+    - title: "Godot Octahedral Impostors ImpostorShader.shader: blend weights for the three nearest frames"
+      url: "https://github.com/wojtekpil/Godot-Octahedral-Impostors/blob/706e9a5550e77844815c8608879514e702d77e84/addons/octahedral_impostors/materials/shaders/ImpostorShader.shader#L157-L178"
+    - title: "Godot Octahedral Impostors ImpostorShader.shader: depth-based offset"
+      url: "https://github.com/wojtekpil/Godot-Octahedral-Impostors/blob/706e9a5550e77844815c8608879514e702d77e84/addons/octahedral_impostors/materials/shaders/ImpostorShader.shader#L345-L358"
+    - title: "Godot Octahedral Impostors ImpostorShader.shader: sampling and blending the three frames"
+      url: "https://github.com/wojtekpil/Godot-Octahedral-Impostors/blob/706e9a5550e77844815c8608879514e702d77e84/addons/octahedral_impostors/materials/shaders/ImpostorShader.shader#L310-L318"
+    - title: "Godot Octahedral Impostors README: baking and usage"
+      url: "https://github.com/wojtekpil/Godot-Octahedral-Impostors/blob/706e9a5550e77844815c8608879514e702d77e84/README.md"
+- key: R67
+  date: "GPU Gems, 2004 (online edition consulted 14 Dec 2026)"
+  licence: "NVIDIA online book chapter, no reuse assumed"
+  links:
+    - title: "Finch, Effective Water Simulation from Physical Models (GPU Gems, chapter 1)"
+      url: "https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models"
+- key: R68
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE)"
+  links:
+    - title: "Crest Gerstner.compute: the wave sum, four components at a time"
+      url: "https://github.com/wave-harmonic/crest/blob/03cad6837584918bfcc9c8cb54b8888b987178cc/crest/Assets/Crest/Crest/Shaders/Resources/Gerstner.compute#L43-L93"
+    - title: "Crest ShapeGerstner.cs: per-component setup"
+      url: "https://github.com/wave-harmonic/crest/blob/03cad6837584918bfcc9c8cb54b8888b987178cc/crest/Assets/Crest/Crest/Scripts/Shapes/ShapeGerstner.cs#L285-L324"
+    - title: "Crest ShapeGerstner.cs: amplitudes from the wave spectrum"
+      url: "https://github.com/wave-harmonic/crest/blob/03cad6837584918bfcc9c8cb54b8888b987178cc/crest/Assets/Crest/Crest/Scripts/Shapes/ShapeGerstner.cs#L423-L446"
+    - title: "Crest ShapeGerstner.cs: stratified starting phases"
+      url: "https://github.com/wave-harmonic/crest/blob/03cad6837584918bfcc9c8cb54b8888b987178cc/crest/Assets/Crest/Crest/Scripts/Shapes/ShapeGerstner.cs#L448-L470"
+    - title: "Crest GerstnerShared.hlsl: shallow water"
+      url: "https://github.com/wave-harmonic/crest/blob/03cad6837584918bfcc9c8cb54b8888b987178cc/crest/Assets/Crest/Crest/Shaders/OceanInputs/GerstnerShared.hlsl#L45-L53"
+    - title: "Crest OceanWaveSpectrum.cs: choosing waves"
+      url: "https://github.com/wave-harmonic/crest/blob/03cad6837584918bfcc9c8cb54b8888b987178cc/crest/Assets/Crest/Crest/Scripts/Shapes/OceanWaveSpectrum.cs#L222-L250"
+- key: R69
+  date: "book, 1990 (archived free PDF consulted 14 Dec 2026)"
+  licence: "book text and figures, no reuse assumed"
+  links:
+    - title: "Prusinkiewicz and Lindenmayer, The Algorithmic Beauty of Plants (1990, archived PDF)"
+      url: "https://web.archive.org/web/20250105125608/https://algorithmicbotany.org/papers/abop/abop.pdf"
+- key: R70
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE)"
+  links:
+    - title: "lindenmayer lindenmayer.js: one rewriting step"
+      url: "https://github.com/nylki/lindenmayer/blob/94939c5f9de8de886665f382b4ea55b75192f3bf/lindenmayer.js#L247-L282"
+    - title: "lindenmayer lindenmayer.js: choosing a rule's result"
+      url: "https://github.com/nylki/lindenmayer/blob/94939c5f9de8de886665f382b4ea55b75192f3bf/lindenmayer.js#L147-L245"
+    - title: "lindenmayer lindenmayer.js: interpretation"
+      url: "https://github.com/nylki/lindenmayer/blob/94939c5f9de8de886665f382b4ea55b75192f3bf/lindenmayer.js#L293-L318"
+    - title: "lindenmayer tree.html: the bracketed plant example"
+      url: "https://github.com/nylki/lindenmayer/blob/94939c5f9de8de886665f382b4ea55b75192f3bf/docs/examples/tree.html#L30-L52"
+    - title: "lindenmayer README (library usage, classic syntax, parametric L-systems)"
+      url: "https://github.com/nylki/lindenmayer/blob/94939c5f9de8de886665f382b4ea55b75192f3bf/README.md"

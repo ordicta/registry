@@ -198,5 +198,25 @@
  {
   "query": "let a compute shader cull instances and write the draw arguments so the CPU issues one draw per mesh",
   "expect": "rendering.gpu-driven-indirect-draws"
+ },
+ {
+  "query": "reflect the scene in a wet floor by marching the reflected ray through the depth buffer",
+  "expect": "rendering.screen-space-reflections"
+ },
+ {
+  "query": "broad phase that keeps box edges sorted on each axis and updates overlapping pairs as objects move",
+  "expect": "physics.sweep-and-prune"
+ },
+ {
+  "query": "draw distant trees as one flat card that blends pictures baked from many directions",
+  "expect": "rendering.octahedral-impostors"
+ },
+ {
+  "query": "ocean surface with sharp crests from a sum of trochoidal waves moving points in circles",
+  "expect": "water.gerstner-waves"
+ },
+ {
+  "query": "grow branching plants from rewriting rules read by a turtle with push and pop",
+  "expect": "procedural.l-systems"
  }
 ]

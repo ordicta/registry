@@ -267,7 +267,12 @@
             "pom",
             "kawase",
             "restir",
-            "indirect"
+            "indirect",
+            "ssr",
+            "sap",
+            "impostor",
+            "gerstner",
+            "lsystem"
           ]
         },
         "animated": {

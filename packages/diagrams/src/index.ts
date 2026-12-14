@@ -10,4 +10,5 @@ import { D as J } from "./d9.ts";
 import { D as K } from "./d10.ts";
 import { D as L } from "./d11.ts";
 import { D as M } from "./d12.ts";
-export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M };
+import { D as N } from "./d13.ts";
+export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N };

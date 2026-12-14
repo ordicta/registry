@@ -37,13 +37,13 @@ skills:
     stars: 5210
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
-    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the parallax occlusion mapping card (14 Dec 2026) because it covers extending a built-in material with onBeforeCompile and declaring the tangent attribute yourself, which is where a parallax loop and its tangent-space view direction go; it does not implement parallax mapping itself."
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the parallax occlusion mapping card (14 Dec 2026) because it covers extending a built-in material with onBeforeCompile and declaring the tangent attribute yourself, which is where a parallax loop and its tangent-space view direction go; it does not implement parallax mapping itself. Listed on the Gerstner waves card (14 Dec 2026) because its vertex displacement sections show moving vertices in a vertex shader on a subdivided plane, which is where a Gerstner wave sum goes; it does not implement Gerstner waves itself."
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-shaders ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-shaders .agents/skills/"
-    cards: [rendering.pbr-brdf, procedural.noise-simplex, rendering.parallax-occlusion-mapping]
+    cards: [rendering.pbr-brdf, procedural.noise-simplex, rendering.parallax-occlusion-mapping, water.gerstner-waves]
     shaders: []
   - id: cloudai-x/threejs-lighting
     name: "threejs-lighting"
@@ -125,13 +125,13 @@ skills:
     stars: 5210
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
-    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere."
+    safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the octahedral impostors card (14 Dec 2026) because it covers dropping detail with distance through THREE.LOD, which is how an impostor is swapped in for the full mesh far away; it does not bake or draw impostors itself."
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-performance ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-performance .agents/skills/"
-    cards: [rendering.two-pass-occlusion-culling, geometry.meshlet-building, geometry.bvh-build-traverse]
+    cards: [rendering.two-pass-occlusion-culling, geometry.meshlet-building, geometry.bvh-build-traverse, rendering.octahedral-impostors]
     shaders: []
   - id: cloudai-x/threejs-postprocessing
     name: "threejs-postprocessing"
@@ -191,13 +191,13 @@ skills:
     stars: 207735
     last_push: "2026-12-04"
     reviewed: "2026-12-13"
-    safety: "SKILL.md, an Apache-2.0 LICENSE.txt and two templates (HTML and JavaScript). The JavaScript runs only in the page it builds; no network calls, no shell commands, no instructions that override the user. The repository has no top-level licence, so the per-skill LICENSE.txt is what applies. The marketplace install follows the latest version; the pinned copy is the one we reviewed."
+    safety: "SKILL.md, an Apache-2.0 LICENSE.txt and two templates (HTML and JavaScript). The JavaScript runs only in the page it builds; no network calls, no shell commands, no instructions that override the user. The repository has no top-level licence, so the per-skill LICENSE.txt is what applies. The marketplace install follows the latest version; the pinned copy is the one we reviewed. Listed on the L-systems card (14 Dec 2026) because one of its worked styles grows branching, tree-like forms with L-systems or recursive subdivision in a seeded canvas sketch; it does not give a rewriting engine or turtle rules itself."
     install:
       - label: "Claude Code plugin marketplace"
         command: "/plugin marketplace add anthropics/skills"
       - label: "Any agent (pinned copy)"
         command: "git clone https://github.com/anthropics/skills /tmp/anthropic-skills && git -C /tmp/anthropic-skills checkout c82f95bc9d46 && cp -r /tmp/anthropic-skills/skills/algorithmic-art ~/.claude/skills/"
-    cards: [procedural.fractal-noise, procedural.noise-simplex, procedural.wave-function-collapse]
+    cards: [procedural.fractal-noise, procedural.noise-simplex, procedural.wave-function-collapse, procedural.l-systems]
     shaders: [shader.domain-warp-marble, shader.flow-streaks, shader.kaleidoscope, shader.rose-curves, shader.truchet]
 rejected:
   - name: "openai/skills playwright (curated)"

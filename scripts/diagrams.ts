@@ -23,6 +23,8 @@ export const DEMO_FOR: Record<string, string> = {
   "networking.client-side-prediction": "prediction", "rendering.visibility-buffer": "visbuffer",
   "ai.htn-planning": "htn", "rendering.parallax-occlusion-mapping": "pom", "rendering.dual-kawase-blur": "kawase",
   "lighting.restir": "restir", "rendering.gpu-driven-indirect-draws": "indirect",
+  "rendering.screen-space-reflections": "ssr", "physics.sweep-and-prune": "sap", "rendering.octahedral-impostors": "impostor",
+  "water.gerstner-waves": "gerstner", "procedural.l-systems": "lsystem",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

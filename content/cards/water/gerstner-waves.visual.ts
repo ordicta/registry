@@ -1,0 +1,24 @@
+import { define, backdrop, tag, pal, clamp, rrect } from "../../../packages/visuals/src/kit.ts";
+// Gerstner waves, run for real. Six waves with wavelengths from 28 m to 3 m and spread directions are summed on a
+// 72 x 40 grid of water points; each point moves up by A cos(phase) and sideways by Q A sin(phase) along the wave's
+// direction, with Finch's shared steepness Q split across waves so crests stay sharp but never loop. Angular speed comes
+// from the deep-water dispersion relation, omega = sqrt(g k). The grid is drawn in perspective with simple sun and sky
+// shading. The inset is a side view of one wave whose marker points travel round circles and crowd at the crest.
+const G = 9.81, NX = 72, NZ = 40, PS = 1.0;
+const WV = [[28, 0.9, 0.1, 0], [17, 0.55, -0.45, 1.7], [11, 0.32, 0.6, 0.6], [7, 0.18, -0.9, 2.4], [4.5, 0.09, 0.3, 4.1], [3, 0.05, 1.1, 5.2]].map(([L, A, dir, ph]) => { const k = (2 * Math.PI) / L; return { L, A, k, om: Math.sqrt(G * k), dx: Math.cos(dir), dz: Math.sin(dir), ph }; });
+export default define({ domain: "water", seed: 3, params: { waves: 6, grid: "72x40", steepness: 0.85, gravity: G }, illustrative: true, animated: true, seconds: 20, stillAt: 0.1,
+  alt: "A deep blue ocean surface seen at a low angle, rolling towards the viewer, with bright sharp crests and wide smooth troughs made from six summed waves of different lengths and directions. In the top left an inset shows one wave from the side: a row of orange dots, each circling, crowding together at the sharp crest and spreading out in the trough. Labels give the speed rule and the steepness value.",
+  setup() { return {}; },
+  draw(g) { backdrop(g, "water", false); const { ctx } = g; const p = pal("water"); const t = g.t * 20; const Qs = 0.85 / WV.reduce((s, w) => s + w.k * w.A, 0);
+    const P = new Float32Array((NX + 1) * (NZ + 1) * 3); for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const x0 = i * PS, z0 = j * PS; let x = x0, y = 0, z = z0; for (const w of WV) { const ph = w.k * (w.dx * x0 + w.dz * z0) - w.om * t + w.ph; const sn = Math.sin(ph); x -= Qs * w.A * w.dx * sn; z -= Qs * w.A * w.dz * sn; y += w.A * Math.cos(ph); } const o = (j * (NX + 1) + i) * 3; P[o] = x; P[o + 1] = y; P[o + 2] = z; }
+    const pr = (o: number): [number, number] => { const x = P[o] - (NX * PS) / 2, y = P[o + 1], z = P[o + 2] + 2; const k = 520 / (z + 3); return [320 + x * k * 0.55, 110 + (4.5 - y) * k * 0.5]; };
+    for (let j = NZ - 1; j >= 0; j--) for (let i = 0; i < NX; i++) { const a = (j * (NX + 1) + i) * 3, b = a + 3, c = ((j + 1) * (NX + 1) + i + 1) * 3, d = ((j + 1) * (NX + 1) + i) * 3;
+      const ex = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], ez = [P[d] - P[a], P[d + 1] - P[a + 1], P[d + 2] - P[a + 2]]; let nx = ez[1] * ex[2] - ez[2] * ex[1], ny = ez[2] * ex[0] - ez[0] * ex[2], nz = ez[0] * ex[1] - ez[1] * ex[0]; const nl = Math.hypot(nx, ny, nz) || 1; nx /= nl; ny /= nl; nz /= nl; if (ny < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      const sun = clamp(nx * -0.3 + ny * 0.55 + nz * 0.78), fres = Math.pow(1 - clamp(ny), 3), h = (P[a + 1] + P[c + 1]) / 2, crest = clamp((h - 0.8) * 1.4), fog = j / NZ;
+      const r = 0.02 + 0.1 * sun + 0.35 * fres + 0.5 * crest, gg = 0.1 + 0.22 * sun + 0.4 * fres + 0.55 * crest, bb = 0.2 + 0.3 * sun + 0.45 * fres + 0.55 * crest; const m = (v: number, f: number) => Math.round(clamp(v * (1 - fog * 0.5) + f * fog * 0.5) * 255);
+      ctx.fillStyle = "rgb(" + m(r, 0.1) + "," + m(gg, 0.18) + "," + m(bb, 0.3) + ")"; const p1 = pr(a), p2 = pr(b), p3 = pr(c), p4 = pr(d); ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.lineTo(p4[0], p4[1]); ctx.closePath(); ctx.fill(); ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 0.6; ctx.stroke(); }
+    const IX = 18, IY = 18, IW = 250, IH = 92; ctx.fillStyle = "rgba(6,9,14,0.78)"; rrect(ctx, IX, IY, IW, IH, 12); ctx.fill(); const L = 12, A = 0.9, kk = (2 * Math.PI) / L, om = Math.sqrt(G * kk), Q = 0.9 / (kk * A), sx = (IW - 20) / 24, base = IY + 56, sy = 18;
+    ctx.strokeStyle = p.a; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i <= 160; i++) { const x0 = (i / 160) * 24, ph = kk * x0 - om * t; const X = IX + 10 + (x0 - Q * A * Math.sin(ph)) * sx, Y = base - A * Math.cos(ph) * sy; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); } ctx.stroke();
+    for (let i = 0; i <= 12; i++) { const x0 = (i / 12) * 24, ph = kk * x0 - om * t; ctx.fillStyle = p.b; ctx.beginPath(); ctx.arc(IX + 10 + (x0 - Q * A * Math.sin(ph)) * sx, base - A * Math.cos(ph) * sy, 2.6, 0, 6.283); ctx.fill(); }
+    tag(g, "points circle and crowd at the crest", IX + 8, IY + 14, { size: 10, maxW: IW - 16, bg: "rgba(0,0,0,0)" });
+    tag(g, "6 waves, 28 m to 3 m: longer runs faster", 626, 318, { align: "right", maxW: 330 }); tag(g, "speed = sqrt(g x wavelength / 2 pi)", 626, 344, { align: "right", size: 10, maxW: 330 }); } });

@@ -1,0 +1,28 @@
+import { define, backdrop, tag, pal, rrect } from "../../../packages/visuals/src/kit.ts";
+// Sweep and prune, run for real. 40 boxes drift on looping paths. Both axes keep a sorted list of min and max end
+// points; each frame the lists are fixed up with insertion sort, and a pair is added when a min moves below a max (if
+// the boxes overlap on the other axis) and removed when a max moves below a min, as in Bullet's btAxisSweep3. Boxes in
+// a pair glow and are linked; the strip at the bottom is the sorted x list, and the panel compares the kept pairs with a
+// brute-force check of every pair.
+const N = 40;
+type E = { v: number; b: number; max: boolean };
+type S = { B: { cx: number; cy: number; ax: number; ay: number; p: number; q: number; hw: number; hh: number; fx: number; fy: number }[]; lists: E[][]; pairs: Set<number>; box: number[][][]; swaps: number; init: boolean };
+export default define<S>({ domain: "physics", seed: 17, params: { boxes: N, axes: 2 }, illustrative: true, animated: true, seconds: 16, stillAt: 0.3,
+  alt: "Forty translucent boxes drift around the left two thirds of the frame. Boxes that overlap another glow orange and are joined by a thin line to each box they touch; the rest are outlined in dim blue. Along the bottom, a strip of short blue and orange ticks shows every box's left and right edge in one sorted list. A panel on the right counts the end-point swaps in this frame, the pairs kept, and confirms they match a brute-force check of all 780 pairs.",
+  setup(rand) { const B = Array.from({ length: N }, () => ({ cx: 0.1 + rand() * 0.64, cy: 0.15 + rand() * 0.7, ax: 0.04 + rand() * 0.18, ay: 0.03 + rand() * 0.12, p: rand() * 6.283, q: rand() * 6.283, hw: 0.02 + rand() * 0.045, hh: 0.03 + rand() * 0.06, fx: 1 + Math.floor(rand() * 2), fy: 1 + Math.floor(rand() * 2) })); return { B, lists: [[], []], pairs: new Set(), box: [], swaps: 0, init: false }; },
+  draw(g, s) { backdrop(g, "physics", true); const { ctx } = g; const p = pal("physics"); const t = g.t * 6.283;
+    const at = (tt: number) => s.B.map((b) => { const x = b.cx + b.ax * Math.sin(b.fx * tt + b.p), y = b.cy + b.ay * Math.cos(b.fy * tt + b.q); return [[x - b.hw, x + b.hw], [y - b.hh, y + b.hh]]; });
+    s.box = at(s.init ? t : t - 0.04); // first frame: build the lists a moment earlier so this frame shows real swaps
+    const over = (a: number, b: number, ax: number) => s.box[a][ax][0] <= s.box[b][ax][1] && s.box[b][ax][0] <= s.box[a][ax][1]; const key = (a: number, b: number) => (a < b ? a * 64 + b : b * 64 + a);
+    if (!s.init) { for (let ax = 0; ax < 2; ax++) { s.lists[ax] = []; s.box.forEach((q, i) => s.lists[ax].push({ v: q[ax][0], b: i, max: false }, { v: q[ax][1], b: i, max: true })); s.lists[ax].sort((a, b) => a.v - b.v); } for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) if (over(a, b, 0) && over(a, b, 1)) s.pairs.add(key(a, b)); s.init = true; s.box = at(t); }
+    let swaps = 0; for (let ax = 0; ax < 2; ax++) { const L = s.lists[ax]; for (const e of L) e.v = s.box[e.b][ax][e.max ? 1 : 0];
+      for (let i = 1; i < L.length; i++) { let j = i; while (j > 0 && L[j - 1].v > L[j].v) { const lo = L[j - 1], hi = L[j]; swaps++; if (lo.b !== hi.b) { if (!hi.max && lo.max) { if (over(hi.b, lo.b, 1 - ax)) s.pairs.add(key(hi.b, lo.b)); } else if (hi.max && !lo.max) s.pairs.delete(key(hi.b, lo.b)); } L[j - 1] = hi; L[j] = lo; j--; } } }
+    let brute = 0; for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) if (over(a, b, 0) && over(a, b, 1)) brute++;
+    const F = { x: 16, y: 16, w: 400, h: 284 }, X = (v: number) => F.x + v * F.w, Y = (v: number) => F.y + v * F.h; const hot = new Set<number>(); s.pairs.forEach((k) => { hot.add(Math.floor(k / 64)); hot.add(k % 64); });
+    s.box.forEach((q, i) => { const on = hot.has(i); ctx.save(); if (on) { ctx.shadowColor = p.a; ctx.shadowBlur = 10; } ctx.fillStyle = on ? "rgba(255,170,80,0.35)" : "rgba(120,190,255,0.12)"; ctx.fillRect(X(q[0][0]), Y(q[1][0]), X(q[0][1]) - X(q[0][0]), Y(q[1][1]) - Y(q[1][0])); ctx.strokeStyle = on ? p.a : p.b; ctx.lineWidth = 1.2; ctx.strokeRect(X(q[0][0]), Y(q[1][0]), X(q[0][1]) - X(q[0][0]), Y(q[1][1]) - Y(q[1][0])); ctx.restore(); });
+    ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 1; s.pairs.forEach((k) => { const a = Math.floor(k / 64), b = k % 64; ctx.beginPath(); ctx.moveTo(X((s.box[a][0][0] + s.box[a][0][1]) / 2), Y((s.box[a][1][0] + s.box[a][1][1]) / 2)); ctx.lineTo(X((s.box[b][0][0] + s.box[b][0][1]) / 2), Y((s.box[b][1][0] + s.box[b][1][1]) / 2)); ctx.stroke(); });
+    const sy = 318; ctx.strokeStyle = "rgba(255,255,255,0.25)"; ctx.beginPath(); ctx.moveTo(F.x, sy + 10); ctx.lineTo(F.x + F.w, sy + 10); ctx.stroke(); s.lists[0].forEach((e) => { ctx.fillStyle = e.max ? p.b : p.a; ctx.fillRect(X(Math.max(0, Math.min(1, e.v))) - 1, sy + (e.max ? 11 : 0), 2, 10); });
+    tag(g, "sorted x end points", F.x, 346, { size: 10, maxW: 200 });
+    ctx.fillStyle = "rgba(6,9,14,0.72)"; rrect(ctx, 432, 16, 192, 284, 12); ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.1)"; ctx.stroke();
+    tag(g, "sweep and prune", 444, 40, { color: p.glow, maxW: 172, bg: "rgba(0,0,0,0)" }); tag(g, swaps + " end-point swaps", 444, 84, { maxW: 172 }); tag(g, s.pairs.size + " overlapping pairs", 444, 120, { maxW: 172 }); tag(g, "brute force: " + brute + (brute === s.pairs.size ? ", match" : ""), 444, 156, { maxW: 172 });
+    tag(g, "all pairs: " + (N * (N - 1)) / 2 + " tests", 444, 192, { size: 10, maxW: 172 }); tag(g, "min below max: add", 444, 236, { size: 10, maxW: 172 }); tag(g, "max below min: remove", 444, 266, { size: 10, maxW: 172 }); } });
