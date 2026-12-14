@@ -1,0 +1,33 @@
+{
+  "id": "rendering.percentage-closer-soft-shadows",
+  "generator": "content/cards/rendering/percentage-closer-soft-shadows.visual.ts",
+  "generator_sha256": "867a33ef1b3e9483e0f0f032f2e3c3bd221ef02d44594ebff99ffe1df1d40bb9",
+  "seed": 5,
+  "params": {
+    "lightWidth": 1.4,
+    "blockers": 3,
+    "samples": 32
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A side view of a wide light bar at the top and three dark bars floating at different heights above a floor. Faint lines run from the light to the floor. The floor strip is lit warm yellow with shadows under each bar: the shadow of the low bar on the left has crisp edges, the middle one softer edges and the high bar on the right very soft, wide edges. Below, three curves of light along the floor: a hard grey step from a plain shadow map, a bright PCSS curve and a dashed true soft shadow that the PCSS curve closely follows.",
+  "domain": "rendering",
+  "hero": {
+    "file": "percentage-closer-soft-shadows.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 36470
+  },
+  "thumb": {
+    "file": "percentage-closer-soft-shadows.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13142
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

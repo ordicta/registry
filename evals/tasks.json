@@ -298,5 +298,25 @@
  {
   "query": "stop a fast bullet passing through a thin wall by finding the moment during the step when they first touch",
   "expect": "physics.time-of-impact"
+ },
+ {
+  "query": "turn a 2D outline with holes into triangles by repeatedly cutting off corners",
+  "expect": "geometry.ear-clipping-triangulation"
+ },
+ {
+  "query": "stop simulating piles of boxes that have stopped moving and wake them all when something hits",
+  "expect": "physics.island-sleeping"
+ },
+ {
+  "query": "reorder a mesh's triangle indices so the GPU reuses already transformed vertices",
+  "expect": "geometry.vertex-cache-optimization"
+ },
+ {
+  "query": "light diffuse surfaces from a whole environment map using nine numbers per light probe",
+  "expect": "lighting.spherical-harmonics-irradiance"
+ },
+ {
+  "query": "make shadows sharp where an object touches the ground and blurrier further away",
+  "expect": "rendering.percentage-closer-soft-shadows"
  }
 ]

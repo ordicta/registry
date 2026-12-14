@@ -33,6 +33,8 @@ export const DEMO_FOR: Record<string, string> = {
   "procedural.marching-squares": "msquares", "voxels.flood-fill-lighting": "floodlight",
   "animation.inertialization": "inertia", "geometry.quickhull": "quickhull", "ai.monte-carlo-tree-search": "mcts",
   "voxels.palette-compression": "palette", "physics.time-of-impact": "toi",
+  "geometry.ear-clipping-triangulation": "earclip", "physics.island-sleeping": "islands", "geometry.vertex-cache-optimization": "vcache",
+  "lighting.spherical-harmonics-irradiance": "shirradiance", "rendering.percentage-closer-soft-shadows": "pcss",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

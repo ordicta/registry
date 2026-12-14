@@ -1,0 +1,33 @@
+{
+  "id": "lighting.spherical-harmonics-irradiance",
+  "generator": "content/cards/lighting/spherical-harmonics-irradiance.visual.ts",
+  "generator_sha256": "85ce793fbad3aa7cd2671aeff23c717ab1ebe9f3108be17726a2fc5a5d617a4a",
+  "seed": 4,
+  "params": {
+    "directions": 4096,
+    "bands": 3,
+    "coefficients": 9
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Top, a wide strip showing a sky: blue above the horizon, a broad bright warm sun low on the right and brown ground below. Underneath, two shaded white balls side by side: the left is lit by adding up light from 4096 directions for every pixel, the right by only nine spherical-harmonic numbers; both are warm orange on the sun side, blue on the far side and top, and brownish below, and look nearly identical. A row of nine small bars at the bottom shows the coefficient values.",
+  "domain": "lighting",
+  "hero": {
+    "file": "spherical-harmonics-irradiance.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 26680
+  },
+  "thumb": {
+    "file": "spherical-harmonics-irradiance.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9670
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 22.6
+  }
+}

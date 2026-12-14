@@ -1,0 +1,33 @@
+{
+  "id": "geometry.vertex-cache-optimization",
+  "generator": "content/cards/geometry/vertex-cache-optimization.visual.ts",
+  "generator_sha256": "d163c21d70b6377100317e27dc38a8162f570ffb63d9dde3b6092fd44cb34923",
+  "seed": 3,
+  "params": {
+    "nx": 20,
+    "ny": 12,
+    "cache": 16
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two copies of the same flat grid mesh side by side, each triangle coloured by when it is drawn, from dark purple for early to bright cream for late. On the left, in shuffled order, the colours are random speckle and a white line joining the first ninety triangles zigzags all over the grid. On the right, after vertex cache optimisation, the colours sweep in tidy bands and the white line snakes through neighbouring triangles. Labels give 2.86 vertices shaded per triangle on the left and 0.66 on the right.",
+  "domain": "geometry",
+  "hero": {
+    "file": "vertex-cache-optimization.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 141500
+  },
+  "thumb": {
+    "file": "vertex-cache-optimization.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 45954
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.5
+  }
+}

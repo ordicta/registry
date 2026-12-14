@@ -1,0 +1,35 @@
+import { define, backdrop, tag, vignette, dot, glowLine, pal } from "../../../packages/visuals/src/kit.ts";
+// Ear clipping run for real on a gear-like outline with two holes: holes are bridged to the outer ring from their
+// leftmost points (earcut's findHoleBridge, classic unindexed form), then ears are cut one at a time (isEar: convex
+// corner, no reflex vertex inside). The picture stops part-way: cut triangles are filled, the remaining ring is the
+// bright outline, the ear being cut is highlighted and dashed lines are the bridges.
+type P = [number, number]; interface N { i: number; x: number; y: number; prev: N; next: N }
+const area = (p: N, q: N, r: N) => (q.y - p.y) * (r.x - q.x) - (q.x - p.x) * (r.y - q.y);
+const pit = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number, px: number, py: number) => (cx - px) * (ay - py) >= (ax - px) * (cy - py) && (ax - px) * (by - py) >= (bx - px) * (ay - py) && (bx - px) * (cy - py) >= (cx - px) * (by - py);
+const mk = (i: number, x: number, y: number): N => { const n = { i, x, y } as N; n.prev = n; n.next = n; return n; };
+const ins = (i: number, x: number, y: number, l: N | null) => { const p = mk(i, x, y); if (l) { p.next = l.next; p.prev = l; l.next.prev = p; l.next = p; } return p; };
+const sa = (d: P[], s: number, e: number) => { let t = 0; for (let i = s, j = e - 1; i < e; j = i++) t += (d[j][0] - d[i][0]) * (d[i][1] + d[j][1]); return t; };
+const ring = (d: P[], s: number, e: number, cw: boolean) => { let l: N | null = null; if (cw === sa(d, s, e) > 0) for (let i = s; i < e; i++) l = ins(i, d[i][0], d[i][1], l); else for (let i = e - 1; i >= s; i--) l = ins(i, d[i][0], d[i][1], l); return l!; };
+const li = (a: N, b: N) => (area(a.prev, a, a.next) < 0 ? area(a, b, a.next) >= 0 && area(a, a.prev, b) >= 0 : area(a, b, a.prev) < 0 || area(a, a.next, b) < 0);
+const split = (a: N, b: N) => { const a2 = mk(a.i, a.x, a.y), b2 = mk(b.i, b.x, b.y), an = a.next, bp = b.prev; a.next = b; b.prev = a; a2.next = an; an.prev = a2; b2.next = a2; a2.prev = b2; bp.next = b2; b2.prev = bp; return b2; };
+function bridge(h: N, o: N) { let p = o, qx = -Infinity, m: N | null = null; const hx = h.x, hy = h.y; do { if (hy <= p.y && hy >= p.next.y && p.next.y !== p.y) { const x = p.x + ((hy - p.y) * (p.next.x - p.x)) / (p.next.y - p.y); if (x <= hx && x > qx) { qx = x; m = p.x < p.next.x ? p : p.next; } } p = p.next; } while (p !== o); if (!m) return null;
+  const st = m, mx = m.x, my = m.y; let tm = Infinity; p = m; do { if (hx >= p.x && p.x >= mx && hx !== p.x && pit(hy < my ? hx : qx, hy, mx, my, hy < my ? qx : hx, hy, p.x, p.y)) { const t = Math.abs(hy - p.y) / (hx - p.x); if (li(p, h) && (t < tm || (t === tm && p.x > m.x))) { m = p; tm = t; } } p = p.next; } while (p !== st); return m; }
+const isEar = (e: N) => { const a = e.prev, b = e, c = e.next; if (area(a, b, c) >= 0) return false; let p = c.next; while (p !== a) { if (!(a.x === p.x && a.y === p.y) && pit(a.x, a.y, b.x, b.y, c.x, c.y, p.x, p.y) && area(p.prev, p, p.next) >= 0) return false; p = p.next; } return true; };
+interface S { pts: P[]; nOuter: number; holes: [number, number][]; tris: [number, number, number][]; remain: number[]; cur: [number, number, number] | null; bridges: [number, number][]; total: number }
+export default define<S>({ domain: "geometry", seed: 9, params: { teeth: 11, holes: 2, stopAfter: 0.62 }, illustrative: true, animated: false,
+  alt: "A gear-shaped polygon with eleven teeth and two square holes, partly triangulated by ear clipping. Already-cut triangles are filled in alternating shades of rose, the uncut part is outlined in a bright line, and the triangle being cut next glows in cream. Dashed lines join each hole's leftmost corner to the outer edge: the bridges that turn the holes and the outline into one ring. Labels give the triangle count so far.",
+  setup: (rand) => { const pts: P[] = []; const T = 11; for (let i = 0; i < T * 4; i++) { const a = (i / (T * 4)) * Math.PI * 2, r = (i % 4 < 2 ? 1 : 0.8) * (0.96 + 0.06 * rand()); pts.push([Math.cos(a) * r * 1.3, Math.sin(a) * r]); }
+    const nOuter = pts.length; const holes: [number, number][] = []; for (const [cx, cy, s] of [[-0.42, 0.08, 0.2], [0.4, -0.12, 0.17]]) { const st = pts.length; pts.push([cx - s, cy - s], [cx + s, cy - s * 0.8], [cx + s * 0.9, cy + s], [cx - s * 1.1, cy + s * 0.9]); holes.push([st, pts.length]); }
+    let ear = ring(pts, 0, nOuter, true); const bridges: [number, number][] = []; const q = holes.map(([s, e]) => { const l = ring(pts, s, e, false); let p = l, left = l; do { if (p.x < left.x) left = p; p = p.next; } while (p !== l); return left; }).sort((a, b) => a.x - b.x);
+    for (const h of q) { const b = bridge(h, ear); if (b) { bridges.push([h.i, b.i]); split(b, h); ear = b; } }
+    const all: [number, number, number][] = []; let stop = ear; let cur: [number, number, number] | null = null; const total = pts.length + 2 * holes.length - 2; const lim = Math.round(total * 0.62); let remain: number[] = [];
+    while (ear.prev !== ear.next) { if (isEar(ear)) { if (all.length === lim) { cur = [ear.prev.i, ear.i, ear.next.i]; let p = ear; do { remain.push(p.i); p = p.next; } while (p !== ear); break; } all.push([ear.prev.i, ear.i, ear.next.i]); const nx = ear.next; ear.next.prev = ear.prev; ear.prev.next = ear.next; ear = nx; stop = nx; continue; } ear = ear.next; if (ear === stop) break; }
+    return { pts, nOuter, holes, tris: all, remain, cur, bridges, total }; },
+  draw(g, s) { backdrop(g, "geometry"); const { ctx } = g; const p = pal("geometry"); const sc = 135, ox = 320, oy = 186; const X = (i: number): P => [ox + s.pts[i][0] * sc, oy - s.pts[i][1] * sc];
+    s.tris.forEach((t, k) => { ctx.beginPath(); ctx.moveTo(...X(t[0])); ctx.lineTo(...X(t[1])); ctx.lineTo(...X(t[2])); ctx.closePath(); ctx.fillStyle = "rgba(" + p.A.map((v) => Math.round(v * 255 * (0.55 + 0.15 * (k % 3)))).join(",") + ",0.75)"; ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 1; ctx.stroke(); });
+    if (s.remain.length) glowLine(ctx, [...s.remain, s.remain[0]].map(X), p.glow, 2, 8);
+    for (const [a, b] of s.bridges) { ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = "#ffffff"; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(...X(a)); ctx.lineTo(...X(b)); ctx.stroke(); ctx.restore(); }
+    if (s.cur) { ctx.beginPath(); ctx.moveTo(...X(s.cur[0])); ctx.lineTo(...X(s.cur[1])); ctx.lineTo(...X(s.cur[2])); ctx.closePath(); ctx.fillStyle = "rgba(255,240,196,0.85)"; ctx.fill(); const [x, y] = X(s.cur[1]); dot(ctx, x, y, 4.5, "#ffffff", 12); }
+    for (let i = 0; i < s.pts.length; i++) { const [x, y] = X(i); dot(ctx, x, y, 1.6, "rgba(255,255,255,0.6)"); }
+    vignette(g, 0.35); tag(g, "ear clipping: cut off one convex corner at a time", 16, 22, { maxW: 400 }); tag(g, s.tris.length + " of " + s.total + " triangles", 624, 22, { align: "right", size: 10, maxW: 160 });
+    tag(g, "cream: next ear   bright line: what is left   dashed: hole bridges", 320, 344, { align: "center", size: 10, maxW: 560 }); } });

@@ -1,0 +1,33 @@
+{
+  "id": "geometry.ear-clipping-triangulation",
+  "generator": "content/cards/geometry/ear-clipping-triangulation.visual.ts",
+  "generator_sha256": "5c2fd8b7f66d0b4344bfd8bf9db496e281c89e0da1fcd4c8a2160f356b5ad020",
+  "seed": 9,
+  "params": {
+    "teeth": 11,
+    "holes": 2,
+    "stopAfter": 0.62
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A gear-shaped polygon with eleven teeth and two square holes, partly triangulated by ear clipping. Already-cut triangles are filled in alternating shades of rose, the uncut part is outlined in a bright line, and the triangle being cut next glows in cream. Dashed lines join each hole's leftmost corner to the outer edge: the bridges that turn the holes and the outline into one ring. Labels give the triangle count so far.",
+  "domain": "geometry",
+  "hero": {
+    "file": "ear-clipping-triangulation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 39904
+  },
+  "thumb": {
+    "file": "ear-clipping-triangulation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14108
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

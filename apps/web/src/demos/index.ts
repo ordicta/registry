@@ -73,4 +73,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   mcts: () => import("./mcts.ts").then((m) => m.default),
   palette: () => import("./palette.ts").then((m) => m.default),
   toi: () => import("./toi.ts").then((m) => m.default),
+  earclip: () => import("./earclip.ts").then((m) => m.default),
+  islands: () => import("./islands.ts").then((m) => m.default),
+  vcache: () => import("./vcache.ts").then((m) => m.default),
+  shirradiance: () => import("./shirradiance.ts").then((m) => m.default),
+  pcss: () => import("./pcss.ts").then((m) => m.default),
 };

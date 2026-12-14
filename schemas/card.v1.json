@@ -292,7 +292,12 @@
             "quickhull",
             "mcts",
             "palette",
-            "toi"
+            "toi",
+            "earclip",
+            "islands",
+            "vcache",
+            "shirradiance",
+            "pcss"
           ]
         },
         "animated": {

@@ -1,0 +1,33 @@
+{
+  "id": "physics.island-sleeping",
+  "generator": "content/cards/physics/island-sleeping.visual.ts",
+  "generator_sha256": "d0cac3db2cead6113f66bd419350c3d08c1a24dc112a4d3749e2f10c6ff56b17",
+  "seed": 7,
+  "params": {
+    "threshold": 0.05,
+    "timeToSleep": 0.5,
+    "hz": 60
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three pens of coloured discs resting on a floor, separated by two short posts. The left and right piles are grey with thin outlines: their islands are asleep and not simulated. The middle pile is brightly coloured because a single disc has just dropped onto it and woken that island; small white arcs inside its discs show sleep timers starting to fill again. Labels give the number of awake and sleeping islands and how many bodies are simulated.",
+  "domain": "physics",
+  "hero": {
+    "file": "island-sleeping.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 33094
+  },
+  "thumb": {
+    "file": "island-sleeping.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11870
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
