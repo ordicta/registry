@@ -43,4 +43,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   clipmap: () => import("./clipmap.ts").then((m) => m.default),
   prediction: () => import("./prediction.ts").then((m) => m.default),
   visbuffer: () => import("./visbuffer.ts").then((m) => m.default),
+  htn: () => import("./htn.ts").then((m) => m.default),
+  pom: () => import("./pom.ts").then((m) => m.default),
+  kawase: () => import("./kawase.ts").then((m) => m.default),
+  restir: () => import("./restir.ts").then((m) => m.default),
+  indirect: () => import("./indirect.ts").then((m) => m.default),
 };

@@ -21,6 +21,8 @@ export const DEMO_FOR: Record<string, string> = {
   "ai.flow-field-pathfinding": "flowfield", "physics.spatial-hash-grid": "spatialhash",
   "animation.dual-quaternion-skinning": "dqs", "animation.motion-matching": "motionmatch", "terrain.geometry-clipmaps": "clipmap",
   "networking.client-side-prediction": "prediction", "rendering.visibility-buffer": "visbuffer",
+  "ai.htn-planning": "htn", "rendering.parallax-occlusion-mapping": "pom", "rendering.dual-kawase-blur": "kawase",
+  "lighting.restir": "restir", "rendering.gpu-driven-indirect-draws": "indirect",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

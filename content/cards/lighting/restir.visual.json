@@ -1,0 +1,35 @@
+{
+  "id": "lighting.restir",
+  "generator": "content/cards/lighting/restir.visual.ts",
+  "generator_sha256": "71e693354d24052d09bc80555e1830db9a59531859e90df057a89457b19df1b8",
+  "seed": 17,
+  "params": {
+    "lights": 150,
+    "candidates": 8,
+    "reuseFrames": 8,
+    "confidenceCap": 8,
+    "grid": "64x96"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.5,
+  "alt": "Three tall panels of the same dark floor lit by many small warm and cool lights, with three purple wall lines casting shadows. The left panel, one random light per pixel, is mostly black speckle. The middle panel, best of 8 random candidates, shows the bright pools of light but is grainy. The right panel, after reusing picks from earlier frames and neighbours, shows smooth pools and shadows, with a few dark specks where a reused light is blocked. Each panel is labelled with its error against the exact answer.",
+  "domain": "lighting",
+  "hero": {
+    "file": "restir.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 189966
+  },
+  "thumb": {
+    "file": "restir.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 81726
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0
+  }
+}

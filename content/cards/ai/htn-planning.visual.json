@@ -1,0 +1,33 @@
+{
+  "id": "ai.htn-planning",
+  "generator": "content/cards/ai/htn-planning.visual.ts",
+  "generator_sha256": "be690233e103522fe06e07d74efe9d0419d66fcbcfa42b1eb1448466ce418d4c",
+  "seed": 4,
+  "params": {
+    "methodsRoot": 2,
+    "methodsAttack": 2,
+    "primitives": 7
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.3,
+  "alt": "A glowing task tree on a dark background. The root task BeTrunkThumper splits into two method boxes; the first, 'sees enemy', is lit and leads to NavToEnemy and the compound AttackEnemy, whose second method expands to TrunkSlam and Recover. The failed alternatives are dimmed and struck through. A label along the bottom gives the finished plan, NavToEnemy, TrunkSlam, Recover, with its method traversal record [0, 1], and numbered labels on the right list the order in which the planner tried each method.",
+  "domain": "ai",
+  "hero": {
+    "file": "htn-planning.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 46576
+  },
+  "thumb": {
+    "file": "htn-planning.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16618
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "rendering.dual-kawase-blur",
+  "generator": "content/cards/rendering/dual-kawase-blur.visual.ts",
+  "generator_sha256": "572bc1ae9534515c2c1d08f95512fee23252e7a4a4611e093b36c30d5e2750c1",
+  "seed": 31,
+  "params": {
+    "width": 192,
+    "height": 108,
+    "maxPasses": 3,
+    "offset": 1.5
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "A dark night scene of bright glowing dots and a light streak. Left of a bright vertical divider the dots are sharp; to the right the same picture is blurred into soft round halos by the dual Kawase filter. Along the bottom a strip of thumbnails, each half the size of the one before, shows the smaller copies made on the way down, and labels give the number of passes and the smallest level size.",
+  "domain": "rendering",
+  "hero": {
+    "file": "dual-kawase-blur.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 35590
+  },
+  "thumb": {
+    "file": "dual-kawase-blur.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13844
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0
+  }
+}

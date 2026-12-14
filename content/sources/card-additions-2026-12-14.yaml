@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -419,3 +419,111 @@
       url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/meshlet/visibility_buffer_resolve.wesl#L102-L131"
     - title: "Bevy visibility_buffer_resolve.wesl: analytic barycentrics and derivatives"
       url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/meshlet/visibility_buffer_resolve.wesl#L39-L82"
+- key: R51
+  date: "Game AI Pro, 2013 (free PDF consulted 14 Dec 2026)"
+  licence: "book chapter, no reuse assumed"
+  links:
+    - title: "Humphreys, Exploring HTN Planners through Example (Game AI Pro, chapter 12)"
+      url: "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf"
+- key: R52
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE)"
+  links:
+    - title: "Fluid HTN Selector.cs: trying methods in order and recording the choice"
+      url: "https://github.com/ptrefall/fluid-hierarchical-task-network/blob/c2b9fb718021404b48f91aa4c6a53e8746627f9e/Fluid-HTN/Tasks/CompoundTasks/Selector.cs#L87-L143"
+    - title: "Fluid HTN Selector.cs: BeatsLastMTR, comparing traversal records"
+      url: "https://github.com/ptrefall/fluid-hierarchical-task-network/blob/c2b9fb718021404b48f91aa4c6a53e8746627f9e/Fluid-HTN/Tasks/CompoundTasks/Selector.cs#L47-L77"
+    - title: "Fluid HTN Sequence.cs: undoing world-state changes when a subtask fails"
+      url: "https://github.com/ptrefall/fluid-hierarchical-task-network/blob/c2b9fb718021404b48f91aa4c6a53e8746627f9e/Fluid-HTN/Tasks/CompoundTasks/Sequence.cs#L55-L107"
+    - title: "Fluid HTN Planner.cs: when to replan and how the plan is run"
+      url: "https://github.com/ptrefall/fluid-hierarchical-task-network/blob/c2b9fb718021404b48f91aa4c6a53e8746627f9e/Fluid-HTN/Planners/Planner.cs#L27-L86"
+    - title: "Fluid HTN README: concepts, effect types and partial planning"
+      url: "https://github.com/ptrefall/fluid-hierarchical-task-network/blob/c2b9fb718021404b48f91aa4c6a53e8746627f9e/README.md"
+- key: R53
+  date: "online tutorial and engine manual (consulted 14 Dec 2026)"
+  licence: "tutorial and documentation text, no reuse assumed"
+  links:
+    - title: "LearnOpenGL, Parallax Mapping"
+      url: "https://learnopengl.com/Advanced-Lighting/Parallax-Mapping"
+    - title: "Godot documentation, Standard Material 3D and ORM Material 3D"
+      url: "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+- key: R54
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision (LICENSE.txt)"
+  links:
+    - title: "Godot material.cpp: generated deep parallax shader code"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/resources/material.cpp#L1530-L1578"
+    - title: "Godot material.cpp: the single-sample parallax path"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/resources/material.cpp#L1587-L1590"
+    - title: "Godot material.cpp: default minimum and maximum layers"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/resources/material.cpp#L4029-L4030"
+    - title: "Godot material.cpp: default height scale"
+      url: "https://github.com/godotengine/godot/blob/f2547cfeeaad81e43a4537c58ee5b27f2eaa19d7/scene/resources/material.cpp#L3986"
+- key: R55
+  date: "SIGGRAPH 2015 course slides (PDF consulted 14 Dec 2026)"
+  licence: "course slides, no reuse assumed"
+  links:
+    - title: "Bjørge, Bandwidth-Efficient Rendering (SIGGRAPH 2015, Moving Mobile Graphics)"
+      url: "https://community.arm.com/cfs-file/__key/communityserver-blogs-components-weblogfiles/00-00-00-20-66/siggraph2015_2D00_mmg_2D00_marius_2D00_slides.pdf"
+- key: R56
+  date: "commit of 14 Dec 2026"
+  licence: "MPL-2.0 AND MIT checked at same revision (LICENSE.spdx, LICENSES/)"
+  links:
+    - title: "picom blur.c: the downsample chain"
+      url: "https://github.com/yshui/picom/blob/244c795714107402bdc5b95ce82254674c292841/src/backend/gl/blur.c#L164-L216"
+    - title: "picom blur.c: dual Kawase downsample shader"
+      url: "https://github.com/yshui/picom/blob/244c795714107402bdc5b95ce82254674c292841/src/backend/gl/blur.c#L735-L752"
+    - title: "picom blur.c: dual Kawase upsample shader"
+      url: "https://github.com/yshui/picom/blob/244c795714107402bdc5b95ce82254674c292841/src/backend/gl/blur.c#L786-L814"
+    - title: "picom blur.c: the upsample chain"
+      url: "https://github.com/yshui/picom/blob/244c795714107402bdc5b95ce82254674c292841/src/backend/gl/blur.c#L233-L257"
+    - title: "picom backend_common.c: blur strength to iterations and offset"
+      url: "https://github.com/yshui/picom/blob/244c795714107402bdc5b95ce82254674c292841/src/backend/backend_common.c#L270-L320"
+- key: R57
+  date: "SIGGRAPH 2020 paper and SIGGRAPH 2023 course notes (consulted 14 Dec 2026)"
+  licence: "paper and course notes, no reuse assumed"
+  links:
+    - title: "Bitterli et al., Spatiotemporal Reservoir Resampling for Real-Time Ray Tracing with Dynamic Direct Lighting (project page)"
+      url: "https://benedikt-bitterli.me/restir/"
+    - title: "NVIDIA Research, Spatiotemporal Reservoir Resampling (publication page)"
+      url: "https://research.nvidia.com/publication/2020-07_spatiotemporal-reservoir-resampling-real-time-ray-tracing-dynamic-direct"
+    - title: "Wyman et al., A Gentle Introduction to ReSTIR: Path Reuse in Real-Time (course notes)"
+      url: "https://intro-to-restir.cwyman.org/presentations/2023ReSTIR_Course_Notes.pdf"
+- key: R58
+  date: "commit of 14 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision (LICENSE-MIT, LICENSE-APACHE)"
+  links:
+    - title: "Bevy Solari initial_path.wesl: initial resampling of light candidates"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_solari/src/realtime/initial_path.wesl#L295-L336"
+    - title: "Bevy Solari restir.wesl: the temporal pass"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_solari/src/realtime/restir.wesl#L38-L57"
+    - title: "Bevy Solari restir.wesl: finding and checking last frame's reservoir"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_solari/src/realtime/restir.wesl#L90-L133"
+    - title: "Bevy Solari restir.wesl: spatial neighbour search"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_solari/src/realtime/restir.wesl#L135-L154"
+    - title: "Bevy Solari restir.wesl: merging two reservoirs"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_solari/src/realtime/restir.wesl#L255-L324"
+    - title: "Bevy Solari mod.rs: ReSTIR settings and their cost"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_solari/src/realtime/mod.rs#L120-L141"
+    - title: "Bevy Solari mod.rs: default settings"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_solari/src/realtime/mod.rs#L244-L250"
+- key: R59
+  date: "SIGGRAPH 2015 course slides and web API reference (consulted 14 Dec 2026)"
+  licence: "course slides and documentation text, no reuse assumed"
+  links:
+    - title: "Haar and Aaltonen, GPU-Driven Rendering Pipelines (SIGGRAPH 2015 Advances in Real-Time Rendering)"
+      url: "https://advances.realtimerendering.com/s2015/aaltonenhaar_siggraph2015_combined_final_footer_220dpi.pdf"
+    - title: "MDN, GPURenderPassEncoder drawIndexedIndirect()"
+      url: "https://developer.mozilla.org/en-US/docs/Web/API/GPURenderPassEncoder/drawIndexedIndirect"
+- key: R60
+  date: "commit of 14 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision (LICENSE-MIT, LICENSE-APACHE)"
+  links:
+    - title: "Bevy mesh_preprocess.wesl: per-instance frustum test"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/render/mesh_preprocess.wesl#L200-L209"
+    - title: "Bevy mesh_preprocess.wesl: first work item records the batch's mesh"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/render/mesh_preprocess.wesl#L184-L190"
+    - title: "Bevy mesh_preprocess.wesl: appending survivors with an atomic counter"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/render/mesh_preprocess.wesl#L361-L398"
+    - title: "Bevy build_indirect_params.wesl: turning counts into indirect draw arguments"
+      url: "https://github.com/bevyengine/bevy/blob/477989b499decacf02fc2ad42d44ac87582ff893/crates/bevy_pbr/src/render/build_indirect_params.wesl#L63-L145"

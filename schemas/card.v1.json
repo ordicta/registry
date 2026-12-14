@@ -262,7 +262,12 @@
             "motionmatch",
             "clipmap",
             "prediction",
-            "visbuffer"
+            "visbuffer",
+            "htn",
+            "pom",
+            "kawase",
+            "restir",
+            "indirect"
           ]
         },
         "animated": {

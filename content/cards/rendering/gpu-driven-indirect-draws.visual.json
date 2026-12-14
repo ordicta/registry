@@ -1,0 +1,34 @@
+{
+  "id": "rendering.gpu-driven-indirect-draws",
+  "generator": "content/cards/rendering/gpu-driven-indirect-draws.visual.ts",
+  "generator_sha256": "ad8c2643114edfef1013b741dd6c06eceb137f252db237e31091ae5724bb8297",
+  "seed": 23,
+  "params": {
+    "instances": 300,
+    "meshes": 3,
+    "fovDeg": 70,
+    "range": 0.42
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 16,
+  "stillAt": 0.15,
+  "alt": "A top-down field of 300 small shapes in three colours, standing for rocks, trees and crates. A glowing camera wedge turns at the centre; shapes inside it are bright and the rest are faded out, culled. A column on the right lists three draw records, one per mesh, each with its index count, the live number of visible instances and the first instance offset, and a footer gives the total visible and the fact that the CPU issued only three draw calls.",
+  "domain": "rendering",
+  "hero": {
+    "file": "gpu-driven-indirect-draws.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 55698
+  },
+  "thumb": {
+    "file": "gpu-driven-indirect-draws.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20766
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

@@ -178,5 +178,25 @@
  {
   "query": "store only triangle ids per pixel instead of a g-buffer",
   "expect": "rendering.visibility-buffer"
+ },
+ {
+  "query": "enemy AI that breaks a big task into smaller steps using designer-written methods",
+  "expect": "ai.htn-planning"
+ },
+ {
+  "query": "make a flat brick wall look deep by marching through a height map in the pixel shader",
+  "expect": "rendering.parallax-occlusion-mapping"
+ },
+ {
+  "query": "cheap wide blur for mobile by shrinking and growing the image a few times",
+  "expect": "rendering.dual-kawase-blur"
+ },
+ {
+  "query": "shade thousands of lights with one shadow ray per pixel by reusing light samples from neighbours and last frame",
+  "expect": "lighting.restir"
+ },
+ {
+  "query": "let a compute shader cull instances and write the draw arguments so the CPU issues one draw per mesh",
+  "expect": "rendering.gpu-driven-indirect-draws"
  }
 ]
