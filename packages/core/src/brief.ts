@@ -14,7 +14,7 @@ const lines = (n: number, max = 240) => z.array(text(max)).max(n).default([]).tr
 
 export const ValueOrigin = z.enum(["user-choice", "illustrative-preset", "measured", "hypothesis"]);
 export const SelectedValue = z.object({ name: text(60).pipe(z.string().min(1)), value: z.union([z.number().finite(), text(80)]), unit: text(40).default(""), origin: ValueOrigin.default("user-choice"), source: text(120).optional() }).strict();
-export const DemoStateRef = z.object({ format: z.literal("subsystem-registry.demo-state.v1"), demo: z.string().regex(/^[a-z0-9-]+$/), version: z.number().int().positive(), frame: z.number().int().min(0), params: z.record(z.string().regex(/^[a-z0-9_]+$/), z.number().finite()), card: cardId.optional(), description: text(600).optional(), replay: text(600).optional() }).strict();
+export const DemoStateRef = z.object({ format: z.literal("subsystem-registry.demo-state.v1"), demo: z.string().regex(/^[a-z0-9-]+$/), version: z.number().int().positive(), frame: z.number().int().min(0), params: z.record(z.string().regex(/^[a-z0-9_]+$/), z.number().finite()), card: cardId.optional(), description: text(1500).optional(), replay: text(800).optional() }).strict();
 
 export const BriefInput = z.object({
   intent: text(600).pipe(z.string().min(3, "say in a few words what you want")),
