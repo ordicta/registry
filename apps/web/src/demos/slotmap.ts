@@ -31,7 +31,7 @@ export function script(): Frame[] {
 export default (el: HTMLElement, animated: boolean) => {
   const fr = script(), PER = 36, F = fr.length * PER;
   const d: Demo = { frames: F, fps: 30, aspect: 0.78, caption: "A slot map of game objects. Each step inserts, removes or looks up an object. Removing bumps the slot's version, so an old key to that slot is rejected even after the slot is reused", render(ctx, w, h, k) {
-      const c = C(); ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h); const f = fr[Math.min(fr.length - 1, Math.floor(k / PER))]; const n = 6, gap = 6, sw = Math.min(70, (w - 20 - gap * (n - 1)) / n), x0 = (w - (sw * n + gap * (n - 1))) / 2, y0 = 52, sh = sw * 1.05;
+      const c = C(); ctx.fillStyle = c.bg; ctx.fillRect(0, 0, w, h); const f = fr[Math.min(fr.length - 1, Math.floor(k / PER))]; const n = 6, gap = 6, sw = Math.min(70, (w - 20 - gap * (n - 1)) / n), x0 = (w - (sw * n + gap * (n - 1))) / 2, y0 = 64, sh = sw * 1.05;
       text(ctx, f.msg, 10, 20, f.ok === false ? c.a2 : c.ink, 12);
       text(ctx, "odd version = occupied   even = free   free_head = " + f.free, 10, 38, c.mut, 10);
       for (let i = 0; i < n; i++) { const s = f.slots[i], x = x0 + i * (sw + gap); const occ = !!s && s.ver % 2 === 1; const hit = f.key && f.key[0] === i;
