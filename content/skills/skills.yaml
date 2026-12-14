@@ -65,7 +65,7 @@ skills:
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-lighting ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-lighting .agents/skills/"
-    cards: [rendering.pbr-brdf, rendering.clustered-light-culling, lighting.ddgi-probes]
+    cards: [rendering.pbr-brdf, rendering.clustered-light-culling, lighting.ddgi-probes, rendering.cascaded-shadow-maps]
     shaders: []
   - id: cloudai-x/threejs-materials
     name: "threejs-materials"
@@ -169,13 +169,13 @@ skills:
     stars: 5211
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
-    safety: "Markdown only (one SKILL.md of 500 lines, no scripts), read in full at the pinned commit. Code samples load models only from paths the user supplies; no network calls of its own, no shell commands, no credential paths and no instructions that override the user. It does not cover IK solvers itself; it fits this card because it explains running procedural bone changes after mixer.update(), which is where an IK pass goes."
+    safety: "Markdown only (one SKILL.md of 500 lines, no scripts), read in full at the pinned commit. Code samples load models only from paths the user supplies; no network calls of its own, no shell commands, no credential paths and no instructions that override the user. It does not cover IK solvers itself; it fits this card because it explains running procedural bone changes after mixer.update(), which is where an IK pass goes. Listed on the linear blend skinning card (14 Dec 2026) because it covers skinned meshes, skeletons and bones in three.js, the engine whose skinning code that card cites."
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-animation ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-animation .agents/skills/"
-    cards: [animation.ccd-inverse-kinematics]
+    cards: [animation.ccd-inverse-kinematics, animation.linear-blend-skinning]
     shaders: []
   - id: anthropics/algorithmic-art
     name: "algorithmic-art"

@@ -1,0 +1,34 @@
+{
+  "id": "animation.linear-blend-skinning",
+  "generator": "content/cards/animation/linear-blend-skinning.visual.ts",
+  "generator_sha256": "665954ab9b90904e8e0fb78ff8630cf97f5e508e8ef8ccbd9c91a639740555e6",
+  "seed": 2,
+  "params": {
+    "bones": 2,
+    "rings": 28,
+    "maxBendDeg": 135,
+    "blendWidth": 0.5
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 6,
+  "stillAt": 0.5,
+  "alt": "Two copies of a cylinder-like arm made of vertex rings bending at the elbow. On the left each vertex follows a single bone and the mesh tears open on the outside of the joint and overlaps on the inside; on the right linear blend skinning mixes two bone transforms by weight so the elbow bends smoothly, with the elbow visibly thinning as the bend approaches 135 degrees.",
+  "domain": "animation",
+  "hero": {
+    "file": "linear-blend-skinning.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 30988
+  },
+  "thumb": {
+    "file": "linear-blend-skinning.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10522
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

@@ -78,5 +78,25 @@
  {
   "query": "inverse kinematics so a hand reaches a target",
   "expect": "animation.ccd-inverse-kinematics"
+ },
+ {
+  "query": "sharp sun shadows near the camera and far away with split shadow maps",
+  "expect": "rendering.cascaded-shadow-maps"
+ },
+ {
+  "query": "deform a character mesh with bone weights",
+  "expect": "animation.linear-blend-skinning"
+ },
+ {
+  "query": "flock of birds or school of fish steering",
+  "expect": "ai.boids-flocking"
+ },
+ {
+  "query": "interleave bits of x y z for a z-order memory layout",
+  "expect": "voxels.morton-codes"
+ },
+ {
+  "query": "compress normals into two channels for a g-buffer",
+  "expect": "rendering.octahedral-normal-encoding"
  }
 ]

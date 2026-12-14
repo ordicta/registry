@@ -1,0 +1,35 @@
+{
+  "id": "rendering.cascaded-shadow-maps",
+  "generator": "content/cards/rendering/cascaded-shadow-maps.visual.ts",
+  "generator_sha256": "fb5ae136e8ec432342b9ead1df9a162ddfd9e0a5049ea18c66ecb66bfe87ca9b",
+  "seed": 7,
+  "params": {
+    "cascades": 4,
+    "near": 1,
+    "far": 100,
+    "lambda": 0.5,
+    "mapTexels": 24
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.3,
+  "alt": "Top-down view of a camera frustum cut into four slices by the practical split scheme. Each slice is covered by a square shadow map drawn as a texel grid: tiny dense texels near the camera, large coarse ones far away. As the camera turns the squares keep their size and jump in whole-texel steps.",
+  "domain": "rendering",
+  "hero": {
+    "file": "cascaded-shadow-maps.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 48268
+  },
+  "thumb": {
+    "file": "cascaded-shadow-maps.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14778
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0
+  }
+}

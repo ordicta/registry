@@ -237,7 +237,12 @@
             "btree",
             "xpbd",
             "poisson",
-            "ccd"
+            "ccd",
+            "csm",
+            "skinning",
+            "boids",
+            "morton",
+            "octa"
           ]
         },
         "animated": {

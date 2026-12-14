@@ -1,0 +1,32 @@
+{
+  "id": "voxels.morton-codes",
+  "generator": "content/cards/voxels/morton-codes.visual.ts",
+  "generator_sha256": "f3716acf58af26237c74b7a5ee5e1ec608e0b32a8fcb8f749404829a9f7c66dd",
+  "seed": 1,
+  "params": {
+    "grid": "16x16",
+    "bitsPerAxis": 4
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 1,
+  "alt": "Two 16 by 16 grids. On the right cells are coloured and connected in Morton order, tracing a nested Z-shaped path where every 2 by 2, 4 by 4 and 8 by 8 block forms one unbroken colour range; on the left the same cells in row-major order form long horizontal stripes, so vertical neighbours are far apart in memory.",
+  "domain": "voxels",
+  "hero": {
+    "file": "morton-codes.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 94190
+  },
+  "thumb": {
+    "file": "morton-codes.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 34530
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

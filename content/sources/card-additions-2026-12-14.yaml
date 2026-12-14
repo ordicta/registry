@@ -1,0 +1,81 @@
+# Sources for the five cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding).
+# Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
+# Licence notes cover the code only. A licence on code does not cover the paper, article or images.
+- key: R1
+  date: "GPU Gems 3, 2007 (online edition consulted 14 Dec 2026)"
+  licence: "NVIDIA online book chapter, no reuse assumed"
+  links:
+    - title: "Zhang, Sun and Nyman, Parallel-Split Shadow Maps on Programmable GPUs (GPU Gems 3, chapter 10)"
+      url: "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-10-parallel-split-shadow-maps-programmable-gpus"
+    - title: "Microsoft, Cascaded Shadow Maps (Windows DirectX technical article)"
+      url: "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/cascaded-shadow-maps"
+- key: R2
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js CSM split schemes (uniform, logarithmic, practical)"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/csm/CSM.js#L293-L356"
+    - title: "three.js CSM light placement snapped to whole shadow-map texels"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/csm/CSM.js#L378-L397"
+    - title: "three.js CSM square shadow camera sized by the slice's longest diagonal"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/csm/CSM.js#L238-L281"
+- key: R3
+  date: "glTF 2.0 specification, main branch at commit 5fee798 (14 Dec 2026)"
+  licence: "Khronos specification, no reuse assumed"
+  links:
+    - title: "Khronos glTF 2.0 specification, Skins and joint matrices"
+      url: "https://github.com/KhronosGroup/glTF/blob/5fee79829eb718a9a62c5913de82ef0b02f81f05/specification/2.0/Specification.adoc"
+- key: R4
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js skinning vertex shader chunk"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/skinning_vertex.glsl.js#L2-L14"
+    - title: "three.js bone matrix fetch from the bone texture"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/skinning_pars_vertex.glsl.js#L9-L20"
+    - title: "three.js Skeleton.update: bone world matrix times inverse bind matrix"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/objects/Skeleton.js#L229-L238"
+- key: R5
+  date: "SIGGRAPH 1987; author pages consulted 14 Dec 2026"
+  licence: "author pages, no reuse assumed"
+  links:
+    - title: "Reynolds, Flocks, Herds, and Schools: A Distributed Behavioral Model (SIGGRAPH 1987)"
+      url: "https://www.red3d.com/cwr/papers/1987/boids.html"
+    - title: "Reynolds, Boids (background and update page)"
+      url: "https://www.red3d.com/cwr/boids/"
+- key: R6
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js GPGPU birds: separation, alignment and cohesion zones in the velocity shader"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/webgl_gpgpu_birds.html#L153-L212"
+    - title: "three.js GPGPU birds: zone radius and thresholds from the three distances"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/webgl_gpgpu_birds.html#L96-L99"
+- key: R7
+  date: "2012 (NVIDIA technical blog), 2013 (author blog)"
+  licence: "blog articles, no reuse assumed"
+  links:
+    - title: "Karras, Thinking Parallel, Part III: Tree Construction on the GPU (NVIDIA technical blog)"
+      url: "https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu/"
+    - title: "Baert, Morton encoding/decoding through bit interleaving: implementations"
+      url: "https://www.forceflow.be/2013/10/07/morton-encodingdecoding-through-bit-interleaving-implementations/"
+- key: R8
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "libmorton 3D magic-bits encode (split by 3, then OR the shifted axes)"
+      url: "https://github.com/Forceflow/libmorton/blob/1ac6131ad153f64c93a8dcb76dc5bbdc515ba7ee/include/libmorton/morton3D.h#L99-L120"
+- key: R9
+  date: "JCGT vol. 3 no. 2, 2014"
+  licence: "JCGT article, no reuse assumed"
+  links:
+    - title: "Cigolle, Donow, Evangelakos, Mara, McGuire and Meyer, A Survey of Efficient Representations for Independent Unit Vectors (JCGT 2014)"
+      url: "https://jcgt.org/published/0003/02/01/paper.pdf"
+- key: R10
+  date: "commit of 14 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "Bevy octahedral_encode (WESL shader utilities)"
+      url: "https://github.com/bevyengine/bevy/blob/b039963388d3c4d6c6e786b6186909941f125671/crates/bevy_render/src/utils.wesl#L36-L43"
+    - title: "Bevy octahedral_decode_signed"
+      url: "https://github.com/bevyengine/bevy/blob/b039963388d3c4d6c6e786b6186909941f125671/crates/bevy_render/src/utils.wesl#L19-L25"

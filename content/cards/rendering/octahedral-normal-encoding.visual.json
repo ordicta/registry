@@ -1,0 +1,32 @@
+{
+  "id": "rendering.octahedral-normal-encoding",
+  "generator": "content/cards/rendering/octahedral-normal-encoding.visual.ts",
+  "generator_sha256": "5e149a18c513d1ebe97395127e6a3eb9433339c9f325d59cec7e6cfb11889b38",
+  "seed": 4,
+  "params": {
+    "bitsPerChannel": 5,
+    "map": "square -1..1"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": 6,
+  "stillAt": 0.6,
+  "alt": "Two squares. The left square shows the octahedral map: each point decoded to a direction and coloured by it, a diamond of upward-facing directions in the middle and downward-facing ones folded into the four corners. The right square is a heat map of the angle error after storing each direction in two 5-bit channels and decoding it: a grid of 32 by 32 cells, dark at each cell centre where the stored code is exact and orange towards the cell edges, with the cells evenly spread over the whole square.",
+  "domain": "rendering",
+  "hero": {
+    "file": "octahedral-normal-encoding.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 111956
+  },
+  "thumb": {
+    "file": "octahedral-normal-encoding.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 40576
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 6
+  }
+}

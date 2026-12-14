@@ -18,4 +18,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   xpbd: () => import("./xpbd.ts").then((m) => m.default),
   poisson: () => import("./poisson.ts").then((m) => m.default),
   ccd: () => import("./ccd.ts").then((m) => m.default),
+  csm: () => import("./csm.ts").then((m) => m.default),
+  skinning: () => import("./skinning.ts").then((m) => m.default),
+  boids: () => import("./boids.ts").then((m) => m.default),
+  morton: () => import("./morton.ts").then((m) => m.default),
+  octa: () => import("./octa.ts").then((m) => m.default),
 };

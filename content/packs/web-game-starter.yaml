@@ -1,9 +1,10 @@
 id: web-game-starter
 title: Small web game systems
 summary: Physics, audio, pathfinding and procedural content for a small browser game.
-cards: [physics.dynamic-aabb-tree, physics.contact-solver, physics.character-controller, audio.lookahead-scheduling, audio.adaptive-music-as-code, ai.navmesh-pathfinding, procedural.wave-function-collapse, vegetation.procedural-tree]
+cards: [physics.dynamic-aabb-tree, physics.contact-solver, physics.character-controller, audio.lookahead-scheduling, audio.adaptive-music-as-code, ai.navmesh-pathfinding, procedural.wave-function-collapse, vegetation.procedural-tree, ai.boids-flocking]
 order_of_work:
   - Character movement and collision first.
   - Audio timing and adaptive music next, so sound stays in time.
   - Pathfinding for enemies or companions.
   - Procedural levels and trees last.
+  - Add ambient flocks with boids.
