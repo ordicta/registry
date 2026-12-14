@@ -1,0 +1,34 @@
+{
+  "id": "rendering.specular-antialiasing",
+  "generator": "content/cards/rendering/specular-antialiasing.visual.ts",
+  "generator_sha256": "a2d8f39cb4310822497d76d7a1bb37fa9531676c9af14e351311a9cf73edcaf5",
+  "seed": 63,
+  "params": {
+    "roughness": 0.12,
+    "variance": 0.15,
+    "threshold": 0.2,
+    "pixels": 48
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two rows of four small pixelated renders of the same glossy, finely rippled blue ball turning slightly between frames. In the top row, without specular anti-aliasing, the white highlight breaks into scattered bright pixels that change pattern from frame to frame. In the bottom row, with the roughness widened by the normal's spread, the highlight becomes a dimmer, wider patch that sits in the same place and looks almost the same in every frame.",
+  "domain": "rendering",
+  "hero": {
+    "file": "specular-antialiasing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51962
+  },
+  "thumb": {
+    "file": "specular-antialiasing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19756
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 4.7
+  }
+}

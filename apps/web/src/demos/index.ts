@@ -104,4 +104,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   fuzzy: () => import("./fuzzy.ts").then((m) => m.default),
   additive: () => import("./additive.ts").then((m) => m.default),
   changeticks: () => import("./changeticks.ts").then((m) => m.default),
+  fsm: () => import("./fsm.ts").then((m) => m.default),
+  hbwang: () => import("./hbwang.ts").then((m) => m.default),
+  contactshadow: () => import("./contactshadow.ts").then((m) => m.default),
+  specaa: () => import("./specaa.ts").then((m) => m.default),
+  dither: () => import("./dither.ts").then((m) => m.default),
 };

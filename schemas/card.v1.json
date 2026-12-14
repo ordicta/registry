@@ -327,7 +327,12 @@
             "heightfog",
             "fuzzy",
             "additive",
-            "changeticks"
+            "changeticks",
+            "fsm",
+            "hbwang",
+            "contactshadow",
+            "specaa",
+            "dither"
           ]
         },
         "animated": {

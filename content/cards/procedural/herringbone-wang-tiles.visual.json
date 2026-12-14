@@ -1,0 +1,33 @@
+{
+  "id": "procedural.herringbone-wang-tiles",
+  "generator": "content/cards/procedural/herringbone-wang-tiles.visual.ts",
+  "generator_sha256": "696ad7e2c20e702326f8346465857f9dc393925d448674bf7996874a1f9ea677",
+  "seed": 11,
+  "params": {
+    "cols": 26,
+    "rows": 13,
+    "colours": 3
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A wide map made of 2 by 1 tiles laid in a herringbone pattern, horizontal and vertical bricks interlocking, each tile with a faint outline. Sandy corridors and blue water channels run from small rooms at the tile centres to the tile corners, and because neighbouring tiles share corner colours, every line that reaches a tile edge carries on into the next tile, forming winding networks across the whole map.",
+  "domain": "procedural",
+  "hero": {
+    "file": "herringbone-wang-tiles.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 150586
+  },
+  "thumb": {
+    "file": "herringbone-wang-tiles.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 57434
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2
+  }
+}

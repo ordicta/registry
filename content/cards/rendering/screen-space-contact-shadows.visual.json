@@ -1,0 +1,34 @@
+{
+  "id": "rendering.screen-space-contact-shadows",
+  "generator": "content/cards/rendering/screen-space-contact-shadows.visual.ts",
+  "generator_sha256": "456cbd05fb152d942113a19b12a262a2def899311e50dcdff8ea76a83dfcd63f",
+  "seed": 47,
+  "params": {
+    "steps": 8,
+    "maxDistance": 0.3,
+    "bias": 0.25,
+    "resolution": "720x405"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A small outdoor scene of pebbles, a blue ball, a wooden crate and a thin white post on a green floor under a low sun, split down the middle. On the left, shadows come only from a biased shadow-map stand-in, so the pebbles and the ball seem to float with a pale gap where they meet the floor. On the right, screen-space contact shadows add thin dark lines and small dark patches right where each object touches the ground.",
+  "domain": "rendering",
+  "hero": {
+    "file": "screen-space-contact-shadows.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29464
+  },
+  "thumb": {
+    "file": "screen-space-contact-shadows.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11700
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 185.7
+  }
+}

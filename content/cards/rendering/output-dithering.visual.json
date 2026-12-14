@@ -1,0 +1,32 @@
+{
+  "id": "rendering.output-dithering",
+  "generator": "content/cards/rendering/output-dithering.visual.ts",
+  "generator_sha256": "e77f862be3dd1c6207fef9a2c294a1f265cf96a3c67fab2befae42a8cfa04be2",
+  "seed": 71,
+  "params": {
+    "bits": 5,
+    "noise": "triangle, one level either way"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "The same dusk scene twice, side by side: a sky fading from deep blue at the top to warm orange near the horizon, above dark hills. Both are reduced to 32 levels per colour. On the left the sky shows hard curved bands of flat colour. On the right, with triangular noise added before rounding, the bands are gone and the sky is a smooth gradient made of fine, even grain.",
+  "domain": "rendering",
+  "hero": {
+    "file": "output-dithering.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 50536
+  },
+  "thumb": {
+    "file": "output-dithering.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14324
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 10.8
+  }
+}

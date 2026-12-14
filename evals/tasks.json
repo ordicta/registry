@@ -418,5 +418,25 @@
  {
   "query": "only process entities whose components changed since the system last ran",
   "expect": "ecs.change-detection"
+ },
+ {
+  "query": "guard npc switches between idle, patrol and chase with enter and exit hooks",
+  "expect": "ai.finite-state-machine"
+ },
+ {
+  "query": "random dungeon map from hand drawn 2x1 tiles whose edges always line up",
+  "expect": "procedural.herringbone-wang-tiles"
+ },
+ {
+  "query": "small dark shadows where objects touch the ground that the shadow map misses",
+  "expect": "rendering.screen-space-contact-shadows"
+ },
+ {
+  "query": "shiny highlights sparkle and flicker on small glossy objects in the distance",
+  "expect": "rendering.specular-antialiasing"
+ },
+ {
+  "query": "sky gradient shows visible colour bands on an 8 bit screen",
+  "expect": "rendering.output-dithering"
  }
 ]

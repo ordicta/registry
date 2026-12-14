@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer; later BC1 block compression, per-pixel motion blur, hexagonal bokeh depth of field, parallel transport frames, vertex tangents; later reversed-Z depth, weighted blended order-independent transparency, jump flood distance fields, projected mesh decals, 2D blend spaces; later rectangular area lights with linearly transformed cosines, variance shadow maps, hashed alpha testing, morph targets, steering behaviours; later 3D lookup table colour grading, exponential height fog, fuzzy logic decisions, additive animation blending, ECS change detection with ticks).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer; later BC1 block compression, per-pixel motion blur, hexagonal bokeh depth of field, parallel transport frames, vertex tangents; later reversed-Z depth, weighted blended order-independent transparency, jump flood distance fields, projected mesh decals, 2D blend spaces; later rectangular area lights with linearly transformed cosines, variance shadow maps, hashed alpha testing, morph targets, steering behaviours; later 3D lookup table colour grading, exponential height fog, fuzzy logic decisions, additive animation blending, ECS change detection with ticks; later finite state machines, herringbone Wang tiles, screen-space contact shadows, geometric specular anti-aliasing, output dithering).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -1773,3 +1773,111 @@
       url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/query/filter.rs#L1242-L1284"
     - title: "Bevy world mod.rs: check_change_ticks"
       url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/world/mod.rs#L3386-L3417"
+- key: R171
+  date: "documentation consulted 14 Dec 2026"
+  licence: "documentation and book chapter, no reuse assumed"
+  links:
+    - title: "Yuka documentation, StateMachine"
+      url: "https://mugen87.github.io/yuka/docs/StateMachine.html"
+    - title: "Robert Nystrom, Game Programming Patterns, State"
+      url: "https://gameprogrammingpatterns.com/state.html"
+- key: R172
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Yuka StateMachine: update"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fsm/StateMachine.js#L63-L79"
+    - title: "Yuka StateMachine: changeTo, revert and in"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fsm/StateMachine.js#L136-L170"
+    - title: "Yuka StateMachine: handleMessage"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fsm/StateMachine.js#L179-L199"
+    - title: "Yuka StateMachine: _change"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fsm/StateMachine.js#L325-L339"
+    - title: "Yuka State base class"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fsm/State.js#L6-L67"
+    - title: "Yuka fsm example: IdleState"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/examples/fsm/src/States.js#L10-L41"
+    - title: "Yuka fsm example: Girl owner and update"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/examples/fsm/src/Girl.js#L24-L49"
+- key: R173
+  date: "article consulted 14 Dec 2026"
+  licence: "article, no reuse assumed"
+  links:
+    - title: "Sean Barrett, Herringbone Wang Tiles"
+      url: "https://nothings.org/gamedev/herringbone/"
+- key: R174
+  date: "commit of 14 Dec 2026"
+  licence: "public domain or permissive grant (dual licence in the file header) checked at same revision"
+  links:
+    - title: "stb_herringbone_wang_tile.h: constraint types"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_herringbone_wang_tile.h#L256-L287"
+    - title: "stb_herringbone_wang_tile.h: tile choice"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_herringbone_wang_tile.h#L603-L649"
+    - title: "stb_herringbone_wang_tile.h: corner colours and repeat reduction"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_herringbone_wang_tile.h#L712-L747"
+    - title: "stb_herringbone_wang_tile.h: herringbone row layout"
+      url: "https://github.com/nothings/stb/blob/21866938dc8288aec83f31bb02e655a0d3847cd7/stb_herringbone_wang_tile.h#L749-L792"
+- key: R175
+  date: "talk page consulted 14 Dec 2026"
+  licence: "talk slides, no reuse assumed"
+  links:
+    - title: "Jorge Jimenez, Next Generation Post Processing in Call of Duty Advanced Warfare (SIGGRAPH 2014)"
+      url: "https://www.iryoku.com/next-generation-post-processing-in-call-of-duty-advanced-warfare/"
+- key: R176
+  date: "commit of 14 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "Filament surface_shadowing.fs: screen-space ray setup"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_shadowing.fs#L402-L423"
+    - title: "Filament surface_shadowing.fs: screenSpaceContactShadow"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_shadowing.fs#L425-L462"
+    - title: "Filament surface_light_directional.fs: contact shadow use"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_light_directional.fs#L73-L79"
+    - title: "Filament LightManager.h: contact shadow options"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/filament/include/filament/LightManager.h#L358-L382"
+    - title: "Filament common_math.glsl: interleavedGradientNoise"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/common_math.glsl#L232-L238"
+- key: R177
+  date: "documentation and paper consulted 14 Dec 2026"
+  licence: "documentation and author's version of a paper, no reuse assumed"
+  links:
+    - title: "Filament Materials guide (specularAntiAliasing, variance and threshold)"
+      url: "https://google.github.io/filament/Materials.html"
+    - title: "Yusuke Tokuyoshi and Anton S. Kaplanyan, Improved Geometric Specular Antialiasing (I3D 2019)"
+      url: "https://www.jp.square-enix.com/tech/library/pdf/ImprovedGeometricSpecularAA.pdf"
+- key: R178
+  date: "commit of 14 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "Filament surface_lighting.fs: computeKernelRoughness and normalFiltering"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_lighting.fs#L101-L132"
+    - title: "Filament surface_lighting.fs: base roughness filtered"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_lighting.fs#L184-L187"
+    - title: "Filament surface_shading_lit.fs: shared kernel"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_shading_lit.fs#L242-L247"
+    - title: "Filament surface_material.fs: roughness conversions"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_material.fs#L37-L43"
+- key: R179
+  date: "talk slides consulted 14 Dec 2026"
+  licence: "talk slides, no reuse assumed"
+  links:
+    - title: "Mikkel Gjøl, Banding in Games: A Noisy Rant (Playdead, revision 5)"
+      url: "https://loopit.dk/banding_in_games.pdf"
+- key: R180
+  date: "commit of 14 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "Filament inline_dithering.fs: triangleNoise"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/inline_dithering.fs#L18-L27"
+    - title: "Filament inline_dithering.fs: interleaved gradient noise dither"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/inline_dithering.fs#L33-L44"
+    - title: "Filament inline_dithering.fs: triangle noise dither"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/inline_dithering.fs#L46-L59"
+    - title: "Filament inline_dithering.fs: Vlachos dither"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/inline_dithering.fs#L61-L71"
+    - title: "Filament inline_dithering.fs: dispatch"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/inline_dithering.fs#L95-L112"
+    - title: "Filament colorGrading.mat: dither at the end of the pass"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/filament/src/materials/colorGrading/colorGrading.mat#L169-L176"
+    - title: "Filament Options.h: Dithering setting"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/filament/include/filament/Options.h#L737-L744"
