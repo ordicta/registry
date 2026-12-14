@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.hit-stop-and-screen-shake",
+  "generator": "content/cards/gameplay/hit-stop-and-screen-shake.visual.ts",
+  "generator_sha256": "3d0b0ae96f8a83acc1aa0b147c5a270d80c8a731cc05f413cb3522dd08a06c12",
+  "seed": 3,
+  "params": {
+    "stop": 6,
+    "shake": 4
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.6,
+  "alt": "A small side-view fight: an attacker strikes a target. On each hit the scene freezes for a few frames, the play field jolts sideways by whole pixels that shrink and flip side, and the struck target turns white briefly. Below, a timeline shows which frames the world ran and which were frozen, with the freeze longer for the finishing blow.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "hit-stop-and-screen-shake.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 28138
+  },
+  "thumb": {
+    "file": "hit-stop-and-screen-shake.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9786
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.grid-movement-and-attack-range",
+  "generator": "content/cards/gameplay/grid-movement-and-attack-range.visual.ts",
+  "generator_sha256": "678bab58f6a3135eefecb5381723f53e70990ba7de9e85fd33148d8d51746fe9",
+  "seed": 1,
+  "params": {
+    "move": 4,
+    "range": 2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.6,
+  "alt": "A square tactics grid with walls, rough tiles that cost two, an ally and two enemies. Around the selected unit, blue tiles are reachable within its movement, the ally's tile is reachable but marked as not stoppable, and a red fringe shows tiles within weapon range of a stopping tile. A path arrow leads from the unit to the cursor.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "grid-movement-and-attack-range.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 34166
+  },
+  "thumb": {
+    "file": "grid-movement-and-attack-range.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13574
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

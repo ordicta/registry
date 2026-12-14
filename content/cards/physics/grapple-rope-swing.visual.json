@@ -1,0 +1,31 @@
+{
+  "id": "physics.grapple-rope-swing",
+  "generator": "content/cards/physics/grapple-rope-swing.visual.ts",
+  "generator_sha256": "e39a40b387eb4b9400ef5bc7304ff3a49144cf6ca538c39e54cee5848a241820",
+  "seed": 4,
+  "params": {
+    "length": 190
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.075,
+  "alt": "Side view: a hook point high up, a ledge with a corner, and a character hanging on a rope. The character swings back and forth along an arc like a pendulum, leaving a fading trace. When the swing carries it past the ledge, the rope bends around the corner, which becomes the new pivot and shortens the free rope, and it unwraps on the way back.",
+  "domain": "physics",
+  "hero": {
+    "file": "grapple-rope-swing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 20262
+  },
+  "thumb": {
+    "file": "grapple-rope-swing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6902
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}

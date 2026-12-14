@@ -1,0 +1,32 @@
+{
+  "id": "animation.squash-and-stretch",
+  "generator": "content/cards/animation/squash-and-stretch.visual.ts",
+  "generator_sha256": "20195a6547076558d66ce1bcc8ef855b97f292ffc4d87339d3235f73f8d12930",
+  "seed": 7,
+  "params": {
+    "springHz": 6,
+    "wobble": 0.55
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.6,
+  "alt": "Left, a simple character drawn as a rounded body standing on a ground line. It squashes flat on landing and springs back with a wobble, crouches briefly before a jump and stretches upward, crouches and leans before an attack, and breathes gently while idle; the feet stay on the ground. Right, a chart of its vertical scale over time, with the horizontal scale as its inverse.",
+  "domain": "animation",
+  "hero": {
+    "file": "squash-and-stretch.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22314
+  },
+  "thumb": {
+    "file": "squash-and-stretch.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7776
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

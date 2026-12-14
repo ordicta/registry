@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.radial-menu-slow-motion",
+  "generator": "content/cards/gameplay/radial-menu-slow-motion.visual.ts",
+  "generator_sha256": "81c3835704480da245515629bbae796039abe141268619572be8a954b5bd124f",
+  "seed": 6,
+  "params": {
+    "slowmo": 0.2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "Left, a character in a small scene with an enemy walking toward it. A ring of six slots opens around the character, one slot highlighted, and the scene behind dims; while the ring is open the enemy and the character's animation crawl. Right, a chart of the world time scale falling to one fifth while the ring is open, and below it a strip of steps where only every fifth step runs the world.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "radial-menu-slow-motion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 25264
+  },
+  "thumb": {
+    "file": "radial-menu-slow-motion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8748
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

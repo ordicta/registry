@@ -1,0 +1,31 @@
+{
+  "id": "rendering.ribbon-motion-trails",
+  "generator": "content/cards/rendering/ribbon-motion-trails.visual.ts",
+  "generator_sha256": "699ee6bd55056156c7566af7eaf2c50f24b525dddb1646d5ca05ff321831c370",
+  "seed": 8,
+  "params": {
+    "life": 3.2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.42,
+  "alt": "A glowing point moves along a wavy path and leaves a ribbon behind it. The ribbon is widest and brightest at the point and narrows and fades toward its tail. When the point jumps back to the start, the old ribbon keeps fading on its own and a new ribbon begins, so no streak crosses the gap. Faint dots mark the recorded positions.",
+  "domain": "rendering",
+  "hero": {
+    "file": "ribbon-motion-trails.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 21080
+  },
+  "thumb": {
+    "file": "ribbon-motion-trails.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6478
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 3
+  }
+}

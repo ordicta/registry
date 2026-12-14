@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.floating-damage-numbers",
+  "generator": "content/cards/gameplay/floating-damage-numbers.visual.ts",
+  "generator_sha256": "1b5c597b98fa0c7552473aaea3b02fec8f0e4c3314852f3f8fb8779fbdc16bc1",
+  "seed": 5,
+  "params": {
+    "life": 60,
+    "bounce": 10
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "Left, a chart of one damage number's height over its life: it rises and falls in an arc, lands with a one-pixel overshoot, bounces twice more, holds still, then drifts up as it fades. Right, a crowded battle grid where numbers appear above units; each new number is placed in a nearby free spot, avoiding health bars and other units, and repeated hits on one unit merge into a single total.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "floating-damage-numbers.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22458
+  },
+  "thumb": {
+    "file": "floating-damage-numbers.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8260
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.deck-building-card-battle",
+  "generator": "content/cards/gameplay/deck-building-card-battle.visual.ts",
+  "generator_sha256": "1e6bd54cacff35674890b8e9ffb58b2c850bcbb8d6e569e203b7f28e82bc16f4",
+  "seed": 3,
+  "params": {
+    "hand": 5,
+    "energy": 3
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "A card battle. At the top two enemies each show an intent icon and number for their next move. Below, the hero has a hand of five cards and three energy; cards light up while affordable, and playing one spends energy and lowers an enemy's health, with block shown as a shield. A turn strip at the bottom shows the order: draw and refill energy, player plays, discard, enemies act out their shown intents, new intents.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "deck-building-card-battle.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 32654
+  },
+  "thumb": {
+    "file": "deck-building-card-battle.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12400
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

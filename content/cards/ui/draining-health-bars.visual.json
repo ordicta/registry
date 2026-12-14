@@ -1,0 +1,32 @@
+{
+  "id": "ui.draining-health-bars",
+  "generator": "content/cards/ui/draining-health-bars.visual.ts",
+  "generator_sha256": "c6eb523c0aab6cc9fb0397536fe23e1a13604eff5997e200354ae0180a92b920",
+  "seed": 2,
+  "params": {
+    "hold": 450,
+    "drain": 0.7
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A large health bar. When damage lands the green fill drops at once while an orange segment behind it keeps the old value, waits, then drains down to the fill; a second hit soon after merges into the same segment. On healing a pale segment grows to the new value first and the fill then rises to meet it. Below, a chart traces the true health, the fill and the loss segment over time.",
+  "domain": "ui",
+  "hero": {
+    "file": "draining-health-bars.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 26782
+  },
+  "thumb": {
+    "file": "draining-health-bars.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8732
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

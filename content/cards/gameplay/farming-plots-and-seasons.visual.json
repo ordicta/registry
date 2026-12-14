@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.farming-plots-and-seasons",
+  "generator": "content/cards/gameplay/farming-plots-and-seasons.visual.ts",
+  "generator_sha256": "149c97e6c60406afde15c003efd4a1bd79f9beac9d884a3d492190e155339ef4",
+  "seed": 5,
+  "params": {
+    "days": 12
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "A small farm grid of twelve plots over twelve days. Watered plots show darker soil and their crops grow one stage each dawn, passing from sprout to ripe; plots left dry do not grow. On a rainy day every tilled plot is watered. When the season changes, crops that do not grow in the new season turn brown and wither. A day and season label sits above the grid.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "farming-plots-and-seasons.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 34954
+  },
+  "thumb": {
+    "file": "farming-plots-and-seasons.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12796
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

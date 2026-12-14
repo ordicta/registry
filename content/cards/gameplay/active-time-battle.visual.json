@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.active-time-battle",
+  "generator": "content/cards/gameplay/active-time-battle.visual.ts",
+  "generator_sha256": "ff9da60f636b0925898e24bef16217fe27a4792a198897c2d6d6476cb092da1c",
+  "seed": 9,
+  "params": {
+    "divisor": 9000
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "Four combatants, two heroes and two enemies, each with a gauge that fills over time at a rate set by its speed. When a hero's gauge fills it joins a ready list and waits for a command; when an enemy's fills it queues an action. On the right, the shared action queue plays one action at a time, and the acting combatant's gauge empties when its action ends.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "active-time-battle.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 28466
+  },
+  "thumb": {
+    "file": "active-time-battle.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10258
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}
