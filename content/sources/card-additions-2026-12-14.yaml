@@ -272,7 +272,7 @@
   licence: "book chapter and talk, no reuse assumed"
   links:
     - title: "Graham, An Introduction to Utility Theory (Game AI Pro, chapter 9)"
-      url: "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf"
+      url: "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf"
     - title: "Mark and Dill, Improving AI Decision Modeling Through Utility Theory (GDC 2010, GDC Vault)"
       url: "https://www.gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through"
 - key: R36
@@ -292,7 +292,7 @@
   licence: "book chapter and article, no reuse assumed"
   links:
     - title: "Emerson, Crowd Pathfinding and Steering Using Flow Field Tiles (Game AI Pro, chapter 23)"
-      url: "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf"
+      url: "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf"
     - title: "Patel, Flow Field Pathfinding for Tower Defense (Red Blob Games)"
       url: "https://www.redblobgames.com/pathfinding/tower-defense/"
 - key: R38
@@ -424,7 +424,7 @@
   licence: "book chapter, no reuse assumed"
   links:
     - title: "Humphreys, Exploring HTN Planners through Example (Game AI Pro, chapter 12)"
-      url: "http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf"
+      url: "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf"
 - key: R52
   date: "commit of 14 Dec 2026"
   licence: "MIT checked at same revision (LICENSE)"

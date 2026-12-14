@@ -395,3 +395,7 @@ None yet.
 ## Alternatives
 
 XPBD for soft bodies and simpler code.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: solver2d solver comparison (erincatto/solver2d). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

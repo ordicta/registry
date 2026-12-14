@@ -268,3 +268,7 @@ Sequence [A = SUCCESS, B = RUNNING, C]: returns RUNNING, C not ticked; next tick
 ## Alternatives
 
 Finite state machines: simple for a few states, but the number of transitions grows quickly. Utility AI: scores every option each tick and picks the best, good for fuzzy choices. Goal-oriented action planning (GOAP): searches for a sequence of actions that reaches a goal, more flexible but harder to debug.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: LimboAI state machine hosting trees (limbonaut/limboai). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

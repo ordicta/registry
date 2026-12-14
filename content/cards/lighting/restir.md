@@ -400,3 +400,7 @@ Streaming selection: candidates with weights 1 and then 3 give a running sum of 
 ## Alternatives
 
 Light trees or a light BVH that pick lights by importance in a hierarchy (Bitterli et al. compare against one). Plain uniform or power-based light sampling with many samples and a strong denoiser. Probe-based global illumination (see the DDGI probes card) for indirect light. Clustered light culling (see that card) for rasterised renderers with many small lights.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: ZetaRay ReSTIR PT (alipbcs/ZetaRay). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

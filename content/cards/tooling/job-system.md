@@ -262,3 +262,7 @@ None yet.
 ## Alternatives
 
 Fibre-based job systems for deep dependency graphs.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Filament work-stealing job system (google/filament). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

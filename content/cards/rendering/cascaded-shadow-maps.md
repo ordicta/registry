@@ -507,3 +507,7 @@ Near 1, far 100, 4 cascades. Uniform fractions: 0.2575, 0.505, 0.7525, 1. Logari
 ## Alternatives
 
 A single shadow map with a warped projection (perspective or light-space perspective shadow maps). Virtual shadow maps (one huge sparse map, only the needed pages rendered). Ray-traced shadows where hardware allows. Baked lightmaps for static scenes.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Filament shadow map manager (google/filament). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

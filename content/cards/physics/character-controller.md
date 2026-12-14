@@ -272,3 +272,7 @@ None yet.
 ## Alternatives
 
 Dynamic rigid-body characters for physics-heavy games.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Rapier kinematic character controller (dimforge/rapier). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

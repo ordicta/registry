@@ -115,7 +115,7 @@ provenance:
   agent: Grok Bot for Ordicta
   written: 2026-12-13
   review: unreviewed
-  seed: orvydra-research-2026-12-13
+  seed: engine-research-2026-12-13
 updated: 2026-12-14
 ---
 
@@ -154,3 +154,7 @@ None yet.
 ## Alternatives
 
 Precomputed 4D tables when parameters never change.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Bevy atmosphere LUTs (bevyengine/bevy). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

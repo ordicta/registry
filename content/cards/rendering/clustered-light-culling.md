@@ -242,3 +242,7 @@ None yet.
 ## Alternatives
 
 Tiled deferred; plain forward with a few lights.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Volume tiled shading with a light BVH (jpvanoosten/VolumeTiledForwardShading). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

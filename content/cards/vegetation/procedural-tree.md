@@ -115,3 +115,7 @@ None yet.
 ## Alternatives
 
 Space colonisation for crown-shaped growth; L-systems for grammar-driven plants.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: ProcThreeTree growth (SamG-Coder/ProcThreeTree). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

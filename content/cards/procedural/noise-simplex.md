@@ -255,3 +255,7 @@ snoise is continuous and returns values close to 0 at lattice points; exact valu
 ## Alternatives
 
 Value or Perlin noise; FastNoiseLite on the CPU.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: FastNoiseLite OpenSimplex2 (Auburn/FastNoiseLite). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

@@ -1,0 +1,7 @@
+# Open to all crawlers. Agent-friendly text indexes are at /llms.txt and /llms-full.txt.
+User-agent: *
+Allow: /
+Disallow: /v1/
+Disallow: /mcp
+
+Sitemap: https://registry.ordicta.com/sitemap.xml

@@ -363,3 +363,7 @@ Step positions with Bevy's defaults (10 linear steps, exponent 1.0) and a jitter
 ## Alternatives
 
 Reflection probes or environment maps (cheap, cover everything, but static and not aligned with nearby objects). Planar reflections, which render the scene a second time mirrored (exact, but only for one flat plane). Hardware ray-traced reflections, which see off-screen objects. Hi-Z tracing, which steps through a depth pyramid to take bigger safe steps. Many engines mix screen-space reflections with probes as the fallback.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Wicked Engine stochastic SSR (turanszkij/WickedEngine). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

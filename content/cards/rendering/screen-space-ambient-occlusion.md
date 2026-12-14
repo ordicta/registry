@@ -473,3 +473,7 @@ A flat floor with nothing nearby: output 1 everywhere (the half-dome never goes 
 ## Alternatives
 
 Horizon-based AO (HBAO) and ground-truth AO (GTAO) march along screen directions and give better-shaped results for similar cost. Baked or voxel AO for static or voxel worlds. Ray-traced AO where hardware allows.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementations listed on this card: XeGTAO horizon-based AO (GameTechDev/XeGTAO) and N8AO accumulating hemisphere AO (N8python/n8ao). The source is the upstream code, read at the pinned commits in those entries. This card is the registry's own description of that code.

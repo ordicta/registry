@@ -426,3 +426,7 @@ Gambetta's example: client at x = 10 sends input 1 (right) and input 2 (right), 
 ## Alternatives
 
 Rollback netcode (see its card), which predicts remote players' inputs too and re-simulates the whole game, common in peer-to-peer fighting games. Snapshot interpolation alone, which is simpler but shows your own character late. Lockstep, where every machine waits for all inputs before simulating.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Lightyear predicted-history rollback (cBournhonesque/lightyear). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

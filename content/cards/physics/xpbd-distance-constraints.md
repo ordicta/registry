@@ -241,3 +241,7 @@ Two particles, both w = 1, rest length 1, current length 1.2, compliance 0: each
 ## Alternatives
 
 Mass-spring systems with explicit forces: easy, but stiff springs need tiny steps to stay stable. Implicit (backward Euler) solvers: stable with large steps but need a linear system solve each step. Projective dynamics: a middle ground with a pre-factored system.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Ten Minute Physics GPU cloth (matthias-research/pages). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

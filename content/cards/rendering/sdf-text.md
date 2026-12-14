@@ -300,3 +300,7 @@ Run on 14 Dec 2026 with tiny-sdf's 1D transform copied unchanged. 1D squared dis
 ## Alternatives
 
 Multi-channel distance fields, which keep sharp corners by storing more than one edge per texel. Drawing glyph outlines directly from their curves on the GPU, as in Loop and Blinn's work cited by the Valve paper, which is exact at any size but costs more per pixel. Plain bitmap atlases at several sizes, which are simplest and sharpest at their native size. Jump flooding to build distance fields on the GPU, which is approximate but fast for dynamic shapes.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: msdfgen multi-channel distance fields (Chlumsky/msdfgen). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

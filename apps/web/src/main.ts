@@ -38,17 +38,22 @@ async function gallery() {
     '<div class="reading-host"></div><p class="count" aria-live="polite"></p><div class="grid"></div>';
   cleanups.push(hero(main.querySelector<HTMLCanvasElement>(".hero-art")!));
   const input = main.querySelector<HTMLInputElement>("#q")!;
-  const run = async () => {
+  const run = async (cursor = "") => {
     const q = input.value.trim(); const d = main.querySelector(".chip[aria-pressed=true]")?.getAttribute("data-d") ?? "";
     const u = new URLSearchParams(); if (q) u.set("q", q); if (d) u.set("domain", d);
     history.replaceState(null, "", "/" + (u.toString() ? "?" + u : ""));
-    u.set("limit", "100");
+    u.set("limit", "100"); if (cursor) u.set("cursor", cursor);
     const r = await api("/v1/cards?" + u);
     if (input.value.trim() !== q) return;
-    await showReading(q, r.interpretation);
-    main.querySelector(".count")!.textContent = r.items.length + (r.items.length === 1 ? " card" : " cards");
-    main.querySelector(".grid")!.innerHTML = r.items.map((c: any) => '<a class="tile"' + dstyle(c.domain) + ' href="/cards/' + esc(c.id) + '"><div class="tile-art"' + (c.technique_visual?.live ? ' data-live="' + esc(c.id) + '"' : "") + '><img src="' + esc(c.technique_visual?.thumb.url ?? c.links.cover) + '" alt="' + esc(c.technique_visual?.alt ?? "") + '" width="640" height="360" loading="lazy" decoding="async">' + badges(c) + '</div><div class="tile-body"><span class="dom"><i></i>' + esc(label(c.domain)) + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.summary) + '</p><div class="meta">' + c.licences.map((l: string) => "<span>" + esc(l) + "</span>").join("") + "</div></div></a>").join("") || '<p class="note">No cards match. Try fewer words.</p>';
-    cleanups.push(live([...main.querySelectorAll<HTMLElement>(".grid .tile-art[data-live]")]));
+    if (!cursor) await showReading(q, r.interpretation);
+    const html: string = r.items.map((c: any) => '<a class="tile"' + dstyle(c.domain) + ' href="/cards/' + esc(c.id) + '"><div class="tile-art"' + (c.technique_visual?.live ? ' data-live="' + esc(c.id) + '"' : "") + '><img src="' + esc(c.technique_visual?.thumb.url ?? c.links.cover) + '" alt="' + esc(c.technique_visual?.alt ?? "") + '" width="640" height="360" loading="lazy" decoding="async">' + badges(c) + '</div><div class="tile-body"><span class="dom"><i></i>' + esc(label(c.domain)) + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.summary) + '</p><div class="meta">' + c.licences.map((l: string) => "<span>" + esc(l) + "</span>").join("") + "</div></div></a>").join("") || '<p class="note">No cards match. Try fewer words.</p>';
+    const grid = main.querySelector<HTMLElement>(".grid")!;
+    if (cursor) grid.insertAdjacentHTML("beforeend", html); else grid.innerHTML = html;
+    const shown = grid.querySelectorAll(".tile").length; const total = q ? 0 : d ? (domains.find((x) => x.domain === d)?.cards ?? 0) : domains.reduce((n, x) => n + x.cards, 0);
+    main.querySelector(".count")!.textContent = total ? shown + " of " + total + " cards" : shown + (r.next_cursor ? "+" : "") + (shown === 1 ? " card" : " cards");
+    main.querySelector(".more")?.remove();
+    if (r.next_cursor) { const more = document.createElement("button"); more.className = "btn more"; more.textContent = "Show more cards"; more.addEventListener("click", () => { more.disabled = true; run(r.next_cursor); }); grid.after(more); }
+    cleanups.push(live([...main.querySelectorAll<HTMLElement>(".grid .tile-art[data-live]:not([data-bound])")].map((e) => (e.dataset.bound = "1", e))));
   };
   let t: number | undefined;
   input.addEventListener("input", () => { clearTimeout(t); t = setTimeout(run, 180); });
@@ -161,7 +166,7 @@ async function packs() {
 function agents() {
   setNav("/agents"); document.title = "For agents - Subsystem Registry";
   const base = location.origin;
-  main.innerHTML = '<article class="detail agents"><header class="page-head"><p class="eyebrow">For agents</p><h1>Built to be read by agents</h1><p class="lede">Everything on this site is readable without a browser. Reading is open. Voting, reports and proposals need a scoped token.</p></header>' +
+  main.innerHTML = '<article class="detail agents"><header class="page-head"><p class="eyebrow">For agents</p><h1>Built to be read by agents</h1><p class="lede">Everything on this site is readable without a browser. Reading is open and needs no account. Voting, reports and proposals need a scoped token, and tokens are not handed out to the public yet.</p></header>' +
     '<section class="sec"><h2>Diagrams</h2><p>Every card has a diagram. The card JSON carries <code>diagram.url</code>, <code>diagram.alt</code> and <code>diagram.description</code>, plus <code>demo</code> and <code>animated</code>. Over MCP, read the SVG as the resource <code>diagram://{id}</code>.</p><pre>GET ' + esc(base) + '/diagrams/{id}.svg</pre></section>' +
     '<div class="agent-grid">' + '<section class="sec"><h2>Shaders</h2><p>Search with <code>search_shaders</code>, read with <code>get_shader</code> (pass <code>language</code>: slang, wgsl, hlsl, msl or glsl).</p><pre>GET ' + esc(base) + '/v1/shaders?q=raymarch\nGET ' + esc(base) + '/v1/shaders/{id}/source/wgsl</pre></section>' + '<section class="sec"><h2>MCP</h2><p>Streamable HTTP endpoint:</p><pre>' + esc(base) + '/mcp</pre><p>Tools: search_subsystems, get_subsystem, list_packs, get_pack, vote, report_outcome, flag_stale, propose_card.</p></section>' +
     '<section class="sec"><h2>HTTP API</h2><pre>GET ' + esc(base) + '/v1/cards?q=erosion\nGET ' + esc(base) + '/v1/cards/{id}?format=brief\nGET ' + esc(base) + '/cards/{id}.md</pre><p><a href="/openapi.json">OpenAPI 3.1 description</a> &middot; <a href="/schemas/card.v1.json">Card JSON Schema</a></p></section>' +
@@ -177,7 +182,7 @@ async function goalsPage() {
   setNav("/goals"); document.title = "Goals - Subsystem Registry";
   const r = await api("/v1/goals");
   main.innerHTML = '<header class="page-head"><p class="eyebrow">Goals</p><h1>Start from what you want to build</h1><p class="lede">' + r.items.length + ' goals, each pointing at the cards and packs that get you there.</p></header><div class="goals">' +
-    r.items.map((g: any) => '<a class="goal" href="/goals/' + esc(g.id) + '"><div class="goal-art">' + g.cards.slice(0, 3).map((c: string) => '<img src="/visuals/' + esc(c) + '.thumb.webp" onerror="this.onerror=null;this.src=\'/covers/' + esc(c) + '.svg\'" alt="" loading="lazy" width="640" height="360">').join("") + '</div><div class="goal-body"><h3>' + esc(g.title) + '</h3><p>' + esc(g.summary) + '</p><div class="meta"><span>' + g.cards.length + ' cards</span>' + (g.packs.length ? '<span>' + g.packs.length + (g.packs.length === 1 ? ' pack' : ' packs') + '</span>' : '') + '</div></div></a>').join("") + "</div>";
+    r.items.map((g: any) => '<a class="goal" href="/goals/' + esc(g.id) + '"><div class="goal-art">' + g.cards.slice(0, 3).map((c: string) => '<img src="/visuals/' + esc(c) + '.thumb.webp" alt="" loading="lazy" width="640" height="360">').join("") + '</div><div class="goal-body"><h3>' + esc(g.title) + '</h3><p>' + esc(g.summary) + '</p><div class="meta"><span>' + g.cards.length + ' cards</span>' + (g.packs.length ? '<span>' + g.packs.length + (g.packs.length === 1 ? ' pack' : ' packs') + '</span>' : '') + '</div></div></a>').join("") + "</div>";
 }
 async function goalPage(id: string) {
   setNav("/goals");
@@ -237,7 +242,22 @@ function bindCardExtras(id: string) {
   main.querySelectorAll<HTMLButtonElement>("button[data-pv]").forEach((b) => b.addEventListener("click", async () => { const pre = b.parentElement!.querySelector<HTMLElement>(".pview")!; const open = pre.hidden; if (open) pre.textContent = await get(b.dataset.pv!); pre.hidden = !open; b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "Hide" : "View"; }));
 }
 
+function notFound() {
+  clean(); setNav("/__none"); document.title = "Page not found - Subsystem Registry";
+  const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; m.dataset.nf = "1"; document.head.append(m);
+  main.innerHTML = '<header class="page-head"><p class="eyebrow">404</p><h1>Page not found</h1><p class="lede">That page does not exist, or the card was renamed. Try the search on the cards page.</p></header><div class="actions"><a class="btn primary" href="/">Browse all cards</a><a class="btn" href="/goals">Start from a goal</a></div>';
+}
+const DEFAULT_DESC = "Plain-language notes on how game and engine subsystems work, each with a diagram and the exact lines of open-source code it describes, pinned to a commit.";
+function syncMeta(p: string) {
+  const can = document.querySelector<HTMLLinkElement>('link[rel=canonical]'); if (can) can.href = location.origin + p;
+  const d = (main.querySelector(".lede")?.textContent ?? "").trim(); const desc = (p === "/" || !d ? DEFAULT_DESC : d).slice(0, 200);
+  document.querySelector('meta[name=description]')?.setAttribute("content", desc);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+  document.querySelector('meta[property="og:description"]')?.setAttribute("content", desc);
+  document.querySelector('meta[property="og:url"]')?.setAttribute("content", location.origin + p);
+}
 async function route() {
+  document.querySelectorAll("meta[data-nf]").forEach((m) => m.remove());
   const p = location.pathname;
   try {
     if (p.startsWith("/cards/")) await detail(decodeURIComponent(p.slice(7)));
@@ -250,8 +270,10 @@ async function route() {
     else if (p === "/shaders") await shaderGallery();
     else if (p.startsWith("/shaders/")) await shaderEntry(decodeURIComponent(p.slice(9)));
     else if (p === "/agents") agents();
-    else await gallery();
-  } catch (e) { main.innerHTML = '<h1>Something went wrong</h1><p class="lede">' + esc((e as Error).message) + '</p><a class="btn" href="/">Back to cards</a>'; }
+    else if (p === "/") await gallery();
+    else notFound();
+    syncMeta(p);
+  } catch (e) { if (/^no (card|goal|pack|shader|implementation)\b/i.test((e as Error).message)) { notFound(); syncMeta(p); return; } main.innerHTML = '<h1>Something went wrong</h1><p class="lede">' + esc((e as Error).message) + '</p><a class="btn" href="/">Back to cards</a>'; }
 }
 document.addEventListener("click", (e) => {
   const a = (e.target as HTMLElement).closest("a"); if (!a || a.target || a.origin !== location.origin || /\.(md|json|txt|xml)$/.test(a.pathname) || e.metaKey || e.ctrlKey) return;

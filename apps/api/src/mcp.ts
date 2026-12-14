@@ -71,6 +71,7 @@ async function handleOne(env: Env, auth: Auth | null, m: any) {
 export async function handleMcp(env: Env, auth: Auth | null, req: Request) {
   let msg: any; try { msg = await req.json(); } catch { return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "parse error" } }, { status: 400 }); }
   const batch = Array.isArray(msg) ? msg : [msg];
+  if (batch.length > 20) return Response.json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "batch too large: send at most 20 requests at once" } }, { status: 400 });
   const out = (await Promise.all(batch.map((m) => handleOne(env, auth, m)))).filter(Boolean);
   if (!out.length) return new Response(null, { status: 202 });
   return Response.json(Array.isArray(msg) ? out : out[0], { headers: { "mcp-protocol-version": "2025-06-18" } });

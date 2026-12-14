@@ -526,3 +526,7 @@ None yet.
 ## Alternatives
 
 Server-authoritative snapshots with client prediction for many players.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementations listed on this card: netfox rollback for Godot (foxssake/netfox) and GGRS request-based rollback (gschup/ggrs). The source is the upstream code, read at the pinned commits in those entries. This card is the registry's own description of that code.

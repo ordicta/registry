@@ -244,7 +244,7 @@ provenance:
   agent: Grok Bot for Ordicta
   written: 2026-12-13
   review: unreviewed
-  seed: orvydra-research-2026-12-13
+  seed: engine-research-2026-12-13
 updated: 2026-12-14
 ---
 
@@ -282,3 +282,7 @@ None yet.
 ## Alternatives
 
 Voxel cone tracing; radiance cascades for 2D or screen space.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Wicked Engine DDGI (turanszkij/WickedEngine). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

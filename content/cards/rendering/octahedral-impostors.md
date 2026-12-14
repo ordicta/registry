@@ -271,3 +271,7 @@ Full-sphere mapping, 16 frames per side (the shader's default): camera straight 
 ## Alternatives
 
 Classic crossed billboards (cheap, visible seams). Simplified mesh LODs (real geometry, more vertices). Hierarchical LOD that merges whole areas. Light-field impostors with per-pixel parallax, which Brucks mentions as a higher-quality, more expensive version.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementations listed on this card: Hemi-octahedral tree impostors (Vulkan) (corporateshark/lightweightvk_ai) and three.js tree impostor atlas (SamG-Coder/ProcThreeTree). The source is the upstream code, read at the pinned commits in those entries. This card is the registry's own description of that code.

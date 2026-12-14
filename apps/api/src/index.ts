@@ -29,7 +29,7 @@ async function sha256(s: string) { const d = await crypto.subtle.digest("SHA-256
 // Auth and rate limits for API and MCP routes.
 app.use("*", async (c, next) => {
   const p = new URL(c.req.url).pathname;
-  const api = p.startsWith("/v1/") || p === "/mcp" || /^\/cards\/.+\.(md|json)$/.test(p) || p.startsWith("/llms");
+  const api = p.startsWith("/v1/") || p === "/mcp" || /^\/cards\/.+\.(md|json)$/.test(p) || p.startsWith("/llms") || /^\/(diagrams|covers|schemas)\//.test(p) || ["/sitemap.xml", "/changelog.xml", "/openapi.json"].includes(p);
   c.set("auth", null);
   if (!api) return next();
   const h = c.req.header("authorization");
@@ -279,7 +279,7 @@ app.get("/llms.txt", async (c) => {
   return c.text(lines.join("\n") + "\n");
 });
 app.get("/llms-full.txt", async (c) => c.text((await c.env.DB.prepare("SELECT markdown FROM cards ORDER BY domain, id").all<any>()).results.map((r: any) => r.markdown).join("\n\n---\n\n")));
-app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
+app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/changelog", "/agents"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
 app.post("/mcp", async (c) => handleMcp(c.env, c.get("auth"), c.req.raw));
 app.get("/mcp", (c) => c.json({ error: { code: "E_METHOD", message: "use POST with JSON-RPC" } }, 405));
 app.get("/v1/goals", async (c) => c.json(await listGoals(c.env)));
@@ -292,4 +292,22 @@ app.get("/changelog.xml", async (c) => c.body(await changelogAtom(c.env), 200, {
 app.all("/v1/*", () => { throw err(404, "E_NOT_FOUND", "no such endpoint"); });
 app.get("*", async (c) => c.env.ASSETS.fetch(c.req.raw));
 
-export default { fetch: app.fetch } satisfies ExportedHandler<Env>;
+// Headers added to every response. The site and API are read-only for anonymous visitors; writes need a bearer token (not a cookie), so open CORS is safe.
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+const CORS_PATH = /^\/(v1\/|mcp$|cards\/.+\.(md|json)$|llms|openapi\.json$|schemas\/|\.well-known\/|diagrams\/|covers\/|sitemap\.xml$|changelog\.xml$)/;
+const MAX_BODY = 100_000;
+export function withHeaders(req: Request, res: Response) {
+  const h = new Headers(res.headers); const p = new URL(req.url).pathname;
+  h.set("x-content-type-options", "nosniff"); h.set("referrer-policy", "strict-origin-when-cross-origin"); h.set("permissions-policy", "camera=(), microphone=(), geolocation=()");
+  if ((h.get("content-type") ?? "").includes("text/html")) { h.set("content-security-policy", CSP); h.set("x-frame-options", "DENY"); }
+  if (CORS_PATH.test(p)) { h.set("access-control-allow-origin", "*"); h.set("access-control-expose-headers", "x-ratelimit-remaining, retry-after"); }
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
+export default {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext) {
+    const p = new URL(req.url).pathname;
+    if (req.method === "OPTIONS" && CORS_PATH.test(p)) return new Response(null, { status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "authorization, content-type, mcp-session-id, mcp-protocol-version", "access-control-max-age": "86400" } });
+    if (req.method === "POST" && Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return withHeaders(req, Response.json({ error: { code: "E_BODY_TOO_LARGE", message: "request body must be under " + MAX_BODY + " bytes" } }, { status: 413 }));
+    return withHeaders(req, await app.fetch(req, env, ctx));
+  },
+} satisfies ExportedHandler<Env>;

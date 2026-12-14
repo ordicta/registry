@@ -313,3 +313,7 @@ None yet.
 ## Alternatives
 
 Web Audio API on the web, which provides the same model natively.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: SoLoud voice-limited bus mixer (jarikomppa/soloud). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

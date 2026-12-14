@@ -59,7 +59,7 @@ references:
     note: Each tick, plan again if the world state is marked dirty or there is no current task and no plan left; then pick the next task in the plan, start its operator and tick it.
   - kind: doc
     title: Troy Humphreys, Exploring HTN Planners through Example (Game AI Pro, chapter 12, free PDF)
-    url: http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf
+    url: https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter12_Exploring_HTN_Planners_through_Example.pdf
   - kind: doc
     title: Fluid HTN README, library concepts and partial planning
     url: https://github.com/ptrefall/fluid-hierarchical-task-network/blob/c2b9fb718021404b48f91aa4c6a53e8746627f9e/README.md

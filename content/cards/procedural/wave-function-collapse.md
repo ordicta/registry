@@ -446,3 +446,7 @@ None yet.
 ## Alternatives
 
 Grammar or graph-based generation for guaranteed structure.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementations listed on this card: DeBroglie AC-4 propagation (BorisTheBrave/DeBroglie) and Infinite 3D city WFC (marian42/wavefunctioncollapse). The source is the upstream code, read at the pinned commits in those entries. This card is the registry's own description of that code.

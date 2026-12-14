@@ -40,7 +40,7 @@ references:
     note: Turns distances into directions. For every square that is not a wall it looks at its valid neighbours, including diagonals only when both adjacent straight squares are open, and stores the direction to the neighbour with the lowest distance.
   - kind: doc
     title: Elijah Emerson, Crowd Pathfinding and Steering Using Flow Field Tiles (Game AI Pro, chapter 23, free PDF)
-    url: http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf
+    url: https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter23_Crowd_Pathfinding_and_Steering_Using_Flow_Field_Tiles.pdf
   - kind: doc
     title: Amit Patel, Flow Field Pathfinding for Tower Defense (Red Blob Games)
     url: https://www.redblobgames.com/pathfinding/tower-defense/

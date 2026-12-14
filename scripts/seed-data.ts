@@ -1,6 +1,6 @@
 
 export const SEED = "open-source-survey-2026-12-13";
-export const ORV = "orvydra-research-2026-12-13";
+export const ORV = "engine-research-2026-12-13";
 export const cards = [
 { id: "voxels.dda-grid-traversal", title: "Grid ray traversal (DDA)", domain: "voxels", tags: ["ray-tracing","grid","traversal"], seed: ORV,
   summary: "Step a ray through a uniform voxel grid one cell at a time, always crossing the nearest cell boundary next.",

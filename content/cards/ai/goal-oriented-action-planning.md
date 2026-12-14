@@ -264,3 +264,7 @@ Start {armed: false, loaded: false, enemy_dead: false}, goal {enemy_dead: true},
 ## Alternatives
 
 Behaviour trees (see the behaviour trees card) for designer-authored, predictable logic. Hierarchical task network (HTN) planners, which decompose tasks by hand-written methods. Utility AI, which scores options each tick rather than planning a sequence.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Unity job-based GOAP resolver (crashkonijn/GOAP). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.

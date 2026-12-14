@@ -505,3 +505,7 @@ Snapshots at times 0 and 100 with x = 0 and x = 10, render time 25: x = 2.5. Ren
 ## Alternatives
 
 Extrapolation (dead reckoning) from the latest snapshot: no added delay but it overshoots on turns. Rollback with deterministic inputs (see the rollback card) for small player counts. Hermite blending using sent velocities for smoother curves at low send rates.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementations listed on this card: Lightyear interpolation timeline (cBournhonesque/lightyear) and Mirror snapshot interpolation (MirrorNetworking/Mirror). The source is the upstream code, read at the pinned commits in those entries. This card is the registry's own description of that code.

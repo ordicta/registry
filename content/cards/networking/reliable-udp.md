@@ -603,3 +603,7 @@ None yet.
 ## Alternatives
 
 QUIC or WebTransport; GameNetworkingSockets.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementations listed on this card: Lightyear priority packet builder (cBournhonesque/lightyear) and yojimbo reliable-ordered channels (mas-bandwidth/yojimbo). The source is the upstream code, read at the pinned commits in those entries. This card is the registry's own description of that code.

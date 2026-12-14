@@ -59,7 +59,7 @@ references:
     note: The WeightedProduct measure for combining child scores. At this revision the fold starts from 0, so the product is always 0; a product should start from 1.
   - kind: doc
     title: David "Rez" Graham, An Introduction to Utility Theory (Game AI Pro, chapter 9, free PDF)
-    url: http://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf
+    url: https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter09_An_Introduction_to_Utility_Theory.pdf
   - kind: doc
     title: Dave Mark and Kevin Dill, Improving AI Decision Modeling Through Utility Theory (GDC 2010, GDC Vault)
     url: https://www.gdcvault.com/play/1012410/Improving-AI-Decision-Modeling-Through

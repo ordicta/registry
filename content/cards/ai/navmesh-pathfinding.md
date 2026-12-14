@@ -676,3 +676,7 @@ None yet.
 ## Alternatives
 
 Grid A* or flow fields for many agents to one goal.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementations listed on this card: Godot navigation map queries (godotengine/godot) and Polyanya any-angle navmesh search (vleue/polyanya). The source is the upstream code, read at the pinned commits in those entries. This card is the registry's own description of that code.

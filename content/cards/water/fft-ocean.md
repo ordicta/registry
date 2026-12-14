@@ -287,3 +287,7 @@ Deep water (tanh -> 1), k = 1 rad/m, g = 9.81: omega = 3.13 rad/s.
 ## Alternatives
 
 Gerstner wave sums for few waves; shallow water simulation for rivers and interactive water.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementations listed on this card: WebGPU three-band ocean (ivanfioravanti/open-water-webgpu) and WebGPU ocean cascades in TypeScript (Popov72/OceanDemo). The source is the upstream code, read at the pinned commits in those entries. This card is the registry's own description of that code.

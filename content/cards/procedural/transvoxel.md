@@ -322,3 +322,7 @@ None yet.
 ## Alternatives
 
 Dual contouring for sharp features.
+
+## Credits
+
+Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: godot_voxel Transvoxel mesher (Zylann/godot_voxel). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.
