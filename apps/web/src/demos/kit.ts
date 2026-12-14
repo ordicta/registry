@@ -2,7 +2,7 @@
 // capture and restore (Copy state, replay links, Use in my game).
 import { makeDemoState, decodeReplay, type DemoState } from "../../../../packages/core/src/demostate.ts";
 import { openBrief } from "../brief.ts";
-export interface DemoStateHooks { demo: string; get(): Record<string, number>; set(p: Record<string, number>): void; }
+export interface DemoStateHooks { demo: string; get(): Record<string, number>; set(p: Record<string, number>): void; intent?: string; concepts?: string[]; }
 export interface Demo { frames: number; fps?: number; aspect?: number; loop?: boolean; caption?: string; render(ctx: CanvasRenderingContext2D, w: number, h: number, k: number): void; pointer?(x: number, y: number, kind: "down" | "move" | "up"): boolean; extra?(bar: HTMLElement, refresh: () => void): void; state?: DemoStateHooks; }
 export const css = (n: string, fb: string) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || fb;
 export const C = () => ({ bg: css("--panel", "#121820"), ink: css("--text", "#e8eef4"), mut: css("--muted", "#93a1b0"), line: css("--line", "#2a3440"), a1: css("--d-accent", "#5cc8ff"), a2: css("--d-accent2", "#ffb454"), a3: css("--d-accent3", "#9a7cff") });
@@ -37,7 +37,7 @@ export function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6
 export function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, col: string, size = 12, align: CanvasTextAlign = "left") { ctx.fillStyle = col; ctx.font = size + "px ui-sans-serif, system-ui, sans-serif"; ctx.textAlign = align; ctx.fillText(s, x, y); }
 
 function note(el: HTMLElement, t: string) { const d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); void el; }
-function stateBar(el: HTMLElement, st: DemoStateHooks, getK: () => number, setK: (n: number) => void, pause: () => void) {
+export function stateBar(el: HTMLElement, st: DemoStateHooks, getK: () => number, setK: (n: number) => void, pause: () => void) {
   const row = document.createElement("div"); row.className = "demo-state";
   const msg = document.createElement("p"); msg.className = "note demo-state-note"; msg.setAttribute("aria-live", "polite");
   const cur = (): DemoState => { pause(); return makeDemoState(st.demo, st.get(), getK(), location.origin); };
@@ -47,7 +47,7 @@ function stateBar(el: HTMLElement, st: DemoStateHooks, getK: () => number, setK:
   };
   btn(row, "Copy state", () => copy(JSON.stringify(cur(), null, 2), "Demo state copied"));
   btn(row, "Copy replay link", () => copy(cur().replay!, "Replay link copied"));
-  const use = btn(row, "Use in my game", () => { const s = cur(); openBrief({ title: s.card, intent: "Match this demo state in my game", cards: [s.card], concepts: [], demo_state: s }); }); use.classList.add("primary");
+  const use = btn(row, "Use in my game", () => { const s = cur(); openBrief({ title: s.card, intent: st.intent ?? "Match this demo state in my game", cards: [s.card], concepts: st.concepts ?? [], demo_state: s }); }); use.classList.add("primary");
   el.append(row, msg);
   const tok = new URLSearchParams(location.search).get("demo");
   if (!tok) return;

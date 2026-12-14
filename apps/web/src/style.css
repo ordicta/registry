@@ -171,3 +171,7 @@ main{min-height:100vh}
 .proj-form .actions label.btn{display:inline-flex;margin:0;font-weight:500;cursor:pointer}
 .proj-preview h2{margin-top:.1em}
 .proj-form .hint{font-weight:400;color:var(--muted);margin-left:6px;font-size:.85rem}
+.jump-canvas{display:block;width:100%;border-radius:10px;outline-offset:2px;cursor:pointer}.jump-canvas:focus-visible{outline:2px solid var(--accent)}
+.jump-pad{display:flex;gap:8px;margin-top:10px}.jump-key{flex:1 1 0;min-height:48px;user-select:none;-webkit-user-select:none}.jump-key:last-child{flex:2 1 0}
+.jump-tune .demo-slider{flex:1 1 140px;font-size:.78rem}.jump-presets .note{margin:0}
+.jump-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 16px;margin-top:10px;font-size:.88rem}.jump-read>div{display:flex;flex-direction:column}.jump-read span{color:var(--muted);font-size:.8rem}.jump-notes{grid-column:1/-1;margin:4px 0 0;padding-left:1.2em;color:var(--muted)}

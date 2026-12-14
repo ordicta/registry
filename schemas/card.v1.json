@@ -223,6 +223,7 @@
           "type": "string",
           "enum": [
             "dda",
+            "jump",
             "greedy",
             "ao",
             "erosion",

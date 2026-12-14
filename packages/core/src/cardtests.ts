@@ -97,11 +97,12 @@ function fixedTimestep(input: Record<string, unknown>) {
   return { steps, overstep: acc, alpha: acc / dt };
 }
 
-// Celeste-style jump: speed held for hold_time, then full gravity, then half gravity within the apex band while jump is held.
+// Celeste-style jump: speed held for hold_time, then full gravity, then lighter gravity (apex_gravity, default half) within the apex band while jump is held.
 function jumpApex(input: Record<string, unknown>) {
   const v0 = num(input.jump_speed, "jump_speed"), g = num(input.gravity, "gravity"), hold = num(input.hold_time, "hold_time"), band = num(input.apex_band, "apex_band");
   if (!input.held) return { apex: v0 * v0 / (2 * g) };
-  return { apex: v0 * hold + (v0 * v0 - band * band) / (2 * g) + band * band / (2 * (g / 2)) };
+  const m = input.apex_gravity === undefined ? 0.5 : num(input.apex_gravity, "apex_gravity"), b = Math.min(band, v0);
+  return { apex: v0 * hold + (v0 * v0 - b * b) / (2 * g) + b * b / (2 * (g * m)) };
 }
 
 function coyote(input: Record<string, unknown>) { return { jumps: num(input.pressed_after, "pressed_after") <= num(input.grace, "grace") }; }

@@ -1,6 +1,7 @@
 // Lazy demo registry: each demo is its own chunk, loaded only when its card is opened.
 export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boolean) => () => void>> = {
   dda: () => import("./dda.ts").then((m) => m.default),
+  jump: () => import("./jump.ts").then((m) => m.default),
   greedy: () => import("./greedy.ts").then((m) => m.default),
   erosion: () => import("./erosion.ts").then((m) => m.default),
   ocean: () => import("./ocean.ts").then((m) => m.default),

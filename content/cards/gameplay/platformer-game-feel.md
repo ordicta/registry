@@ -11,6 +11,9 @@ tags:
   - corner-correction
   - discovered-via-blueprintbin
 status: draft
+demo:
+  id: jump
+  animated: false
 diagram:
   file: platformer-game-feel.svg
   alt: 'Outline of Platformer game feel: forgiveness and tuning. Left: the 6 steps of the implementation sequence in order, from "Move horizontally toward the input direction at RunAccel (scaled by AirMult in the air) and slow down at RunReduce when over the cap" to "On an upward collision, try nudging up to 4 pixels sideways before stopping the jump". Right: the implementation it describes: Celeste player controller (NoelFB/Celeste). Bottom: the main cost note.'

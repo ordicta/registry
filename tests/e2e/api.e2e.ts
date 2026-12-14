@@ -172,3 +172,16 @@ test("a project profile travels with a brief the same way over HTTP, MCP and the
   assert.equal(c.code, 0); assert.equal(c.out.trim(), http.text.trim());
 });
 
+test("the platformer card has the playable jump, and a tuned jump state gives a brief with units over HTTP and MCP", async () => {
+  const card = (await j("/v1/cards/gameplay.platformer-game-feel")).body; assert.equal(card.demo.id, "jump");
+  const { makeDemoState } = await import("../../packages/core/src/demostate.ts");
+  const { JUMP_DEFAULTS } = await import("../../packages/core/src/feel.ts");
+  const s = makeDemoState("jump", { ...JUMP_DEFAULTS, gravity: 1200, fall_gravity: 2 }, 0, BASE);
+  const body = { intent: "Make my platformer jump feel like these tuned values", cards: [], concepts: ["motion.jump-timing"], demo_state: s };
+  const r = await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  assert.equal(r.status, 200); const g = r.body.brief.selected_values.find((v: any) => v.name === "gravity"); assert.equal(g.value, 1200); assert.equal(g.unit, "px/s^2");
+  assert.match(r.body.text, /a full hold rises/);
+  const client = new Client({ name: "e2e", version: "1" }); await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const m: any = await client.callTool({ name: "compose_brief", arguments: body }); await client.close();
+  assert.equal(m.structuredContent.brief.selected_values.find((v: any) => v.name === "gravity").unit, "px/s^2");
+});

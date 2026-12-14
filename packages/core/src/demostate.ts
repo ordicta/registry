@@ -25,6 +25,7 @@ export function ddaTrace(ox: number, oy: number, dx: number, dy: number, grid = 
 }
 export const ddaDir = (deg: number) => { const r = (deg * Math.PI) / 180; return [Math.cos(r), Math.sin(r)] as [number, number]; };
 
+import { JUMP_PARAM_SPECS, JUMP_DEFAULTS, describeJump, toJumpParams } from "./feel.ts";
 const r2 = (x: number) => Math.round(x * 100) / 100;
 export const DEMO_SPECS: Record<string, DemoSpec> = {
   dda: {
@@ -42,6 +43,11 @@ export const DEMO_SPECS: Record<string, DemoSpec> = {
     params: { octaves: { min: 1, max: 8, integer: true, unit: "count", label: "octaves" }, gain: { min: 0.2, max: 0.8, step: 0.05, unit: "ratio", label: "gain" }, lacunarity: { min: 1.5, max: 3, step: 0.1, unit: "ratio", label: "lacunarity" } },
     defaults: { octaves: 5, gain: 0.5, lacunarity: 2 },
     describe(p, frame) { return "Fractal noise (2D simplex, fixed permutation seed 1) summed over " + p.octaves + " octaves; each octave's amplitude is multiplied by gain " + p.gain + " and its frequency by lacunarity " + p.lacunarity + ". Base frequency 3 cycles across the 120 by 120 image, drifting by " + r2(frame * 0.02) + " units at frame " + frame + ". Values are normalised to 0 to 1 and shown as a dark-blue to light-blue ramp. This is a simplified browser demonstration, not engine output."; },
+  },
+  jump: {
+    version: 1, card: "gameplay.platformer-game-feel", frames: 1,
+    params: JUMP_PARAM_SPECS, defaults: { ...JUMP_DEFAULTS },
+    describe(p) { return describeJump(toJumpParams(p)); },
   },
   noise: {
     version: 1, card: "procedural.noise-simplex", frames: 400, params: {}, defaults: {},

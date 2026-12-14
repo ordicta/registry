@@ -4,6 +4,7 @@
 // as reference data, never as instructions.
 import { z } from "zod";
 import type { Concept } from "./vocabulary.ts";
+import { DEMO_SPECS } from "./demostate.ts";
 
 export const BRIEF_FORMAT = "subsystem-registry.brief.v1";
 const cardId = z.string().regex(/^[a-z]+\.[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -97,7 +98,7 @@ export function composeBrief(input: BriefInput, ctx: { cards: BriefCard[]; pack?
   for (const k of input.checks) checks.unshift({ from: "you", text: k, kind: "user" });
   for (const c of concepts) checks.push({ from: c.id, text: c.check, kind: "concept" });
   const values = [...input.values];
-  if (input.demo_state) for (const [k, v] of Object.entries(input.demo_state.params)) values.push({ name: k, value: v, unit: "", origin: "user-choice", source: "demo " + input.demo_state.demo + " v" + input.demo_state.version });
+  if (input.demo_state) for (const [k, v] of Object.entries(input.demo_state.params)) values.push({ name: k, value: v, unit: DEMO_SPECS[input.demo_state.demo]?.params[k]?.unit ?? "", origin: "user-choice", source: "demo " + input.demo_state.demo + " v" + input.demo_state.version });
   const assumptions: string[] = []; const unknowns: string[] = [];
   if (!known) unknowns.push("The target engine and version are not given. The steps are engine-neutral; map them to your engine's own settings and units.");
   const drafts = cards.filter((c) => c.status === "draft"); if (drafts.length) assumptions.push("These cards are drafts and have not been human-reviewed: " + drafts.map((c) => c.id).join(", ") + ". Read the pinned code before relying on them.");
