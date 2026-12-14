@@ -1,0 +1,32 @@
+{
+  "id": "animation.morph-targets",
+  "generator": "content/cards/animation/morph-targets.visual.ts",
+  "generator_sha256": "a2505cf445952e959907d0fbb1167c17b9da4a313014cb1c0440c6d33bce282c",
+  "seed": 34,
+  "params": {
+    "vertices": 68,
+    "targets": 4
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Eight cartoon faces in two rows, all made from the same outline mesh. The first is the neutral base; the next four each apply one morph target fully: a smile, an open jaw that stretches the chin down, closed eyes, and raised eyebrows. The last three mix targets: a smile with half-closed eyes, an open jaw with raised brows, and an exaggerated smile at weight 1.6 whose mouth corners curl past the cheeks.",
+  "domain": "animation",
+  "hero": {
+    "file": "morph-targets.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 62730
+  },
+  "thumb": {
+    "file": "morph-targets.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21586
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

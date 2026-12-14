@@ -1,0 +1,33 @@
+{
+  "id": "lighting.ltc-area-lights",
+  "generator": "content/cards/lighting/ltc-area-lights.visual.ts",
+  "generator_sha256": "06be695ca7678156cfb786ad6f8c78f00e393a136d7c7a82324d47771c04f23b",
+  "seed": 31,
+  "params": {
+    "lights": 2,
+    "model": "three.js LTC diffuse (identity matrix)",
+    "floor": "6.4 x 4.8 m"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two top-down views of the same tiled floor lit by a long warm strip light and a smaller cool panel tilted towards one side. On the left, lit with three.js's area-light code, the warm light spreads in a long soft oval along the strip and the tilted cool panel throws a lopsided glow that is brightest under its lower edge. On the right, the same lights treated as points at their centres give small round hot spots that are too bright underneath and lose the shapes of the lights.",
+  "domain": "lighting",
+  "hero": {
+    "file": "ltc-area-lights.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 33968
+  },
+  "thumb": {
+    "file": "ltc-area-lights.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12024
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 27.5
+  }
+}

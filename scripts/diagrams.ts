@@ -42,6 +42,8 @@ export const DEMO_FOR: Record<string, string> = {
   "geometry.parallel-transport-frames": "ptframes", "geometry.vertex-tangent-generation": "tangents",
   "rendering.reversed-z-depth": "revz", "rendering.weighted-blended-oit": "oit", "rendering.jump-flood-distance-field": "jfa",
   "geometry.projected-mesh-decals": "decal", "animation.blend-space-2d": "blendspace",
+  "lighting.ltc-area-lights": "ltc", "rendering.variance-shadow-maps": "vsm", "rendering.hashed-alpha-testing": "alphahash",
+  "animation.morph-targets": "morph", "ai.steering-behaviours": "steering",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

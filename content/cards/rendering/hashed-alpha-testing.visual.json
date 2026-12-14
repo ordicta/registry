@@ -1,0 +1,33 @@
+{
+  "id": "rendering.hashed-alpha-testing",
+  "generator": "content/cards/rendering/hashed-alpha-testing.visual.ts",
+  "generator_sha256": "75f96ae1e5a3f0cfabeb2ec4ca555142a437be4852c0f840061afc650543880d",
+  "seed": 33,
+  "params": {
+    "texture": 256,
+    "card_pixels": "96,40,20,10,5",
+    "scale": 0.05
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two rows of five square tiles showing the same leafy cut-out card rendered at 96, 40, 20, 10 and 5 pixels across, each tile blown up so its pixels are visible. In the top row, with a fixed alpha test at 0.5, the leaves are crisp at 96 pixels, thin out at 40 and 20 pixels, almost vanish at 10 and vanish completely at 5. In the bottom row, with hashed alpha testing, the large card looks almost the same and the small cards keep a coarse scatter of leaf pixels close to the texture's true leaf coverage instead of disappearing. Each tile is labelled with the share of its pixels kept.",
+  "domain": "rendering",
+  "hero": {
+    "file": "hashed-alpha-testing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 71778
+  },
+  "thumb": {
+    "file": "hashed-alpha-testing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 28328
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.4
+  }
+}

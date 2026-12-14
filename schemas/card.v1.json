@@ -317,7 +317,12 @@
             "oit",
             "jfa",
             "decal",
-            "blendspace"
+            "blendspace",
+            "ltc",
+            "vsm",
+            "alphahash",
+            "morph",
+            "steering"
           ]
         },
         "animated": {

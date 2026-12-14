@@ -94,4 +94,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   jfa: () => import("./jfa.ts").then((m) => m.default),
   decal: () => import("./decal.ts").then((m) => m.default),
   blendspace: () => import("./blendspace.ts").then((m) => m.default),
+  ltc: () => import("./ltc.ts").then((m) => m.default),
+  vsm: () => import("./vsm.ts").then((m) => m.default),
+  alphahash: () => import("./alphahash.ts").then((m) => m.default),
+  morph: () => import("./morph.ts").then((m) => m.default),
+  steering: () => import("./steering.ts").then((m) => m.default),
 };

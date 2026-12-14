@@ -378,5 +378,25 @@
  {
   "query": "mix walk run and strafe animations from a two dimensional speed and direction input",
   "expect": "animation.blend-space-2d"
+ },
+ {
+  "query": "soft lighting from a rectangular panel light with correct specular highlights in real time",
+  "expect": "lighting.ltc-area-lights"
+ },
+ {
+  "query": "shadow map that can be blurred and filtered by storing depth and depth squared",
+  "expect": "rendering.variance-shadow-maps"
+ },
+ {
+  "query": "stop foliage cutouts and hair cards disappearing when they get small on screen without sorting",
+  "expect": "rendering.hashed-alpha-testing"
+ },
+ {
+  "query": "facial expressions by blending sculpted vertex offsets with weights",
+  "expect": "animation.morph-targets"
+ },
+ {
+  "query": "make an npc chase a moving target and slow down smoothly when it reaches a point",
+  "expect": "ai.steering-behaviours"
  }
 ]

@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer; later BC1 block compression, per-pixel motion blur, hexagonal bokeh depth of field, parallel transport frames, vertex tangents; later reversed-Z depth, weighted blended order-independent transparency, jump flood distance fields, projected mesh decals, 2D blend spaces).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer; later BC1 block compression, per-pixel motion blur, hexagonal bokeh depth of field, parallel transport frames, vertex tangents; later reversed-Z depth, weighted blended order-independent transparency, jump flood distance fields, projected mesh decals, 2D blend spaces; later rectangular area lights with linearly transformed cosines, variance shadow maps, hashed alpha testing, morph targets, steering behaviours).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -1553,3 +1553,103 @@
       url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/scene/animation/animation_blend_space_2d.cpp#L648-L713"
     - title: "Godot animation_blend_space_2d.cpp: Sync modes"
       url: "https://github.com/godotengine/godot/blob/1c0ed854a9a9ecf52891d1bba3b2f1eea2eea886/scene/animation/animation_blend_space_2d.cpp#L716-L765"
+- key: R151
+  date: "paper project page, consulted 14 Dec 2026"
+  licence: "paper and course notes, no reuse assumed; ltc_code is BSD-style (checked), no code copied"
+  links:
+    - title: "Heitz, Dupuy, Hill and Neubelt, Real-Time Polygonal-Light Shading with Linearly Transformed Cosines (SIGGRAPH 2016)"
+      url: "https://eheitzresearch.wordpress.com/415-2/"
+    - title: "selfshadow/ltc_code, reference code and fitting tools"
+      url: "https://github.com/selfshadow/ltc_code"
+    - title: "SIGGRAPH 2016 Advances in Real-Time Rendering course notes"
+      url: "https://blog.selfshadow.com/publications/s2016-advances/"
+- key: R152
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js lights_physical_pars_fragment: LTC table coordinates"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/lights_physical_pars_fragment.glsl.js#L278-L293"
+    - title: "three.js lights_physical_pars_fragment: per-edge term and horizon clipping"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/lights_physical_pars_fragment.glsl.js#L295-L321"
+    - title: "three.js lights_physical_pars_fragment: LTC_Evaluate"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/lights_physical_pars_fragment.glsl.js#L323-L385"
+    - title: "three.js lights_physical_pars_fragment: rect area light"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/lights_physical_pars_fragment.glsl.js#L502-L525"
+- key: R153
+  date: "GPU Gems 3, 2007 (online edition consulted 14 Dec 2026)"
+  licence: "NVIDIA online book chapter, no reuse assumed"
+  links:
+    - title: "Lauritzen, Summed-Area Variance Shadow Maps (GPU Gems 3, chapter 8)"
+      url: "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-8-summed-area-variance-shadow-maps"
+- key: R154
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js vsm.glsl: separable moment blur"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderLib/vsm.glsl.js#L9-L51"
+    - title: "three.js shadowmap_pars_fragment: variance lookup and bleeding remap"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/shadowmap_pars_fragment.glsl.js#L195-L258"
+    - title: "three.js WebGLShadowMap: VSM render targets"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/webgl/WebGLShadowMap.js#L218-L242"
+    - title: "three.js WebGLShadowMap: VSMPass"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/webgl/WebGLShadowMap.js#L384-L429"
+    - title: "three.js WebGLShadowMap: receivers drawn into the VSM"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/webgl/WebGLShadowMap.js#L526-L528"
+- key: R155
+  date: "I3D 2017; research page consulted 14 Dec 2026"
+  licence: "paper, no reuse assumed"
+  links:
+    - title: "Wyman and McGuire, Hashed Alpha Testing (NVIDIA Research)"
+      url: "https://research.nvidia.com/publication/2017-02_hashed-alpha-testing"
+- key: R156
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js alphahash_pars_fragment: getAlphaHashThreshold"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/alphahash_pars_fragment.glsl.js#L8-L65"
+    - title: "three.js alphahash_fragment: the discard"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/alphahash_fragment.glsl.js#L2-L6"
+    - title: "three.js begin_vertex: object-space hash input"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/begin_vertex.glsl.js#L4-L8"
+- key: R157
+  date: "glTF 2.0 specification, main branch at commit 5fee798 (14 Dec 2026)"
+  licence: "Khronos specification, no reuse assumed"
+  links:
+    - title: "Khronos glTF 2.0 specification, Morph Targets"
+      url: "https://github.com/KhronosGroup/glTF/blob/5fee79829eb718a9a62c5913de82ef0b02f81f05/specification/2.0/Specification.adoc"
+- key: R158
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js morphtarget_vertex: weighted offset blend"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/morphtarget_vertex.glsl.js#L4-L13"
+    - title: "three.js morphtarget_pars_vertex: getMorph texture fetch"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/shaders/ShaderChunk/morphtarget_pars_vertex.glsl.js#L2-L25"
+    - title: "three.js WebGLMorphtargets: packing targets into an array texture"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/webgl/WebGLMorphtargets.js#L26-L107"
+    - title: "three.js WebGLMorphtargets: base influence"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/renderers/webgl/WebGLMorphtargets.js#L138-L150"
+- key: R159
+  date: "GDC 1999 paper and overview page, consulted 14 Dec 2026"
+  licence: "paper, no reuse assumed"
+  links:
+    - title: "Reynolds, Steering Behaviors For Autonomous Characters (GDC 1999)"
+      url: "https://www.red3d.com/cwr/steer/gdc99/"
+    - title: "Reynolds, Steering Behaviors overview"
+      url: "https://www.red3d.com/cwr/steer/"
+- key: R160
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Yuka SeekBehavior"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/behaviors/SeekBehavior.js#L39-L57"
+    - title: "Yuka ArriveBehavior"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/behaviors/ArriveBehavior.js#L57-L90"
+    - title: "Yuka PursuitBehavior"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/behaviors/PursuitBehavior.js#L57-L105"
+    - title: "Yuka WanderBehavior"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/behaviors/WanderBehavior.js#L64-L103"
+    - title: "Yuka SteeringManager: force budget"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/SteeringManager.js#L116-L178"
+    - title: "Yuka Vehicle: integration step"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/Vehicle.js#L66-L107"
