@@ -1,0 +1,32 @@
+{
+  "id": "camera.orbit-controls-damping",
+  "generator": "content/cards/camera/orbit-controls-damping.visual.ts",
+  "generator_sha256": "56a1314930f6493cb21ff3b477b4a31bdd547e4c945fcb60fec066b5c3bf4588",
+  "seed": 4,
+  "params": {
+    "smoothingTime": 0.25,
+    "dt": 0.016666666666666666
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "Left, a top-down view of an orbit camera circling a target at the centre. A dashed marker shows where the input wants the camera to be, and the camera glides after it along the orbit ring and settles. Right, a chart over time: the target angle jumps in steps when input arrives, while the actual angle follows each step as a smooth curve that eases into place.",
+  "domain": "camera",
+  "hero": {
+    "file": "orbit-controls-damping.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 25762
+  },
+  "thumb": {
+    "file": "orbit-controls-damping.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8854
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

@@ -455,6 +455,67 @@ implementations:
         sha256: eb7901a031954e0668cdd642e2f94aa3c699f1dec1f66572ff137dd27da4c279
         licence: Apache-2.0
         note: getPointLightFace in surface_shadowing.fs
+  - id: therealmjp-shadows
+    variant: MJP Shadows sample
+    repo: TheRealMJP/Shadows
+    commit: a83ce99377c7b46f2faecfbd7769726004f4db81
+    tech: HLSL, Direct3D 11
+    licence: MIT
+    summary: "MJP's Shadows sample compares shadow filters on cascaded maps: Poisson disc PCF, optionally rotated per pixel, with a receiver-plane depth bias; variance shadow maps turned into visibility by a Chebyshev bound; moment shadow maps with four moments and a Hamburger or Hausdorff bound; and an optimised PCF like the one used in The Witness."
+    discovered_via:
+      name: "@jgrebski's open-source game dev index"
+      url: https://directedgames.com/build/
+    references:
+      - kind: code
+        repo: TheRealMJP/Shadows
+        commit: a83ce99377c7b46f2faecfbd7769726004f4db81
+        path: Shadows/Mesh.hlsl
+        lines:
+          - 279
+          - 339
+        sha256: 3b95e827bfe5ff89ebc8ea9f15981445eced05f26c47222c0dd25cd57b75f233
+        licence: MIT
+        note: random-disc PCF with receiver-plane bias in Mesh.hlsl
+      - kind: code
+        repo: TheRealMJP/Shadows
+        commit: a83ce99377c7b46f2faecfbd7769726004f4db81
+        path: Shadows/Mesh.hlsl
+        lines:
+          - 445
+          - 456
+        sha256: 9f9da7f34c3877e95f4a0792d66e665ea3d7ef66f8ad497057cb602c7a302d24
+        licence: MIT
+        note: VSM sampling in Mesh.hlsl
+      - kind: code
+        repo: TheRealMJP/Shadows
+        commit: a83ce99377c7b46f2faecfbd7769726004f4db81
+        path: Shadows/VSM.hlsl
+        lines:
+          - 69
+          - 84
+        sha256: 4f61c4f136120fa7b823b3e5c0a8ca2f1741dd8780265210f3e19bd9609f5230
+        licence: MIT
+        note: ChebyshevUpperBound in VSM.hlsl
+      - kind: code
+        repo: TheRealMJP/Shadows
+        commit: a83ce99377c7b46f2faecfbd7769726004f4db81
+        path: Shadows/Mesh.hlsl
+        lines:
+          - 485
+          - 503
+        sha256: 9b0532fb742ca58056bc2843580f4867b9e4875c4fb603692d4c76eb8a1cdde3
+        licence: MIT
+        note: MSM sampling in Mesh.hlsl
+      - kind: code
+        repo: TheRealMJP/Shadows
+        commit: a83ce99377c7b46f2faecfbd7769726004f4db81
+        path: Shadows/Mesh.hlsl
+        lines:
+          - 526
+          - 546
+        sha256: 67b71cade04c2b73c7235fb3402a31f36be6fb2f8269dc2ca6f8f35a30403925
+        licence: MIT
+        note: optimised PCF setup in Mesh.hlsl
 related:
   - rendering.clustered-light-culling
   - rendering.temporal-antialiasing
@@ -511,3 +572,5 @@ A single shadow map with a warped projection (perspective or light-space perspec
 ## Credits
 
 Technique discovered via Blueprintbin (blueprintbin.com), for the extra implementation listed on this card: Filament shadow map manager (google/filament). The source is the upstream code, read at the pinned commits in that entry. This card is the registry's own description of that code.
+
+Tool discovered via @jgrebski's open-source game dev index (https://directedgames.com/build/), for the extra implementation listed on this card: MJP Shadows sample (TheRealMJP/Shadows, MIT). The source is the upstream code, read at the pinned commit in that entry. This card is the registry's own description of that code.

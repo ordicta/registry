@@ -25,6 +25,48 @@ references:
   - kind: doc
     title: How to build a BVH (Jacco Bikker, article series)
     url: https://jacco.ompf2.com/2022/04/13/how-to-build-a-bvh-part-1-basics/
+implementations:
+  - id: gkjohnson-three-mesh-bvh
+    variant: three-mesh-bvh
+    repo: gkjohnson/three-mesh-bvh
+    commit: 5f0cba5a1145122961cbeb37b6ce1f504eaab09a
+    tech: JavaScript, three.js
+    licence: MIT
+    summary: "three-mesh-bvh builds a BVH over a three.js geometry and walks it with a generic shapecast. A bounds callback decides for each child box whether to skip it, treat it as fully contained and take its whole triangle range, or descend; an optional score sets which child is visited first. Its bvhcast walks two BVHs together to find overlapping triangle pairs."
+    discovered_via:
+      name: "@jgrebski's open-source game dev index"
+      url: https://directedgames.com/build/
+    references:
+      - kind: code
+        repo: gkjohnson/three-mesh-bvh
+        commit: 5f0cba5a1145122961cbeb37b6ce1f504eaab09a
+        path: src/core/cast/shapecast.js
+        lines:
+          - 12
+          - 20
+        sha256: f4bb9c9f20a308d4f1c12e35e0bd60fbf81e6f0d8588e7b4d31df2bcc8147702
+        licence: MIT
+        note: shapecast entry point and its callback arguments
+      - kind: code
+        repo: gkjohnson/three-mesh-bvh
+        commit: 5f0cba5a1145122961cbeb37b6ce1f504eaab09a
+        path: src/core/cast/shapecast.js
+        lines:
+          - 108
+          - 128
+        sha256: 7ce42c0ac5abffbcab576b9b6b9c28653fc54794e96e65be6cac4cff1371d35e
+        licence: MIT
+        note: child box test, contained ranges and descent in shapecast
+      - kind: code
+        repo: gkjohnson/three-mesh-bvh
+        commit: 5f0cba5a1145122961cbeb37b6ce1f504eaab09a
+        path: src/core/MeshBVH.js
+        lines:
+          - 645
+          - 657
+        sha256: 512ee50a0b6540867ebb002c1a59e89f89fe0719c436bd13131488ad7046bcd3
+        licence: MIT
+        note: bvhcast signature and triangle setup
 related:
   - voxels.sparse-voxel-octree-traversal
 provenance:
@@ -70,3 +112,7 @@ None yet.
 ## Alternatives
 
 Voxel hierarchies for voxel scenes; hardware ray tracing APIs.
+
+## Credits
+
+Tool discovered via @jgrebski's open-source game dev index (https://directedgames.com/build/), for the extra implementation listed on this card: three-mesh-bvh (gkjohnson/three-mesh-bvh, MIT). The source is the upstream code, read at the pinned commit in that entry. This card is the registry's own description of that code.

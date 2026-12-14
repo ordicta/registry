@@ -97,6 +97,27 @@ implementations:
         sha256: ee5de1d62e19ac875fb9d40ac66c1b23b97753b7646fa2a203cb5211bb1a488d
         licence: MIT
         note: sleep in physics.ts
+  - id: pixiv-three-vrm-springbone
+    variant: three-vrm spring bones
+    repo: pixiv/three-vrm
+    commit: 52e006029a3180f004a3fcbcdbfe2cb8ee193d89
+    tech: TypeScript, three.js
+    licence: MIT
+    summary: "three-vrm moves each spring bone's tail with Verlet: the last frame's movement carries on, reduced by a drag force and measured relative to an optional centre object, then stiffness pulls the tail toward the rest direction and gravity pulls it down. The tail keeps the bone length, is pushed out of colliders, and the bone turns to point at it."
+    discovered_via:
+      name: "@jgrebski's open-source game dev index"
+      url: https://directedgames.com/build/
+    references:
+      - kind: code
+        repo: pixiv/three-vrm
+        commit: 52e006029a3180f004a3fcbcdbfe2cb8ee193d89
+        path: packages/three-vrm-springbone/src/VRMSpringBoneJoint.ts
+        lines:
+          - 259
+          - 317
+        sha256: 4785d2712fa022042b34e4bed41354629c58d01d4433381999602337d8ab7bb9
+        licence: MIT
+        note: VRMSpringBoneJoint update
 related:
   - animation.critically-damped-spring
   - physics.xpbd-distance-constraints
@@ -151,3 +172,5 @@ Critically damped springs per bone are cheaper and never overshoot but look stif
 ## Credits
 
 Technique discovered via Blueprintbin (blueprintbin.com). The source is the upstream code: kevintngo/pocketling2 (MIT), read at the pinned commits above. This card is the registry's own description of that code.
+
+Tool discovered via @jgrebski's open-source game dev index (https://directedgames.com/build/), for the extra implementation listed on this card: three-vrm spring bones (pixiv/three-vrm, MIT). The source is the upstream code, read at the pinned commit in that entry. This card is the registry's own description of that code.

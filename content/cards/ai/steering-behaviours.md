@@ -83,6 +83,48 @@ references:
   - kind: doc
     title: Reynolds, Steering Behaviors (overview page with demos)
     url: https://www.red3d.com/cwr/steer/
+implementations:
+  - id: gdquest-godot-steering-ai-framework
+    variant: GDQuest steering AI framework
+    repo: GDQuest/godot-steering-ai-framework
+    commit: 9d7cf0deff805d8f2a5316c33f3c85cffa3376a7
+    tech: GDScript, Godot
+    licence: MIT
+    summary: "The GDQuest framework gives Godot agents steering behaviours that output an acceleration. Its arrive behaviour stops inside an arrival tolerance and slows down inside a deceleration radius. Behaviours combine by weighted blending, clamped to the maximum acceleration, or by priority, which takes the first behaviour with a non-trivial output."
+    discovered_via:
+      name: "@jgrebski's open-source game dev index"
+      url: https://directedgames.com/build/
+    references:
+      - kind: code
+        repo: GDQuest/godot-steering-ai-framework
+        commit: 9d7cf0deff805d8f2a5316c33f3c85cffa3376a7
+        path: godot/addons/com.gdquest.godot-steering-ai-framework/Behaviors/GSAIArrive.gd
+        lines:
+          - 23
+          - 40
+        sha256: e9fa9f5b70e5e282439ac3f43e0082e4083f66552faf94ca4fadc3e4bcd27ae6
+        licence: MIT
+        note: GSAIArrive acceleration
+      - kind: code
+        repo: GDQuest/godot-steering-ai-framework
+        commit: 9d7cf0deff805d8f2a5316c33f3c85cffa3376a7
+        path: godot/addons/com.gdquest.godot-steering-ai-framework/Behaviors/GSAIBlend.gd
+        lines:
+          - 36
+          - 48
+        sha256: fbd9cd84169819836c430ad4038889dc1feb6065d2f69646fabad18d8303f81b
+        licence: MIT
+        note: GSAIBlend weighted sum
+      - kind: code
+        repo: GDQuest/godot-steering-ai-framework
+        commit: 9d7cf0deff805d8f2a5316c33f3c85cffa3376a7
+        path: godot/addons/com.gdquest.godot-steering-ai-framework/Behaviors/GSAIPriority.gd
+        lines:
+          - 35
+          - 49
+        sha256: 97b979f326d9b241b40a7996c99895bf95b2ee6b92bb41e2084b22039624e3c5
+        licence: MIT
+        note: GSAIPriority first non-zero behaviour
 related:
   - ai.boids-flocking
   - ai.orca-collision-avoidance
@@ -136,3 +178,7 @@ Worked from the cited Yuka lines on 14 Dec 2026, in 2D. Seek: position (0, 0), v
 ## Alternatives
 
 Boids flocking, which is three neighbour-based steering behaviours together. Reciprocal velocity obstacles (ORCA) for crowds that must not collide. Flow fields for large groups heading to one goal. Animation-driven movement (root motion) when the feet must match the ground exactly.
+
+## Credits
+
+Tool discovered via @jgrebski's open-source game dev index (https://directedgames.com/build/), for the extra implementation listed on this card: GDQuest steering AI framework (GDQuest/godot-steering-ai-framework, MIT). The source is the upstream code, read at the pinned commit in that entry. This card is the registry's own description of that code.

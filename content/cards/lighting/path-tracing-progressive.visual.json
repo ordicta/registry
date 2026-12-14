@@ -1,0 +1,37 @@
+{
+  "id": "lighting.path-tracing-progressive",
+  "generator": "content/cards/lighting/path-tracing-progressive.visual.ts",
+  "generator_sha256": "c13d00f8cf35f4200ee9694fc48372e0f9a6bd27c7b4b62f203716271337854b",
+  "seed": 99,
+  "params": {
+    "spp": [
+      1,
+      8,
+      64
+    ],
+    "bounces": 6,
+    "rouletteFrom": 2
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three renders of the same small room, lit by a glowing panel on the ceiling, with a matte sphere on the left and a mirror sphere on the right. The left panel uses one sample per pixel and is very noisy, the middle uses eight samples and is grainy, and the right uses sixty-four samples and is much smoother, showing how averaging more paths removes noise.",
+  "domain": "lighting",
+  "hero": {
+    "file": "path-tracing-progressive.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 119350
+  },
+  "thumb": {
+    "file": "path-tracing-progressive.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 41192
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 3.8
+  }
+}
