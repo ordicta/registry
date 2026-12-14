@@ -29,7 +29,7 @@ related:
   - rendering.temporal-antialiasing
 provenance:
   author: agent
-  agent: Grok Bot for Ordicta
+  agent: Ordicta Agent
   written: 2026-12-13
   review: unreviewed
   seed: engine-research-2026-12-13

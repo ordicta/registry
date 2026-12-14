@@ -103,7 +103,7 @@ related:
   - physics.sweep-and-prune
 provenance:
   author: agent
-  agent: Grok Bot for Ordicta
+  agent: Ordicta Agent
   written: 2026-12-14
   review: unreviewed
   seed: open-source-survey-2026-12-13

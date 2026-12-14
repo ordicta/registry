@@ -43,7 +43,7 @@ for (const c of NEW_CARDS) {
   const lead = P.get(Object.keys(c.impls)[0])!;
   const refs = c.refs ? c.refs.map(([ptr, i]: [string, number]) => refsOf(P.get(ptr)!)[i]) : refsOf(lead, 8);
   const fm: any = { id: c.id, title: c.title, summary: c.summary, domain: dom, tags: [...c.tags, "discovered-via-blueprintbin"].slice(0, 10), status: "draft", render_pending: existsSync("content/cards/" + dom + "/" + c.id.split(".").slice(1).join(".") + ".visual.json") ? undefined : true, references: [...refs, ...(c.docs ?? []).map(([title, url]: [string, string]) => ({ kind: "doc", title, url }))], implementations: impls, related: c.related ?? [], discovered_via: VIA,
-    provenance: { author: "agent", agent: "Grok Bot for Ordicta", written: "2026-12-14", review: "unreviewed", seed: "blueprintbin-pointers" }, updated: "2026-12-14" };
+    provenance: { author: "agent", agent: "Ordicta Agent", written: "2026-12-14", review: "unreviewed", seed: "blueprintbin-pointers" }, updated: "2026-12-14" };
   const credit = "Technique discovered via Blueprintbin (blueprintbin.com). The source is the upstream code: " + [...new Set(impls.map((i: any) => i.repo + " (" + i.licence + ")"))].join(", ") + ", read at the pinned commits above. This card is the registry's own description of that code.";
   const body = H.map(([k, h]) => "## " + h + "\n\n" + c.s[k].trim() + "\n").join("\n") + "\n## Credits\n\n" + credit + "\n";
   await mkdir("content/cards/" + dom, { recursive: true });

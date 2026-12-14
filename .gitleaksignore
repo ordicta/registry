@@ -1,0 +1,2 @@
+# False positive: a localStorage key name ("subreg.handoff.v1"), not a secret.
+3024eae12acec2ebce8aa6a59361d59a49148602:apps/web/src/handoff.ts:generic-api-key:4

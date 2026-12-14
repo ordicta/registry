@@ -394,7 +394,7 @@ related:
   - rendering.gpu-driven-indirect-draws
 provenance:
   author: agent
-  agent: Grok Bot for Ordicta
+  agent: Ordicta Agent
   written: 2026-12-14
   review: unreviewed
   seed: blueprintbin-pointers

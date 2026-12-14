@@ -18,7 +18,7 @@ for (const c of cards as any[]) {
   }
   for (const [title, url] of c.papers) references.push({ kind: "doc", title, url });
   const fm = { id: c.id, title: c.title, summary: c.summary, domain: c.domain, tags: c.tags, status: "draft", references, related: c.related,
-    provenance: { author: "agent", agent: "Grok Bot for Ordicta", written: "2026-12-13", review: "unreviewed", seed: c.seed }, updated: "2026-12-13" };
+    provenance: { author: "agent", agent: "Ordicta Agent", written: "2026-12-13", review: "unreviewed", seed: c.seed }, updated: "2026-12-13" };
   const body = H.map(([k, h]) => "## " + h + "\n\n" + c.s[k] + "\n").join("\n");
   const slug = c.id.split(".").slice(1).join(".");
   await mkdir("content/cards/" + c.domain, { recursive: true });

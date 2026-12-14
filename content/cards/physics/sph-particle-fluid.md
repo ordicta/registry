@@ -395,7 +395,7 @@ related:
   - physics.xpbd-distance-constraints
 provenance:
   author: agent
-  agent: Grok Bot for Ordicta
+  agent: Ordicta Agent
   written: 2026-12-14
   review: unreviewed
   seed: blueprintbin-pointers
