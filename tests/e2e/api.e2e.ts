@@ -215,3 +215,25 @@ test("a design board in a brief gives the same keeps and checks over HTTP and MC
   const bad = await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ intent: "x board", board: { items: [{ kind: "card", ref: "nope.not-a-card", name: "n" }] } }) });
   assert.equal(bad.status, 404); assert.deepEqual(bad.body.error.unknown_cards, ["nope.not-a-card"]);
 });
+
+test("compare looks: the comparison, the brief and the handoff agree over HTTP, MCP and the CLI, and bad comparisons are named", async () => {
+  const look = { look: "stone-finish-lighting", candidates: [{ choices: { finish: "polished", lighting: "overcast" } }, { choices: { finish: "rough", lighting: "low-sun" } }], chosen: 1, note: "less plastic" };
+  const post = (p: string, b: unknown) => j(p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
+  const list = (await j("/v1/looks")).body; assert.equal(list.format, "subsystem-registry.looks.v1"); assert.ok(list.items.length >= 3);
+  assert.equal((await j("/v1/looks/jump-shape-forgiveness")).body.axes[0].id, "jump"); assert.equal((await j("/v1/looks/nope")).status, 404);
+  const c = await post("/v1/looks/compare", look); assert.equal(c.status, 200); assert.equal(c.body.comparison.chosen.label, "B"); assert.deepEqual(c.body.comparison.differences.map((d: any) => d.axis), ["finish", "lighting"]);
+  assert.ok(c.body.comparison.held_fixed.some((h: any) => h.name === "tone_map"));
+  const bad = await post("/v1/looks/compare", { ...look, candidates: [look.candidates[0], { choices: { finish: "glassy", lighting: "low-sun" } }] }); assert.equal(bad.status, 400); assert.equal(bad.body.error.issues[0].field, "candidates.1.choices.finish");
+  const b = await post("/v1/brief", { intent: "Make my rocks less plastic", look }); assert.equal(b.status, 200); assert.equal(b.body.brief.look.chosen, "B"); assert.ok(b.body.brief.preserve.includes("tone mapping stays aces-fit (held fixed in the comparison)")); assert.match(b.body.text, /## Compared looks: Stone finish and lighting/);
+  assert.deepEqual(b.body.brief.sources.map((s: any) => s.id), ["rendering.pbr-brdf", "rendering.aces-filmic-tone-mapping"]);
+  const client = new Client({ name: "e2e-looks", version: "1" }); await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const m: any = await client.callTool({ name: "compare_looks", arguments: look }); assert.deepEqual(m.structuredContent.comparison, c.body.comparison); assert.equal(m.content[0].text, c.body.text);
+  const l: any = await client.callTool({ name: "list_looks", arguments: {} }); assert.deepEqual(l.structuredContent, list);
+  const mb: any = await client.callTool({ name: "compose_brief", arguments: { intent: "Make my rocks less plastic", look } }); assert.equal(mb.content[0].text, b.body.text);
+  const mbad: any = await client.callTool({ name: "compare_looks", arguments: { ...look, chosen: 7 } }); assert.equal(mbad.isError, true);
+  const h = await post("/v1/handoff", { goal: "Rocks", brief: { intent: "Make my rocks less plastic", look } }); assert.ok(h.body.handoff.decisions.some((d: any) => /Chose B in the stone finish and lighting comparison/.test(d.text)));
+  await client.close();
+  const fs = await import("node:fs"); const file = "/tmp/subreg-e2e-looks.json"; fs.writeFileSync(file, JSON.stringify(look));
+  const cc = cli(["looks", "compare", "--file", file]); assert.equal(cc.code, 0); assert.equal(cc.out.trim(), c.body.text.trim());
+  assert.equal(JSON.parse(cli(["looks"]).out).items.length, list.items.length); assert.equal(cli(["looks", "nope"]).code, 3);
+});

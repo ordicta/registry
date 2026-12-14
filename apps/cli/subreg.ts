@@ -11,6 +11,7 @@ const COMMANDS = {
   search: { args: "<query> [--domain d] [--licence spdx] [--limit n]", does: "Search cards" },
   interpret: { args: "<plain words>", does: "Read a plain-language request (e.g. \"the jump feels floaty\") as concepts with suggested cards, a competing explanation and a check" },
   handoff: { args: "--file handoff-input.json [--json]", does: "Turn a handoff input (or a saved handoff.json) into HANDOFF.md text for the next agent; prints it, writes nothing" },
+  looks: { args: "[look-id]  |  compare --file looks.json [--json]", does: "List the looks that can be compared with matched settings, read one, or check a comparison file ({ look, candidates: [{ choices }], chosen }) and print what differs and what was held fixed; writes nothing" },
   get: { args: "<id> [--format brief|full|checklist|skill|md]", does: "Read one card" },
   brief: { args: "[--project profile.json] --intent text [--cards a,b] [--pack id] [--concepts c] [--engine e] [--version v] [--preserve \"x|y\"] [--check \"x|y\"] [--change \"x|y\"] [--json]", does: "Compose a brief for your own assistant (plain text, or JSON with --json)" },
   doctor: { args: "", does: "Check the connection: the API answers, the MCP endpoint lists its tools, and which credentials are set" },
@@ -75,6 +76,11 @@ switch (cmd) {
     if (problems.length) process.exit(EXIT.network); break;
   }
   case "tests": out(pos[1] ? await call("/v1/cards/" + encodeURIComponent(pos[1]) + "/tests") : await call("/v1/tests")); break;
+  case "looks": {
+    if (pos[1] === "compare") { const fs = await import("node:fs/promises"); const file = opt("file"); if (!file) fail("usage", "looks compare needs --file looks.json");
+      let raw: any; try { raw = JSON.parse(await fs.readFile(file, "utf8")); } catch (e) { fail("validation", "cannot read the looks file: " + (e as Error).message); }
+      const r = await call("/v1/looks/compare", { method: "POST", body: JSON.stringify(raw?.look && typeof raw.look === "object" ? raw.look : raw) }); out(argv.includes("--json") ? r : r.text); break; }
+    out(pos[1] ? await call("/v1/looks/" + encodeURIComponent(pos[1])) : await call("/v1/looks")); break; }
   case "vocab": out(pos[1] ? await call("/v1/vocabulary/" + encodeURIComponent(pos[1])) : await call("/v1/vocabulary" + (opt("kind") ? "?kind=" + encodeURIComponent(opt("kind")!) : ""))); break;
   case "get": { if (!pos[1]) fail("usage", "get needs an id"); const f = opt("format") ?? "full"; out(f === "md" ? await call("/cards/" + pos[1] + ".md") : await call("/v1/cards/" + pos[1] + "?format=" + f)); break; }
   case "packs": out(await call("/v1/packs")); break;

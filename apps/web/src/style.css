@@ -180,3 +180,12 @@ main{min-height:100vh}
 .bd-title input,.board-add input:not([type=checkbox]),.board-add select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit}
 .board .board-list{margin:12px 0;padding:0}
 @media (max-width:520px){.board-item{display:grid;grid-template-columns:auto 1fr;align-items:start}.board-item [data-del]{grid-column:2;justify-self:start;min-height:36px;padding:4px 12px}}
+.looks-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.looks-pick .btn.on{border-color:var(--accent);color:var(--accent)}
+.looks-fixed{margin:10px 0 0;font-size:.9rem}.looks-fixed summary{cursor:pointer;min-height:32px}.looks-fixed ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px}.looks-fixed li{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.looks-fixed li span{color:var(--muted);font-size:.8rem}
+.looks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:14px 0}.look-cand{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.look-cand.is-picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.look-canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;background:var(--panel)}.look-cand.is-jump .look-canvas{aspect-ratio:300/272}
+.look-cand figcaption{padding:10px 12px 12px;display:grid;gap:6px}.look-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.look-head strong{font-size:1.1rem}.look-pick{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}.look-head .btn{margin-left:auto;min-height:36px;padding:4px 12px}
+.look-axis{display:flex;flex-direction:column;font-size:.82rem;color:var(--muted)}.look-axis select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;min-height:40px;margin-top:2px;max-width:100%}
+.look-note{margin:0}.look-facts{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px;font-size:.85rem}.look-facts li{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.looks-diff{padding-left:18px}.looks-diff ul{margin:4px 0 8px}
+.looks .btn[disabled],.looks .btn[aria-disabled=true]{opacity:.5;cursor:not-allowed}
