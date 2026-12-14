@@ -28,4 +28,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   tonemap: () => import("./tonemap.ts").then((m) => m.default),
   ssao: () => import("./ssao.ts").then((m) => m.default),
   bloom: () => import("./bloom.ts").then((m) => m.default),
+  snapinterp: () => import("./snapinterp.ts").then((m) => m.default),
+  spring: () => import("./spring.ts").then((m) => m.default),
+  fluid: () => import("./fluid.ts").then((m) => m.default),
+  goap: () => import("./goap.ts").then((m) => m.default),
+  worley: () => import("./worley.ts").then((m) => m.default),
 };

@@ -1,0 +1,34 @@
+{
+  "id": "physics.stable-fluids",
+  "generator": "content/cards/physics/stable-fluids.visual.ts",
+  "generator_sha256": "a704336d9bf67e475a36f9577c6fe4e845b4a696c816c18ea6bbdd82d13449e2",
+  "seed": 6,
+  "params": {
+    "grid": "128x72",
+    "pressurePasses": 20,
+    "steps": 240,
+    "jets": 2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.8,
+  "alt": "A dark rectangle with two jets of glowing dye, one entering from the left in blue and one from the right in orange. As the simulation runs the jets meet in the middle, roll up into curling mushroom-shaped swirls and spread across the box, with the colours folding around each other but never piling up or vanishing.",
+  "domain": "physics",
+  "hero": {
+    "file": "stable-fluids.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 25656
+  },
+  "thumb": {
+    "file": "stable-fluids.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9696
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 7
+  }
+}

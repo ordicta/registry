@@ -1,0 +1,34 @@
+{
+  "id": "networking.snapshot-interpolation",
+  "generator": "content/cards/networking/snapshot-interpolation.visual.ts",
+  "generator_sha256": "b476ef439d383fe5e9bd2f7f8edb8cb8ca81d472b693caf7e59bbb087b8e8b7f",
+  "seed": 14,
+  "params": {
+    "sendMs": 100,
+    "delayMs": 250,
+    "loss": 0.15,
+    "latencyMs": "40..130"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.6,
+  "alt": "Two lanes showing the same remote player moving along a wavy path. In the top lane, drawn from the newest packet only, the dot and its trail move in uneven steps and stall where packets were lost. In the bottom lane, drawn a quarter of a second in the past and blended between buffered snapshots, the dot and its trail follow a smooth curve. Small ticks under each lane mark snapshots, with lost ones in a different colour.",
+  "domain": "networking",
+  "hero": {
+    "file": "snapshot-interpolation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 24748
+  },
+  "thumb": {
+    "file": "snapshot-interpolation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9408
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "procedural.worley-noise",
+  "generator": "content/cards/procedural/worley-noise.visual.ts",
+  "generator_sha256": "5add4e0b2bbedbf574a647187b535165386268ccaaec3d19a46d3604b9e2fc61",
+  "seed": 12,
+  "params": {
+    "search": "3x3",
+    "jitter": 0.76,
+    "panels": "F1, F2-F1, stone"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.2,
+  "alt": "Three square panels of cellular noise side by side. The left panel shows soft round cells that are dark at their centres and bright at the edges. The middle panel shows thin glowing lines tracing the borders between cells, like cracks in dried mud. The right panel combines two sizes of cells into a grey and blue cobblestone texture. The cells slowly shift as their feature points move.",
+  "domain": "procedural",
+  "hero": {
+    "file": "worley-noise.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 61802
+  },
+  "thumb": {
+    "file": "worley-noise.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20420
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 15.5
+  }
+}

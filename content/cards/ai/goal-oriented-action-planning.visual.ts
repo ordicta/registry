@@ -1,0 +1,18 @@
+import { define, backdrop, tag, pal, css, rrect } from "../../../packages/visuals/src/kit.ts";
+// GOAP as in GPGOAP: facts are bits, actions have precondition and effect masks and costs, A* searches world states with "goal bits still wrong" as the heuristic. Planned in setup for a guard whose goal is enemyDead; the loop reveals the expanded states in order and then the cheapest plan.
+type S = number; const F = ["armed", "loaded", "near", "cover", "enemyDead"]; const bit = (n: string) => 1 << F.indexOf(n);
+const ACTS: { n: string; pre: [string, boolean][]; eff: [string, boolean][]; c: number }[] = [
+  { n: "draw", pre: [["armed", false]], eff: [["armed", true]], c: 1 }, { n: "load", pre: [["armed", true], ["loaded", false]], eff: [["loaded", true]], c: 1 },
+  { n: "take cover", pre: [["cover", false]], eff: [["cover", true]], c: 2 }, { n: "shoot", pre: [["loaded", true], ["cover", true]], eff: [["enemyDead", true], ["loaded", false]], c: 1 },
+  { n: "approach", pre: [["near", false]], eff: [["near", true], ["cover", false]], c: 3 }, { n: "melee", pre: [["near", true]], eff: [["enemyDead", true]], c: 4 }];
+export default define({ domain: "ai", seed: 4, params: { facts: F.length, actions: ACTS.length, heuristic: "goal bits wrong" }, illustrative: true, animated: true, seconds: 8, stillAt: 0.98,
+  alt: "A list of world states being expanded by an A star planner, each shown as a row of five fact lights (armed, loaded, near, cover, enemy dead) with the cost so far. Rows appear one by one in the order the search explores them. At the end the winning plan is drawn as a chain of action boxes: draw, load, take cover and shoot, total cost 5, beating the approach and melee route that costs 7.",
+  setup() { const goalMask = bit("enemyDead"), goalVal = bit("enemyDead"); const h = (s: S) => ((s & goalMask) ^ goalVal) ? 1 : 0;
+    const open: { s: S; g: number; plan: string[] }[] = [{ s: 0, g: 0, plan: [] }]; const best = new Map<S, number>([[0, 0]]); const order: { s: S; g: number; plan: string[] }[] = []; let win = null as null | { s: S; g: number; plan: string[] };
+    while (open.length && !win) { open.sort((a, b) => a.g + h(a.s) - (b.g + h(b.s)) || a.plan.length - b.plan.length); const cur = open.shift()!; order.push(cur); if ((cur.s & goalMask) === goalVal) { win = cur; break; }
+      for (const a of ACTS) { if (!a.pre.every(([f, v]) => !!(cur.s & bit(f)) === v)) continue; let s = cur.s; for (const [f, v] of a.eff) s = v ? s | bit(f) : s & ~bit(f); const g = cur.g + a.c; if ((best.get(s) ?? 1e9) <= g) continue; best.set(s, g); open.push({ s, g, plan: [...cur.plan, a.n] }); } }
+    return { order, win }; },
+  draw(g, s) { backdrop(g, "ai"); const { ctx } = g; const p = pal("ai"); const shown = Math.min(s.order.length, 1 + Math.floor((g.t / 0.7) * s.order.length)); const rows = s.order.slice(Math.max(0, shown - 9), shown);
+    F.forEach((f, i) => tag(g, f, 40 + i * 62, 50, { size: 10 })); rows.forEach((r, j) => { const y = 66 + j * 22; F.forEach((_, i) => { ctx.fillStyle = r.s & (1 << i) ? p.glow : css(p.A, 0.18); ctx.beginPath(); ctx.arc(62 + i * 62, y + 8, 6, 0, 6.283); ctx.fill(); }); tag(g, "g " + r.g + "  " + (r.plan.join(" > ") || "start"), 350, y + 2, { size: 11, maxW: 280 }); });
+    if (g.t >= 0.72 && s.win) { const y = 290; s.win.plan.forEach((n, i) => { const x = 20 + i * 120; ctx.fillStyle = css(p.A, 0.25); rrect(ctx, x, y, 108, 34, 8); ctx.fill(); tag(g, n, x + 54, y + 10, { align: "center", maxW: 100 }); }); tag(g, "plan cost " + s.win.g + " (approach + melee would cost 7)", 20, 336, { color: p.b }); }
+    tag(g, "GOAP: A* over world states, goal enemyDead", 10, 20); } });

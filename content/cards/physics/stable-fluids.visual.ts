@@ -1,0 +1,17 @@
+import { define, backdrop, tag, pixels, srgb, clamp } from "../../../packages/visuals/src/kit.ts";
+// Stable fluids (Stam): 128x72 grid, two opposing jets inject dye and momentum; each step advects velocity by tracing back (bilinear), computes divergence, runs 20 Jacobi pressure passes, subtracts the gradient, then advects dye. 240 steps simulated in setup; every 4th dye field kept and replayed.
+const NX = 128, NY = 72, N = NX * NY, STEPS = 240, KEEP = 4;
+export default define({ domain: "physics", seed: 6, params: { grid: "128x72", pressurePasses: 20, steps: STEPS, jets: 2 }, illustrative: false, animated: true, seconds: 8, stillAt: 0.8,
+  alt: "A dark rectangle with two jets of glowing dye, one entering from the left in blue and one from the right in orange. As the simulation runs the jets meet in the middle, roll up into curling mushroom-shaped swirls and spread across the box, with the colours folding around each other but never piling up or vanishing.",
+  setup() { let u = new Float32Array(N), v = new Float32Array(N), a = new Float32Array(N), b = new Float32Array(N); const I = (x: number, y: number) => (y < 0 ? 0 : y >= NY ? NY - 1 : y) * NX + (x < 0 ? 0 : x >= NX ? NX - 1 : x);
+    const samp = (f: Float32Array, x: number, y: number) => { x = Math.min(NX - 1.001, Math.max(0, x)); y = Math.min(NY - 1.001, Math.max(0, y)); const i = x | 0, j = y | 0, fx = x - i, fy = y - j; return (1 - fy) * ((1 - fx) * f[I(i, j)] + fx * f[I(i + 1, j)]) + fy * ((1 - fx) * f[I(i, j + 1)] + fx * f[I(i + 1, j + 1)]); };
+    const adv = (f: Float32Array, k: number) => { const o = new Float32Array(N); for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const i = y * NX + x; o[i] = samp(f, x - u[i], y - v[i]) * k; } return o; };
+    const frames: [Float32Array, Float32Array][] = [];
+    for (let s = 0; s < STEPS; s++) { for (let y = 30; y < 42; y++) { const w = Math.sin(s * 0.07) * 0.6; for (const [x, dir, f] of [[4, 1, a], [NX - 5, -1, b]] as [number, number, Float32Array][]) { const i = y * NX + x; u[i] = 2.2 * dir; v[i] = w * dir; f[i] = 1; } }
+      u = adv(u, 0.999); v = adv(v, 0.999); const div = new Float32Array(N); for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) div[y * NX + x] = 0.5 * (u[I(x + 1, y)] - u[I(x - 1, y)] + v[I(x, y + 1)] - v[I(x, y - 1)]);
+      let p = new Float32Array(N); for (let it = 0; it < 20; it++) { const q = new Float32Array(N); for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) q[y * NX + x] = (p[I(x - 1, y)] + p[I(x + 1, y)] + p[I(x, y - 1)] + p[I(x, y + 1)] - div[y * NX + x]) * 0.25; p = q; }
+      for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++) { const i = y * NX + x; u[i] -= 0.5 * (p[I(x + 1, y)] - p[I(x - 1, y)]); v[i] -= 0.5 * (p[I(x, y + 1)] - p[I(x, y - 1)]); }
+      a = adv(a, 0.998); b = adv(b, 0.998); if (s % KEEP === KEEP - 1) frames.push([a, b]); } return { frames }; },
+  draw(g, s) { backdrop(g, "physics", false); const k = Math.min(s.frames.length - 1, Math.floor(g.t * s.frames.length)); const [a, b] = s.frames[k];
+    pixels(g, 0, 0, 640, 360, (uu, vv, o) => { const i = Math.min(NY - 1, Math.floor(vv * NY)) * NX + Math.min(NX - 1, Math.floor(uu * NX)); const A = clamp(a[i]), B = clamp(b[i]); o[0] = srgb(0.02 + B * 0.95 + A * 0.08); o[1] = srgb(0.02 + A * 0.55 + B * 0.45); o[2] = srgb(0.04 + A * 0.95 + B * 0.1); });
+    tag(g, "stable fluids, 128 x 72 grid, 20 pressure passes, step " + (k + 1) * KEEP + " of " + STEPS, 10, 20); } });

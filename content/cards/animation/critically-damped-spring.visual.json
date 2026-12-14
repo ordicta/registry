@@ -1,0 +1,33 @@
+{
+  "id": "animation.critically-damped-spring",
+  "generator": "content/cards/animation/critically-damped-spring.visual.ts",
+  "generator_sha256": "61ae7b6749e4914ddd1d68e957eb35d5eaf0fe8da9a93cbe74c5d0120ee424ca",
+  "seed": 3,
+  "params": {
+    "halflife": 0.15,
+    "rates": "60 Hz and 12 Hz",
+    "lerpPerFrame": 0.12
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 7.5,
+  "stillAt": 0.95,
+  "alt": "Two graphs of position over time chasing a purple target that jumps between levels. Top: a critically damped spring stepped at 60 and at 12 updates per second; both curves rise quickly, never pass the target, and lie on top of each other. Bottom: a fixed per-frame lerp at the same two rates; the 12 updates per second curve lags far behind the 60 one, so the motion depends on frame rate.",
+  "domain": "animation",
+  "hero": {
+    "file": "critically-damped-spring.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29340
+  },
+  "thumb": {
+    "file": "critically-damped-spring.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11032
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

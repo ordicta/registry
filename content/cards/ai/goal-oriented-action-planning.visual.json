@@ -1,0 +1,33 @@
+{
+  "id": "ai.goal-oriented-action-planning",
+  "generator": "content/cards/ai/goal-oriented-action-planning.visual.ts",
+  "generator_sha256": "50950bd0313f6a6db833e483422621b2681060fdb7728219a02254d83d038047",
+  "seed": 4,
+  "params": {
+    "facts": 5,
+    "actions": 6,
+    "heuristic": "goal bits wrong"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.98,
+  "alt": "A list of world states being expanded by an A star planner, each shown as a row of five fact lights (armed, loaded, near, cover, enemy dead) with the cost so far. Rows appear one by one in the order the search explores them. At the end the winning plan is drawn as a chain of action boxes: draw, load, take cover and shoot, total cost 5, beating the approach and melee route that costs 7.",
+  "domain": "ai",
+  "hero": {
+    "file": "goal-oriented-action-planning.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51614
+  },
+  "thumb": {
+    "file": "goal-oriented-action-planning.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17408
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

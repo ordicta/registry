@@ -15,6 +15,8 @@ export const DEMO_FOR: Record<string, string> = {
   "voxels.morton-codes": "morton", "rendering.octahedral-normal-encoding": "octa",
   "voxels.marching-cubes": "mcubes", "rendering.frustum-culling": "frustum", "rendering.aces-filmic-tone-mapping": "tonemap",
   "rendering.screen-space-ambient-occlusion": "ssao", "rendering.mip-chain-bloom": "bloom",
+  "networking.snapshot-interpolation": "snapinterp", "animation.critically-damped-spring": "spring", "physics.stable-fluids": "fluid",
+  "ai.goal-oriented-action-planning": "goap", "procedural.worley-noise": "worley",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

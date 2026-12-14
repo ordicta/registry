@@ -247,7 +247,12 @@
             "frustum",
             "tonemap",
             "ssao",
-            "bloom"
+            "bloom",
+            "snapinterp",
+            "spring",
+            "fluid",
+            "goap",
+            "worley"
           ]
         },
         "animated": {

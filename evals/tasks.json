@@ -118,5 +118,25 @@
  {
   "query": "make bright lights glow with a soft halo",
   "expect": "rendering.mip-chain-bloom"
+ },
+ {
+  "query": "show remote players smoothly between server updates",
+  "expect": "networking.snapshot-interpolation"
+ },
+ {
+  "query": "smoothly follow a moving target without overshoot at any frame rate",
+  "expect": "animation.critically-damped-spring"
+ },
+ {
+  "query": "simulate smoke and swirling dye on a grid",
+  "expect": "physics.stable-fluids"
+ },
+ {
+  "query": "let enemies plan a sequence of actions to reach a goal",
+  "expect": "ai.goal-oriented-action-planning"
+ },
+ {
+  "query": "cell pattern texture from distance to random points",
+  "expect": "procedural.worley-noise"
  }
 ]

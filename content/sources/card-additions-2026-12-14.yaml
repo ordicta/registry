@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -149,3 +149,83 @@
       url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/postprocessing/UnrealBloomPass.js#L307-L337"
     - title: "three.js UnrealBloomPass composite: radius-mixed level weights"
       url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/jsm/postprocessing/UnrealBloomPass.js#L511-L526"
+- key: R21
+  date: "author blog; page consulted 14 Dec 2026"
+  licence: "author blog, no reuse assumed"
+  links:
+    - title: "Fiedler, Snapshot Interpolation (Gaffer On Games)"
+      url: "https://gafferongames.com/post/snapshot_interpolation/"
+    - title: "Gambetta, Fast-Paced Multiplayer Part III: Entity Interpolation"
+      url: "https://www.gabrielgambetta.com/entity-interpolation.html"
+- key: R22
+  date: "commit of 14 Dec 2026 (Quake III Arena source release)"
+  licence: "GPL-2.0 checked at same revision (COPYING.txt)"
+  links:
+    - title: "Quake III Arena cg_ents.c: interpolation fraction between the current and next snapshot"
+      url: "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_ents.c#L996-L1008"
+    - title: "Quake III Arena cg_ents.c: CG_InterpolateEntityPosition blends position and angles"
+      url: "https://github.com/id-Software/Quake-III-Arena/blob/dbe4ddb10315479fc00086f08e25d968b4b43c49/code/cgame/cg_ents.c#L701-L729"
+- key: R23
+  date: "author blog; page consulted 14 Dec 2026"
+  licence: "author blog, no reuse assumed"
+  links:
+    - title: "Holden, Spring-It-On: The Game Developer's Spring-Roll-Call"
+      url: "https://theorangeduck.com/page/spring-roll-call"
+- key: R24
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Spring-It-On common.h: exact critically damped spring step"
+      url: "https://github.com/orangeduck/Spring-It-On/blob/4d97b497a78e40c7b47d49e8a9da27e4aa5616d6/common.h#L366-L385"
+    - title: "Spring-It-On common.h: half-life to damping"
+      url: "https://github.com/orangeduck/Spring-It-On/blob/4d97b497a78e40c7b47d49e8a9da27e4aa5616d6/common.h#L213-L216"
+    - title: "Spring-It-On common.h: fast negative exponential approximation"
+      url: "https://github.com/orangeduck/Spring-It-On/blob/4d97b497a78e40c7b47d49e8a9da27e4aa5616d6/common.h#L85-L88"
+- key: R25
+  date: "GDC 2003 paper; PDF consulted 14 Dec 2026"
+  licence: "author paper, no reuse assumed"
+  links:
+    - title: "Stam, Real-Time Fluid Dynamics for Games (GDC 2003)"
+      url: "https://www.dgp.toronto.edu/public_user/stam/reality/Research/pdf/GDC03.pdf"
+    - title: "Harris, Fast Fluid Dynamics Simulation on the GPU (GPU Gems, chapter 38)"
+      url: "https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-38-fast-fluid-dynamics-simulation-gpu"
+- key: R26
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "WebGL-Fluid-Simulation script.js: one simulation step"
+      url: "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/script.js#L1231-L1294"
+    - title: "WebGL-Fluid-Simulation script.js: semi-Lagrangian advection shader"
+      url: "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/script.js#L746-L784"
+    - title: "WebGL-Fluid-Simulation script.js: Jacobi pressure shader"
+      url: "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation/blob/a2d292931f19d9b3b9f564e23e6c32729d2121c3/script.js#L868-L890"
+- key: R27
+  date: "GDC 2006; recording and paper consulted 14 Dec 2026"
+  licence: "talk and paper, no reuse assumed"
+  links:
+    - title: "Orkin, Three States and a Plan: The AI of F.E.A.R. (GDC 2006 recording, Internet Archive)"
+      url: "https://archive.org/details/GDC2006Orkin"
+    - title: "Orkin, Three States and a Plan: The A.I. of F.E.A.R. (paper, CiteSeerX)"
+      url: "https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=012ef03d0f951092b8645b69aebdbce900ac03e4"
+- key: R28
+  date: "commit of 14 Dec 2026"
+  licence: "Apache-2.0 checked at same revision (file headers)"
+  links:
+    - title: "GPGOAP goap.c: available actions from a state"
+      url: "https://github.com/stolk/GPGOAP/blob/abd10393f1995143a8077e44b38fbb782d93f3d8/goap.c#L184-L202"
+    - title: "GPGOAP goap.c: applying an action's effect mask"
+      url: "https://github.com/stolk/GPGOAP/blob/abd10393f1995143a8077e44b38fbb782d93f3d8/goap.c#L172-L181"
+    - title: "GPGOAP astar.c: heuristic counts mismatched goal facts"
+      url: "https://github.com/stolk/GPGOAP/blob/abd10393f1995143a8077e44b38fbb782d93f3d8/astar.c#L29-L37"
+- key: R29
+  date: "online book chapter; page consulted 14 Dec 2026"
+  licence: "online book, no reuse assumed"
+  links:
+    - title: "Gonzalez Vivo and Lowe, The Book of Shaders, chapter 12: Cellular Noise"
+      url: "https://thebookofshaders.com/12/"
+- key: R30
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "webgl-noise cellular2D.glsl: F1 and F2 from a 3x3 search"
+      url: "https://github.com/stegu/webgl-noise/blob/22434e04d7753f7e949e8d724ab3da2864c17a0f/src/cellular2D.glsl#L30-L69"
