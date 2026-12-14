@@ -36,7 +36,7 @@ async function gallery() {
   main.innerHTML = '<section class="hero"><canvas class="hero-art" aria-hidden="true"></canvas><div class="hero-in"><p class="eyebrow">Ordicta subsystem registry</p><h1>How game systems actually work</h1><p class="lede">Plain notes on ' + domains.reduce((n, d) => n + d.cards, 0) + ' engine and game techniques, each with a diagram and the exact lines of open-source code it describes, pinned to a commit.</p></div></section>' +
     '<form class="search" role="search"><label for="q" class="skip">Search cards</label><input id="q" type="search" name="q" placeholder="Search, or describe it: the jump feels floaty" autocomplete="off" enterkeyhint="search" value="' + esc(params.get("q")) + '"></form>' +
     '<div class="chips" role="group" aria-label="Filter by domain"><button class="chip" data-d="" aria-pressed="' + !params.get("domain") + '">All</button>' + domains.map((d) => '<button class="chip"' + dstyle(d.domain) + ' data-d="' + esc(d.domain) + '" aria-pressed="' + (params.get("domain") === d.domain) + '"><i></i>' + esc(label(d.domain)) + " <b>" + d.cards + "</b></button>").join("") + "</div>" +
-    '<div class="reading-host"></div><p class="count" aria-live="polite"></p><div class="grid"></div>';
+    '<div class="reading-host"></div><h2 class="skip">Cards</h2><p class="count" aria-live="polite"></p><div class="grid"></div>';
   cleanups.push(hero(main.querySelector<HTMLCanvasElement>(".hero-art")!));
   const input = main.querySelector<HTMLInputElement>("#q")!;
   const run = async (cursor = "") => {

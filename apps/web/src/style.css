@@ -138,3 +138,4 @@ code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em
 @media (max-width:760px){.bd-grid{grid-template-columns:1fr}.bd-text{min-height:240px}.brief-dlg{max-height:96vh;width:100vw}}
 .brief-dlg [hidden]{display:none!important}
 .demo-state{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.demo-state-note{margin:6px 0 0}.demo-state-text{display:block;width:100%;margin-top:6px;font:inherit;font-size:.8rem;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;box-sizing:border-box}
+main{min-height:100vh}
