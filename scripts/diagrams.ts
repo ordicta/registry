@@ -44,6 +44,8 @@ export const DEMO_FOR: Record<string, string> = {
   "geometry.projected-mesh-decals": "decal", "animation.blend-space-2d": "blendspace",
   "lighting.ltc-area-lights": "ltc", "rendering.variance-shadow-maps": "vsm", "rendering.hashed-alpha-testing": "alphahash",
   "animation.morph-targets": "morph", "ai.steering-behaviours": "steering",
+  "rendering.lut-colour-grading": "lut", "rendering.exponential-height-fog": "heightfog", "ai.fuzzy-logic": "fuzzy",
+  "animation.additive-blending": "additive", "ecs.change-detection": "changeticks",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

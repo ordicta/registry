@@ -1,0 +1,32 @@
+{
+  "id": "animation.additive-blending",
+  "generator": "content/cards/animation/additive-blending.visual.ts",
+  "generator_sha256": "aa28a895db6435f6724aa558374a7c4b4b75d71876e5d3c594ec663d031dc60e",
+  "seed": 74,
+  "params": {
+    "frames": 4,
+    "weight": 1
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three rows of four stick figures. The top row is a walk cycle with swinging legs and arms and an upright body. The middle row is the additive lean-and-look clip on a neutral standing pose: the body bends forward by different amounts, the head tilts and one arm lifts. The bottom row adds those changes onto the walk frames, so the figures keep walking with the same legs while leaning, tilting their heads and lifting an arm.",
+  "domain": "animation",
+  "hero": {
+    "file": "additive-blending.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 34248
+  },
+  "thumb": {
+    "file": "additive-blending.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11456
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ai.fuzzy-logic",
+  "generator": "content/cards/ai/fuzzy-logic.visual.ts",
+  "generator_sha256": "a6dbd0a683e5017588549155f0470214d438fe07a57acf14d63ee50e938d7310",
+  "seed": 63,
+  "params": {
+    "rulesPerWeapon": 9,
+    "defuzzify": "average of maxima"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three heat maps with distance to the target from 0 to 20 metres across and ammo upwards. The shotgun map is bright (highly desirable) at short and medium range with any ammo and dark beyond about 12 metres. The assault rifle map is brightest at medium and long range with plenty of ammo. The third map shows the chosen weapon: orange for the shotgun close in, blue for the rifle further out, with the border shifting as ammo changes.",
+  "domain": "ai",
+  "hero": {
+    "file": "fuzzy-logic.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 33026
+  },
+  "thumb": {
+    "file": "fuzzy-logic.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11134
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 7.5
+  }
+}

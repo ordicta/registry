@@ -99,4 +99,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   alphahash: () => import("./alphahash.ts").then((m) => m.default),
   morph: () => import("./morph.ts").then((m) => m.default),
   steering: () => import("./steering.ts").then((m) => m.default),
+  lut: () => import("./lut.ts").then((m) => m.default),
+  heightfog: () => import("./heightfog.ts").then((m) => m.default),
+  fuzzy: () => import("./fuzzy.ts").then((m) => m.default),
+  additive: () => import("./additive.ts").then((m) => m.default),
+  changeticks: () => import("./changeticks.ts").then((m) => m.default),
 };

@@ -1,0 +1,26 @@
+import { define, backdrop, tag, vignette, pal, pixels, type RGB } from "../../../packages/visuals/src/kit.ts";
+// 3D LUT grading as in three.js LUTPass: a procedural landscape is graded by a teal-and-orange function baked into
+// cubes of 2, 5 and 17 entries a side, each applied with one trilinear lookup at uvw = 0.5/N + rgb x (1 - 1/N), next to
+// the exact function. Bottom right: an identity cube of 17 read with and without the half-texel inset, plotted as the
+// error against the input along a grey ramp (scaled x 20 to be visible): without the inset the error is a tilted line,
+// (v - 0.5) / (N - 1), too dark below mid-grey and too bright above; with it the error is zero.
+const cl = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const grade = (c: RGB): RGB => { const l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; const s = (x: number) => cl(x * x * (3 - 2 * x) * 0.85 + x * 0.15); return [cl(s(c[0]) + 0.18 * l - 0.1 * (1 - l)), cl(s(c[1]) + 0.02 * l + 0.06 * (1 - l)), cl(s(c[2]) - 0.18 * l + 0.12 * (1 - l))]; };
+const bake = (n: number, f: (c: RGB) => RGB) => { const t = new Float32Array(n * n * n * 3); for (let b = 0; b < n; b++) for (let g = 0; g < n; g++) for (let r = 0; r < n; r++) { const o = f([r / (n - 1), g / (n - 1), b / (n - 1)]); const i = ((b * n + g) * n + r) * 3; t[i] = o[0]; t[i + 1] = o[1]; t[i + 2] = o[2]; } return t; };
+const sample = (t: Float32Array, n: number, c: RGB, inset: boolean, out: RGB) => { const p = [0, 0, 0], i0 = [0, 0, 0], f = [0, 0, 0];
+  for (let k = 0; k < 3; k++) { const u = inset ? 0.5 / n + c[k] * (1 - 1 / n) : c[k]; p[k] = Math.min(n - 1, Math.max(0, u * n - 0.5)); i0[k] = Math.min(Math.max(0, n - 2), Math.floor(p[k])); f[k] = p[k] - i0[k]; }
+  out[0] = out[1] = out[2] = 0; for (let dz = 0; dz < 2; dz++) for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) { const w = (dx ? f[0] : 1 - f[0]) * (dy ? f[1] : 1 - f[1]) * (dz ? f[2] : 1 - f[2]); if (!w) continue; const i = (((i0[2] + dz) * n + i0[1] + dy) * n + i0[0] + dx) * 3; out[0] += t[i] * w; out[1] += t[i + 1] * w; out[2] += t[i + 2] * w; } };
+const scene = (u: number, v: number, o: RGB) => { const hill = 0.55 + 0.08 * Math.sin(u * 7) + 0.05 * Math.sin(u * 17 + 1), sun = Math.exp(-((u - 0.72) ** 2 + (v - 0.28) ** 2) * 90);
+  if (v < hill) { o[0] = 0.35 + 0.5 * v + sun; o[1] = 0.5 + 0.35 * v + sun * 0.8; o[2] = 0.85 - 0.2 * v + sun * 0.4; } else if (v < 0.8) { const d = (v - hill) / 0.3; o[0] = 0.18 + 0.1 * d; o[1] = 0.38 - 0.1 * d + 0.05 * Math.sin(u * 40); o[2] = 0.16; } else { o[0] = 0.1 + 0.2 * sun; o[1] = 0.25; o[2] = 0.4 + 0.06 * Math.sin(u * 30 + v * 9); } for (let k = 0; k < 3; k++) o[k] = cl(o[k]); };
+const SIZES = [2, 5, 17];
+export default define<{ luts: Float32Array[]; id: Float32Array }>({ domain: "rendering", seed: 41, params: { sizes: "2,5,17", identity: 17 }, illustrative: true, animated: false,
+  alt: "Five versions of the same small landscape with sky, sun, green hills and water. The first is the ungraded input; the next three are graded through lookup cubes of 2, 5 and 17 entries a side, where the 2-entry cube can only blend straight between the cube's corners and misses the contrast curve, while the 17-entry cube matches the exact grade shown last. A small chart at the bottom right plots the identity cube's error along a grey ramp: a tilted line without the half-texel inset, too dark below mid-grey and too bright above, and a flat line at zero with it.",
+  setup: () => ({ luts: SIZES.map((n) => bake(n, grade)), id: bake(17, (c) => c) }),
+  draw(g, s) { backdrop(g, "rendering", false); const p = pal("rendering"); const c: RGB = [0, 0, 0], q: RGB = [0, 0, 0];
+    const tiles: [string, (o: RGB) => void][] = [["input", (o) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }], ...SIZES.map((n, i) => ["cube " + n + " x " + n + " x " + n, (o: RGB) => sample(s.luts[i], n, c, true, o)] as [string, (o: RGB) => void]), ["exact grade", (o) => { const r = grade(c); o[0] = r[0]; o[1] = r[1]; o[2] = r[2]; }]];
+    tiles.forEach(([lab, f], i) => { const x = 16 + (i % 3) * 206, y = 44 + Math.floor(i / 3) * 152, tw = 196, th = 110; pixels(g, x, y, tw, th, (u, v, o) => { scene(u, v, c); f(q); o[0] = q[0]; o[1] = q[1]; o[2] = q[2]; }, 0.6); tag(g, lab, x + 6, y + th + 14, { size: 10, maxW: 190 }); });
+    const ctx = g.ctx, gx = 428, gy = 210, gw = 196, gh = 110; ctx.fillStyle = "rgba(6,9,14,0.75)"; ctx.fillRect(gx, gy, gw, gh); ctx.strokeStyle = "rgba(255,255,255,0.15)"; ctx.strokeRect(gx + 0.5, gy + 0.5, gw - 1, gh - 1);
+    const mid = gy + gh / 2; ctx.strokeStyle = "rgba(255,255,255,0.2)"; ctx.beginPath(); ctx.moveTo(gx, mid); ctx.lineTo(gx + gw, mid); ctx.stroke();
+    for (const [inset, col] of [[false, p.b], [true, p.a]] as [boolean, string][]) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i <= 160; i++) { const v = i / 160; sample(s.id, 17, [v, v, v], inset, q); const y = mid - (q[0] - v) * 20 * (gh / 2); i ? ctx.lineTo(gx + v * gw, y) : ctx.moveTo(gx, y); } ctx.stroke(); }
+    tag(g, "identity error x20: no inset (tilted), inset (flat zero)", gx + gw / 2, gy + gh + 14, { size: 9, align: "center", maxW: 210 });
+    vignette(g, 0.18); tag(g, "One lookup per pixel through a baked colour cube", 16, 22, { maxW: 600, color: p.glow }); } });

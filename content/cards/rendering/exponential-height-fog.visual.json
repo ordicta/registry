@@ -1,0 +1,33 @@
+{
+  "id": "rendering.exponential-height-fog",
+  "generator": "content/cards/rendering/exponential-height-fog.visual.ts",
+  "generator_sha256": "187668cac019d37bb04435db6f1080ee588e4fba2297ddc20848fea71ab284bc",
+  "seed": 52,
+  "params": {
+    "density": 0.06,
+    "falloff": 0.35,
+    "cameraHeight": 7
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two renders of the same rolling green terrain under a pale sky, seen from a camera 7 metres above the fog floor. On the left, fog of constant density washes everything out evenly with distance, so the far hills vanish. On the right, exponential height fog fills the low valleys with white haze while the ridge tops and the distant high hills stay clear and dark green.",
+  "domain": "rendering",
+  "hero": {
+    "file": "exponential-height-fog.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 30550
+  },
+  "thumb": {
+    "file": "exponential-height-fog.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10368
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 122.5
+  }
+}

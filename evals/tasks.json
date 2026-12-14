@@ -398,5 +398,25 @@
  {
   "query": "make an npc chase a moving target and slow down smoothly when it reaches a point",
   "expect": "ai.steering-behaviours"
+ },
+ {
+  "query": "apply a film colour grade from a cube file with one texture lookup per pixel",
+  "expect": "rendering.lut-colour-grading"
+ },
+ {
+  "query": "fog that is thick in valleys and thins out higher up the mountain",
+  "expect": "rendering.exponential-height-fog"
+ },
+ {
+  "query": "npc picks a weapon from distance and ammo with smooth rules instead of hard thresholds",
+  "expect": "ai.fuzzy-logic"
+ },
+ {
+  "query": "layer a breathing or leaning animation on top of walking and running",
+  "expect": "animation.additive-blending"
+ },
+ {
+  "query": "only process entities whose components changed since the system last ran",
+  "expect": "ecs.change-detection"
  }
 ]

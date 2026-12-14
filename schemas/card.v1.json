@@ -322,7 +322,12 @@
             "vsm",
             "alphahash",
             "morph",
-            "steering"
+            "steering",
+            "lut",
+            "heightfog",
+            "fuzzy",
+            "additive",
+            "changeticks"
           ]
         },
         "animated": {

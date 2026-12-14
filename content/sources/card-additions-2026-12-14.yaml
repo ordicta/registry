@@ -1,4 +1,4 @@
-# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer; later BC1 block compression, per-pixel motion blur, hexagonal bokeh depth of field, parallel transport frames, vertex tangents; later reversed-Z depth, weighted blended order-independent transparency, jump flood distance fields, projected mesh decals, 2D blend spaces; later rectangular area lights with linearly transformed cosines, variance shadow maps, hashed alpha testing, morph targets, steering behaviours).
+# Sources for the cards added on 14 Dec 2026 (cascaded shadow maps, linear blend skinning, boids, Morton codes, octahedral normal encoding; later marching cubes, frustum culling, ACES filmic tone mapping, screen-space ambient occlusion, mip-chain bloom; later snapshot interpolation, critically damped springs, stable fluids, goal-oriented action planning, Worley noise; later FABRIK inverse kinematics, dual contouring, utility AI, flow field pathfinding, spatial hash grids; later dual quaternion skinning, motion matching, geometry clipmaps, client-side prediction, visibility buffer; later HTN planning, parallax occlusion mapping, dual Kawase blur, ReSTIR, GPU-driven indirect draws; later screen-space reflections, sweep and prune, octahedral impostors, Gerstner waves, L-systems; later jump point search, triplanar mapping, cellular automata caves, Delaunay triangulation, sphere tracing; later ORCA reciprocal collision avoidance, signed distance field text, recursive shadowcasting, FXAA, centripetal Catmull-Rom splines; later separating axis test, quaternion slerp, two-bone IK, marching squares, flood-fill lighting; later inertialization blending, Quickhull convex hulls, Monte Carlo tree search, palette-compressed voxel chunks, continuous collision time of impact; later ear clipping triangulation, simulation islands and sleeping, vertex cache optimisation, spherical-harmonics irradiance, percentage-closer soft shadows; later generational slot map, Möller–Trumbore ray-triangle intersection, PCG32 random numbers, Oklab colour space, SPSC ring buffer; later BC1 block compression, per-pixel motion blur, hexagonal bokeh depth of field, parallel transport frames, vertex tangents; later reversed-Z depth, weighted blended order-independent transparency, jump flood distance fields, projected mesh decals, 2D blend spaces; later rectangular area lights with linearly transformed cosines, variance shadow maps, hashed alpha testing, morph targets, steering behaviours; later 3D lookup table colour grading, exponential height fog, fuzzy logic decisions, additive animation blending, ECS change detection with ticks).
 # Same layout as the research register. Every link was fetched on 14 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R1
@@ -1653,3 +1653,123 @@
       url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/SteeringManager.js#L116-L178"
     - title: "Yuka Vehicle: integration step"
       url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/steering/Vehicle.js#L66-L107"
+- key: R161
+  date: "GPU Gems 2, 2005 (online edition consulted 14 Dec 2026)"
+  licence: "NVIDIA online book chapter, no reuse assumed"
+  links:
+    - title: "GPU Gems 2, Chapter 24: Using Lookup Tables to Accelerate Color Transformations"
+      url: "https://developer.nvidia.com/gpugems/gpugems2/part-iii-high-quality-rendering/chapter-24-using-lookup-tables-accelerate-color"
+- key: R162
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js LUTPass: lookup shader"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/postprocessing/LUTPass.js#L37-L53"
+    - title: "three.js LUTPass: lut setter and lutSize"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/postprocessing/LUTPass.js#L99-L116"
+    - title: "three.js LUTCubeLoader: parse"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/loaders/LUTCubeLoader.js#L110-L168"
+    - title: "three.js LUTCubeLoader: 3D texture setup"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/jsm/loaders/LUTCubeLoader.js#L170-L182"
+- key: R163
+  date: "article consulted 14 Dec 2026"
+  licence: "article, no reuse assumed"
+  links:
+    - title: "Inigo Quilez, Fog"
+      url: "https://iquilezles.org/articles/fog/"
+- key: R164
+  date: "commit of 14 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "Filament surface_fog.fs: early outs"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_fog.fs#L8-L20"
+    - title: "Filament surface_fog.fs: optical path and opacity"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_fog.fs#L22-L45"
+    - title: "Filament surface_fog.fs: sun in-scattering"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/shaders/src/surface_fog.fs#L66-L81"
+    - title: "Filament ColorPassDescriptorSet: per-frame fog constant"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/filament/src/ds/ColorPassDescriptorSet.cpp#L202-L208"
+    - title: "Filament ColorPassDescriptorSet: fog formula and uniforms"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/filament/src/ds/ColorPassDescriptorSet.cpp#L245-L270"
+    - title: "Filament Options.h: fog height and height falloff"
+      url: "https://github.com/google/filament/blob/cc082ba3e46fce3951c7b40f87f30b551ce479a9/filament/include/filament/Options.h#L227-L243"
+- key: R165
+  date: "documentation consulted 14 Dec 2026"
+  licence: "documentation, no reuse assumed"
+  links:
+    - title: "Yuka documentation, FuzzyModule"
+      url: "https://mugen87.github.io/yuka/docs/FuzzyModule.html"
+- key: R166
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Yuka FuzzyVariable: add and range"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fuzzy/FuzzyVariable.js#L55-L66"
+    - title: "Yuka FuzzyVariable: fuzzify"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fuzzy/FuzzyVariable.js#L106-L127"
+    - title: "Yuka FuzzyVariable: average of maxima"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fuzzy/FuzzyVariable.js#L134-L155"
+    - title: "Yuka FuzzyVariable: centroid"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fuzzy/FuzzyVariable.js#L163-L192"
+    - title: "Yuka TriangularFuzzySet: membership"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fuzzy/sets/TriangularFuzzySet.js#L52-L82"
+    - title: "Yuka FuzzyAND"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fuzzy/operators/FuzzyAND.js#L30-L46"
+    - title: "Yuka FuzzyRule: evaluate"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fuzzy/FuzzyRule.js#L48-L68"
+    - title: "Yuka FuzzySet: updateDegreeOfMembership"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fuzzy/FuzzySet.js#L124-L131"
+    - title: "Yuka FuzzyModule: defuzzify"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/src/fuzzy/FuzzyModule.js#L119-L156"
+    - title: "Yuka soldier example: shotgun rules"
+      url: "https://github.com/Mugen87/yuka/blob/10591304811222d6856020d5de129b39ef43b58d/examples/fuzzy/src/Soldier.js#L157-L167"
+- key: R167
+  date: "three.js example at commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js example: skinning and additive blending"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/examples/webgl_animation_skinning_additive_blending.html"
+- key: R168
+  date: "commit of 14 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js AnimationUtils: makeClipAdditive reference value"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/animation/AnimationUtils.js#L263-L336"
+    - title: "three.js AnimationUtils: makeClipAdditive subtract and mark"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/animation/AnimationUtils.js#L338-L387"
+    - title: "three.js AnimationAction: additive accumulation"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/animation/AnimationAction.js#L612-L625"
+    - title: "three.js PropertyMixer: accumulateAdditive"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/animation/PropertyMixer.js#L172-L191"
+    - title: "three.js PropertyMixer: apply"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/animation/PropertyMixer.js#L198-L229"
+    - title: "three.js PropertyMixer: slerpAdditive and lerpAdditive"
+      url: "https://github.com/mrdoob/three.js/blob/f5438f1ad4aa0ac8eb35f1358f0643dffa67faae/src/animation/PropertyMixer.js#L344-L380"
+- key: R169
+  date: "documentation consulted 14 Dec 2026"
+  licence: "documentation, no reuse assumed"
+  links:
+    - title: "bevy_ecs API documentation, change_detection"
+      url: "https://docs.rs/bevy_ecs/latest/bevy_ecs/change_detection/index.html"
+- key: R170
+  date: "commit of 14 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "Bevy tick.rs: is_newer_than and relative_to"
+      url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/change_detection/tick.rs#L53-L74"
+    - title: "Bevy tick.rs: check_tick"
+      url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/change_detection/tick.rs#L77-L91"
+    - title: "Bevy tick.rs: ComponentTicks"
+      url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/change_detection/tick.rs#L294-L307"
+    - title: "Bevy change_detection mod.rs: constants"
+      url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/change_detection/mod.rs#L15-L26"
+    - title: "Bevy traits.rs: set_if_neq"
+      url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/change_detection/traits.rs#L221-L233"
+    - title: "Bevy traits.rs: set_changed"
+      url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/change_detection/traits.rs#L446-L453"
+    - title: "Bevy traits.rs: deref_mut marks changed"
+      url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/change_detection/traits.rs#L494-L500"
+    - title: "Bevy filter.rs: Changed filter"
+      url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/query/filter.rs#L1242-L1284"
+    - title: "Bevy world mod.rs: check_change_ticks"
+      url: "https://github.com/bevyengine/bevy/blob/4d5e1f4335f4fb457019688229cf229ba055eadf/crates/bevy_ecs/src/world/mod.rs#L3386-L3417"

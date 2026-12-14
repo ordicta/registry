@@ -1,0 +1,32 @@
+{
+  "id": "rendering.lut-colour-grading",
+  "generator": "content/cards/rendering/lut-colour-grading.visual.ts",
+  "generator_sha256": "aa8b6dc9f129d4e585dc6aa2aee55ba55d485ce58db88b9f5e409018332d42f4",
+  "seed": 41,
+  "params": {
+    "sizes": "2,5,17",
+    "identity": 17
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Five versions of the same small landscape with sky, sun, green hills and water. The first is the ungraded input; the next three are graded through lookup cubes of 2, 5 and 17 entries a side, where the 2-entry cube can only blend straight between the cube's corners and misses the contrast curve, while the 17-entry cube matches the exact grade shown last. A small chart at the bottom right plots the identity cube's error along a grey ramp: a tilted line without the half-texel inset, too dark below mid-grey and too bright above, and a flat line at zero with it.",
+  "domain": "rendering",
+  "hero": {
+    "file": "lut-colour-grading.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41402
+  },
+  "thumb": {
+    "file": "lut-colour-grading.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15000
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.2
+  }
+}
