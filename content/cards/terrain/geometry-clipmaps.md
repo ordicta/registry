@@ -63,6 +63,65 @@ references:
   - kind: doc
     title: Arul Asirvatham and Hugues Hoppe, Terrain Rendering Using GPU-Based Geometry Clipmaps (GPU Gems 2, chapter 2)
     url: https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry
+implementations:
+  - id: felixpy-tailfin
+    variant: "Tailfin: eight rings baked into one mesh, snapped and morphed in the vertex shader"
+    repo: felixpy/tailfin
+    commit: 522c6550e0181cd64bef41434d4a724f6037a105
+    tech: TypeScript, Three.js WebGPU (TSL)
+    licence: MIT
+    summary: Tailfin bakes eight square rings (216 cells a side, 11.5 m cells doubling to 1472 m) into one static mesh whose vertices carry cell size, morph flag, trim type and level. The vertex shader snaps each ring to twice its cell size, shifts two trim strips by a cell, morphs the outer 28 percent of each ring to even grid positions and drops the surface for planet curvature.
+    references:
+      - kind: code
+        repo: felixpy/tailfin
+        commit: 522c6550e0181cd64bef41434d4a724f6037a105
+        path: src/world/world-constants.ts
+        lines:
+          - 83
+          - 87
+        sha256: ed379341b62e59cdbf9919e7fb8398136d6d293c331ef009887edd121a7232b2
+        licence: MIT
+        note: "The clipmap parameters: 8 rings, 108 half-cells, 11.5 m base cell, a 720 m forward bias."
+      - kind: code
+        repo: felixpy/tailfin
+        commit: 522c6550e0181cd64bef41434d4a724f6037a105
+        path: src/world/terrain/terrain-geometry.ts
+        lines:
+          - 50
+          - 66
+        sha256: 3a1576a9159373fe93d22bdb7ab35fff15b9a2d31ce4ce6f828de0b57b1a6caa
+        licence: MIT
+        note: Counts the quads and vertices for all rings so one buffer can hold the whole clipmap, with separate vertices for the trim strips.
+      - kind: code
+        repo: felixpy/tailfin
+        commit: 522c6550e0181cd64bef41434d4a724f6037a105
+        path: src/world/terrain/terrain-geometry.ts
+        lines:
+          - 111
+          - 141
+        sha256: 66ea3eab7a30b2eeab4c90bb201f174519d84b48f9c00b9e623bb4d0d0c0ffc4
+        licence: MIT
+        note: "Builds the rings: level 0 is a full square, every coarser level is a square with the inner quarter left out, and two one-cell trim strips are added per level."
+      - kind: code
+        repo: felixpy/tailfin
+        commit: 522c6550e0181cd64bef41434d4a724f6037a105
+        path: src/world/terrain/terrain-dem-sampler.ts
+        lines:
+          - 174
+          - 211
+        sha256: 885d89d1ef45cc7392ad46b56b0031bb6a0a1a9d5f96ac5371ccb458884005d4
+        licence: MIT
+        note: "The vertex stage: a ring origin snapped to twice the cell size, a one-cell parity shift derived from the camera, applied to the trim strips."
+      - kind: code
+        repo: felixpy/tailfin
+        commit: 522c6550e0181cd64bef41434d4a724f6037a105
+        path: src/world/terrain/terrain-dem-sampler.ts
+        lines:
+          - 213
+          - 237
+        sha256: 6b32a342004f3c089f4fa23ef8cfe3d430c32f6c401d03776dd5e6954d904f1a
+        licence: MIT
+        note: Morph to even grid positions over the outer part of each ring, an outermost ring stretched to the ocean radius, height from the elevation windows, and a planet-curvature drop.
 related:
   - terrain.particle-hydraulic-erosion
   - terrain.drainage-graph-erosion

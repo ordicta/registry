@@ -1,7 +1,7 @@
 id: planet-sky-and-terrain
 title: Terrain, water and sky
 summary: Landforms from erosion, ocean waves and a physically based sky with clouds.
-cards: [procedural.fractal-noise, terrain.drainage-graph-erosion, terrain.particle-hydraulic-erosion, water.fft-ocean, atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, rendering.cascaded-shadow-maps, rendering.mip-chain-bloom, rendering.aces-filmic-tone-mapping, terrain.geometry-clipmaps, water.gerstner-waves, rendering.octahedral-impostors, terrain.cube-sphere-planet-patches]
+cards: [procedural.fractal-noise, terrain.drainage-graph-erosion, terrain.particle-hydraulic-erosion, water.fft-ocean, atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, rendering.cascaded-shadow-maps, rendering.mip-chain-bloom, rendering.aces-filmic-tone-mapping, terrain.geometry-clipmaps, water.gerstner-waves, rendering.octahedral-impostors, terrain.cube-sphere-planet-patches, terrain.map-tile-streaming, terrain.nested-window-cascades, terrain.coastal-shelf-distance-sweep, engine.floating-origin-rebasing, atmosphere.temporal-cloud-reprojection]
 order_of_work:
   - Start from fractal noise as the base height.
   - Shape large landforms with drainage-graph erosion, then add droplet detail.
@@ -13,3 +13,7 @@ order_of_work:
   - Draw large terrain with geometry clipmaps so detail stays dense near the camera.
   - For a cheaper ocean than FFT, or on low-end devices, sum a handful of Gerstner waves instead.
   - Draw far-off trees and rocks as octahedral impostors so the horizon stays full without the triangle cost.
+  - For a real-world or very large planet, stream map tiles by view-weighted distance, and feed the mesh from nested data windows that recentre in steps.
+  - Give coasts a shallow-to-deep shelf from shore distance wherever the elevation data stores water as zero.
+  - Shift every system together with a floating origin once the player is far from the start, and reproject cloud history through the shift.
+  - Add temporal reprojection to the volumetric clouds so a cheap march per frame looks smooth.

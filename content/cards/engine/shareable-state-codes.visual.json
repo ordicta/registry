@@ -1,0 +1,32 @@
+{
+  "id": "engine.shareable-state-codes",
+  "generator": "content/cards/engine/shareable-state-codes.visual.ts",
+  "generator_sha256": "a3a2d77ec43888ce7b292d4d21659b46f2c84b0a2e1061ac736dc7b6110ea1fc",
+  "seed": 2,
+  "params": {
+    "maxLength": 512,
+    "cases": 10
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": 8,
+  "stillAt": 0.5,
+  "alt": "A share code split into coloured chips by group: place, camera and weather fields joined by semicolons. Below, a table of ten inputs run through the parser. The code as encoded and a reordered copy with an unknown key are accepted. Eight others are rejected with the rule that fired: wrong version, a duplicated key, a latitude out of range, a view missing a field, a landmark mixed with coordinates, a space in a value, a number with too many decimals and a code over 512 characters. Two tags confirm that decoding then encoding returns the original code.",
+  "domain": "engine",
+  "hero": {
+    "file": "shareable-state-codes.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 91562
+  },
+  "thumb": {
+    "file": "shareable-state-codes.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 28970
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

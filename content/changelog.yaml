@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-14
+  kind: cards
+  title: "Seven cards from a browser flight simulator: floating origin, cloud reprojection, share codes, tile streaming, terrain windows, coastal shelves and banked turns"
+  detail: "New cards cover shifting every system at once when the player strays far from the origin, smoothing a cheap cloud march over frames by reprojecting history, strict versioned share codes that reject bad input instead of repairing it, streaming map tiles with a view-weighted, cancellable queue, three nested terrain data windows that recentre in steps, a sea floor invented from shore distance with two sweeps, and a banked-turn flight model with limited roll rate and a physical turn rate. Techniques studied in the open-source flight simulator tailfin (github.com/felixpy/tailfin, MIT licence); every card is written in our own words from the code at a pinned commit, and each has its own diagram and a rendered visual. The data sources tailfin uses carry their own terms, which the cards point out."
+  cards: [engine.floating-origin-rebasing, atmosphere.temporal-cloud-reprojection, engine.shareable-state-codes, terrain.map-tile-streaming, terrain.nested-window-cascades, terrain.coastal-shelf-distance-sweep, physics.banked-turn-flight-control]
+- date: 2026-12-14
   kind: feature
   title: Goals, side-by-side compare, ready-made prompts and this changelog
   detail: Cards can now be found by what you are trying to build (goals), techniques with more than one open-source implementation can be compared side by side, and every card has research, implement, improve and verify prompts for a coding agent. The same features are in the API, MCP server and CLI. A daily job re-checks every pinned citation against upstream and records the result here.

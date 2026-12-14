@@ -13,7 +13,7 @@ tags:
 status: draft
 diagram:
   file: frame-budgeted-work.svg
-  alt: 'Outline of Spreading heavy work across frames with a time budget. Left: the 6 steps of the implementation sequence in order, from "Split the heavy task into independent jobs small enough to fit in a frame most of the time" to "Watch for frames that still exceed budget and split those jobs further". Right: the 2 implementations the card compares: littlecity.io rebuild budget (yaoderek/littlecity.io), AI Portals world warm-up (emollick/ai-portals). Bottom: the main cost note.'
+  alt: 'Outline of Spreading heavy work across frames with a time budget. Left: the 6 steps of the implementation sequence in order, from "Split the heavy task into independent jobs small enough to fit in a frame most of the time" to "Watch for frames that still exceed budget and split those jobs further". Right: the 3 implementations the card compares: littlecity.io rebuild budget (yaoderek/littlecity.io), AI Portals world warm-up (emollick/ai-portals), Tailfin: a terrain rebuild as a phased task run in 5 ms slices (felixpy/tailfin). Bottom: the main cost note.'
 references:
   - kind: code
     repo: yaoderek/littlecity.io
@@ -118,6 +118,44 @@ implementations:
         sha256: 8be3e8efcf9f8230384512a4bdb5572fe6e72b2f3536ab572b2ab51001347937
         licence: NOASSERTION
         note: _prepare in engine.js
+  - id: felixpy-tailfin
+    variant: "Tailfin: a terrain rebuild as a phased task run in 5 ms slices"
+    repo: felixpy/tailfin
+    commit: 522c6550e0181cd64bef41434d4a724f6037a105
+    tech: TypeScript
+    licence: MIT
+    summary: Tailfin rebuilds a terrain window as a task with phases (sample rows, two shelf sweeps, pack, composite). A per-frame call loops over 96-row slices until about 5 ms have passed, then returns. The task records an epoch and a generation and stops if either has changed, and only a finished task writes the shared buffers and bounds, so the renderer never sees half a rebuild.
+    references:
+      - kind: code
+        repo: felixpy/tailfin
+        commit: 522c6550e0181cd64bef41434d4a724f6037a105
+        path: src/world/streaming/cascade-state.ts
+        lines:
+          - 186
+          - 213
+        sha256: 8b8dd20e58fcb72803bb99f7c02e64566158baf07613ab38d888a96b731a9cb5
+        licence: MIT
+        note: "beginCascadeStagingTask: records epoch, generation, rectangle and a row sampler, and starts in the sample phase."
+      - kind: code
+        repo: felixpy/tailfin
+        commit: 522c6550e0181cd64bef41434d4a724f6037a105
+        path: src/world/streaming/cascade-state.ts
+        lines:
+          - 216
+          - 260
+        sha256: a84eb7c0144d91d28d89642f4d56d572f54fb3492465597b897414d3561b3ff7
+        licence: MIT
+        note: "stepCascadeStagingTask: stop if stale, then run row slices of the current phase until the 5 ms deadline."
+      - kind: code
+        repo: felixpy/tailfin
+        commit: 522c6550e0181cd64bef41434d4a724f6037a105
+        path: src/world/streaming/cascade-state.ts
+        lines:
+          - 261
+          - 283
+        sha256: 81d07f8c6c6229d39c5aaa073ea49cec04b64c98eaf00125cee069de20d44eea
+        licence: MIT
+        note: "When the phases are done: composite the colour, copy the finished arrays and swap the bounds in one step."
 related:
   - engine.spsc-ring-buffer
   - tooling.job-system

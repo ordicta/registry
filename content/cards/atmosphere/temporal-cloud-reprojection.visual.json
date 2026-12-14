@@ -1,0 +1,36 @@
+{
+  "id": "atmosphere.temporal-cloud-reprojection",
+  "generator": "content/cards/atmosphere/temporal-cloud-reprojection.visual.ts",
+  "generator_sha256": "ffb503672a88058206b55897416e584a50fe672f06591ae1707329ddb2e4bd24",
+  "seed": 11,
+  "params": {
+    "frames": 90,
+    "cameraStepM": 4,
+    "nearLayerM": 380,
+    "farLayerM": 3000,
+    "noiseSigma": 0.2,
+    "historyWeight": 0.86
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": 8,
+  "stillAt": 0.5,
+  "alt": "Four small grey-blue cloud images side by side and a line chart below. The first image is one raw noisy frame. The second is history blended with the camera sliding sideways when every cloud is assumed to be very far away: the noise is gone but the nearer patches are softened and blurred sideways. The third reprojects history from how far each ray travelled before hitting cloud: near and far clouds stay crisp and the noise is gone. The fourth is the noise-free truth. The chart tracks error over 90 frames: the raw error stays high, the far-assumption error settles above the hit-distance error, which settles lowest.",
+  "domain": "atmosphere",
+  "hero": {
+    "file": "temporal-cloud-reprojection.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 80760
+  },
+  "thumb": {
+    "file": "temporal-cloud-reprojection.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 24702
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "terrain.coastal-shelf-distance-sweep",
+  "generator": "content/cards/terrain/coastal-shelf-distance-sweep.visual.ts",
+  "generator_sha256": "9c311c32217b6e8c44ec062f265a6bc924e613634943d1b4666fa24d6cbada9d",
+  "seed": 6,
+  "params": {
+    "cells": 190,
+    "spanM": 6000,
+    "offshoreCapM": 1200,
+    "slope": 0.046
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": 8,
+  "stillAt": 0.5,
+  "alt": "Three square maps of a small invented island side by side. The first shows the supplied data: land in greens and browns, all water a single flat blue because it is stored as zero. The second shows distance from the shore as a ramp from bright near land to dark offshore. The third shows the rebuilt sea floor: shallow turquoise at the coast deepening to dark blue about a kilometre out, with a small lake also given a shallow floor. Below, a cross-section through the middle of the island, with the supplied height as a flat line over water and the rebuilt floor as a smooth ramp.",
+  "domain": "terrain",
+  "hero": {
+    "file": "coastal-shelf-distance-sweep.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51242
+  },
+  "thumb": {
+    "file": "coastal-shelf-distance-sweep.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 18520
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 6.3
+  }
+}

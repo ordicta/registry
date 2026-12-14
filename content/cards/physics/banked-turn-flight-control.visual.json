@@ -1,0 +1,35 @@
+{
+  "id": "physics.banked-turn-flight-control",
+  "generator": "content/cards/physics/banked-turn-flight-control.visual.ts",
+  "generator_sha256": "5aa34d695087e8f3dbbadbf4f8a9b32f347275618202139b7a79b9db4e3489de",
+  "seed": 4,
+  "params": {
+    "bankLimitDeg": 30,
+    "rollRateDegS": 22,
+    "rollAccelDegS2": 88,
+    "substepHz": 120,
+    "speedsMs": "100 / 200"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": 8,
+  "stillAt": 0.5,
+  "alt": "Left, a line chart of bank angle against time over twenty seconds for one script of roll commands: a short tap that settles at a small held bank, a three second hold to plus thirty degrees, a hold, a reversal to minus thirty, a hold and a level command back to zero. Three curves for fifteen, sixty and two hundred and forty frames per second lie on top of each other, with the largest difference printed. Right, two ground tracks from above for the same thirty degree bank: a wide arc at two hundred metres per second and a tighter arc at one hundred, with the heading change after sixty seconds labelled for each.",
+  "domain": "physics",
+  "hero": {
+    "file": "banked-turn-flight-control.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 35964
+  },
+  "thumb": {
+    "file": "banked-turn-flight-control.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12408
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

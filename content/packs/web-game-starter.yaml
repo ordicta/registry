@@ -1,7 +1,7 @@
 id: web-game-starter
 title: Small web game systems
 summary: Physics, audio, pathfinding and procedural content for a small browser game.
-cards: [physics.dynamic-aabb-tree, physics.contact-solver, physics.character-controller, audio.lookahead-scheduling, audio.adaptive-music-as-code, ai.navmesh-pathfinding, procedural.wave-function-collapse, vegetation.procedural-tree, ai.boids-flocking, ai.goal-oriented-action-planning, animation.critically-damped-spring, physics.stable-fluids, procedural.worley-noise, ai.utility-ai, ai.flow-field-pathfinding, physics.spatial-hash-grid, animation.fabrik-inverse-kinematics, ai.htn-planning, engine.channel-lane-asset-streaming, ui.accessibility-tree-updates]
+cards: [physics.dynamic-aabb-tree, physics.contact-solver, physics.character-controller, audio.lookahead-scheduling, audio.adaptive-music-as-code, ai.navmesh-pathfinding, procedural.wave-function-collapse, vegetation.procedural-tree, ai.boids-flocking, ai.goal-oriented-action-planning, animation.critically-damped-spring, physics.stable-fluids, procedural.worley-noise, ai.utility-ai, ai.flow-field-pathfinding, physics.spatial-hash-grid, animation.fabrik-inverse-kinematics, ai.htn-planning, engine.channel-lane-asset-streaming, ui.accessibility-tree-updates, engine.shareable-state-codes]
 order_of_work:
   - Character movement and collision first.
   - Audio timing and adaptive music next, so sound stays in time.
@@ -11,3 +11,4 @@ order_of_work:
   - Let enemies plan with GOAP, smooth cameras and UI with springs, add fluid effects and cellular textures.
   - Score choices with utility AI, send crowds along flow fields, find neighbours with a spatial hash, and reach for things with FABRIK.
   - For enemies with long, authored routines, plan with an HTN domain instead of searching freely.
+  - Let players share a setup or a view as a short strict code or link.

@@ -7,17 +7,17 @@
 - id: oceans-and-rivers
   title: "Put convincing water in the game"
   summary: "Animated open sea, simple waves and fluid that moves."
-  cards: [water.fft-ocean, water.gerstner-waves, physics.stable-fluids, terrain.drainage-graph-erosion, water.caustics-and-depth-fog, physics.wave-probe-buoyancy]
+  cards: [water.fft-ocean, water.gerstner-waves, physics.stable-fluids, terrain.drainage-graph-erosion, water.caustics-and-depth-fog, physics.wave-probe-buoyancy, terrain.coastal-shelf-distance-sweep]
   packs: [ocean-and-sky]
 - id: skies-and-weather
   title: "Give the world a sky that changes"
   summary: "Physically based sky colour, aerial haze and clouds you can fly through."
-  cards: [atmosphere.sky-atmosphere-luts, atmosphere.precomputed-scattering, atmosphere.volumetric-clouds, atmosphere.collision-aware-rain]
+  cards: [atmosphere.sky-atmosphere-luts, atmosphere.precomputed-scattering, atmosphere.volumetric-clouds, atmosphere.collision-aware-rain, atmosphere.temporal-cloud-reprojection]
   packs: [ocean-and-sky, planet-sky-and-terrain, living-outdoors]
 - id: large-terrain
   title: "Make terrain that stretches to the horizon"
   summary: "Heightfields that erode naturally and stay cheap to draw at any distance."
-  cards: [terrain.geometry-clipmaps, terrain.particle-hydraulic-erosion, terrain.drainage-graph-erosion, procedural.fractal-noise, rendering.triplanar-mapping, terrain.cdlod-quadtree, terrain.cube-sphere-planet-patches, terrain.vehicle-track-deformation]
+  cards: [terrain.geometry-clipmaps, terrain.particle-hydraulic-erosion, terrain.drainage-graph-erosion, procedural.fractal-noise, rendering.triplanar-mapping, terrain.cdlod-quadtree, terrain.cube-sphere-planet-patches, terrain.vehicle-track-deformation, terrain.map-tile-streaming, terrain.nested-window-cascades, terrain.coastal-shelf-distance-sweep, engine.floating-origin-rebasing]
   packs: [planet-sky-and-terrain]
 - id: procedural-worlds
   title: "Generate levels and landscapes from rules"
@@ -42,7 +42,7 @@
 - id: frame-budget
   title: "Draw far more without missing the frame"
   summary: "Cull what cannot be seen, let the GPU build its own draws and keep memory and threads busy."
-  cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, rendering.multi-draw-batching, engine.gpu-radix-sort, tooling.duplicate-frame-suppression, rendering.edge-adaptive-upscaling, geometry.cluster-lod-dag, engine.frame-budgeted-work, tooling.adaptive-resolution-governor, tooling.scripted-flythrough-benchmark, engine.channel-lane-asset-streaming]
+  cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, rendering.multi-draw-batching, engine.gpu-radix-sort, tooling.duplicate-frame-suppression, rendering.edge-adaptive-upscaling, geometry.cluster-lod-dag, engine.frame-budgeted-work, tooling.adaptive-resolution-governor, tooling.scripted-flythrough-benchmark, engine.channel-lane-asset-streaming, atmosphere.temporal-cloud-reprojection]
   packs: [frame-budget]
 - id: collisions-and-physics
   title: "Make things collide, stack and bend"
@@ -52,7 +52,7 @@
 - id: controls-that-feel-good
   title: "Make a character or vehicle nice to control"
   summary: "Movement that does not stick to walls, cars that grip and cameras that cooperate."
-  cards: [physics.character-controller, physics.vehicle-suspension, camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring, gameplay.platformer-game-feel, camera.impulse-camera-shake, gameplay.input-rebinding, gameplay.tap-to-walk-pet]
+  cards: [physics.character-controller, physics.vehicle-suspension, camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring, gameplay.platformer-game-feel, camera.impulse-camera-shake, gameplay.input-rebinding, gameplay.tap-to-walk-pet, physics.banked-turn-flight-control]
   packs: [camera-kit]
 - id: camera-work
   title: "Keep the camera where the player needs it"
@@ -87,7 +87,7 @@
 - id: engine-foundations
   title: "Lay down the core of an engine"
   summary: "A stable update loop, data layout for entities, threads and memory."
-  cards: [tooling.fixed-timestep, ecs.archetype-storage, ecs.sparse-set-storage, tooling.job-system, engine.offset-allocator, ecs.system-scheduling, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, engine.save-load-serialization, engine.hot-reload, engine.gpu-radix-sort, animation.clip-compression-bit-rates, engine.channel-lane-asset-streaming]
+  cards: [tooling.fixed-timestep, ecs.archetype-storage, ecs.sparse-set-storage, tooling.job-system, engine.offset-allocator, ecs.system-scheduling, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, engine.save-load-serialization, engine.hot-reload, engine.gpu-radix-sort, animation.clip-compression-bit-rates, engine.channel-lane-asset-streaming, engine.floating-origin-rebasing, engine.shareable-state-codes]
   packs: [frame-budget]
 - id: sprites-and-text
   title: "Draw sprites and crisp text"

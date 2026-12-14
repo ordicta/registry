@@ -1,0 +1,35 @@
+{
+  "id": "terrain.map-tile-streaming",
+  "generator": "content/cards/terrain/map-tile-streaming.visual.ts",
+  "generator_sha256": "7b5fa54b990606648f709f545178209b18ec1c7f98825644a716a8839883f353",
+  "seed": 6,
+  "params": {
+    "windowM": 28000,
+    "tilesAcross": 11,
+    "maxZoom": 13,
+    "requestsPerBatch": 44,
+    "latitudeDeg": 68
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": 8,
+  "stillAt": 0.5,
+  "alt": "Left, a square map window of map tiles seen from above with a north-east pointing aircraft marker at its lower left and the window centre eleven kilometres ahead of it. The first forty-four tiles in request order are filled and numbered, starting near the window centre and spreading mostly ahead of the aircraft; the remaining tiles are dim. Right, a staircase chart of the tile zoom level chosen for the same window as latitude rises from the equator to eighty-five degrees: thirteen at the equator, then twelve, eleven and ten, with the tile edge length in kilometres labelled at four latitudes.",
+  "domain": "terrain",
+  "hero": {
+    "file": "map-tile-streaming.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51828
+  },
+  "thumb": {
+    "file": "map-tile-streaming.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20404
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

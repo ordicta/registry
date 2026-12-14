@@ -1,0 +1,33 @@
+{
+  "id": "engine.floating-origin-rebasing",
+  "generator": "content/cards/engine/floating-origin-rebasing.visual.ts",
+  "generator_sha256": "20a10d2486c0c62fbfc8bdf8e7906c4d3f60563691dbe4c2b8a2cc0428df6627",
+  "seed": 3,
+  "params": {
+    "thresholdM": 30000,
+    "flightKm": 900,
+    "speedMps": 220
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": 8,
+  "stillAt": 0.5,
+  "alt": "Three panels about moving the origin with a flying aircraft. Top: a long bending flight track with about thirty short ticks where the local origin was moved after the aircraft passed thirty kilometres from it. Bottom left: the aircraft's distance from the local origin as a sawtooth that never passes thirty kilometres, against a straight line that keeps climbing past nine hundred kilometres when the origin is never moved. Bottom right: the smallest step a 32-bit float can store, rising from about two millimetres at thirty kilometres to about sixty-three millimetres at nine hundred kilometres and one metre at ten thousand kilometres.",
+  "domain": "engine",
+  "hero": {
+    "file": "floating-origin-rebasing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 46378
+  },
+  "thumb": {
+    "file": "floating-origin-rebasing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16306
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}
