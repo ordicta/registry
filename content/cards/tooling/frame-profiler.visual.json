@@ -1,0 +1,33 @@
+{
+  "id": "tooling.frame-profiler",
+  "generator": "content/cards/tooling/frame-profiler.visual.ts",
+  "generator_sha256": "370bef01e7efc053672046fc1db796ad7814128362a4388a495519d238d25176",
+  "seed": 1,
+  "params": {
+    "threads": 2,
+    "scopes": 9,
+    "record": "begin id ts data size ... end ts"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.98,
+  "alt": "A flame graph for one game frame on two thread lanes. The main thread's full-width frame bar has update and render beneath it, which split further into physics, AI, culling and draw calls; a worker thread lane shows a solver job. A playhead sweeps across while bars appear as their scopes end. Underneath, a strip of hex bytes shows the recorded stream for the main thread, with begin and end markers highlighted.",
+  "domain": "tooling",
+  "hero": {
+    "file": "frame-profiler.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 39902
+  },
+  "thumb": {
+    "file": "frame-profiler.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13888
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

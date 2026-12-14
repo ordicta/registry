@@ -1,0 +1,26 @@
+import { define, backdrop, tag, pal, dot, glowLine, rrect, pixels, noise2, fbm, clamp, mix, rng, ease, smooth, camera, project, camRay, hitSphere, v3 } from "../../../packages/visuals/src/kit.ts";
+import type { V3 } from "../../../packages/visuals/src/kit.ts";
+// Edge-adaptive upscaling, run for real at 4x on a 40x40 source: left nearest, middle bilinear, right a 12-tap
+// edge-adaptive kernel (gradient direction and strength from the four nearest pixels, a Lanczos-2 style lobe stretched
+// along the edge with the negative lobe scaled by edge strength, clamped to the min and max of the nearest four),
+// followed by contrast-adaptive sharpening on a 5-tap cross. A simplified version of the FSR 1 passes, not AMD's code.
+const SW = 40, OW = 160;
+const src = (rot: number) => { const a = new Float32Array(SW * SW); for (let y = 0; y < SW; y++) for (let x = 0; x < SW; x++) { let s = 0; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const px = (x + (i + 0.5) / 4) / SW - 0.5, py = (y + (j + 0.5) / 4) / SW - 0.5; const rx = px * Math.cos(rot) - py * Math.sin(rot), ry = px * Math.sin(rot) + py * Math.cos(rot); const ring = Math.abs(Math.hypot(px, py) - 0.36) < 0.035 ? 1 : 0; const bar = Math.abs(ry) < 0.05 && Math.abs(rx) < 0.3 ? 1 : 0; const st = Math.abs(rx) < 0.02 && ry > 0.1 && ry < 0.3 ? 1 : 0; s += Math.max(ring, bar, st); } a[y * SW + x] = 0.12 + 0.8 * s / 16; } return a; };
+const at = (a: Float32Array, x: number, y: number) => a[clamp(y, 0, SW - 1) * SW + clamp(x, 0, SW - 1)];
+const lob = (d: number) => { if (d >= 2) return 0; if (d < 1e-4) return 1; const p = Math.PI * d; return (Math.sin(p) / p) * (Math.sin(p / 2) / (p / 2)); };
+const TAPS = [[0, -1], [1, -1], [-1, 0], [0, 0], [1, 0], [2, 0], [-1, 1], [0, 1], [1, 1], [2, 1], [0, 2], [1, 2]];
+function easu(a: Float32Array) { const o = new Float32Array(OW * OW); for (let y = 0; y < OW; y++) for (let x = 0; x < OW; x++) { const sx = (x + 0.5) * SW / OW - 0.5, sy = (y + 0.5) * SW / OW - 0.5; const fx = Math.floor(sx), fy = Math.floor(sy), ux = sx - fx, uy = sy - fy;
+  let gx = 0, gy = 0, len = 0; const corner = [[0, 0, (1 - ux) * (1 - uy)], [1, 0, ux * (1 - uy)], [0, 1, (1 - ux) * uy], [1, 1, ux * uy]];
+  for (const [cx, cy, w] of corner) { const X = fx + cx, Y = fy + cy; const dx = at(a, X + 1, Y) - at(a, X - 1, Y), dy = at(a, X, Y + 1) - at(a, X, Y - 1); gx += dx * w; gy += dy * w; len += clamp(Math.hypot(dx, dy) * 2) * w; }
+  const gl = Math.hypot(gx, gy); let nx = 1, ny = 0; if (gl > 1e-4) { nx = gx / gl; ny = gy / gl; } const stretch = 1 + len; let s = 0, ws = 0, mn = 9, mx = -9;
+  for (const [tx, ty] of TAPS) { const X = fx + tx, Y = fy + ty; const v = at(a, X, Y); const ox = X - sx, oy = Y - sy; const across = ox * nx + oy * ny, along = -ox * ny + oy * nx; const d = Math.hypot(across, along / stretch); let w = lob(d); if (w < 0) w *= len; s += v * w; ws += w; if ((tx === 0 || tx === 1) && (ty === 0 || ty === 1)) { mn = Math.min(mn, v); mx = Math.max(mx, v); } }
+  o[y * OW + x] = clamp(s / (ws || 1), mn, mx); } return o; }
+function rcas(a: Float32Array, sharp = 0.8) { const o = new Float32Array(OW * OW); const A = (x: number, y: number) => a[clamp(y, 0, OW - 1) * OW + clamp(x, 0, OW - 1)]; for (let y = 0; y < OW; y++) for (let x = 0; x < OW; x++) { const c = A(x, y), n = A(x, y - 1), s = A(x, y + 1), e = A(x + 1, y), w = A(x - 1, y); const mn = Math.min(c, n, s, e, w), mx = Math.max(c, n, s, e, w); const hitMin = mn / (4 * mx + 1e-5), hitMax = (1 - mx) / (4 * mn - 4 - 1e-5); const l = clamp(Math.max(-hitMin, hitMax), -0.1875, 0) * sharp; o[y * OW + x] = clamp((l * (n + s + e + w) + c) / (4 * l + 1)); } return o; }
+export default define<{}>({ domain: "rendering", seed: 4, params: { source: SW, output: OW, taps: 12, sharpness: 0.8 }, illustrative: true, animated: true, seconds: 12, stillAt: 0.08,
+  alt: "Three square panels of the same slowly rotating ring-and-bar shape upscaled four times from a tiny 40 by 40 image. The left panel is blocky, the middle one is smooth but blurry, and the right one has clean, sharp diagonal and curved edges without blocky stair steps.",
+  setup() { return {}; },
+  draw(g) { backdrop(g, "rendering", false); const a = src(g.t * Math.PI * 2 * 0.25 + 0.3); const up = rcas(easu(a)); const p = pal("rendering");
+    const bil = (u: number, v: number) => { const sx = u * SW - 0.5, sy = v * SW - 0.5; const fx = Math.floor(sx), fy = Math.floor(sy), ux = sx - fx, uy = sy - fy; return mix(mix(at(a, fx, fy), at(a, fx + 1, fy), ux), mix(at(a, fx, fy + 1), at(a, fx + 1, fy + 1), ux), uy); };
+    const panels: [string, (u: number, v: number) => number][] = [["nearest", (u, v) => at(a, Math.floor(u * SW), Math.floor(v * SW))], ["bilinear", bil], ["edge-adaptive + sharpen", (u, v) => up[Math.min(OW - 1, Math.floor(v * OW)) * OW + Math.min(OW - 1, Math.floor(u * OW))]]];
+    panels.forEach(([name, f], i) => { const x0 = 20 + i * 208; pixels(g, x0, 70, 184, 184, (u, v, out) => { const l = f(u, v); out[0] = l * 0.9; out[1] = l * 0.95; out[2] = l; }, 0.5); g.ctx.strokeStyle = i === 2 ? p.glow : "#ffffff30"; g.ctx.strokeRect(x0, 70, 184, 184); tag(g, name, x0 + 92, 276, { align: "center", size: 10, maxW: 190 }); });
+    tag(g, "40x40 source upscaled 4x", 18, 22, { maxW: 260 }); tag(g, "12 taps, kernel follows the edge", 622, 22, { align: "right", size: 10, maxW: 240 }); } });

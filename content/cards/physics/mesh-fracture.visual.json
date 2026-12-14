@@ -1,0 +1,33 @@
+{
+  "id": "physics.mesh-fracture",
+  "generator": "content/cards/physics/mesh-fracture.visual.ts",
+  "generator_sha256": "f29bf5b6357191b72a672ab40e5f06059483b1505fc83b8f4680e4c5a908d17d",
+  "seed": 17,
+  "params": {
+    "fragments": 9,
+    "plane": "random through bounds",
+    "queue": "FIFO"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.7,
+  "alt": "A grey rock outline in the middle of the frame. One by one, straight cut lines slash through pieces of it, each cut leaving a bright orange edge where the new faces are. When nine fragments exist, they separate and tumble apart and fall, each piece's freshly cut faces glowing orange while the original outer surface stays grey.",
+  "domain": "physics",
+  "hero": {
+    "file": "mesh-fracture.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 35824
+  },
+  "thumb": {
+    "file": "mesh-fracture.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12512
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

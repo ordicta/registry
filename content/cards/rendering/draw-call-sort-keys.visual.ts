@@ -1,0 +1,19 @@
+import { define, backdrop, tag, pal, dot, glowLine, rrect, pixels, noise2, fbm, clamp, mix, rng, ease } from "../../../packages/visuals/src/kit.ts";
+// Draw call sort keys, computed for real: 28 draws with random view (0-2), program (0-5), blend (0-1) and 12-bit depth are
+// packed into 64-bit keys (BigInt) with the layout [view 3 | draw 1 | mode 2 | blend 2 | alphaRef 1 | program 9 | depth 32]
+// for program mode, then sorted. The loop animates every draw sliding from submission order to key order and counts the
+// program and blend binds a renderer would issue before and after.
+type D = { view: number; prog: number; blend: number; depth: number; key: bigint; i: number };
+const COL = ["#5ce1e6", "#a78bfa", "#facc15", "#ff6fa8", "#34d399", "#ff9a5a"];
+const binds = (a: D[]) => { let n = 0, lp = -1, lb = -1, lv = -1; for (const d of a) { if (d.prog !== lp || d.blend !== lb || d.view !== lv) n++; lp = d.prog; lb = d.blend; lv = d.view; } return n; };
+export default define<{ sub: D[]; sorted: D[]; before: number; after: number }>({ domain: "rendering", seed: 6, params: { draws: 28, views: 3, programs: 6, layout: "view|draw|mode|blend|alpha|program|depth" }, illustrative: false, animated: true, seconds: 10, stillAt: 0.95,
+  alt: "Two columns of coloured bars, one per draw call. On the left they are in the jumbled order the game submitted them, colours alternating constantly. Each bar slides across to a new row so that, on the right, draws are grouped by render pass, then by blend mode, then by shader colour, with depth increasing inside each group. A bit-field diagram of the 64-bit key sits at the top, and counters show the number of state changes falling from the jumbled order to the sorted one.",
+  setup(rand) { const sub: D[] = []; for (let i = 0; i < 28; i++) { const view = (rand() * 3) | 0, prog = (rand() * 6) | 0, blend = rand() < 0.25 ? 1 : 0, depth = (rand() * 4096) | 0; const key = (BigInt(view) << 61n) | (1n << 60n) | (BigInt(blend) << 56n) | (BigInt(prog) << 46n) | BigInt(depth); sub.push({ view, prog, blend, depth, key, i }); }
+    const sorted = sub.slice().sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0)); return { sub, sorted, before: binds(sub), after: binds(sorted) }; },
+  draw(g, S) { backdrop(g, "rendering", false); const { ctx } = g; const p = pal("rendering"); const k = ease(clamp((g.t - 0.15) / 0.6)); const rowH = 9.4, y0 = 86;
+    const fields: [string, number, string][] = [["view", 3, "#ff6fa8"], ["draw", 1, "#ffffff"], ["mode", 2, "#7ad7ff"], ["blend", 2, "#facc15"], ["alpha", 1, "#c084fc"], ["program", 9, "#34d399"], ["depth", 32, "#5ce1e6"], ["unused", 14, "#334"]];
+    let fx = 40; const fw = 560 / 64; fields.forEach(([n, b, c]) => { ctx.fillStyle = c; ctx.globalAlpha = 0.75; ctx.fillRect(fx, 30, b * fw - 1, 14); ctx.globalAlpha = 1; if (b >= 2) { ctx.fillStyle = "#0b0f18"; ctx.font = "9px ui-sans-serif, system-ui"; ctx.fillText(n, fx + 2, 41); } fx += b * fw; });
+    tag(g, "64-bit key, high bits first", 40, 62, { size: 10, maxW: 200 });
+    S.sub.forEach((d, i) => { const j = S.sorted.indexOf(d); const x = mix(60, 360, k), y = mix(y0 + i * rowH, y0 + j * rowH, k); ctx.fillStyle = COL[d.prog]; ctx.globalAlpha = d.blend ? 0.55 : 0.95; ctx.fillRect(x, y, 30 + d.view * 0, rowH - 2); ctx.globalAlpha = 1; ctx.fillStyle = "#ffffffcc"; ctx.font = "8px ui-monospace, monospace"; ctx.fillText("v" + d.view + " p" + d.prog + (d.blend ? " a" : "") + " z" + d.depth, x + 34, y + 7); });
+    tag(g, "submission order: " + S.before + " state changes", 60, y0 - 12, { size: 10, maxW: 220 }); if (k > 0.98) tag(g, "sorted by key: " + S.after + " state changes", 360, y0 - 12, { size: 10, maxW: 220, color: p.glow });
+    tag(g, "28 draws, seed 6: v = view, p = program, a = alpha blended, z = depth", 320, 352, { align: "center", size: 10, maxW: 560 }); } });

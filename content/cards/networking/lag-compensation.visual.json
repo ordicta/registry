@@ -1,0 +1,34 @@
+{
+  "id": "networking.lag-compensation",
+  "generator": "content/cards/networking/lag-compensation.visual.ts",
+  "generator_sha256": "06ea0b6382e85d490920f2e1606b2bf699204f4b21f615dc761f3af21b422e91",
+  "seed": 1,
+  "params": {
+    "tick": "20 Hz",
+    "latency": "150 ms",
+    "interpolation": "100 ms",
+    "rewind": "250 ms"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.5,
+  "alt": "Top-down view. A target circle races along a looping path, leaving a trail of small dots, one per server tick. A shooter at the bottom fires a line at a faded ghost of the target slightly behind its live position, which is where the shooter saw it. The server's rewound hitbox appears on the trail at that point between two recorded dots, the shot line passes through it and it flashes as a hit, while a dashed line to the live position shows that without rewinding the shot would have missed.",
+  "domain": "networking",
+  "hero": {
+    "file": "lag-compensation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 28658
+  },
+  "thumb": {
+    "file": "lag-compensation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10594
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

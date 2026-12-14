@@ -1,0 +1,33 @@
+{
+  "id": "rendering.toon-shading-outlines",
+  "generator": "content/cards/rendering/toon-shading-outlines.visual.ts",
+  "generator_sha256": "04bac50a7dd76df978189e5d7d754bdd9e84ba207118ba8d71e2dfa64ffa46cc",
+  "seed": 3,
+  "params": {
+    "mid": 0.5,
+    "softness": 0.05,
+    "outlinePixels": 3
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.15,
+  "alt": "Three spheres on a dark background. The left one has smooth gradient lighting. The two on the right, one near and one further away, have flat colour with a crisp boundary between a lit side and a purple-tinted shadow side, each ringed by a dark outline of the same on-screen thickness. As the light swings round, the hard shadow edge sweeps across the toon spheres.",
+  "domain": "rendering",
+  "hero": {
+    "file": "toon-shading-outlines.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 26898
+  },
+  "thumb": {
+    "file": "toon-shading-outlines.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10170
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 32.8
+  }
+}

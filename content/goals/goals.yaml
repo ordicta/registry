@@ -12,8 +12,8 @@
 - id: skies-and-weather
   title: "Give the world a sky that changes"
   summary: "Physically based sky colour, aerial haze and clouds you can fly through."
-  cards: [atmosphere.sky-atmosphere-luts, atmosphere.precomputed-scattering, atmosphere.volumetric-clouds]
-  packs: [ocean-and-sky, planet-sky-and-terrain]
+  cards: [atmosphere.sky-atmosphere-luts, atmosphere.precomputed-scattering, atmosphere.volumetric-clouds, atmosphere.collision-aware-rain]
+  packs: [ocean-and-sky, planet-sky-and-terrain, living-outdoors]
 - id: large-terrain
   title: "Make terrain that stretches to the horizon"
   summary: "Heightfields that erode naturally and stay cheap to draw at any distance."
@@ -22,13 +22,13 @@
 - id: procedural-worlds
   title: "Generate levels and landscapes from rules"
   summary: "Noise, tile constraints, scattering and grammars that produce content instead of hand-placing it."
-  cards: [procedural.noise-simplex, procedural.fractal-noise, procedural.worley-noise, procedural.wave-function-collapse, procedural.poisson-disk-sampling, procedural.cellular-automata-caves, procedural.l-systems, procedural.marching-squares, geometry.delaunay-triangulation]
+  cards: [procedural.noise-simplex, procedural.fractal-noise, procedural.worley-noise, procedural.wave-function-collapse, procedural.poisson-disk-sampling, procedural.cellular-automata-caves, procedural.l-systems, procedural.marching-squares, geometry.delaunay-triangulation, procedural.dungeon-architect, procedural.markov-rewrite-rules, procedural.rule-based-autotiling, procedural.name-generation, geometry.irregular-quad-grid, terrain.world-map-generation, procedural.physarum-slime-mold]
   packs: [procedural-worlds]
 - id: plants-and-forests
   title: "Cover the ground with trees and plants"
   summary: "Grow trees from rules and keep thousands of them cheap at a distance."
-  cards: [vegetation.procedural-tree, procedural.l-systems, rendering.octahedral-impostors, procedural.poisson-disk-sampling]
-  packs: []
+  cards: [vegetation.procedural-tree, procedural.l-systems, rendering.octahedral-impostors, procedural.poisson-disk-sampling, vegetation.grass-blade-fields]
+  packs: [living-outdoors]
 - id: lighting-quality
   title: "Light scenes the way real light behaves"
   summary: "Shadows, bounced light, ambient occlusion and many lights at once."
@@ -37,32 +37,32 @@
 - id: image-quality
   title: "Make the final image clean and sharp"
   summary: "Anti-aliasing, upscaling, tone mapping and post effects."
-  cards: [rendering.temporal-antialiasing, rendering.fxaa, rendering.upscaling-reactive-mask, rendering.aces-filmic-tone-mapping, rendering.mip-chain-bloom, rendering.dual-kawase-blur]
+  cards: [rendering.temporal-antialiasing, rendering.fxaa, rendering.upscaling-reactive-mask, rendering.aces-filmic-tone-mapping, rendering.mip-chain-bloom, rendering.dual-kawase-blur, rendering.edge-adaptive-upscaling, rendering.toon-shading-outlines]
   packs: []
 - id: frame-budget
   title: "Draw far more without missing the frame"
   summary: "Cull what cannot be seen, let the GPU build its own draws and keep memory and threads busy."
-  cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors]
+  cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, rendering.multi-draw-batching, engine.gpu-radix-sort, tooling.duplicate-frame-suppression, rendering.edge-adaptive-upscaling]
   packs: [frame-budget]
 - id: collisions-and-physics
   title: "Make things collide, stack and bend"
   summary: "Broad phase, exact contact tests, solvers and soft constraints."
-  cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints]
+  cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints, physics.mesh-fracture]
   packs: []
 - id: controls-that-feel-good
   title: "Make a character or vehicle nice to control"
   summary: "Movement that does not stick to walls, cars that grip and cameras that cooperate."
-  cards: [physics.character-controller, physics.vehicle-suspension, camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring]
+  cards: [physics.character-controller, physics.vehicle-suspension, camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring, gameplay.platformer-game-feel, camera.impulse-camera-shake, gameplay.input-rebinding]
   packs: [camera-kit]
 - id: camera-work
   title: "Keep the camera where the player needs it"
   summary: "Follow modes for 2D and 3D games and keeping the camera out of walls."
-  cards: [camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring]
+  cards: [camera.third-person-camera, camera.platformer-camera, animation.critically-damped-spring, camera.impulse-camera-shake, camera.virtual-camera-rigs, tooling.camera-capture-hooks]
   packs: [camera-kit]
 - id: character-animation
   title: "Animate characters that move naturally"
   summary: "Skinning, blending, motion matching and limbs that reach their targets."
-  cards: [animation.linear-blend-skinning, animation.dual-quaternion-skinning, animation.motion-matching, animation.inertialization, animation.two-bone-ik, animation.fabrik-inverse-kinematics, animation.ccd-inverse-kinematics, animation.quaternion-slerp, animation.catmull-rom-splines]
+  cards: [animation.linear-blend-skinning, animation.dual-quaternion-skinning, animation.motion-matching, animation.inertialization, animation.two-bone-ik, animation.fabrik-inverse-kinematics, animation.ccd-inverse-kinematics, animation.quaternion-slerp, animation.catmull-rom-splines, animation.procedural-leg-stepping]
   packs: [character-motion]
 - id: npc-brains
   title: "Give enemies and NPCs believable behaviour"
@@ -72,13 +72,13 @@
 - id: online-play
   title: "Make online play feel instant"
   summary: "Reliable messages over UDP, prediction, interpolation and rollback."
-  cards: [networking.reliable-udp, networking.client-side-prediction, networking.snapshot-interpolation, networking.rollback, tooling.fixed-timestep]
-  packs: [multiplayer-core, rollback-versus]
+  cards: [networking.reliable-udp, networking.client-side-prediction, networking.snapshot-interpolation, networking.rollback, tooling.fixed-timestep, networking.deterministic-lockstep, networking.lag-compensation, networking.interest-management, networking.state-replication]
+  packs: [multiplayer-core, rollback-versus, authoritative-server, rts-lockstep]
 - id: sound
   title: "Add sound and music that react to play"
   summary: "Scheduling on the audio clock, mixing graphs and 3D sound."
-  cards: [audio.lookahead-scheduling, audio.adaptive-music-as-code, audio.node-graph-mixing, audio.binaural-hrtf]
-  packs: []
+  cards: [audio.lookahead-scheduling, audio.adaptive-music-as-code, audio.node-graph-mixing, audio.binaural-hrtf, audio.reverb-time-estimation, audio.procedural-creature-calls]
+  packs: [living-outdoors]
 - id: turn-based-games
   title: "Run a turn-based or roguelike game"
   summary: "Fair turn order across speeds, field of view and generated dungeons."
@@ -87,7 +87,7 @@
 - id: engine-foundations
   title: "Lay down the core of an engine"
   summary: "A stable update loop, data layout for entities, threads and memory."
-  cards: [tooling.fixed-timestep, ecs.archetype-storage, ecs.sparse-set-storage, tooling.job-system, engine.offset-allocator]
+  cards: [tooling.fixed-timestep, ecs.archetype-storage, ecs.sparse-set-storage, tooling.job-system, engine.offset-allocator, ecs.system-scheduling, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, engine.save-load-serialization, engine.hot-reload, engine.gpu-radix-sort]
   packs: [frame-budget]
 - id: sprites-and-text
   title: "Draw sprites and crisp text"
@@ -98,4 +98,9 @@
   title: "Write shader effects that look striking"
   summary: "Ray marching, distance fields and screen-space tricks, with compiled shader examples."
   cards: [rendering.sdf-sphere-tracing, rendering.parallax-occlusion-mapping, rendering.triplanar-mapping, procedural.worley-noise, rendering.screen-space-reflections]
+  packs: []
+- id: tools-and-debug-views
+  title: "Build in-game tools and debug views"
+  summary: "Panels, profilers and inspectors that help you see what the game is doing while it runs."
+  cards: [ui.immediate-mode-ui, tooling.frame-profiler, ecs.system-scheduling, engine.hot-reload, gameplay.input-rebinding, tooling.camera-capture-hooks]
   packs: []

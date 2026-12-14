@@ -1,0 +1,33 @@
+{
+  "id": "rendering.frame-graph",
+  "generator": "content/cards/rendering/frame-graph.visual.ts",
+  "generator_sha256": "55f087f043ce7f0e6647f949619a72944c230daabcb864cede91d0dd6dde7c8e",
+  "seed": 1,
+  "params": {
+    "passes": 9,
+    "culling": "refcount + stack",
+    "sideEffects": "readback, present"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.98,
+  "alt": "A left-to-right graph of render passes as rounded boxes connected through texture nodes. First every pass is shown. Then the debug overlay and blur passes and the textures only they produce fade out as culled, while a readback pass marked as a side effect stays. Finally a lifetime chart appears below: one bar per surviving texture spanning from the first pass that uses it to the last, showing which textures could share memory.",
+  "domain": "rendering",
+  "hero": {
+    "file": "frame-graph.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 34270
+  },
+  "thumb": {
+    "file": "frame-graph.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13066
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

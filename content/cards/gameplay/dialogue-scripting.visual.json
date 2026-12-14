@@ -1,0 +1,33 @@
+{
+  "id": "gameplay.dialogue-scripting",
+  "generator": "content/cards/gameplay/dialogue-scripting.visual.ts",
+  "generator_sha256": "a40d288fc393959784a453cec85a87b16e8956c1a2995dc92fad10303b02fd0a",
+  "seed": 1,
+  "params": {
+    "containers": 4,
+    "picks": "bribe, ask, leave",
+    "onceOnly": true
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.98,
+  "alt": "Left: four boxes for the story's knots, gate, bribe, ask and leave, each listing its lines, choices and jumps, with a glowing marker stepping through them and a visit counter on each. Right: a chat-like transcript builds up: the guard line, three choices with one picked, the result, and back at the gate a shorter choice list because the bribe option was once-only, until the ending line.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "dialogue-scripting.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 65666
+  },
+  "thumb": {
+    "file": "dialogue-scripting.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23130
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

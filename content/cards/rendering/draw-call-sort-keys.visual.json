@@ -1,0 +1,34 @@
+{
+  "id": "rendering.draw-call-sort-keys",
+  "generator": "content/cards/rendering/draw-call-sort-keys.visual.ts",
+  "generator_sha256": "b1fe16644c53786f71ce866e43310a872f8962da455b7d0455ead855ec023a44",
+  "seed": 6,
+  "params": {
+    "draws": 28,
+    "views": 3,
+    "programs": 6,
+    "layout": "view|draw|mode|blend|alpha|program|depth"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.95,
+  "alt": "Two columns of coloured bars, one per draw call. On the left they are in the jumbled order the game submitted them, colours alternating constantly. Each bar slides across to a new row so that, on the right, draws are grouped by render pass, then by blend mode, then by shader colour, with depth increasing inside each group. A bit-field diagram of the 64-bit key sits at the top, and counters show the number of state changes falling from the jumbled order to the sorted one.",
+  "domain": "rendering",
+  "hero": {
+    "file": "draw-call-sort-keys.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 45492
+  },
+  "thumb": {
+    "file": "draw-call-sort-keys.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16082
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

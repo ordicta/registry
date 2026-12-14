@@ -1,0 +1,33 @@
+{
+  "id": "engine.hot-reload",
+  "generator": "content/cards/engine/hot-reload.visual.ts",
+  "generator_sha256": "9820ed2722497ade917a486153a3a39de8cb1d18a66069193aedef59f8ffa4ed",
+  "seed": 1,
+  "params": {
+    "before": "speed 60",
+    "after": "speed 140",
+    "reloadAt": "4 s"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A small game view where a square patrols left and right, counting laps. Midway a reload banner appears: the object's fields are written out as a little saved record, the box labelled plugin v1 is swapped for plugin v2, and the record is read back in. The square continues from exactly the same spot and lap count but now moves more than twice as fast, leaving a trail, a new feature that started at its default.",
+  "domain": "engine",
+  "hero": {
+    "file": "hot-reload.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 26636
+  },
+  "thumb": {
+    "file": "hot-reload.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9352
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

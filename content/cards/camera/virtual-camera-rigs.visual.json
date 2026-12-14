@@ -1,0 +1,33 @@
+{
+  "id": "camera.virtual-camera-rigs",
+  "generator": "content/cards/camera/virtual-camera-rigs.visual.ts",
+  "generator_sha256": "5a19e7f68d1142b4b5b07f74f3e776c8b279aef3ed58e82f28d49425b36d2b42",
+  "seed": 1,
+  "params": {
+    "virtualCameras": 3,
+    "tweenSeconds": 1.2,
+    "priorityChanges": 2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.36,
+  "alt": "Top-down room with a runner looping around it. Three dashed camera cones mark virtual cameras: one trails the runner, one is fixed at a doorway, one frames the runner and a goal flag. A solid glowing cone, the real camera, sits on the highest-priority virtual camera and sweeps smoothly to another one each time priorities change.",
+  "domain": "camera",
+  "hero": {
+    "file": "virtual-camera-rigs.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 25422
+  },
+  "thumb": {
+    "file": "virtual-camera-rigs.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9160
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.7
+  }
+}

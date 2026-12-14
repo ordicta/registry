@@ -1,0 +1,33 @@
+{
+  "id": "atmosphere.collision-aware-rain",
+  "generator": "content/cards/atmosphere/collision-aware-rain.visual.ts",
+  "generator_sha256": "51cf82926352b7b01ff6ba81ad14344b9bc17b0e8ad3b9bb18ee0e2432510158",
+  "seed": 7,
+  "params": {
+    "drops": 700,
+    "splashes": 40,
+    "boxWidth": 420
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.45,
+  "alt": "A side view of rolling ground with a small house and a round tree, scrolling as a camera moves right. Rain streaks fill a box just ahead of the camera, stop on the roof, the tree canopy and the ground instead of passing through, and small splash rings pop up on those surfaces. The dry areas under the roof and canopy stay clear of rain, and a faint line traces the height map.",
+  "domain": "atmosphere",
+  "hero": {
+    "file": "collision-aware-rain.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 64016
+  },
+  "thumb": {
+    "file": "collision-aware-rain.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21330
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

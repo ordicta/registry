@@ -1,0 +1,21 @@
+import { define, backdrop, tag, pal, dot, glowLine, rrect, pixels, noise2, fbm, clamp, mix, rng } from "../../../packages/visuals/src/kit.ts";
+// Frame profiler, run for real against a fake clock: a scripted frame with nested scopes (update, physics, broadphase,
+// solver, ai, render, culling, draw) on two threads is recorded into byte streams exactly as begin/end records with a
+// size placeholder patched at the end, then parsed back into a tree and drawn as a flame graph. Durations come from
+// the scripted workload (deterministic), not from timing this machine. The stream bytes are shown underneath.
+type Sc = { name: string; s: number; e: number; d: number; th: number };
+export default define<{ scopes: Sc[]; bytes: number[][]; frame: number }>({ domain: "tooling", seed: 1, params: { threads: 2, scopes: 9, record: "begin id ts data size ... end ts" }, illustrative: false, animated: true, seconds: 9, stillAt: 0.98,
+  alt: "A flame graph for one game frame on two thread lanes. The main thread's full-width frame bar has update and render beneath it, which split further into physics, AI, culling and draw calls; a worker thread lane shows a solver job. A playhead sweeps across while bars appear as their scopes end. Underneath, a strip of hex bytes shows the recorded stream for the main thread, with begin and end markers highlighted.",
+  setup() { let clock = 0; const streams: number[][] = [[], []]; const names: string[] = []; const open: [number, number, number][] = []; const scopes: Sc[] = []; const depth = [0, 0];
+    const id = (n: string) => { let i = names.indexOf(n); if (i < 0) { names.push(n); i = names.length - 1; } return i; };
+    const begin = (th: number, n: string) => { const st = streams[th]; st.push(0x42, id(n)); const ts = st.length; st.push(0, 0, 0, 0); const sz = st.length; st.push(0xff, 0xff); st[ts] = clock & 255; st[ts + 1] = (clock >> 8) & 255; open.push([th, sz, clock]); scopes.push({ name: n, s: clock, e: -1, d: depth[th]++, th }); };
+    const end = (th: number) => { const st = streams[th]; const [, sz] = open.pop()!; st.push(0x45, clock & 255, (clock >> 8) & 255, 0, 0); const len = st.length - sz; st[sz] = len & 255; st[sz + 1] = len >> 8; depth[th]--; const sc = [...scopes].reverse().find((x) => x.th === th && x.e < 0)!; sc.e = clock; };
+    const work = (us: number) => (clock += us);
+    begin(0, "frame"); begin(0, "update"); begin(0, "physics"); begin(0, "broadphase"); work(900); end(0); begin(1, "solver"); work(2200); end(1); work(300); end(0); begin(0, "ai"); work(1400); end(0); end(0); begin(0, "render"); begin(0, "culling"); work(800); end(0); begin(0, "draw"); work(2600); end(0); end(0); work(200); end(0);
+    return { scopes, bytes: streams, frame: clock }; },
+  draw(g, S) { backdrop(g, "tooling", false); const { ctx } = g; const p = pal("tooling"); const sx = 580 / S.frame, x0 = 30; const ph = clamp(g.t / 0.9) * S.frame; const cols = ["#5ce1e6", "#a78bfa", "#facc15", "#ff6fa8", "#34d399", "#ff9a5a", "#7ad7ff", "#c084fc", "#ffd36b"];
+    tag(g, "main thread", x0, 44, { size: 10, maxW: 120 }); tag(g, "worker thread", x0, 194, { size: 10, maxW: 120 });
+    S.scopes.forEach((s, i) => { if (s.s > ph) return; const e = Math.min(s.e, ph); const y = (s.th ? 210 : 60) + s.d * 28; rrect(ctx, x0 + s.s * sx, y, Math.max(2, (e - s.s) * sx - 2), 24, 4); ctx.fillStyle = cols[i % cols.length]; ctx.globalAlpha = s.e <= ph ? 0.85 : 0.4; ctx.fill(); ctx.globalAlpha = 1; if ((e - s.s) * sx > 50) { ctx.fillStyle = "#0b0f18"; ctx.font = "10px ui-sans-serif, system-ui"; ctx.fillText(s.name + "  " + ((s.e - s.s) / 1000).toFixed(1) + " ms", x0 + s.s * sx + 5, y + 16); } });
+    ctx.strokeStyle = "#ffffff88"; ctx.beginPath(); ctx.moveTo(x0 + ph * sx, 52); ctx.lineTo(x0 + ph * sx, 250); ctx.stroke();
+    ctx.font = "8px ui-monospace, monospace"; S.bytes[0].slice(0, 60).forEach((b, i) => { ctx.fillStyle = b === 0x42 ? "#34d399" : b === 0x45 ? "#ff6fa8" : "#8aa0bf"; ctx.fillText(b.toString(16).padStart(2, "0"), x0 + (i % 30) * 19.3, 290 + Math.floor(i / 30) * 14); });
+    tag(g, "main stream: 42 = begin, 45 = end; size field patched when the scope closes", x0, 270, { size: 9, maxW: 420 }); tag(g, "frame " + (S.frame / 1000).toFixed(1) + " ms (scripted workload)", 610, 22, { align: "right", size: 10, maxW: 240 }); } });

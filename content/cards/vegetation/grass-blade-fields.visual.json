@@ -1,0 +1,33 @@
+{
+  "id": "vegetation.grass-blade-fields",
+  "generator": "content/cards/vegetation/grass-blade-fields.visual.ts",
+  "generator_sha256": "9cd82fa4c54cc90f7b0d7512a6fff3fb4ea580c174909d4a135eaf8107b51d75",
+  "seed": 6,
+  "params": {
+    "blades": 2400,
+    "areaMetres": 24,
+    "windLayers": 2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.3,
+  "alt": "A low view over a field of thin green grass blades under a dusk sky, moving forward continuously. Gusts roll across the field as bands of blades lean over together, and blades thin out softly toward the far edge instead of ending in a hard line.",
+  "domain": "vegetation",
+  "hero": {
+    "file": "grass-blade-fields.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 77094
+  },
+  "thumb": {
+    "file": "grass-blade-fields.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21330
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 6.7
+  }
+}

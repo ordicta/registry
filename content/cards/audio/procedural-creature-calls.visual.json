@@ -1,0 +1,34 @@
+{
+  "id": "audio.procedural-creature-calls",
+  "generator": "content/cards/audio/procedural-creature-calls.visual.ts",
+  "generator_sha256": "87b06808e57c2dbc9bcae2d2f6a6bafd851081b8fae73790df0cc67b3c611556",
+  "seed": 9,
+  "params": {
+    "sampleRate": 16000,
+    "seconds": 2.4,
+    "species": 2,
+    "bed": "cricket"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.7,
+  "alt": "A spectrogram over a waveform for a 2.4 second synthesised clip. Two short falling bars near the bottom with fainter copies above them are the hoots and their overtones; a few short upward-sloping strokes higher up are the chirps; a dotted line near the top is the pulsing cricket bed. A playhead line moves across both charts.",
+  "domain": "audio",
+  "hero": {
+    "file": "procedural-creature-calls.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 35036
+  },
+  "thumb": {
+    "file": "procedural-creature-calls.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12568
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.3
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "networking.state-replication",
+  "generator": "content/cards/networking/state-replication.visual.ts",
+  "generator_sha256": "33785d5dcf6a6f92c7ac6925a532df5ac7a316f25e3e8aa3c15a38180987cad4",
+  "seed": 3,
+  "params": {
+    "components": 6,
+    "ticks": 24,
+    "encoding": "varint masks + dirty fields"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.98,
+  "alt": "A table with one row per server tick and one column group per component of a player object: transform, health, ammo, name, team and animation. Small cells light up when a field was changed that tick; the transform lights up most ticks, health and ammo occasionally, the name only once. At the right of each row a bar shows the bytes actually sent, next to a faint full-length bar for a full snapshot, and the component mask is printed in binary.",
+  "domain": "networking",
+  "hero": {
+    "file": "state-replication.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 54314
+  },
+  "thumb": {
+    "file": "state-replication.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21040
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

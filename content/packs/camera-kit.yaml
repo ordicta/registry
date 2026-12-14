@@ -1,7 +1,7 @@
 id: camera-kit
 title: Camera kit
 summary: Follow cameras for 2D and 3D play with smoothing and wall avoidance.
-cards: [camera.platformer-camera, camera.third-person-camera, animation.critically-damped-spring]
+cards: [camera.platformer-camera, camera.third-person-camera, animation.critically-damped-spring, camera.impulse-camera-shake, camera.virtual-camera-rigs]
 order_of_work:
   - Pick the follow mode for the genre.
   - Add spring smoothing.

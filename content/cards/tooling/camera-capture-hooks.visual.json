@@ -1,0 +1,33 @@
+{
+  "id": "tooling.camera-capture-hooks",
+  "generator": "content/cards/tooling/camera-capture-hooks.visual.ts",
+  "generator_sha256": "c740e5f0d46a5dc43413f6fac91908bf0a36339e028f34ed8f5876b8c3328a69",
+  "seed": 2,
+  "params": {
+    "tile": 40,
+    "streamRadiusTiles": 2.2,
+    "namedViews": 2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.75,
+  "alt": "Top-down tile map with loaded tiles shaded around a focus point. A runner loops on the left with a dashed gameplay camera cone behind it. A solid cone shows the camera actually used: it follows the rig, then jumps to a named bridge view, then to a far view where the tiles are unloaded, then the view hook moves the streaming focus there and the tiles fill in, and finally control returns to the rig.",
+  "domain": "tooling",
+  "hero": {
+    "file": "camera-capture-hooks.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 17532
+  },
+  "thumb": {
+    "file": "camera-capture-hooks.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6764
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

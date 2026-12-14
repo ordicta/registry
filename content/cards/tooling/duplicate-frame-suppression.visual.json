@@ -1,0 +1,33 @@
+{
+  "id": "tooling.duplicate-frame-suppression",
+  "generator": "content/cards/tooling/duplicate-frame-suppression.visual.ts",
+  "generator_sha256": "bf806eaa0af4c203eb8720fd2e79e3d896215468b1de980e4c60813d5c13e81f",
+  "seed": 5,
+  "params": {
+    "frames": 120,
+    "initialChecks": 3,
+    "maxSkip": 6
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.99,
+  "alt": "Three rows of small cells across 120 frames. The top row marks frames whose content changed. The middle row marks frames that were compared with the previous one, dense during static stretches and thinning out during long runs of change. The bottom row marks frames where the expensive effects ran; it has gaps exactly where an unchanged frame was caught. A counter shows comparisons made and effect runs saved, and a pair of small block grids lights up the block that differs.",
+  "domain": "tooling",
+  "hero": {
+    "file": "duplicate-frame-suppression.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 38440
+  },
+  "thumb": {
+    "file": "duplicate-frame-suppression.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14582
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

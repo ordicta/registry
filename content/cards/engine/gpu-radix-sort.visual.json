@@ -1,0 +1,34 @@
+{
+  "id": "engine.gpu-radix-sort",
+  "generator": "content/cards/engine/gpu-radix-sort.visual.ts",
+  "generator_sha256": "82c7a69e0aea2b6ac25a7adc7c48e0380a10177dc6bdc12e3067bea8de4b3c38",
+  "seed": 4,
+  "params": {
+    "keys": 64,
+    "workgroups": 4,
+    "bitsPerPass": 4,
+    "passes": 2
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.98,
+  "alt": "A row of 64 vertical bars, heights equal to random key values, coloured by their low four-bit digit and grouped into four workgroups. A small table of per-workgroup digit counts fills in, then every bar slides to its new position so bars with the same low digit gather together. The second pass repeats on the high digit, and the bars end up in a smooth ascending staircase.",
+  "domain": "engine",
+  "hero": {
+    "file": "gpu-radix-sort.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 56890
+  },
+  "thumb": {
+    "file": "gpu-radix-sort.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21368
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

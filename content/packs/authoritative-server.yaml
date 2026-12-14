@@ -1,0 +1,12 @@
+id: authoritative-server
+title: Authoritative server for action games
+summary: A server that owns the truth, sends each player only what they need and judges hits fairly despite latency.
+cards: [tooling.fixed-timestep, networking.reliable-udp, networking.interest-management, networking.state-replication, networking.snapshot-interpolation, networking.client-side-prediction, networking.lag-compensation]
+order_of_work:
+  - Run the server simulation at a fixed tick rate.
+  - Give each client a channel with reliable and unreliable lanes.
+  - Work out which entities each player can see from a spatial grid.
+  - Replicate only changed fields of those entities each tick.
+  - Smooth other players on the client with snapshot interpolation.
+  - Predict the local player and reconcile with the server.
+  - Rewind targets to the shooter's view when judging hits.

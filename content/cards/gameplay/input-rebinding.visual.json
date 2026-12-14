@@ -1,0 +1,33 @@
+{
+  "id": "gameplay.input-rebinding",
+  "generator": "content/cards/gameplay/input-rebinding.visual.ts",
+  "generator_sha256": "a58572e4c7a1a7812f4ee2c13d837fd21c73bf563031ad194f00b3febaf32873",
+  "seed": 1,
+  "params": {
+    "threshold": "0.5 over start",
+    "noise": "mouse ignored",
+    "conflict": "swap"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.98,
+  "alt": "A rebinding screen. Left: a binding table with Jump, Crouch and Dash and their buttons, with Jump highlighted and the prompt Press a button. Middle: live graphs of five controls with a dashed line for each control's starting value and a threshold line above it; the trigger already rests high and wiggles without crossing its threshold, the mouse spikes but is greyed out as noise, then the East button shoots up past its threshold and is chosen. Finally the table updates: Jump becomes East and Crouch takes Jump's old button because of the conflict.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "input-rebinding.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41840
+  },
+  "thumb": {
+    "file": "input-rebinding.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15904
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

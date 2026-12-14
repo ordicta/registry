@@ -1,0 +1,33 @@
+{
+  "id": "ecs.system-scheduling",
+  "generator": "content/cards/ecs/system-scheduling.visual.ts",
+  "generator_sha256": "442ab5ec1ec8cb6a0e65cd89f374ad529a32bdef70554245f0647e9d34c452d7",
+  "seed": 1,
+  "params": {
+    "systems": 10,
+    "threads": 3,
+    "syncPoints": "auto"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.98,
+  "alt": "Left: ten systems drawn as labelled circles in a ring, with red lines between pairs that touch the same component data in a conflicting way and grey arrows for explicit orderings. Right: a timeline with three thread lanes filling up as the frame runs; compatible systems overlap in parallel, conflicting ones wait for each other, and a full-height bar marks where queued spawn and despawn commands are applied before later systems run.",
+  "domain": "ecs",
+  "hero": {
+    "file": "system-scheduling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 54460
+  },
+  "thumb": {
+    "file": "system-scheduling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20062
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

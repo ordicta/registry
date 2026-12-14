@@ -1,7 +1,7 @@
 id: procedural-worlds
 title: Rule-driven world generation
 summary: Noise, sampling and constraint solvers that build terrain and layouts.
-cards: [procedural.noise-simplex, procedural.fractal-noise, procedural.poisson-disk-sampling, procedural.wave-function-collapse, terrain.particle-hydraulic-erosion]
+cards: [procedural.noise-simplex, procedural.fractal-noise, procedural.poisson-disk-sampling, procedural.wave-function-collapse, terrain.particle-hydraulic-erosion, procedural.dungeon-architect, terrain.world-map-generation, procedural.rule-based-autotiling]
 order_of_work:
   - Make height and masks from layered noise.
   - Erode the heightfield.

@@ -1,0 +1,32 @@
+{
+  "id": "engine.save-load-serialization",
+  "generator": "content/cards/engine/save-load-serialization.visual.ts",
+  "generator_sha256": "872125532228cfdb5f8e80ddf1c3bd998a4d6f4fd7c39e72e8f73143eb91334f",
+  "seed": 1,
+  "params": {
+    "format": "name len, name, type id, value",
+    "reader": "newer type with an added field"
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.98,
+  "alt": "Three panels. Left: a small tree with a Player region holding fields hp, speed and name with their types. Middle: a grid of hex bytes that fills in as each field is written, with the name bytes, type id and value bytes in different colours. Right: a newer Player structure being filled from those bytes: hp, speed and name are found by name and copied in, and a new stamina field that was not in the save is marked as kept at its default value.",
+  "domain": "engine",
+  "hero": {
+    "file": "save-load-serialization.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 42062
+  },
+  "thumb": {
+    "file": "save-load-serialization.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13848
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

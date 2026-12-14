@@ -1,0 +1,11 @@
+id: living-outdoors
+title: An outdoor scene that feels alive
+summary: Sky and clouds, wind-blown grass, rain that respects cover, and a soundscape of birds and insects that sits in the space.
+cards: [atmosphere.sky-atmosphere-luts, atmosphere.volumetric-clouds, vegetation.grass-blade-fields, atmosphere.collision-aware-rain, audio.procedural-creature-calls, audio.reverb-time-estimation]
+order_of_work:
+  - Get the sky and sun right first, since every other layer is lit by them.
+  - Add clouds that move with the same wind settings the grass will use.
+  - Fill the ground near the camera with GPU grass that wraps around the player and bends with layered wind.
+  - Add rain in a box around the camera, blocked by a top-down height map so it stays out from under roofs and trees.
+  - Synthesise birds and insects from seeded recipes and schedule them in bouts around the listener.
+  - Estimate reverb times from the surroundings so calls and footsteps sound like they belong in the space.
