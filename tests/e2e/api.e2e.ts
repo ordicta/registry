@@ -115,3 +115,26 @@ test("shaders: list, search, source per language over HTTP and MCP; cards link b
   await client.close();
   assert.match(await (await fetch(BASE + "/llms.txt")).text(), /## shaders/);
 });
+
+
+test("plain-language search, vocabulary and briefs agree across HTTP, MCP and the CLI", async () => {
+  const r = (await j("/v1/interpret?q=" + encodeURIComponent("the jump feels floaty"))).body;
+  assert.equal(r.abstained, false); assert.equal(r.readings[0].concept.id, "motion.jump-timing"); assert.ok(r.readings[0].check.length > 10);
+  assert.equal((await j("/v1/interpret?q=" + encodeURIComponent("bake a chocolate cake"))).body.abstained, true);
+  assert.equal((await j("/v1/interpret")).status, 400);
+  assert.ok((await j("/v1/cards?q=" + encodeURIComponent("my rocks look like shiny plastic"))).body.interpretation.suggested_cards.includes("rendering.pbr-brdf"));
+  assert.equal((await j("/v1/vocabulary/look.surface-finish")).body.controls[0].unit.length > 0, true);
+  assert.equal((await j("/v1/vocabulary/look.nope")).status, 404);
+  const input = { intent: "Same height, quicker jump", cards: ["gameplay.platformer-game-feel"], concepts: ["motion.jump-timing"], preserve: ["jump height 1.8 m"], checks: ["apex at 0.40 s within 0.02 s"] };
+  const http = (await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) })).body;
+  const viaGet = (await j("/v1/brief?" + new URLSearchParams({ intent: input.intent, cards: input.cards.join(","), concepts: input.concepts.join(","), preserve: input.preserve.join("|"), check: input.checks.join("|") }))).body;
+  assert.equal(http.text, viaGet.text);
+  const client = new Client({ name: "e2e-brief", version: "1" }); await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const m: any = await client.callTool({ name: "compose_brief", arguments: input }); assert.equal(m.structuredContent.text, http.text); assert.equal(m.content[0].text, http.text);
+  const i: any = await client.callTool({ name: "interpret_request", arguments: { query: "the jump feels floaty" } }); assert.equal(i.structuredContent.readings[0].concept.id, "motion.jump-timing");
+  await client.close();
+  const c = cli(["brief", "--intent", input.intent, "--cards", input.cards[0], "--concepts", input.concepts[0], "--preserve", input.preserve[0], "--check", input.checks[0]]);
+  assert.equal(c.code, 0); assert.equal(c.out.trim(), http.text.trim());
+  assert.equal((await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ intent: "hi there", cards: ["rendering.nope"] }) })).status, 404);
+  assert.equal((await j("/v1/brief", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ intent: "<script>x<\/script>", cards: [] }) })).status, 400);
+});

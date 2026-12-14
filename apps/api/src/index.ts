@@ -6,7 +6,7 @@ import { cardSchema, packSchema } from "./generated/schemas.ts";
 import { openapi } from "./openapi.ts";
 import { handleMcp } from "./mcp.ts";
 import { listGoals, getGoal, compareCard, listComparable, cardPrompts, getChangelog, changelogAtom } from "./extras.ts";
-import { interpretRequest, searchInterpretation, listVocabulary, getConcept } from "./ai.ts";
+import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest, briefFromQuery } from "./ai.ts";
 export { RateLimiter } from "./limiter.ts";
 
 export interface Env { DB: D1Database; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
@@ -224,6 +224,8 @@ export async function propose(env: Env, a: Auth | null, markdown: string) {
 // ---------- routes ----------
 app.get("/v1/cards", async (c) => { const a = c.req.query() as SearchArgs; const r = await searchCards(c.env, a); return c.json({ ...r, interpretation: searchInterpretation(a.q) }); });
 app.get("/v1/interpret", async (c) => c.json(await interpretRequest(c.env, c.req.query("q"))));
+app.post("/v1/brief", async (c) => { let b: unknown; try { b = await c.req.json(); } catch { throw err(400, "E_BAD_JSON", "request body must be JSON"); } return c.json(await composeBriefRequest(c.env, b)); });
+app.get("/v1/brief", async (c) => { const r = await briefFromQuery(c.env, c.req.query()); return c.req.query("format") === "text" ? c.text(r.text) : c.json(r); });
 app.get("/v1/vocabulary", (c) => c.json(listVocabulary(c.req.query("kind"))));
 app.get("/v1/vocabulary/:id", (c) => c.json(getConcept(c.req.param("id"))));
 app.get("/v1/cards/:id", async (c) => c.json(formatCard((await getCard(c.env, c.req.param("id"))).card, c.req.query("format") ?? "full")));

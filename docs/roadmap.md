@@ -17,10 +17,10 @@ The goal: someone can say "my rocks look like shiny plastic" or "the jump feels 
 
 | Rank | Feature | Status |
 |---:|---|---|
-| 1 | Use this in my game: an editable brief plus matching JSON | Planned (wave 1) |
+| 1 | Use this in my game: an editable brief plus matching JSON | Done: editable brief and matching JSON from cards, packs, concepts and search readings. Separates your choices from card text, keeps pack order, pitfalls and test vectors, and lists assumptions and unknowns. Website (Use in my game), API (`POST /v1/brief`, `GET /v1/brief`), MCP (`compose_brief`, text fallback), CLI (`subreg brief`). |
 | 2 | Search in the player's words | Done: curated vocabulary, deterministic matching, readings with a competing explanation and one check; abstains when unsure. Website, API (`/v1/interpret`), MCP (`interpret_request`), CLI (`subreg interpret`). Eval in `evals/intent.json`. |
 | 3 | Copy the exact demo state | Planned (wave 1) |
-| 4 | Visual and gameplay vocabulary | Planned (wave 1) |
+| 4 | Visual and gameplay vocabulary | Done: concepts with phrases, opposites, controls with units, constraints, examples, failure signs and cards. Website (/vocabulary), API (`/v1/vocabulary`), MCP (`list_vocabulary`, `get_concept`), CLI (`subreg vocab`). |
 | 5 | Tests an agent can run | Planned (wave 1) |
 | 6 | Compare two looks | Later |
 | 7 | Tune game feel by playing | Later |

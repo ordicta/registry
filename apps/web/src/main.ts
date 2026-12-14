@@ -5,6 +5,7 @@ import { DEMOS } from "./demos/index.ts";
 import { hero } from "./hero.ts";
 import { tiles, preview, source } from "./shaders.ts";
 import { live } from "./visuals.ts";
+import { openBrief } from "./brief.ts";
 
 
 const tvu = (c: any, k: "hero" | "thumb") => c.technique_visual?.[k]?.url?.replace(/^https?:\/\/[^/]+/, "") as string | undefined;
@@ -73,7 +74,8 @@ async function showReading(q: string, hint: any) {
     r.readings.map((x: any) => '<div class="rd"><div class="rd-head"><b>' + esc(x.concept.label) + '</b><span class="badge">' + esc(x.concept.kind) + '</span><a class="rd-more" href="/vocabulary#' + esc(x.concept.id) + '">In the vocabulary</a></div><p>' + esc(x.concept.meaning) + '</p><p class="why">' + esc(x.why) + '</p>' +
       (x.cards.length ? '<div class="rd-cards">' + x.cards.slice(0, 4).map((c: any) => '<a class="rd-card"' + dstyle(c.domain) + ' href="/cards/' + esc(c.id) + '"><img src="' + esc(c.thumb ?? "/covers/" + c.id + ".svg") + '" alt="" width="640" height="360" loading="lazy"><span>' + esc(c.title) + '</span></a>').join("") + '</div>' : "") +
       '<dl class="rd-dl"><dt>Could also be</dt><dd>' + esc(x.competing) + '</dd><dt>One check</dt><dd>' + esc(x.check) + '</dd>' + (x.gap ? '<dt>Gap</dt><dd>' + esc(x.gap) + '</dd>' : "") + '</dl>' +
-      '</div>').join("") + '</section>';
+      '<div class="actions"><button class="btn primary" type="button" data-brief-concept="' + esc(x.concept.id) + '" data-brief-cards="' + esc(x.cards.slice(0, 4).map((c: any) => c.id).join(",")) + '">Use in my game</button></div></div>').join("") + '</section>';
+  host.querySelectorAll<HTMLButtonElement>("button[data-brief-concept]").forEach((b) => b.addEventListener("click", () => openBrief({ title: b.dataset.briefConcept!, intent: q, concepts: [b.dataset.briefConcept!], cards: (b.dataset.briefCards ?? "").split(",").filter(Boolean) })));
 }
 
 async function detail(id: string) {
@@ -85,7 +87,7 @@ async function detail(id: string) {
   main.innerHTML = '<article class="detail"' + dstyle(c.domain) + '><header class="d-hero"><img class="d-cover" src="' + esc(tvu(c, "thumb") ?? c.cover.url.replace(/^https?:\/\/[^/]+/, "")) + '" alt="" width="640" height="360"><div class="d-hero-in"><a class="back" href="/">&larr; All cards</a><span class="dom"><i></i>' + esc(label(c.domain)) + '</span><h1>' + esc(c.title) + '</h1><p class="lede">' + esc(c.summary) + '</p><div class="meta"><span>' + esc(c.status) + "</span>" + c.tags.map((t: string) => "<span>" + esc(t) + "</span>").join("") + "</div></div></header>" + tvFigure(c) +
     '<figure class="diagram"><div class="diagram-svg">' + cleanSvg(svg) + '</div><figcaption>' + esc(c.diagram.alt) + "</figcaption></figure>" +
     (c.demo ? '<section class="demo" aria-label="Interactive demo"><div class="demo-head"><h2>Try it</h2>' + badges(c) + '</div><div class="demo-host" data-demo="' + esc(c.demo.id) + '" data-animated="' + c.demo.animated + '"><p class="note">Loading demo&hellip;</p></div></section>' : "") +
-    cardExtrasHtml(c) + '<div class="actions"><button class="btn primary" id="copy">Copy for AI</button><a class="btn" href="/cards/' + esc(c.id) + '.md">Markdown</a><a class="btn" href="/cards/' + esc(c.id) + '.json">JSON</a></div>' +
+    cardExtrasHtml(c) + '<div class="actions"><button class="btn primary" id="usebrief" type="button">Use in my game</button><button class="btn" id="copy">Copy for AI</button><a class="btn" href="/cards/' + esc(c.id) + '.md">Markdown</a><a class="btn" href="/cards/' + esc(c.id) + '.json">JSON</a></div>' +
     Object.entries(c.sections).map(([h, b]) => '<section class="sec"><h2>' + esc(h) + "</h2>" + md(b as string) + "</section>").join("") +
     (c.shaders?.length ? '<h2>Shaders</h2><div class="actions">' + c.shaders.map((s: any) => '<a class="btn" href="/shaders/' + esc(s.id.slice(7)) + '">' + esc(s.title) + "</a>").join("") + "</div>" : "") +
     skillsHtml(c) +
@@ -97,6 +99,7 @@ async function detail(id: string) {
   cleanups.push(live([...main.querySelectorAll<HTMLElement>("figure.tv[data-live]")]));
   if (host) { const io = new IntersectionObserver(async ([e]) => { if (!e.isIntersecting) return; io.disconnect(); try { const mk = await DEMOS[host.dataset.demo!](); cleanups.push(mk(host, host.dataset.animated === "true")); } catch { host.innerHTML = '<p class="note">The demo failed to load.</p>'; } }, { rootMargin: "200px" }); io.observe(host); cleanups.push(() => io.disconnect()); }
   bindCardExtras(id);
+  main.querySelector("#usebrief")!.addEventListener("click", () => openBrief({ title: c.title, intent: "Add " + c.title + " to my game", cards: [c.id], concepts: (c.concepts ?? []).slice(0, 2).map((k: any) => k.id) }));
   main.querySelector("#copy")!.addEventListener("click", async () => {
     const r = await api("/v1/cards/" + encodeURIComponent(id) + "?format=skill");
     try { await navigator.clipboard.writeText(r.content); toast("Copied"); } catch { toast("Copy failed"); }
@@ -159,7 +162,8 @@ async function packs() {
   setNav("/packs"); document.title = "Packs - Subsystem Registry";
   const r = await api("/v1/packs");
   main.innerHTML = '<header class="page-head"><p class="eyebrow">Packs</p><h1>Cards in the order you build them</h1><p class="lede">Groups of cards with a suggested order of work. Export one as an AGENTS.md section or a skill file.</p></header><div class="grid">' +
-    r.items.map((p: any) => '<div class="pack" id="' + esc(p.id) + '"><div class="pack-art">' + p.cards.slice(0, 4).map((c: string) => '<img src="/covers/' + esc(c) + '.svg" alt="" width="640" height="360" loading="lazy">').join("") + '</div><div class="tile-body"><h3>' + esc(p.title) + "</h3><p>" + esc(p.summary) + '</p><div class="meta"><span>' + p.cards.length + ' cards</span></div><div class="actions"><button class="btn" data-p="' + esc(p.id) + '" data-as="agents-md">Copy AGENTS.md</button><button class="btn" data-p="' + esc(p.id) + '" data-as="skill">Copy skill</button></div><p class="note">' + p.cards.map((c: string) => '<a href="/cards/' + esc(c) + '">' + esc(c) + "</a>").join(", ") + "</p></div></div>").join("") + "</div>";
+    r.items.map((p: any) => '<div class="pack" id="' + esc(p.id) + '"><div class="pack-art">' + p.cards.slice(0, 4).map((c: string) => '<img src="/covers/' + esc(c) + '.svg" alt="" width="640" height="360" loading="lazy">').join("") + '</div><div class="tile-body"><h3>' + esc(p.title) + "</h3><p>" + esc(p.summary) + '</p><div class="meta"><span>' + p.cards.length + ' cards</span></div><div class="actions"><button class="btn primary" type="button" data-brief-pack="' + esc(p.id) + '">Use in my game</button><button class="btn" data-p="' + esc(p.id) + '" data-as="agents-md">Copy AGENTS.md</button><button class="btn" data-p="' + esc(p.id) + '" data-as="skill">Copy skill</button></div><p class="note">' + p.cards.map((c: string) => '<a href="/cards/' + esc(c) + '">' + esc(c) + "</a>").join(", ") + "</p></div></div>").join("") + "</div>";
+  main.querySelectorAll<HTMLButtonElement>("button[data-brief-pack]").forEach((b) => b.addEventListener("click", () => { const p = r.items.find((x: any) => x.id === b.dataset.briefPack); openBrief({ title: p.title, intent: "Build " + p.title + " in my game", pack: p.id, cards: [], concepts: [] }); }));
   main.querySelectorAll<HTMLButtonElement>("button[data-p]").forEach((b) => b.addEventListener("click", async () => { const x = await api("/v1/packs/" + b.dataset.p + "/export?as=" + b.dataset.as); try { await navigator.clipboard.writeText(x.content); toast("Copied " + x.filename); } catch { toast("Copy failed"); } }));
 }
 

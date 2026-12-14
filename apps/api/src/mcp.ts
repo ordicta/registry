@@ -1,7 +1,7 @@
 // Stateless MCP server over streamable HTTP (JSON responses). Protocol: JSON-RPC 2.0.
 import { searchShaders, getShader, searchCards, getCard, getSvg, formatCard, listPacks, packExport, vote, reportOutcome, flagStale, propose, ApiError, type Env, type Auth } from "./index.ts";
 import { listGoals, getGoal, compareCard, cardPrompts, getChangelog } from "./extras.ts";
-import { interpretRequest, searchInterpretation, listVocabulary, getConcept } from "./ai.ts";
+import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest } from "./ai.ts";
 import { cardPrompt, PROMPT_MODES, PROMPT_LABELS } from "../../../packages/core/src/prompts.ts";
 
 const str = (d: string) => ({ type: "string", description: d });
@@ -20,6 +20,7 @@ export const TOOLS = [
   { name: "interpret_request", description: "Read a plain-language request or symptom (e.g. 'my rocks look like shiny plastic', 'the jump feels floaty') as vocabulary concepts. Returns readings with why each fits, a competing explanation, one check that tells them apart and suggested cards. Abstains when nothing matches well.", inputSchema: { type: "object", properties: { query: str("What you see, or what you want the player to feel") }, required: ["query"] }, annotations: { readOnlyHint: true } },
   { name: "list_vocabulary", description: "The visual and gameplay vocabulary: concepts such as surface finish, silhouette, jump timing and camera lag, each with phrases people use, opposites, controls with units, constraints, failure signs and cards. Optional kind filter.", inputSchema: { type: "object", properties: { kind: { type: "string", enum: ["look", "motion", "feel", "behaviour", "performance", "sound"] } } }, annotations: { readOnlyHint: true } },
   { name: "get_concept", description: "Read one vocabulary concept by id, e.g. motion.jump-timing.", inputSchema: { type: "object", properties: { id: str("Concept id, e.g. look.surface-finish") }, required: ["id"] }, annotations: { readOnlyHint: true } },
+  { name: "compose_brief", description: "Turn a selection into a short brief an assistant can build from and check: what to change, what to keep, chosen values with units, ordered steps, checks, evidence to bring back, assumptions, unknowns and pinned sources. Returns structured JSON (structuredContent) and the same brief as plain text. Read-only; writes nothing.", inputSchema: { type: "object", properties: { intent: str("What you want, in your own words"), cards: { type: "array", items: { type: "string" }, maxItems: 8, description: "Card ids" }, pack: str("Optional pack id; its order of work becomes the steps"), concepts: { type: "array", items: { type: "string" }, maxItems: 5, description: "Vocabulary concept ids, e.g. motion.jump-timing" }, target: { type: "object", properties: { engine: str("Engine, or leave empty if unknown"), version: str("Engine version") } }, change: { type: "array", items: { type: "string" }, maxItems: 10 }, preserve: { type: "array", items: { type: "string" }, maxItems: 10, description: "What must stay as it is" }, checks: { type: "array", items: { type: "string" }, maxItems: 10, description: "How you will tell it worked" }, values: { type: "array", items: { type: "object", properties: { name: { type: "string" }, value: { type: ["number", "string"] }, unit: { type: "string" }, origin: { type: "string", enum: ["user-choice", "illustrative-preset", "measured", "hypothesis"] } }, required: ["name", "value"] } }, demo_state: { type: "object", description: "A copied demo state (format subsystem-registry.demo-state.v1)" } }, required: ["intent"] }, annotations: { readOnlyHint: true } },
   { name: "vote", description: "Vote on a card (needs the vote scope). direction 1, -1 or 0 to clear. A new vote replaces your old one.", inputSchema: { type: "object", properties: { id: str("Card id"), direction: { type: "integer", enum: [1, -1, 0] } }, required: ["id", "direction"] } },
   { name: "report_outcome", description: "Say whether a card worked when you built from it (needs the report scope).", inputSchema: { type: "object", properties: { id: str("Card id"), result: { type: "string", enum: ["worked", "partly", "failed"] }, notes: str("What happened"), environment: str("Language, engine, hardware") }, required: ["id", "result"] } },
   { name: "flag_stale", description: "Flag a card as out of date or wrong (needs the report scope).", inputSchema: { type: "object", properties: { id: str("Card id"), reason: str("What is wrong") }, required: ["id", "reason"] } },
@@ -31,6 +32,7 @@ async function callTool(env: Env, auth: Auth | null, name: string, a: any) {
     case "search_subsystems": return { ...(await searchCards(env, { q: a.query, domain: a.domain, licence: a.licence, limit: a.limit ?? 10 })), interpretation: searchInterpretation(a.query) };
     case "interpret_request": return interpretRequest(env, a.query);
     case "list_vocabulary": return listVocabulary(a.kind);
+    case "compose_brief": return composeBriefRequest(env, a);
     case "get_concept": return getConcept(a.id);
     case "get_subsystem": return formatCard((await getCard(env, a.id)).card, a.format ?? "full");
     case "search_shaders": return searchShaders(env, { q: a.query, technique: a.technique, limit: a.limit });
@@ -58,7 +60,8 @@ async function handleOne(env: Env, auth: Auth | null, m: any) {
     case "tools/list": return ok({ tools: TOOLS });
     case "tools/call": try {
       const out = await callTool(env, auth, m.params?.name, m.params?.arguments ?? {});
-      return ok({ content: [{ type: "text", text: JSON.stringify(out, null, 1) }], structuredContent: out, isError: false });
+      const text = m.params?.name === "compose_brief" ? (out as any).text : JSON.stringify(out, null, 1);
+      return ok({ content: [{ type: "text", text }], structuredContent: out, isError: false });
     } catch (e) {
       if (e instanceof ApiError) return ok({ content: [{ type: "text", text: JSON.stringify({ error: { code: e.code, message: e.message, ...e.extra } }) }], isError: true });
       throw e;

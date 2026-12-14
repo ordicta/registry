@@ -1,6 +1,8 @@
 // Plain-language search, vocabulary, briefs, agent-runnable tests and the starter kit, for the HTTP API, MCP and CLI.
 // The shared logic lives in packages/core; this file only resolves card data from D1 and shapes responses.
-import { ApiError, type Env } from "./index.ts";
+import { ApiError, getCard, type Env } from "./index.ts";
+import { BriefInput, composeBrief, briefText, briefInputFromQuery } from "../../../packages/core/src/brief.ts";
+
 import { CONCEPTS } from "./generated/ai.ts";
 import { interpret, suggestedCards, conceptView, VOCABULARY_VERSION, type Concept } from "../../../packages/core/src/vocabulary.ts";
 
@@ -52,3 +54,22 @@ export function getConcept(id: string) {
   if (!c) throw new ApiError(404, "E_CONCEPT_NOT_FOUND", "no concept with id " + id, { see: "/v1/vocabulary" });
   return { version: VOCABULARY_VERSION, ...conceptView(c) };
 }
+
+// ---------- use this in my game ----------
+export async function composeBriefRequest(env: Env, raw: unknown) {
+  const r = BriefInput.safeParse(raw);
+  if (!r.success) throw new ApiError(400, "E_BAD_BRIEF", "the brief request is not valid", { issues: r.error.issues.map((i) => ({ field: i.path.join("."), message: i.message })) });
+  const input = r.data;
+  if (!input.cards.length && !input.pack && !input.concepts.length && !input.demo_state) throw new ApiError(400, "E_EMPTY_SELECTION", "choose at least one card, pack, concept or demo state");
+  const unknownConcepts = input.concepts.filter((id) => !concepts.some((c) => c.id === id));
+  let pack: any = null;
+  if (input.pack) { const row = await env.DB.prepare("SELECT json FROM packs WHERE id = ?").bind(input.pack).first<{ json: string }>(); if (!row) throw new ApiError(404, "E_PACK_NOT_FOUND", "no pack with id " + input.pack); pack = JSON.parse(row.json); }
+  const ids = [...new Set([...(pack?.cards ?? []), ...input.cards, ...(input.demo_state?.card ? [input.demo_state.card] : [])])];
+  const cards: any[] = []; const missing: string[] = [];
+  for (const id of ids) { try { cards.push((await getCard(env, id)).card); } catch { missing.push(id); } }
+  if (missing.length || unknownConcepts.length) throw new ApiError(404, "E_UNKNOWN_SELECTION", "some ids do not exist", { unknown_cards: missing, unknown_concepts: unknownConcepts });
+  if (input.demo_state?.card && !input.cards.includes(input.demo_state.card)) input.cards.push(input.demo_state.card);
+  const brief = composeBrief(input, { cards, pack, concepts, base: env.PUBLIC_BASE });
+  return { brief, text: briefText(brief), untrusted_content: true };
+}
+export const briefFromQuery = (env: Env, q: Record<string, string | undefined>) => composeBriefRequest(env, briefInputFromQuery(q));
