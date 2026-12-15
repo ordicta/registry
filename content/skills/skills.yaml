@@ -43,7 +43,7 @@ skills:
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-shaders ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-shaders .agents/skills/"
-    cards: [rendering.pbr-brdf, procedural.noise-simplex, rendering.parallax-occlusion-mapping, water.gerstner-waves, rendering.triplanar-mapping, rendering.soft-particles-depth-fade]
+    cards: [rendering.pbr-brdf, procedural.noise-simplex, rendering.parallax-occlusion-mapping, water.gerstner-waves, rendering.triplanar-mapping, rendering.soft-particles-depth-fade, water.heightfield-water-ripples, rendering.froxel-volumetric-fog]
     shaders: []
   - id: cloudai-x/threejs-lighting
     name: "threejs-lighting"

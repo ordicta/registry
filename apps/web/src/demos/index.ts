@@ -149,4 +149,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   fnvhash: () => import("./fnvhash.ts").then((m) => m.default),
   sss: () => import("./sss.ts").then((m) => m.default),
   cmdqueue: () => import("./cmdqueue.ts").then((m) => m.default),
+  froxelfog: () => import("./froxelfog.ts").then((m) => m.default),
+  hfwater: () => import("./hfwater.ts").then((m) => m.default),
+  polymass: () => import("./polymass.ts").then((m) => m.default),
+  trivox: () => import("./trivox.ts").then((m) => m.default),
+  catmark: () => import("./catmark.ts").then((m) => m.default),
 };

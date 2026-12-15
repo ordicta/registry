@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -919,3 +919,121 @@
   links:
     - title: "Bevy API documentation, Commands"
       url: "https://docs.rs/bevy/latest/bevy/ecs/system/struct.Commands.html"
+- key: R261
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "godot volumetric_fog_process.glsl: lines 224-228"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl#L224-L228"
+    - title: "godot volumetric_fog_process.glsl: lines 318-323"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl#L318-L323"
+    - title: "godot volumetric_fog_process.glsl: lines 328-362"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl#L328-L362"
+    - title: "godot volumetric_fog_process.glsl: lines 261-264"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl#L261-L264"
+    - title: "godot volumetric_fog_process.glsl: lines 432-439"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl#L432-L439"
+    - title: "godot volumetric_fog_process.glsl: lines 802-813"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl#L802-L813"
+    - title: "godot volumetric_fog_process.glsl: lines 833-852"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl#L833-L852"
+    - title: "godot scene_forward_clustered.glsl: lines 1056-1065"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl#L1056-L1065"
+    - title: "godot scene_forward_clustered.glsl: lines 1503-1517"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl#L1503-L1517"
+- key: R262
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "CC BY 3.0 documentation (Godot); conference talk materials and author blog pages; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Godot documentation, Volumetric fog and fog volumes"
+      url: "https://docs.godotengine.org/en/stable/tutorials/3d/volumetric_fog.html"
+    - title: "Bart Wronski, publications (Volumetric fog, SIGGRAPH 2014 Advances in Real-Time Rendering)"
+      url: "https://bartwronski.com/publications/"
+    - title: "Bart Wronski, My upcoming GDC 2014 presentation (Assassin's Creed IV, volumetric fog cost)"
+      url: "https://bartwronski.com/2014/03/09/my-upcoming-gdc-2014-presentation/"
+- key: R263
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js webgl_gpgpu_water.html: lines 762-785"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/webgl_gpgpu_water.html#L762-L785"
+    - title: "three.js webgl_gpgpu_water.html: lines 349-363"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/webgl_gpgpu_water.html#L349-L363"
+    - title: "three.js webgl_gpgpu_water.html: lines 794-799"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/webgl_gpgpu_water.html#L794-L799"
+    - title: "three.js webgl_gpgpu_water.html: lines 804-806"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/webgl_gpgpu_water.html#L804-L806"
+- key: R264
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "GDC talk slides and published paper; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Matthias Muller-Fischer, Fast Water Simulation for Games Using Height Fields (GDC 2008 slides)"
+      url: "https://media.gdcvault.com/gdc08/slides/S6509i1.pdf"
+    - title: "Nuttapong Chentanez and Matthias Muller, Real-time Simulation of Large Bodies of Water with Small Scale Details (SCA 2010)"
+      url: "https://matthias-research.github.io/pages/publications/hfFluid.pdf"
+- key: R265
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "box2d geometry.c: lines 347-397"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/geometry.c#L347-L397"
+    - title: "box2d geometry.c: lines 323-336"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/geometry.c#L323-L336"
+    - title: "box2d geometry.c: lines 221-233"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/geometry.c#L221-L233"
+    - title: "box2d geometry.c: lines 244-269"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/geometry.c#L244-L269"
+    - title: "box2d body.c: lines 579-628"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/body.c#L579-L628"
+- key: R266
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Geometric Tools article and MIT project documentation (Box2D); text paraphrased only, no reuse assumed"
+  links:
+    - title: "David Eberly, Polyhedral Mass Properties (Revisited) (Geometric Tools)"
+      url: "https://www.geometrictools.com/Documentation/PolyhedralMassProperties.pdf"
+    - title: "Box2D documentation, Geometry (b2ComputePolygonMass and related functions)"
+      url: "https://box2d.org/documentation/group__geometry.html"
+- key: R267
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "godot geometry_3d.h: lines 733-808"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/core/math/geometry_3d.h#L733-L808"
+    - title: "godot geometry_3d.h: lines 618-638"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/core/math/geometry_3d.h#L618-L638"
+    - title: "godot voxelizer.cpp: lines 237-289"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/3d/voxelizer.cpp#L237-L289"
+    - title: "godot voxelizer.cpp: lines 82-128"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/3d/voxelizer.cpp#L82-L128"
+    - title: "godot voxelizer.cpp: lines 467-487"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/3d/voxelizer.cpp#L467-L487"
+- key: R268
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "CC BY 3.0 documentation (Godot); GPU Gems 2 chapter published online by NVIDIA; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Godot documentation, Using VoxelGI"
+      url: "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_voxel_gi.html"
+    - title: "Jon Hasselgren, Tomas Akenine-Moller and Lennart Ohlsson, Conservative Rasterization (GPU Gems 2, chapter 42)"
+      url: "https://developer.nvidia.com/gpugems/gpugems2/part-v-image-oriented-computing/chapter-42-conservative-rasterization"
+- key: R269
+  date: "commit of 15 Dec 2026"
+  licence: "NOASSERTION on GitHub; the repository LICENSE.txt is the Tomorrow Open Source Technology License 1.0 (a modified Apache 2.0), checked at same revision"
+  links:
+    - title: "OpenSubdiv catmarkScheme.h: lines 30-36"
+      url: "https://github.com/PixarAnimationStudios/OpenSubdiv/blob/86b1a462e50e25017c6e5b23fada23d42d644d62/opensubdiv/sdc/catmarkScheme.h#L30-L36"
+    - title: "OpenSubdiv scheme.h: lines 333-342"
+      url: "https://github.com/PixarAnimationStudios/OpenSubdiv/blob/86b1a462e50e25017c6e5b23fada23d42d644d62/opensubdiv/sdc/scheme.h#L333-L342"
+    - title: "OpenSubdiv catmarkScheme.h: lines 90-100"
+      url: "https://github.com/PixarAnimationStudios/OpenSubdiv/blob/86b1a462e50e25017c6e5b23fada23d42d644d62/opensubdiv/sdc/catmarkScheme.h#L90-L100"
+    - title: "OpenSubdiv catmarkScheme.h: lines 167-181"
+      url: "https://github.com/PixarAnimationStudios/OpenSubdiv/blob/86b1a462e50e25017c6e5b23fada23d42d644d62/opensubdiv/sdc/catmarkScheme.h#L167-L181"
+    - title: "OpenSubdiv catmarkScheme.h: lines 142-150"
+      url: "https://github.com/PixarAnimationStudios/OpenSubdiv/blob/86b1a462e50e25017c6e5b23fada23d42d644d62/opensubdiv/sdc/catmarkScheme.h#L142-L150"
+- key: R270
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Project documentation in the same repository and licence; text paraphrased only, no reuse assumed"
+  links:
+    - title: "OpenSubdiv documentation, Subdivision Surfaces (subdivision_surfaces.rst at the pinned commit)"
+      url: "https://github.com/PixarAnimationStudios/OpenSubdiv/blob/86b1a462e50e25017c6e5b23fada23d42d644d62/documentation/subdivision_surfaces.rst"
+    - title: "OpenSubdiv documentation, Osd overview (stencil tables and evaluation back ends, at the pinned commit)"
+      url: "https://github.com/PixarAnimationStudios/OpenSubdiv/blob/86b1a462e50e25017c6e5b23fada23d42d644d62/documentation/osd_overview.rst"

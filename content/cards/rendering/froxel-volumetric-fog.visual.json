@@ -1,0 +1,34 @@
+{
+  "id": "rendering.froxel-volumetric-fog",
+  "generator": "content/cards/rendering/froxel-volumetric-fog.visual.ts",
+  "generator_sha256": "265cf9c763b683933f9fbcc6594e13a23032e40583f4c31ff81d8bc68f042362",
+  "seed": 5,
+  "params": {
+    "froxels": "64 x 36 x 48",
+    "length": 18,
+    "spread": 2,
+    "phaseG": 0.55
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A camera view down a dim hall of two rows of dark pillars standing on a flat floor, filled with haze. Low sunlight comes in from the left between the pillars, so bright shafts of lit fog alternate with dark shadow bands that stretch across the floor and recede into the distance. Far away the haze thickens and the pillars fade into a warm glow. Labels name the froxel grid size and the front-to-back integration.",
+  "domain": "rendering",
+  "hero": {
+    "file": "froxel-volumetric-fog.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 23362
+  },
+  "thumb": {
+    "file": "froxel-volumetric-fog.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7956
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 3.8
+  }
+}

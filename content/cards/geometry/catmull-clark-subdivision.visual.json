@@ -1,0 +1,33 @@
+{
+  "id": "geometry.catmull-clark-subdivision",
+  "generator": "content/cards/geometry/catmull-clark-subdivision.visual.ts",
+  "generator_sha256": "a679f6a2d3d223a7121e763ea6da09e817e72eac74fbe5c7f62cf459f58e2430",
+  "seed": 3,
+  "params": {
+    "shape": "L-block of 3 cubes",
+    "levels": 4,
+    "scheme": "Catmark smooth"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Four copies of the same pink L-shaped block from left to right. The first is the blocky control cage of 14 square faces. Each next copy has been subdivided once more: 56, then 224, then 896 quads, and the shape grows rounder each time, its corners and edges pulling inwards until the last looks like a smooth, soft L. The original cage is drawn dashed over the subdivided ones so the shrinkage is visible.",
+  "domain": "geometry",
+  "hero": {
+    "file": "catmull-clark-subdivision.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 58190
+  },
+  "thumb": {
+    "file": "catmull-clark-subdivision.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 18366
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "physics.polygon-mass-properties",
+  "generator": "content/cards/physics/polygon-mass-properties.visual.ts",
+  "generator_sha256": "ab7b1e7214a0daebfe100eb1a4c541da0eee1496ac8fe2fd59ced4a61bb6ec88",
+  "seed": 4,
+  "params": {
+    "density": 1,
+    "impulse": 1,
+    "snapshots": 10,
+    "seconds": 1.2
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three flat shapes, a long bar, an irregular pentagon and a small triangle, each shown as a fan of tinted triangles from one corner with a ring at its centre of mass. Each was struck upwards at its lower right corner by the same blow. Faded copies show where it was at ten moments afterwards: the centre of mass rises in a straight dashed line while the shape turns about it, the light triangle spinning fastest and the heavier pentagon slowest. Labels give each shape's mass and rotational inertia.",
+  "domain": "physics",
+  "hero": {
+    "file": "polygon-mass-properties.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 65278
+  },
+  "thumb": {
+    "file": "polygon-mass-properties.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20690
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -598,5 +598,25 @@
  {
   "query": "spawn and despawn entities from systems running in parallel without breaking iteration, apply the changes later",
   "expect": "ecs.deferred-command-queues"
+ },
+ {
+  "query": "light shafts and fog that is lit by spot lights and shadows, stored in a 3D grid aligned with the camera frustum",
+  "expect": "rendering.froxel-volumetric-fog"
+ },
+ {
+  "query": "ripples spreading on a pond when the player walks through it, cheap 2D grid of water heights updated each frame",
+  "expect": "water.heightfield-water-ripples"
+ },
+ {
+  "query": "compute area, centre of mass and rotational inertia of a convex polygon collider from its vertices and density",
+  "expect": "physics.polygon-mass-properties"
+ },
+ {
+  "query": "turn a triangle mesh into solid voxels by testing which grid cells each triangle overlaps",
+  "expect": "voxels.triangle-mesh-voxelisation"
+ },
+ {
+  "query": "smooth a low-poly quad cage into a rounded surface by repeatedly splitting faces with face, edge and vertex points",
+  "expect": "geometry.catmull-clark-subdivision"
  }
 ]

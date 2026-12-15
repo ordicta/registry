@@ -1,0 +1,34 @@
+{
+  "id": "water.heightfield-water-ripples",
+  "generator": "content/cards/water/heightfield-water-ripples.visual.ts",
+  "generator_sha256": "f3eea6524be21c406d11e425b0fd2b2b6262f3e1ffdbfaeb11b4e3b5a9b6d671",
+  "seed": 8,
+  "params": {
+    "grid": "320 x 180",
+    "steps": 150,
+    "damping": 0.995,
+    "drops": 5
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A top-down view of a pool of teal water covered in interlocking rings of ripples. Five drops have landed at different moments, so some ring sets are wide and faint while one near the right is small and sharp. Where rings cross they form chequered interference patterns, and rings that reached the edges bounce back inwards. Bright sun glints sit on the wave crests.",
+  "domain": "water",
+  "hero": {
+    "file": "heightfield-water-ripples.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27304
+  },
+  "thumb": {
+    "file": "heightfield-water-ripples.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9214
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.4
+  }
+}
