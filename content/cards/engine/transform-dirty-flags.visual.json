@@ -1,0 +1,33 @@
+{
+  "id": "engine.transform-dirty-flags",
+  "generator": "content/cards/engine/transform-dirty-flags.visual.ts",
+  "generator_sha256": "3f9fc8be0b269013bdd432148539791f1810536c1fc74db204423dbc851215f5",
+  "seed": 3,
+  "params": {
+    "frames": 120,
+    "nodes": "solar system + static town",
+    "cometEvery": 4
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, a small 2D scene graph after 120 frames: a sun with three orbiting bodies and their moons drawn bright, and a town of five houses with doors and roofs drawn dim, each node's brightness showing how often its world matrix was recomputed; the town's nodes were computed once at the start and never again. Right, a bar chart of world-matrix recomputations per frame: with dirty flags only the moving bodies and their moons are counted, with a small bump every fourth frame when the comet moves, while with three.js's default automatic local updates every node is recomputed in every frame.",
+  "domain": "engine",
+  "hero": {
+    "file": "transform-dirty-flags.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 42564
+  },
+  "thumb": {
+    "file": "transform-dirty-flags.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13604
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

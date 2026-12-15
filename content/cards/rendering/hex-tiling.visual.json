@@ -1,0 +1,35 @@
+{
+  "id": "rendering.hex-tiling",
+  "generator": "content/cards/rendering/hex-tiling.visual.ts",
+  "generator_sha256": "32f3149805304880b752eb4214948087538b00882811396ffebda70ba0ddb671",
+  "seed": 41,
+  "params": {
+    "textureSize": 96,
+    "repeats": 4,
+    "rotation": 1,
+    "weightPower": 7,
+    "lumContrast": 0.6
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two views of the same wide floor covered by one small generated texture of pale pebbles and dark green moss on brown soil. On the left the texture simply repeats, and a regular grid of identical pebble clusters is easy to see. On the right the same texture is hex-tiled: each spot blends three shifted and rotated copies, the pebbles scatter irregularly and no repeating grid can be found.",
+  "domain": "rendering",
+  "hero": {
+    "file": "hex-tiling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 92728
+  },
+  "thumb": {
+    "file": "hex-tiling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 34906
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 19.4
+  }
+}

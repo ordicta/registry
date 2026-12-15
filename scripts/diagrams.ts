@@ -48,6 +48,8 @@ export const DEMO_FOR: Record<string, string> = {
   "animation.additive-blending": "additive", "ecs.change-detection": "changeticks",
   "ai.finite-state-machine": "fsm", "procedural.herringbone-wang-tiles": "hbwang", "rendering.screen-space-contact-shadows": "contactshadow",
   "rendering.specular-antialiasing": "specaa", "rendering.output-dithering": "dither",
+  "rendering.hex-tiling": "hextile", "animation.aim-ik-look-at": "aimik", "audio.distance-attenuation-doppler": "doppler",
+  "engine.transform-dirty-flags": "dirtyxform", "ai.dijkstra-safety-maps": "safetymap",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

@@ -1,0 +1,34 @@
+{
+  "id": "ai.dijkstra-safety-maps",
+  "generator": "content/cards/ai/dijkstra-safety-maps.visual.ts",
+  "generator_sha256": "fcf3444be00d7892d2a73f626a0fc42636ab7b4d7f4465fabbcf03e4fd711db6",
+  "seed": 9,
+  "params": {
+    "steps": 30,
+    "multiplier": -3,
+    "compress": "50d/(50+d)",
+    "unreached": 150
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A top-down grid map of several rooms joined by doorways and a long corridor, shaded as a heat map from dark near the player to bright in the rooms furthest away. The player stands in the middle room. A glowing trace shows a fleeing monster that started near the player leaving through the doorway and running along the corridor into a distant room, while a grey trace shows a naive monster that moved away from the player in a straight line and stopped in the corner of the middle room.",
+  "domain": "ai",
+  "hero": {
+    "file": "dijkstra-safety-maps.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41466
+  },
+  "thumb": {
+    "file": "dijkstra-safety-maps.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16198
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -332,7 +332,12 @@
             "hbwang",
             "contactshadow",
             "specaa",
-            "dither"
+            "dither",
+            "hextile",
+            "aimik",
+            "doppler",
+            "dirtyxform",
+            "safetymap"
           ]
         },
         "animated": {

@@ -1,0 +1,121 @@
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters).
+# Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
+# Licence notes cover the code only. A licence on code does not cover the paper, article or images.
+- key: R181
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "hextile-demo hextiling.h: TriangleGrid"
+      url: "https://github.com/mmikk/hextile-demo/blob/43c3ed7e18e1e4539fa9323f72d5e2a65147ebb3/hextile-demo/hextiling.h#L10-L36"
+    - title: "hextile-demo hextiling.h: MakeCenST and LoadRot2x2"
+      url: "https://github.com/mmikk/hextile-demo/blob/43c3ed7e18e1e4539fa9323f72d5e2a65147ebb3/hextile-demo/hextiling.h#L155-L176"
+    - title: "hextile-demo hextiling.h: hex2colTex"
+      url: "https://github.com/mmikk/hextile-demo/blob/43c3ed7e18e1e4539fa9323f72d5e2a65147ebb3/hextile-demo/hextiling.h#L110-L152"
+    - title: "hextile-demo hextiling.h: bumphex2derivNMap"
+      url: "https://github.com/mmikk/hextile-demo/blob/43c3ed7e18e1e4539fa9323f72d5e2a65147ebb3/hextile-demo/hextiling.h#L58-L103"
+    - title: "hextile-demo hextiling.h: Gain3"
+      url: "https://github.com/mmikk/hextile-demo/blob/43c3ed7e18e1e4539fa9323f72d5e2a65147ebb3/hextile-demo/hextiling.h#L197-L209"
+- key: R182
+  date: "paper and author's page consulted 15 Dec 2026"
+  licence: "journal paper and author's page, no reuse assumed"
+  links:
+    - title: "Morten S. Mikkelsen, Practical Real-Time Hex-Tiling (JCGT, 2022)"
+      url: "https://jcgt.org/published/0011/03/05/"
+    - title: "Eric Heitz and Fabrice Neyret, High-Performance By-Example Noise using a Histogram-Preserving Blending Operator (HPG 2018)"
+      url: "https://eheitzresearch.wordpress.com/722-2/"
+- key: R183
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "ozz-animation ik_aim_job.cc: ComputeOffsettedForward"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/runtime/ik_aim_job.cc#L56-L83"
+    - title: "ozz-animation ik_aim_job.cc: Run, setup and reachability"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/runtime/ik_aim_job.cc#L86-L122"
+    - title: "ozz-animation ik_aim_job.cc: aim and pole-plane roll"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/runtime/ik_aim_job.cc#L124-L175"
+    - title: "ozz-animation ik_aim_job.cc: twist, sign fix and weight"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/runtime/ik_aim_job.cc#L177-L206"
+    - title: "ozz-animation sample_look_at.cc: chain loop"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/samples/look_at/sample_look_at.cc#L118-L180"
+- key: R184
+  date: "documentation consulted 15 Dec 2026"
+  licence: "documentation, no reuse assumed"
+  links:
+    - title: "ozz-animation, Look at sample"
+      url: "https://guillaumeblanc.github.io/ozz-animation/samples/look_at/"
+- key: R185
+  date: "commit of 15 Dec 2026"
+  licence: "Public domain or MIT-0 checked at same revision"
+  links:
+    - title: "miniaudio.h: spatializer config defaults"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L52258-L52269"
+    - title: "miniaudio.h: ma_attenuation_inverse, linear, exponential"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L51863-L51888"
+    - title: "miniaudio.h: ma_calculate_angular_gain"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L52490-L52532"
+    - title: "miniaudio.h: no-attenuation path"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L52546-L52565"
+    - title: "miniaudio.h: per-block distance and model"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L52586-L52638"
+    - title: "miniaudio.h: gain clamp per channel"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L52688-L52698"
+    - title: "miniaudio.h: gainer and Doppler update"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L52820-L52834"
+    - title: "miniaudio.h: ma_doppler_pitch"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L51891-L51924"
+    - title: "miniaudio.h: resampler rate from Doppler pitch"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L76870-L76885"
+- key: R186
+  date: "documentation and specification consulted 15 Dec 2026"
+  licence: "documentation and specification, no reuse assumed"
+  links:
+    - title: "miniaudio programming manual"
+      url: "https://miniaud.io/docs/manual/index.html"
+    - title: "OpenAL 1.1 Specification and Reference"
+      url: "https://www.openal.org/documentation/openal-1.1-specification.pdf"
+- key: R187
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Object3D.js: updateMatrix"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/core/Object3D.js#L1171-L1190"
+    - title: "three.js Object3D.js: updateMatrixWorld"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/core/Object3D.js#L1192-L1241"
+    - title: "three.js Object3D.js: updateWorldMatrix"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/core/Object3D.js#L1253-L1305"
+    - title: "three.js WebGLRenderer.js: per-render world update"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/WebGLRenderer.js#L1678-L1682"
+- key: R188
+  date: "book chapter and manual consulted 15 Dec 2026"
+  licence: "online book chapter and documentation, no reuse assumed"
+  links:
+    - title: "Robert Nystrom, Game Programming Patterns, Dirty Flag"
+      url: "https://gameprogrammingpatterns.com/dirty-flag.html"
+    - title: "three.js manual, Matrix transformations"
+      url: "https://threejs.org/manual/#en/matrix-transformations"
+- key: R189
+  date: "commit of 15 Dec 2026"
+  licence: "AGPL-3.0 checked at same revision"
+  links:
+    - title: "Brogue CE Time.c: updateSafetyMap cost grids"
+      url: "https://github.com/BrogueCE/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Time.c#L1643-L1713"
+    - title: "Brogue CE Time.c: first scan from the player"
+      url: "https://github.com/BrogueCE/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Time.c#L1715-L1724"
+    - title: "Brogue CE Time.c: reshape and second scan"
+      url: "https://github.com/BrogueCE/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Time.c#L1739-L1765"
+    - title: "Brogue CE Dijkstra.c: pdsUpdate"
+      url: "https://github.com/BrogueCE/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Dijkstra.c#L42-L90"
+    - title: "Brogue CE Dijkstra.c: dijkstraScan"
+      url: "https://github.com/BrogueCE/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Dijkstra.c#L202-L207"
+    - title: "Brogue CE Movement.c: nextStep"
+      url: "https://github.com/BrogueCE/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Movement.c#L1499-L1543"
+    - title: "Brogue CE Monsters.c: getSafetyMap"
+      url: "https://github.com/BrogueCE/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Monsters.c#L2375-L2395"
+    - title: "Brogue CE Monsters.c: fleeing step"
+      url: "https://github.com/BrogueCE/BrogueCE/blob/66231522a04d5fc71f91e338582e295b1c680ab7/src/brogue/Monsters.c#L3495-L3514"
+- key: R190
+  date: "article consulted 15 Dec 2026"
+  licence: "wiki article, no reuse assumed"
+  links:
+    - title: "Brian Walker, The Incredible Power of Dijkstra Maps (RogueBasin)"
+      url: "https://www.roguebasin.com/index.php/The_Incredible_Power_of_Dijkstra_Maps"

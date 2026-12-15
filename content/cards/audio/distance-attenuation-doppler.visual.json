@@ -1,0 +1,36 @@
+{
+  "id": "audio.distance-attenuation-doppler",
+  "generator": "content/cards/audio/distance-attenuation-doppler.visual.ts",
+  "generator_sha256": "2c229bfb2932587a4aa9f5ed69ffa5ad9920ffe6c2c6764ff888f6bd26170ff7",
+  "seed": 5,
+  "params": {
+    "listenerOffset": 14,
+    "road": 200,
+    "minDistance": 4,
+    "maxDistance": 120,
+    "rolloff": 1,
+    "speeds": "15, 30, 60"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two charts of a car with a forward-facing horn passing a listener 14 metres from the road. The top chart plots volume against the car's position for three distance models: linear forms a broad tent, while inverse and exponential, identical at these settings, give one line with a small peak of about 0.29 as the car passes; all drop more steeply after the car has passed, where the listener is behind the horn's cone. The bottom chart plots the Doppler pitch ratio for 15, 30 and 60 metres per second: each starts above 1, swings through 1 as the car passes, and ends below 1, with the faster car swinging further.",
+  "domain": "audio",
+  "hero": {
+    "file": "distance-attenuation-doppler.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 55912
+  },
+  "thumb": {
+    "file": "distance-attenuation-doppler.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19876
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

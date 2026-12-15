@@ -109,4 +109,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   contactshadow: () => import("./contactshadow.ts").then((m) => m.default),
   specaa: () => import("./specaa.ts").then((m) => m.default),
   dither: () => import("./dither.ts").then((m) => m.default),
+  hextile: () => import("./hextile.ts").then((m) => m.default),
+  aimik: () => import("./aimik.ts").then((m) => m.default),
+  doppler: () => import("./doppler.ts").then((m) => m.default),
+  dirtyxform: () => import("./dirtyxform.ts").then((m) => m.default),
+  safetymap: () => import("./safetymap.ts").then((m) => m.default),
 };

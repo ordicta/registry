@@ -438,5 +438,25 @@
  {
   "query": "sky gradient shows visible colour bands on an 8 bit screen",
   "expect": "rendering.output-dithering"
+ },
+ {
+  "query": "ground texture repeats in an obvious grid pattern across a big terrain",
+  "expect": "rendering.hex-tiling"
+ },
+ {
+  "query": "make a character turn its head and spine to look at a target without twisting the neck",
+  "expect": "animation.aim-ik-look-at"
+ },
+ {
+  "query": "engine sound should get quieter with distance and change pitch as a car drives past",
+  "expect": "audio.distance-attenuation-doppler"
+ },
+ {
+  "query": "recomputing every object's world matrix each frame is slow when most of the scene never moves",
+  "expect": "engine.transform-dirty-flags"
+ },
+ {
+  "query": "scared monsters run into dead ends instead of escaping from the player",
+  "expect": "ai.dijkstra-safety-maps"
  }
 ]
