@@ -2,6 +2,7 @@
 // diagnosis packets, engine translations, level plans and editor capture comparisons. Nothing here writes to D1.
 import { ApiError } from "./index.ts";
 import MEASURED from "../../../content/costs/measured.json";
+import { checkAsset, AssetRequirements, ValidatorReport, ASSET_CHECK_FORMAT } from "../../../packages/core/src/assetcheck.ts";
 import { GROUPS, groupById, groupView, evaluate, Measurement, BudgetQuery, BUDGET_FORMAT, HARNESS_VERSION } from "../../../packages/core/src/budget.ts";
 
 const bad = (code: string, message: string, e?: any) => new ApiError(400, code, message, e ? { issues: e.issues.map((i: any) => ({ field: i.path.join("."), message: i.message })) } : {});
@@ -28,3 +29,15 @@ export function evaluateBudget(raw: any) {
   if (!r.ok) throw new ApiError(400, "E_NOT_COMPARABLE", "these numbers cannot be judged with this registry's harness", { problems: r.problems });
   return { format: BUDGET_FORMAT, ...r };
 }
+
+// ---------- check an asset before import ----------
+/** Checks a validator report and/or the model's glTF JSON (slimmed is fine) against project requirements. Stores nothing. */
+export function assetCheck(raw: any) {
+  if (!raw || typeof raw !== "object") throw bad("E_BAD_ASSET_CHECK", "send { report?, gltf?, requirements }");
+  const req = AssetRequirements.safeParse(raw.requirements ?? {}); if (!req.success) throw bad("E_BAD_REQUIREMENTS", "the requirements are not valid", req.error);
+  let report = null; if (raw.report != null) { const r = ValidatorReport.safeParse(raw.report); if (!r.success) throw bad("E_BAD_REPORT", "report must be the JSON report from the Khronos glTF Validator", r.error); report = r.data; }
+  if (raw.gltf != null && (typeof raw.gltf !== "object" || Array.isArray(raw.gltf))) throw bad("E_BAD_GLTF", "gltf must be the model's glTF JSON object (the JSON chunk of a .glb)");
+  if (!report && raw.gltf == null) throw bad("E_NOTHING_TO_CHECK", "send a validator report, the model's glTF JSON, or both");
+  return { ...checkAsset({ report, gltf: raw.gltf ?? null, requirements: req.data }), untrusted_content: true };
+}
+export const assetCheckInfo = () => ({ format: ASSET_CHECK_FORMAT, post: "/v1/asset-check", body: { report: "Khronos glTF Validator JSON report (optional)", gltf: "the model's glTF JSON, or the JSON chunk of a .glb; buffers are not needed (optional)", requirements: "height_m {min,max}, pivot bottom-centre|centre|any, pivot_tolerance_m, materials {max, required_names}, budget {max_triangles, max_vertices, max_draw_calls, max_texture_px}, collision none|named-meshes|engine-generated, collision_convention godot|unreal|any, animations {required, skinned}" }, limits: "Request bodies are capped at 100 KB; the CLI and website send only the fields the check reads.", unknown_rule: "Anything the inputs cannot establish is unknown, never passed." });

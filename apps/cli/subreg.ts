@@ -31,6 +31,7 @@ const COMMANDS = {
   rankings: { args: "[--engine e] [--task words] [--domain d]", does: "Cards ranked by real build outcomes, with sample sizes" },
   gap: { args: "<words> [--wanted text]", does: "Say the registry has no card for this search (only normalised words are kept)" },
   gaps: { args: "", does: "Topics the registry is missing and cards to retest" },
+  "asset-check": { args: "[--model file.glb|file.gltf] [--report validator-report.json] [--req requirements.json]", does: "Check a 3D asset before import against your project's requirements; reads the files locally and sends only the fields the check needs" },
   budget: { args: "[group] [--fps 60] [--share 10]  |  measure <group> [--json]  |  evaluate --file measurement.json [--fps 60] [--share 10]", does: "Choose the affordable technique: list jobs, judge the registry machine's timings against a frame budget, time the methods on this machine, or judge your own timings" },
   flag: { args: "<id> <reason>", does: "Flag a stale card (report scope)" },
   propose: { args: "<file.md>", does: "Submit a card draft (propose scope)" },
@@ -119,6 +120,14 @@ switch (cmd) {
   case "rankings": { const u = new URLSearchParams(); for (const k of ["engine", "task", "domain"]) if (opt(k)) u.set(k, opt(k)!); out(await call("/v1/rankings?" + u)); break; }
   case "gap": if (!pos[1]) fail("usage", "gap <words>"); out(await call("/v1/gaps", { method: "POST", body: JSON.stringify({ query: pos.slice(1).join(" "), ...(opt("wanted") ? { wanted: opt("wanted") } : {}) }) })); break;
   case "gaps": out(await call("/v1/gaps")); break;
+  case "asset-check": {
+    const fs = await import("node:fs/promises"); const ac = await import("../../packages/core/src/assetcheck.ts"); const b: any = {};
+    const rd = async (k: string) => { try { return await fs.readFile(opt(k)!); } catch (e) { fail("usage", "cannot read " + opt(k) + ": " + (e as Error).message); } };
+    if (opt("report")) { try { b.report = JSON.parse(String(await rd("report"))); } catch { fail("usage", "the report is not JSON"); } }
+    if (opt("model")) { const bytes = new Uint8Array((await rd("model"))!); const g = opt("model")!.toLowerCase().endsWith(".glb") ? ac.glbJson(bytes) : (() => { try { return JSON.parse(new TextDecoder().decode(bytes)); } catch { return null; } })(); if (!g) fail("usage", "could not read glTF JSON from " + opt("model")); b.gltf = ac.slimGltf(g); }
+    if (opt("req")) { try { b.requirements = JSON.parse(String(await rd("req"))); } catch { fail("usage", "the requirements file is not JSON"); } } else b.requirements = {};
+    if (!b.report && !b.gltf) fail("usage", "asset-check needs --model and/or --report");
+    out(await call("/v1/asset-check", { method: "POST", body: JSON.stringify(b) })); break; }
   case "budget": {
     const fs = await import("node:fs/promises"); const num = (k: string, d: number) => (opt(k) ? Number(opt(k)) : d);
     if (pos[1] === "measure") { if (!pos[2]) fail("usage", "budget measure <group>"); const os = await import("node:os"); const b = await import("../../packages/core/src/budget.ts"); const g = b.groupById(pos[2]); if (!g) fail("not_found", "no budget group " + pos[2], { known: b.GROUPS.map((x) => x.id) });
