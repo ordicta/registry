@@ -4,6 +4,8 @@ import { listGoals, getGoal, compareCard, cardPrompts, getChangelog } from "./ex
 import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest, composeHandoffRequest, listTests, getCardTests, listLooks, getLook, compareLooksRequest, listSlices, getSlice } from "./ai.ts";
 import { cardPrompt, PROMPT_MODES, PROMPT_LABELS } from "../../../packages/core/src/prompts.ts";
 import { logGap, volunteerGap, listGaps, reportOutcomeV2, cardOutcomes, rankings } from "./loop.ts";
+import { listSkills, getSkill } from "./skills.ts";
+import { ENGINES } from "../../../packages/core/src/skills-view.ts";
 
 const str = (d: string) => ({ type: "string", description: d });
 export const TOOLS = [
@@ -11,6 +13,8 @@ export const TOOLS = [
   { name: "get_subsystem", description: "Read one card. format: brief, full, checklist or skill. full and brief include diagram {url, alt, description}, technique_visual {hero, thumb, alt, animated, illustrative, generator}, demo and animated; the SVG itself is the resource diagram://{id}.", inputSchema: { type: "object", properties: { id: str("Card id, e.g. voxels.dda-grid-traversal"), format: { type: "string", enum: ["brief", "full", "checklist", "skill"] } }, required: ["id"] }, annotations: { readOnlyHint: true } },
   { name: "search_shaders", description: "Search the shader gallery by keywords or technique (e.g. sdf-raymarching, domain-warping). Every shader exists in Slang, WGSL, HLSL, MSL and GLSL.", inputSchema: { type: "object", properties: { query: str("Keywords, e.g. 'raymarch metaballs'"), technique: str("Optional technique filter"), limit: { type: "integer", minimum: 1, maximum: 200 } } }, annotations: { readOnlyHint: true } },
   { name: "get_shader", description: "Read one shader: technique note, credit, licence, compile status per language, related cards and agent skills. Pass language to include source.", inputSchema: { type: "object", properties: { id: str("Shader id, e.g. shader.domain-warp-marble"), language: { type: "string", enum: ["slang", "wgsl", "hlsl", "msl", "glsl", "glsl-es"] } }, required: ["id"] }, annotations: { readOnlyHint: true } },
+  { name: "search_skills", description: "Search reviewed agent skills for game development (SKILL.md packs for Claude Code, Codex, Cursor and others). Each was read in full and pinned to a commit. Filter by engine or by a card id the skill relates to. The response also lists skills we turned down and why.", inputSchema: { type: "object", properties: { query: str("Keywords, e.g. 'godot camera' or 'game feel'"), engine: { type: "string", enum: [...ENGINES] }, card: str("Optional card id, e.g. camera.platformer-camera"), format: { type: "string", enum: ["skill", "pack", "mcp-server"] }, limit: { type: "integer", minimum: 1, maximum: 200 } } }, annotations: { readOnlyHint: true } },
+  { name: "get_skill", description: "Read one reviewed agent skill: what it does, engines, licence, stars, the pinned commit, the safety review (files read, scripts it runs, permissions it needs), pinned install commands and related cards. Skill text lives in its own repository and is not copied here.", inputSchema: { type: "object", properties: { id: str("Skill id, e.g. gamedev-skills/game-feel") }, required: ["id"] }, annotations: { readOnlyHint: true } },
   { name: "list_packs", description: "List packs (named groups of cards with an order of work).", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } },
   { name: "get_pack", description: "Export a pack as an AGENTS.md section or a SKILL.md file.", inputSchema: { type: "object", properties: { id: str("Pack id"), as: { type: "string", enum: ["agents-md", "skill"] } }, required: ["id"] }, annotations: { readOnlyHint: true } },
   { name: "list_goals", description: "List developer goals (what you want to build). Each goal names the cards and packs that get you there.", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } },
@@ -54,6 +58,8 @@ async function callTool(env: Env, auth: Auth | null, name: string, a: any, ip = 
     case "get_concept": return getConcept(a.id);
     case "get_tests": return a.card ? getCardTests(a.card) : listTests();
     case "get_subsystem": return formatCard((await getCard(env, a.id)).card, a.format ?? "full");
+    case "search_skills": return listSkills({ q: a.query, engine: a.engine, card: a.card, format: a.format, limit: a.limit });
+    case "get_skill": return getSkill(String(a.id ?? ""));
     case "search_shaders": return searchShaders(env, { q: a.query, technique: a.technique, limit: a.limit });
     case "get_shader": return getShader(env, a.id, a.language);
     case "list_packs": return { items: await listPacks(env) };

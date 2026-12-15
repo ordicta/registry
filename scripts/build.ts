@@ -10,6 +10,7 @@ import { conceptView } from "../packages/core/src/vocabulary.ts";
 import { runTestSpec, CLAIM_LABEL } from "../packages/core/src/cardtests.ts";
 import { buildChangelog } from "../packages/core/src/changelog.ts";
 import { cover, DOMAIN_COLORS } from "../packages/diagrams/src/cover.ts";
+import { skillView } from "../packages/core/src/skills-view.ts";
 
 const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts, tests } = await validateAll();
 const changelog = buildChangelog(cards);
@@ -83,8 +84,12 @@ for (const c of cards) { const p = visualPaths(c.file); if (!loadVisual(c.file))
 const seed = sql.join("\n") + "\n";
 await writeFile("build/seed.sql", seed);
 await writeFile("build/index.json", JSON.stringify({ cards: index, packs, goals, changelog }, null, 1));
-await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, goals, changelog, shaders: shaders.map(shaderJson), skills, rejected_skills: rejectedSkills, vocabulary: concepts.map(conceptView), tests: testRuns.map(({ spec, run }) => ({ ...spec, result: run })) }));
+await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, goals, changelog, shaders: shaders.map(shaderJson), skills: skills.map((k) => skillView(k, (id) => cards.find((c) => c.id === id)?.title)), rejected_skills: rejectedSkills, vocabulary: concepts.map(conceptView), tests: testRuns.map(({ spec, run }) => ({ ...spec, result: run })) }));
 await mkdir("apps/api/src/generated", { recursive: true });
+// Agent skills ship inside the Worker: the list is small and only changes with a commit.
+const titleOf = (id: string) => cards.find((c) => c.id === id)?.title;
+const skillViews = skills.map((k) => skillView(k, titleOf));
+await writeFile("apps/api/src/generated/skills.ts", "export const SKILLS = " + JSON.stringify(skillViews) + ";\nexport const REJECTED_SKILLS = " + JSON.stringify(rejectedSkills) + ";\n");
 // Data the Worker bundles directly: the vocabulary for plain-language matching.
 await writeFile("apps/api/src/generated/ai.ts", "export const CONCEPTS = " + JSON.stringify(concepts) + ";\n");
 await writeFile("apps/api/src/generated/tests.ts", "export const TESTS = " + JSON.stringify(testRuns.map(({ spec, run }) => ({ spec, run }))) + ";\n");

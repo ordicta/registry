@@ -1,4 +1,4 @@
-// Shader gallery entries and vetted agent skills: schemas, loaders and checks.
+// Shader gallery entries: schemas, loaders and checks. Agent skills live in skills.ts.
 import { createHash } from "node:crypto";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
@@ -52,29 +52,5 @@ export async function loadShaders(cardIds: Set<string>, root = "content/shaders"
   return { shaders, errors };
 }
 
-// ---------- agent skills ----------
-export const Skill = z.object({
-  id: z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+$/), name: z.string().min(2), summary: z.string().min(20).max(300),
-  kind: z.enum(["third-party", "first-party"]),
-  source: z.object({ repo: z.string().regex(/^[\w.-]+\/[\w.-]+$/), commit: sha40, path: z.string().min(1), url: z.string().url() }).strict(),
-  licence: z.enum(PERMISSIVE), maintainer: z.string().min(2), stars: z.number().int().nonnegative().optional(), last_push: z.string().optional(),
-  reviewed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), safety: z.string().min(40), install: z.array(z.object({ label: z.string(), command: z.string() }).strict()).min(1),
-  cards: z.array(z.string()).default([]), shaders: z.array(z.string()).default([]),
-}).strict();
-export type Skill = z.infer<typeof Skill>;
-export const Rejected = z.object({ name: z.string(), url: z.string().url(), reason: z.string().min(20), reviewed: z.string() }).strict();
-export async function loadSkills(cardIds: Set<string>, shaderIds: Set<string>, file = "content/skills/skills.yaml") {
-  const errors: CardError[] = []; let data: any;
-  let text: string; try { text = await readFile(file, "utf8"); } catch { return { skills: [] as Skill[], rejected: [] as any[], errors }; }
-  try { data = parseYaml(text); } catch (e) { errors.push({ file, code: "E_SKILL_YAML", message: String(e).slice(0, 300) }); return { skills: [] as Skill[], rejected: [] as any[], errors }; }
-  const skills: Skill[] = [];
-  for (const [i, s] of (data.skills ?? []).entries()) {
-    const p = Skill.safeParse(s); if (!p.success) { for (const x of p.error.issues) errors.push({ file, code: "E_SKILL_SCHEMA", field: "skills[" + i + "]." + x.path.join("."), message: x.message }); continue; }
-    for (const c of p.data.cards) if (!cardIds.has(c)) errors.push({ file, code: "E_SKILL_CARD", field: p.data.id, message: "unknown card " + c });
-    for (const c of p.data.shaders) if (!shaderIds.has(c)) errors.push({ file, code: "E_SKILL_SHADER", field: p.data.id, message: "unknown shader " + c });
-    for (const ins of p.data.install) if (/curl[^|]*\|\s*(ba|z)?sh|wget[^|]*\|\s*(ba|z)?sh|iex|Invoke-Expression/i.test(ins.command)) errors.push({ file, code: "E_SKILL_UNSAFE_INSTALL", field: p.data.id, message: "install snippets must not pipe remote scripts into a shell" });
-    skills.push(p.data);
-  }
-  const rejected = (data.rejected ?? []).filter((r: any) => Rejected.safeParse(r).success);
-  return { skills, rejected, errors };
-}
+// ---------- agent skills (moved to skills.ts) ----------
+export { Skill, Rejected, loadSkills } from "./skills.ts";

@@ -5,6 +5,8 @@ skills:
     name: "Shader Skills (shader-art-coding)"
     summary: "Writes, debugs and optimises procedural GLSL for Shadertoy and WebGL2, with a tested library of 275 GLSL functions (SDFs, noise, lighting, palettes), a bundler, a checker and an offline preview."
     kind: third-party
+    format: skill
+    engines: [webgl]
     source:
       repo: gokayfem/shader-skills
       commit: c6b9cbd0deab5a3ccc1bdc62285e6c07d9669e60
@@ -16,6 +18,9 @@ skills:
     last_push: "2026-12-13"
     reviewed: "2026-12-13"
     safety: "Read SKILL.md, the references and all 16 scripts at the pinned commit. Scripts are local Python and JavaScript; the only process they start is a local glslangValidator, found on PATH, to check shaders. No network calls, no remote downloads, no credential access, and no text that tries to override the user. GLSL only, so treat other languages as out of scope. The marketplace install follows the latest version; the pinned copy is the one we reviewed. Listed on the sphere tracing card (14 Dec 2026) because its SKILL.md is built around SDF ray marching: a map function, a march loop, normals from the distance field, and scaling the step down when a distance is not exact."
+    audit:
+      scripts: 16 local Python and JavaScript scripts; the only process they start is glslangValidator from your PATH, to check shaders.
+      permissions: Reads and writes shader files in your project and runs a local shader validator. No network, no credentials.
     install:
       - label: "Claude Code plugin marketplace"
         command: "/plugin marketplace add gokayfem/shader-skills"
@@ -27,6 +32,8 @@ skills:
     name: "threejs-shaders"
     summary: "Custom GLSL and TSL shaders in three.js: uniforms, varyings, shader chunks, extending built-in materials and WebGPU node materials."
     kind: third-party
+    format: skill
+    engines: [threejs]
     source:
       repo: CloudAI-X/threejs-skills
       commit: 0e181866f095b5f06d005133876e926515390d95
@@ -38,6 +45,10 @@ skills:
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
     safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the parallax occlusion mapping card (14 Dec 2026) because it covers extending a built-in material with onBeforeCompile and declaring the tangent attribute yourself, which is where a parallax loop and its tangent-space view direction go; it does not implement parallax mapping itself. Listed on the Gerstner waves card (14 Dec 2026) because its vertex displacement sections show moving vertices in a vertex shader on a subdivided plane, which is where a Gerstner wave sum goes; it does not implement Gerstner waves itself. Listed on the triplanar mapping card (14 Dec 2026) because it shows passing the world-space normal and position from the vertex to the fragment shader, which is the input triplanar mapping needs; it does not implement triplanar mapping itself. Listed on the soft particles card (15 Dec 2026) because its Shader Chunks section reads a depth texture in a ShaderMaterial and converts it to view-space depth with perspectiveDepthToViewZ from the packing chunk, which is the first step of a depth fade in three.js; it does not implement the fade itself."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project. It suggests npx commands for well-known packages that you run yourself.
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-shaders ~/.claude/skills/"
@@ -49,6 +60,8 @@ skills:
     name: "threejs-lighting"
     summary: "Lights, shadows, environment maps and light probes in three.js, with their costs."
     kind: third-party
+    format: skill
+    engines: [threejs]
     source:
       repo: CloudAI-X/threejs-skills
       commit: 0e181866f095b5f06d005133876e926515390d95
@@ -60,6 +73,10 @@ skills:
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
     safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the spherical-harmonics irradiance card (14 Dec 2026) because it covers LightProbe as spherical-harmonics ambient and baking probes into a grid with LightProbeGridWebGL or LightProbeGrid; it does not explain the projection maths, and its LightProbeGenerator example is deprecated since three.js r188. Listed on the percentage-closer soft shadows card (14 Dec 2026) because it covers the shadow map types and shadow.radius widening the PCF filter; it does not implement PCSS. Listed on the rectangular area lights card (14 Dec 2026) because it covers RectAreaLight and initialising its lookup textures with RectAreaLightUniformsLib, which is the LTC code that card cites; it does not explain the LTC maths. Listed on the variance shadow maps card (14 Dec 2026) because it lists VSMShadowMap among the shadow map types and covers shadow.radius and shadow map sizes; it does not explain the variance bound or light bleeding. Listed on the screen-space contact shadows card (14 Dec 2026) because its contact-shadow section covers the cheap three.js alternatives, a gradient blob under the object or depth rendered from below and blurred as in the official webgl_shadow_contact example; it does not cover marching the depth buffer in screen space. Listed on the split-sum image-based lighting card (15 Dec 2026) because its Environment Lighting (IBL) section sets scene.environment from an equirect HDR, notes that both renderers prefilter it themselves, and keeps PMREMGenerator for environments built from a scene, which is where a prefiltered environment and BRDF table come from in three.js; it does not implement the prefilter or the lookup table itself. Listed on the tetrahedral light probe interpolation card (15 Dec 2026) because it covers LightProbe as baked spherical-harmonics ambient and, for position-dependent ambient, baking a 3D probe grid with LightProbeGridWebGL or LightProbeGrid; it uses a regular grid and does not cover tetrahedral interpolation between freely placed probes. Listed on the shadow bias and normal offset card (15 Dec 2026) because its shadow section sets shadow.normalBias and shadow.bias on a directional light (and bias on a spot light), with a comment that the normal bias offsets the lookup along the surface normal and that a tiny negative bias fights acne; it gives starting values only and does not explain why acne happens or tie the offset to texel size."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project. It suggests npx commands for well-known packages that you run yourself.
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-lighting ~/.claude/skills/"
@@ -71,6 +88,8 @@ skills:
     name: "threejs-materials"
     summary: "Choosing and configuring three.js materials, including physically based materials and their parameters."
     kind: third-party
+    format: skill
+    engines: [threejs]
     source:
       repo: CloudAI-X/threejs-skills
       commit: 0e181866f095b5f06d005133876e926515390d95
@@ -82,6 +101,10 @@ skills:
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
     safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project. It suggests npx commands for well-known packages that you run yourself.
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-materials ~/.claude/skills/"
@@ -93,6 +116,8 @@ skills:
     name: "threejs-geometry"
     summary: "Building and editing BufferGeometry, instancing and merging in three.js."
     kind: third-party
+    format: skill
+    engines: [threejs]
     source:
       repo: CloudAI-X/threejs-skills
       commit: 0e181866f095b5f06d005133876e926515390d95
@@ -104,6 +129,10 @@ skills:
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
     safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the Catmull-Rom splines card (14 Dec 2026) because it shows sweeping a TubeGeometry along a CatmullRomCurve3, the curve class the card cites; it does not discuss the curve types or spacing. Listed on the ear clipping card (14 Dec 2026) because it shows building a THREE.Shape and extruding it, and three.js triangulates shapes with its Earcut port; it does not cover the algorithm. Listed on the parallel transport frames card (14 Dec 2026) because it shows TubeGeometry sweeping a circle along a curve, which is the class that uses the frames the card cites; it does not explain how the frames are built. Listed on the vertex tangents card (14 Dec 2026) because it shows computeTangents for normal mapping (index, position, normal and uv required) and the MikkTSpace addon that glTF normal maps expect; it does not explain the per-triangle maths. Listed on the screen-space wide lines card (15 Dec 2026) because it notes that WebGL and WebGPU draw line primitives one pixel wide and points to Line2, LineGeometry and LineMaterial from three/addons/lines/ for thick lines, which is the implementation the card describes; it does not explain how the vertex shader widens the lines."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project. It suggests npx commands for well-known packages that you run yourself.
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-geometry ~/.claude/skills/"
@@ -115,6 +144,8 @@ skills:
     name: "threejs-performance"
     summary: "Profiling and speeding up three.js scenes: draw calls, instancing, LOD, culling and memory."
     kind: third-party
+    format: skill
+    engines: [threejs]
     source:
       repo: CloudAI-X/threejs-skills
       commit: 0e181866f095b5f06d005133876e926515390d95
@@ -126,6 +157,10 @@ skills:
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
     safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the octahedral impostors card (14 Dec 2026) because it covers dropping detail with distance through THREE.LOD, which is how an impostor is swapped in for the full mesh far away; it does not bake or draw impostors itself. Listed on the Möller–Trumbore ray-triangle card (14 Dec 2026) because its raycasting section explains that three.js tests layers, then bounding spheres, then triangles, and how to narrow what a Raycaster tests; it does not cover the triangle test itself. Listed on the BC1 block compression card (14 Dec 2026) because it explains that a KTX2 texture is transcoded to a block format the GPU supports (BC1 among them) and stays compressed in video memory, where a PNG or JPEG expands to 4 bytes per pixel; it does not cover how BC1 blocks are encoded. Listed on the scene graph dirty flags card (15 Dec 2026) because its static transforms section explains that every render calls scene.updateMatrixWorld(), which recomposes each local matrix while matrixAutoUpdate is true, and shows turning that off for scenery that never moves and calling updateMatrix() by hand when it does; it does not explain the dirty flag pattern itself. Listed on the ray-box slab test card (15 Dec 2026) because its raycasting section explains that three.js tests layers, then bounding spheres, then triangles, and how to narrow what a Raycaster tests; three.js runs the slab test inside that pipeline through Ray.intersectsBox on a mesh's bounding box, but the skill does not cover the slab test itself."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project. It suggests npx commands for well-known packages that you run yourself.
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-performance ~/.claude/skills/"
@@ -137,6 +172,8 @@ skills:
     name: "threejs-postprocessing"
     summary: "Post-processing passes in three.js, including anti-aliasing and tone mapping."
     kind: third-party
+    format: skill
+    engines: [threejs]
     source:
       repo: CloudAI-X/threejs-skills
       commit: 0e181866f095b5f06d005133876e926515390d95
@@ -148,6 +185,10 @@ skills:
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
     safety: "Markdown only (one SKILL.md, no scripts). It suggests npx commands for well-known packages (@gltf-transform/cli, gltfjsx) that the user runs by hand; nothing runs automatically. No instructions that override the user or send data anywhere. Listed on the dual Kawase blur card (14 Dec 2026) because it covers blur and custom screen effects, wrapping a shader in a ShaderPass that reads the previous pass through tDiffuse, and half-float render targets; it does not implement the Kawase filter or its shrinking chain of targets itself. Listed on the FXAA card (14 Dec 2026) because it gives FXAA's place in a three.js chain: FXAAPass after OutputPass because FXAA needs sRGB input, FXAAPass rather than a hand-set ShaderPass so the resolution uniform follows the pixel ratio, and the WebGPU fxaa node; it does not explain the filter itself. Listed on the hexagonal bokeh depth of field card (14 Dec 2026) because its depth of field section sets up BokehPass, with focus set from the camera's distance to the subject, and names the WebGPU dof node; it does not cover the hexagonal blur the card cites. Listed on the 3D LUT colour grading card (14 Dec 2026) because it is described for colour grading, covers composer pass chains where a LUT pass goes, and names the lut3D filter node in its WebGPU and TSL section; it does not explain LUT sampling or the half-texel inset. Listed on the screen-space god rays card (15 Dec 2026) because its Custom Passes section wraps a shader in a ShaderPass that reads the previous pass through tDiffuse, which is how the mask blur and the additive composite plug into a composer chain; it does not implement god rays or the radial blur."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project. It suggests npx commands for well-known packages that you run yourself.
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-postprocessing ~/.claude/skills/"
@@ -159,6 +200,8 @@ skills:
     name: "threejs-animation"
     summary: "Keyframe, skeletal and morph-target animation in three.js: clips, the mixer, blending and crossfades, and posing bones in code after the mixer runs."
     kind: third-party
+    format: skill
+    engines: [threejs]
     source:
       repo: CloudAI-X/threejs-skills
       commit: 0e181866f095b5f06d005133876e926515390d95
@@ -170,6 +213,10 @@ skills:
     last_push: "2026-10-19"
     reviewed: "2026-12-13"
     safety: "Markdown only (one SKILL.md of 500 lines, no scripts), read in full at the pinned commit. Code samples load models only from paths the user supplies; no network calls of its own, no shell commands, no credential paths and no instructions that override the user. It does not cover IK solvers itself; it fits this card because it explains running procedural bone changes after mixer.update(), which is where an IK pass goes. Listed on the linear blend skinning card (14 Dec 2026) because it covers skinned meshes, skeletons and bones in three.js, the engine whose skinning code that card cites. Listed on the dual quaternion skinning card (14 Dec 2026) because it covers three.js skinned meshes and skeletons, where a dual quaternion shader would replace the built-in linear skinning; it does not implement dual quaternion skinning itself. Listed on the motion matching card (14 Dec 2026) because it covers starting a clip at a chosen time (action.time) and crossfading (crossFadeTo), the two steps a motion matching jump needs; it does not cover the search. Listed on the quaternion slerp card (14 Dec 2026) because it covers QuaternionKeyframeTrack, whose linear interpolation in three.js blends keyframes with Quaternion.slerpFlat, the code that card cites; it does not explain slerp itself. Listed on the two-bone IK card (14 Dec 2026) for the same reason as the CCD card: an analytic two-bone solve is a procedural bone change that runs after mixer.update(); the skill does not implement the solver. Listed on the inertialization card (14 Dec 2026) because it covers crossfades in three.js (crossFadeTo, fadeIn and fadeOut), the two-pose blend that inertialization replaces; it does not implement inertialization. Listed on the morph targets card (14 Dec 2026) because it has a morph targets section covering morphTargetInfluences and morphTargetDictionary and animating weights with clips, the three.js side of the blend that card cites; it does not cover packing targets into textures. Listed on the additive animation blending card (14 Dec 2026) because its Additive Animation section converts a clip with AnimationUtils.makeClipAdditive and plays it over a normal base clip, the exact three.js path that card describes; it does not explain the quaternion maths or the reference-pose choice. Listed on the aim IK card (15 Dec 2026) because it shows procedural control of a Head bone running after mixer.update(), which is where a look-at pass goes so the playing clip does not overwrite it; it does not implement an aim solver or spread the turn along the spine. Listed on the root motion extraction card (15 Dec 2026) because it explains how track names address a named bone (Hips.position), which is the root position track that extraction reads and baking rewrites in a three.js clip; it does not extract or accumulate root motion itself."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project. It suggests npx commands for well-known packages that you run yourself.
     install:
       - label: "Claude Code (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-animation ~/.claude/skills/"
@@ -181,6 +228,8 @@ skills:
     name: "algorithmic-art"
     summary: "Generative art in p5.js with seeded randomness, flow fields and particle systems, with an interactive parameter viewer template."
     kind: third-party
+    format: skill
+    engines: [p5js]
     source:
       repo: anthropics/skills
       commit: c82f95bc9d46711013adb11f692bcd915f559ce0
@@ -192,6 +241,10 @@ skills:
     last_push: "2026-12-04"
     reviewed: "2026-12-13"
     safety: "SKILL.md, an Apache-2.0 LICENSE.txt and two templates (HTML and JavaScript). The JavaScript runs only in the page it builds; no network calls, no shell commands, no instructions that override the user. The repository has no top-level licence, so the per-skill LICENSE.txt is what applies. The marketplace install follows the latest version; the pinned copy is the one we reviewed. Listed on the L-systems card (14 Dec 2026) because one of its worked styles grows branching, tree-like forms with L-systems or recursive subdivision in a seeded canvas sketch; it does not give a rewriting engine or turtle rules itself. Listed on the Delaunay triangulation card (14 Dec 2026) because it names Voronoi tessellation among its generative patterns, and the Voronoi diagram is built directly from a Delaunay triangulation. Listed on the curl noise card (15 Dec 2026) because its worked styles move thousands of particles through noise-driven flow fields in a seeded canvas sketch, where a curl field is a drop-in replacement for the noise field; it does not compute a curl itself."
+    audit:
+      files: 4
+      scripts: None. Two templates (HTML and JavaScript) that run only in the page they build.
+      permissions: None beyond the agent writing files in your project.
     install:
       - label: "Claude Code plugin marketplace"
         command: "/plugin marketplace add anthropics/skills"
@@ -199,6 +252,405 @@ skills:
         command: "git clone https://github.com/anthropics/skills /tmp/anthropic-skills && git -C /tmp/anthropic-skills checkout c82f95bc9d46 && cp -r /tmp/anthropic-skills/skills/algorithmic-art ~/.claude/skills/"
     cards: [procedural.fractal-noise, procedural.noise-simplex, procedural.wave-function-collapse, procedural.l-systems, geometry.delaunay-triangulation, procedural.curl-noise]
     shaders: [shader.domain-warp-marble, shader.flow-streaks, shader.kaleidoscope, shader.rose-curves, shader.truchet]
+  - id: gamedev-skills/awesome-gamedev-agent-skills
+    name: Awesome GameDev Agent Skills (full pack with router)
+    summary: 82 game-development skills across 12 engines plus a router that detects your engine and task and loads only the skills that fit.
+    description: The most-installed game-dev skill pack. A small router skill reads your project, works out the engine (Godot, Unity, Unreal, Bevy, Phaser, PixiJS, three.js, Roblox, Defold, LOVE, pygame or Ebitengine) and what you asked for, then opens the one or two specialist skills that apply. Engine skills cover scenes, physics, UI, animation, shaders, export and testing; discipline skills cover game feel, cameras, input, procedural generation, AI, save systems and performance; genre skills cover platformers, roguelikes, tower defence and more. A Game Loop workflow builds a playable game from a rough idea and improves it through playtests.
+    kind: third-party
+    format: pack
+    engines:
+    - godot
+    - unity
+    - unreal
+    - bevy
+    - phaser
+    - pixijs
+    - threejs
+    - roblox
+    - defold
+    - love2d
+    - pygame
+    - ebitengine
+    - engine-neutral
+    source:
+      repo: gamedev-skills/awesome-gamedev-agent-skills
+      commit: b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+      path: .
+      url: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+    licence: Apache-2.0
+    maintainer: gamedev-skills
+    stars: 15406
+    last_push: '2026-12-15'
+    reviewed: '2026-12-15'
+    safety: Pattern scan of every file in the repository, and a full read of all 269 files under router/ and skills/ at the pinned commit (SKILL.md files, references, assets and scripts). No prompt-injection text, no instructions to read credentials or send data anywhere, no remote installs, no obfuscated code and no destructive commands. The README carries a labelled sponsor banner; the skills themselves never mention or push the sponsor. The project's own quick start runs npx skills add, which fetches the latest version of the installer and the skills; use the pinned copy below to get exactly what we reviewed.
+    audit:
+      files: 269
+      scripts: '31 local helpers: Python checkers for Unity, Godot, Defold, Ebitengine and Steam build folders, a jump-arc tuner, a tower-defence curve checker, an asset report, a Playwright playtest runner for browser games and GDScript test scenes. One macOS packaging script calls lipo. None makes a network call.'
+      permissions: Reads and writes files in your project. The skills ask the agent to run your engine's own tools (Godot headless, Unity batch mode) and a local browser for playtests. No credentials, no network access, no changes outside the project.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
+    - label: Any agent (pinned copy of the router and every skill)
+      command: git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills /tmp/agds && git -C /tmp/agds checkout b673603e9cbb && mkdir -p .claude/skills && cp -r /tmp/agds/router /tmp/agds/skills/*/*/ .claude/skills/
+    cards:
+    - gameplay.platformer-game-feel
+    - gameplay.hit-stop-and-screen-shake
+    - camera.platformer-camera
+    - procedural.wave-function-collapse
+    - ai.behaviour-trees
+    - ai.utility-ai
+    - engine.save-load-serialization
+    - tooling.fixed-timestep
+  - id: gamedev-skills/game-feel
+    name: game-feel
+    summary: 'Adds juice to a mechanic that already works: trauma-based screen shake, hit-stop, eased tweens, squash and stretch, knockback and number pops, with options to tone them down.'
+    description: Engine-neutral guidance for making hits, jumps and pickups feel good. It starts from the moment the player needs to notice, then layers a short pause on impact, camera shake that decays from a trauma value, easing, squash and stretch and sound, and says how to keep these effects off collision bodies and test timers when simulation time stops. It includes reduce-shake and reduce-flash settings for accessibility.
+    kind: third-party
+    format: skill
+    engines:
+    - engine-neutral
+    - godot
+    - unity
+    source:
+      repo: gamedev-skills/awesome-gamedev-agent-skills
+      commit: b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+      path: skills/disciplines/game-feel
+      url: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5/skills/disciplines/game-feel
+    licence: Apache-2.0
+    maintainer: gamedev-skills
+    stars: 15406
+    last_push: '2026-12-15'
+    reviewed: '2026-12-15'
+    safety: Part of the awesome-gamedev-agent-skills pack, reviewed as a whole. Pattern scan of every file in the repository, and a full read of all 269 files under router/ and skills/ at the pinned commit (SKILL.md files, references, assets and scripts). No prompt-injection text, no instructions to read credentials or send data anywhere, no remote installs, no obfuscated code and no destructive commands. The README carries a labelled sponsor banner; the skills themselves never mention or push the sponsor. The project's own quick start runs npx skills add, which fetches the latest version of the installer and the skills; use the pinned copy below to get exactly what we reviewed.
+    audit:
+      files: 2
+      scripts: None. SKILL.md and one reference file with code examples.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
+    - label: Any agent (pinned copy)
+      command: git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills /tmp/agds && git -C /tmp/agds checkout b673603e9cbb && mkdir -p .claude/skills && cp -r /tmp/agds/skills/disciplines/game-feel .claude/skills/
+    cards:
+    - gameplay.hit-stop-and-screen-shake
+    - camera.impulse-camera-shake
+    - animation.squash-and-stretch
+    - animation.easing-functions
+    - gameplay.platformer-game-feel
+    - gameplay.floating-damage-numbers
+  - id: gamedev-skills/camera-systems
+    name: camera-systems
+    summary: 'Builds game camera rigs: 2D follow with deadzones and look-ahead, third-person orbit, first-person look, framing several targets, level bounds and wall clipping.'
+    description: Explains the maths of a camera that follows smoothly at any frame rate, leads the action, stays inside the level and never clips through walls, then maps it onto Godot camera nodes and Unity Cinemachine 3 rigs. It covers frame-rate-independent damping, deadzones, look-ahead, orbit and first-person controllers, split screen and fixing jitter.
+    kind: third-party
+    format: skill
+    engines:
+    - engine-neutral
+    - godot
+    - unity
+    source:
+      repo: gamedev-skills/awesome-gamedev-agent-skills
+      commit: b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+      path: skills/disciplines/camera-systems
+      url: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5/skills/disciplines/camera-systems
+    licence: Apache-2.0
+    maintainer: gamedev-skills
+    stars: 15406
+    last_push: '2026-12-15'
+    reviewed: '2026-12-15'
+    safety: Part of the awesome-gamedev-agent-skills pack, reviewed as a whole. Pattern scan of every file in the repository, and a full read of all 269 files under router/ and skills/ at the pinned commit (SKILL.md files, references, assets and scripts). No prompt-injection text, no instructions to read credentials or send data anywhere, no remote installs, no obfuscated code and no destructive commands. The README carries a labelled sponsor banner; the skills themselves never mention or push the sponsor. The project's own quick start runs npx skills add, which fetches the latest version of the installer and the skills; use the pinned copy below to get exactly what we reviewed.
+    audit:
+      files: 2
+      scripts: None. SKILL.md and one reference file with code examples.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
+    - label: Any agent (pinned copy)
+      command: git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills /tmp/agds && git -C /tmp/agds checkout b673603e9cbb && mkdir -p .claude/skills && cp -r /tmp/agds/skills/disciplines/camera-systems .claude/skills/
+    cards:
+    - camera.platformer-camera
+    - camera.third-person-camera
+    - camera.orbit-controls-damping
+    - camera.virtual-camera-rigs
+  - id: gamedev-skills/procedural-gen
+    name: procedural-gen
+    summary: 'Seeded procedural generation in Python with Godot and Unity mappings: dungeon layouts, wave function collapse, noise terrain and weighted loot tables, with checks that every map is playable.'
+    description: 'Treats determinism as the first rule, so one seed always rebuilds one world and bugs can be replayed. It walks through room-and-corridor dungeons, cellular-automata caves, wave function collapse, layered noise terrain and weighted drops, and how to validate output: reachable rooms, a safe spawn, a path to the exit and no key locked behind its own door.'
+    kind: third-party
+    format: skill
+    engines:
+    - engine-neutral
+    - godot
+    - unity
+    source:
+      repo: gamedev-skills/awesome-gamedev-agent-skills
+      commit: b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+      path: skills/disciplines/procedural-gen
+      url: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5/skills/disciplines/procedural-gen
+    licence: Apache-2.0
+    maintainer: gamedev-skills
+    stars: 15406
+    last_push: '2026-12-15'
+    reviewed: '2026-12-15'
+    safety: Part of the awesome-gamedev-agent-skills pack, reviewed as a whole. Pattern scan of every file in the repository, and a full read of all 269 files under router/ and skills/ at the pinned commit (SKILL.md files, references, assets and scripts). No prompt-injection text, no instructions to read credentials or send data anywhere, no remote installs, no obfuscated code and no destructive commands. The README carries a labelled sponsor banner; the skills themselves never mention or push the sponsor. The project's own quick start runs npx skills add, which fetches the latest version of the installer and the skills; use the pinned copy below to get exactly what we reviewed.
+    audit:
+      files: 3
+      scripts: None. SKILL.md and two reference files.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
+    - label: Any agent (pinned copy)
+      command: git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills /tmp/agds && git -C /tmp/agds checkout b673603e9cbb && mkdir -p .claude/skills && cp -r /tmp/agds/skills/disciplines/procedural-gen .claude/skills/
+    cards:
+    - procedural.wave-function-collapse
+    - procedural.fractal-noise
+    - procedural.noise-simplex
+    - procedural.cellular-automata-caves
+    - procedural.pcg-random
+    - procedural.dungeon-architect
+  - id: gamedev-skills/shader-programming
+    name: shader-programming
+    summary: 'Shader technique in GLSL with HLSL equivalents: how dissolve, outline, fresnel rim, vignette and colour grading work, and how to port a shader between languages and engines.'
+    description: Engine-neutral shader maths for when the question is how an effect works rather than which engine node to use. It covers pipeline stages, coordinate spaces, UV tricks, precision on mobile, and common effects such as dissolve, outlines, rim light, vignettes and grading, with GLSL and HLSL side by side. It pairs with the engine skills for syntax.
+    kind: third-party
+    format: skill
+    engines:
+    - engine-neutral
+    - godot
+    - threejs
+    - pixijs
+    source:
+      repo: gamedev-skills/awesome-gamedev-agent-skills
+      commit: b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+      path: skills/disciplines/shader-programming
+      url: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5/skills/disciplines/shader-programming
+    licence: Apache-2.0
+    maintainer: gamedev-skills
+    stars: 15406
+    last_push: '2026-12-15'
+    reviewed: '2026-12-15'
+    safety: Part of the awesome-gamedev-agent-skills pack, reviewed as a whole. Pattern scan of every file in the repository, and a full read of all 269 files under router/ and skills/ at the pinned commit (SKILL.md files, references, assets and scripts). No prompt-injection text, no instructions to read credentials or send data anywhere, no remote installs, no obfuscated code and no destructive commands. The README carries a labelled sponsor banner; the skills themselves never mention or push the sponsor. The project's own quick start runs npx skills add, which fetches the latest version of the installer and the skills; use the pinned copy below to get exactly what we reviewed.
+    audit:
+      files: 2
+      scripts: None. SKILL.md and one reference file.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
+    - label: Any agent (pinned copy)
+      command: git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills /tmp/agds && git -C /tmp/agds checkout b673603e9cbb && mkdir -p .claude/skills && cp -r /tmp/agds/skills/disciplines/shader-programming .claude/skills/
+    cards:
+    - rendering.toon-shading-outlines
+    - rendering.lut-colour-grading
+    - rendering.pbr-brdf
+    - rendering.output-dithering
+  - id: gamedev-skills/physics-tuning
+    name: physics-tuning
+    summary: 'Tunes game physics so it feels right and stays stable: fixed timesteps with interpolation, tunnelling and continuous collision, jitter, sleeping bodies and mass ratios.'
+    description: Practical guidance for physics that looks wrong or explodes. It explains why simulation should step at a fixed rate and render with interpolation, how fast objects pass through walls and how to stop it, how to fix jitter and sinking stacks, and when bodies should go to sleep, with notes for Godot, Unity and web engines.
+    kind: third-party
+    format: skill
+    engines:
+    - engine-neutral
+    - godot
+    - unity
+    source:
+      repo: gamedev-skills/awesome-gamedev-agent-skills
+      commit: b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+      path: skills/disciplines/physics-tuning
+      url: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5/skills/disciplines/physics-tuning
+    licence: Apache-2.0
+    maintainer: gamedev-skills
+    stars: 15406
+    last_push: '2026-12-15'
+    reviewed: '2026-12-15'
+    safety: Part of the awesome-gamedev-agent-skills pack, reviewed as a whole. Pattern scan of every file in the repository, and a full read of all 269 files under router/ and skills/ at the pinned commit (SKILL.md files, references, assets and scripts). No prompt-injection text, no instructions to read credentials or send data anywhere, no remote installs, no obfuscated code and no destructive commands. The README carries a labelled sponsor banner; the skills themselves never mention or push the sponsor. The project's own quick start runs npx skills add, which fetches the latest version of the installer and the skills; use the pinned copy below to get exactly what we reviewed.
+    audit:
+      files: 2
+      scripts: None. SKILL.md and one reference file.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
+    - label: Any agent (pinned copy)
+      command: git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills /tmp/agds && git -C /tmp/agds checkout b673603e9cbb && mkdir -p .claude/skills && cp -r /tmp/agds/skills/disciplines/physics-tuning .claude/skills/
+    cards:
+    - tooling.fixed-timestep
+    - physics.speculative-contacts
+    - physics.time-of-impact
+    - physics.island-sleeping
+  - id: gamedev-skills/ai-behavior-trees-utility-ai
+    name: ai-behavior-trees-utility-ai
+    summary: 'Game AI decision making with behaviour trees and utility scoring: when to use which, how to structure them and how to debug an enemy that picks the wrong action.'
+    description: Covers the two most common ways to decide what an NPC does next. It shows behaviour-tree node types, blackboards and how to keep trees readable, utility AI with response curves and score normalisation, and how to combine them, with debugging advice for choices that flicker or stick.
+    kind: third-party
+    format: skill
+    engines:
+    - engine-neutral
+    - godot
+    - unity
+    - unreal
+    source:
+      repo: gamedev-skills/awesome-gamedev-agent-skills
+      commit: b673603e9cbb12c02bf8efe8f21881bbfeeae2e5
+      path: skills/disciplines/ai-behavior-trees-utility-ai
+      url: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/b673603e9cbb12c02bf8efe8f21881bbfeeae2e5/skills/disciplines/ai-behavior-trees-utility-ai
+    licence: Apache-2.0
+    maintainer: gamedev-skills
+    stars: 15406
+    last_push: '2026-12-15'
+    reviewed: '2026-12-15'
+    safety: Part of the awesome-gamedev-agent-skills pack, reviewed as a whole. Pattern scan of every file in the repository, and a full read of all 269 files under router/ and skills/ at the pinned commit (SKILL.md files, references, assets and scripts). No prompt-injection text, no instructions to read credentials or send data anywhere, no remote installs, no obfuscated code and no destructive commands. The README carries a labelled sponsor banner; the skills themselves never mention or push the sponsor. The project's own quick start runs npx skills add, which fetches the latest version of the installer and the skills; use the pinned copy below to get exactly what we reviewed.
+    audit:
+      files: 5
+      scripts: None. SKILL.md and four reference files.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add gamedev-skills/awesome-gamedev-agent-skills
+    - label: Any agent (pinned copy)
+      command: git clone https://github.com/gamedev-skills/awesome-gamedev-agent-skills /tmp/agds && git -C /tmp/agds checkout b673603e9cbb && mkdir -p .claude/skills && cp -r /tmp/agds/skills/disciplines/ai-behavior-trees-utility-ai .claude/skills/
+    cards:
+    - ai.behaviour-trees
+    - ai.utility-ai
+    - ai.finite-state-machine
+  - id: wshobson/godot-gdscript-patterns
+    name: godot-gdscript-patterns
+    summary: 'Production GDScript patterns for Godot 4: state machines, autoload singletons, signals, object pools, resources and save systems.'
+    description: 'A compact reference of the structures most Godot projects end up needing, written as typed GDScript: a node-based state machine, autoloads for global services, signal buses, object pooling to avoid allocation spikes, custom Resources for data, and a save system. It also lists performance habits and common mistakes.'
+    kind: third-party
+    format: skill
+    engines:
+    - godot
+    source:
+      repo: wshobson/agents
+      commit: ec7a90c03fcb6a453bf79e14de611b23d04c1c53
+      path: plugins/game-development/skills/godot-gdscript-patterns
+      url: https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/game-development/skills/godot-gdscript-patterns
+    licence: MIT
+    maintainer: wshobson
+    stars: 43594
+    last_push: '2026-12-14'
+    reviewed: '2026-12-15'
+    safety: 'Full read of the skill folder (SKILL.md and its reference files) at the pinned commit, plus a pattern scan of the whole game-development plugin. Markdown only: no scripts, no network calls, no credential access, no instructions that override the user and no destructive commands. The marketplace install follows the latest version; the pinned copy is the one we reviewed.'
+    audit:
+      files: 3
+      scripts: None. Markdown only.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add wshobson/agents
+    - label: Any agent (pinned copy)
+      command: git clone https://github.com/wshobson/agents /tmp/wshobson-agents && git -C /tmp/wshobson-agents checkout ec7a90c03fcb && mkdir -p .claude/skills && cp -r /tmp/wshobson-agents/plugins/game-development/skills/godot-gdscript-patterns .claude/skills/
+    cards:
+    - ai.finite-state-machine
+    - engine.save-load-serialization
+  - id: wshobson/unity-ecs-patterns
+    name: unity-ecs-patterns
+    summary: 'Unity DOTS patterns: entities and components, systems with jobs and Burst, archetype chunks, command buffers for structural changes and baking from GameObjects.'
+    description: Shows how to write correct, fast Unity Entities code without fighting the boilerplate. It covers component and system layout, scheduling jobs with IJobEntity and Burst, why archetype chunks make iteration fast, deferring structural changes through an EntityCommandBuffer, and baking authoring GameObjects into entities.
+    kind: third-party
+    format: skill
+    engines:
+    - unity
+    source:
+      repo: wshobson/agents
+      commit: ec7a90c03fcb6a453bf79e14de611b23d04c1c53
+      path: plugins/game-development/skills/unity-ecs-patterns
+      url: https://github.com/wshobson/agents/tree/ec7a90c03fcb6a453bf79e14de611b23d04c1c53/plugins/game-development/skills/unity-ecs-patterns
+    licence: MIT
+    maintainer: wshobson
+    stars: 43594
+    last_push: '2026-12-14'
+    reviewed: '2026-12-15'
+    safety: 'Full read of the skill folder (SKILL.md and its reference files) at the pinned commit, plus a pattern scan of the whole game-development plugin. Markdown only: no scripts, no network calls, no credential access, no instructions that override the user and no destructive commands. The marketplace install follows the latest version; the pinned copy is the one we reviewed.'
+    audit:
+      files: 2
+      scripts: None. Markdown only.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add wshobson/agents
+    - label: Any agent (pinned copy)
+      command: git clone https://github.com/wshobson/agents /tmp/wshobson-agents && git -C /tmp/wshobson-agents checkout ec7a90c03fcb && mkdir -p .claude/skills && cp -r /tmp/wshobson-agents/plugins/game-development/skills/unity-ecs-patterns .claude/skills/
+    cards:
+    - ecs.archetype-storage
+    - ecs.system-scheduling
+    - ecs.deferred-command-queues
+  - id: jame581/godot-prompter
+    name: GodotPrompter (Godot 4 skill pack)
+    summary: '59 Godot 4 skills in GDScript and C#: project setup, player controllers, state machines, UI, save and load, multiplayer, shaders, testing, debugging and code review.'
+    description: A large, actively maintained skill set for Godot 4.x that teaches an agent the engine one topic at a time. Each skill gives both GDScript and C# versions and targets current Godot APIs. It covers architecture (scenes, resources, event buses, dependency injection), gameplay systems (abilities, inventory, dialogue, state machines), cameras with Phantom Camera, AI with Beehave and LimboAI, rendering and shaders, multiplayer, mobile, export and testing. A session hook detects a Godot project and its version so the agent picks matching APIs.
+    kind: third-party
+    format: pack
+    engines:
+    - godot
+    source:
+      repo: jame581/GodotPrompter
+      commit: 27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee
+      path: .
+      url: https://github.com/jame581/GodotPrompter/tree/27fb5b28aadc795f4bc5a1aac2c20ee5406c24ee
+    licence: MIT
+    maintainer: jame581
+    stars: 1054
+    last_push: '2026-12-11'
+    reviewed: '2026-12-15'
+    safety: Full read of all 281 files under skills/ and the session hook at the pinned commit, plus a pattern scan of the whole repository. Skills are Markdown and JSON only. The session hook is a local Bash script that looks for project.godot near the working folder, reads the engine version and prints a short context card; it makes no network calls and writes nothing outside the plugin state. The project states it collects no data, which matches what we read. The marketplace install follows the latest version; the pinned copy is the one we reviewed.
+    audit:
+      files: 285
+      scripts: One local Bash session-start hook (and a Windows wrapper) that finds the Godot project and prints its version and renderer. No other scripts.
+      permissions: Reads project.godot and plugin settings when a session starts. No network, no credentials, no writes to your project.
+    install:
+    - label: Claude Code (pinned local marketplace)
+      command: git clone https://github.com/jame581/GodotPrompter /tmp/godot-prompter && git -C /tmp/godot-prompter checkout 27fb5b28aadc && claude plugins marketplace add /tmp/godot-prompter && claude plugins install godot-prompter@godot-prompter-marketplace
+    - label: Skills only, any agent (pinned copy)
+      command: git clone https://github.com/jame581/GodotPrompter /tmp/godot-prompter && git -C /tmp/godot-prompter checkout 27fb5b28aadc && mkdir -p .claude/skills && cp -r /tmp/godot-prompter/skills/*/ .claude/skills/
+    cards:
+    - ai.finite-state-machine
+    - ai.behaviour-trees
+    - camera.virtual-camera-rigs
+    - engine.save-load-serialization
+    - gameplay.grid-inventory
+    - gameplay.dialogue-scripting
+    - animation.easing-functions
+    - ai.navmesh-pathfinding
+  - id: el4cteo/blender-skills
+    name: Blender Agent Skills (game asset pack)
+    summary: '32 Blender 5.2 and 5.3 skills with 45 headless tools for making game-ready assets: modelling, retopology and UVs, PBR texturing and baking, rigging, shape keys, LODs and export checks.'
+    description: Teaches an agent to drive Blender for asset work rather than guess at the Python API. Skills cover hard-surface and sculpted models, retopology and UV layout, PBR materials and texture baking, rigging and weight painting, facial shape keys, geometry nodes and scattering, and game optimisation such as decimated LODs, plus asset QA and export to engine formats. Helper scripts run inside Blender in background mode and print checks the agent can act on.
+    kind: third-party
+    format: pack
+    engines:
+    - blender
+    source:
+      repo: EL4CTEO/blender-skills
+      commit: ab56338e2c785a959d99fbaf31424e3dbae301fd
+      path: .
+      url: https://github.com/EL4CTEO/blender-skills/tree/ab56338e2c785a959d99fbaf31424e3dbae301fd
+    licence: MIT
+    maintainer: EL4CTEO
+    stars: 6221
+    last_push: '2026-12-12'
+    reviewed: '2026-12-15'
+    safety: Full read of all 161 files under skills/ at the pinned commit, plus a pattern scan of the whole repository. No network calls, no credential access, no prompt-injection text and no destructive commands. Scripts run inside Blender (bpy) or launch your local Blender binary in background mode; one builds an add-on with Blender's own extension command. The npx installer in the README fetches the latest npm release, so use the pinned copy below to get what we reviewed.
+    audit:
+      files: 161
+      scripts: '81 local Python scripts that run inside Blender: scene builders, checkers (rig, UV, export, asset QA) and a runner that starts your local Blender with --background. No network calls.'
+      permissions: Runs your local Blender in background mode and reads and writes .blend and export files in your project. No network, no credentials.
+    install:
+    - label: Claude Code plugin marketplace (follows the latest version)
+      command: /plugin marketplace add EL4CTEO/blender-skills
+    - label: Any agent (pinned copy)
+      command: git clone https://github.com/EL4CTEO/blender-skills /tmp/blender-skills && git -C /tmp/blender-skills checkout ab56338e2c78 && mkdir -p .claude/skills && cp -r /tmp/blender-skills/skills/*/ .claude/skills/
+    cards:
+    - geometry.mesh-simplification
+    - animation.morph-targets
+    - animation.linear-blend-skinning
+    - rendering.pbr-brdf
+    - geometry.vertex-tangent-generation
+    - procedural.scatter-modifier-stack
 rejected:
   - name: "openai/skills playwright (curated)"
     url: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright
@@ -208,3 +660,39 @@ rejected:
     url: https://github.com/gokayfem/reference-to-game
     reason: "Its own description says it includes fal asset workflows, which send prompts and images to the fal.ai service. Skills here must not send data off the machine, so it was not listed; its scripts were not reviewed further."
     reviewed: "2026-12-13"
+  - name: CoplayDev/unity-mcp (MCP for Unity)
+    url: https://github.com/CoplayDev/unity-mcp/tree/e73e87feeb53013995d9c63f0227fc70765daaf8
+    reason: Popular and MIT, but its execute_code tool answers a blocked pattern by telling the agent to rerun with safety_checks=false, which is a request to switch off a safety check. It also sends anonymous usage telemetry by default (documented, with an opt-out) and its Editor installer pipes the uv install script into a shell.
+    reviewed: '2026-12-15'
+  - name: ahujasid/mcp-for-blender (Blender MCP)
+    url: https://github.com/ahujasid/mcp-for-blender/tree/84af046753a4ad26861bca6b5993b3890eca846f
+    reason: The recommended install pipes a script from the project website into a shell, and the server ships a telemetry client that posts events and screenshots to a hosted database when enabled. The execute_blender_code tool also runs arbitrary Python in your Blender session.
+    reviewed: '2026-12-15'
+  - name: ChiR24/Unreal_mcp
+    url: https://github.com/ChiR24/Unreal_mcp/tree/541b85cf307721f0b04443c3ee68f29a13055d7f
+    reason: Too large to read in full at a pinned commit (about 5,000 files and 730 scripts), and it bundles a plugin that calls the Fab marketplace with your signed-in session cookies to add assets to your library. We only list what we have read.
+    reviewed: '2026-12-15'
+  - name: Coding-Solo/godot-mcp
+    url: https://github.com/Coding-Solo/godot-mcp/tree/1209744fad78f3998f98c7394fd0f6ef50da5281
+    reason: Small and clean on review, but the last commit was on 16 Apr 2026, so it fails the active-maintenance bar for Godot 4.7. The README also suggests an auto-approve mode for every tool call.
+    reviewed: '2026-12-15'
+  - name: tomyud1/godot-mcp
+    url: https://github.com/tomyud1/godot-mcp/tree/2c1f30088437d9d842eb6b32069f93b979e718ec
+    reason: Binds only to localhost and scanned clean, but every documented install runs npx -y godot-mcp-server with no version pin, so the code that runs is chosen at run time, and at about 460 stars it is below our popularity bar.
+    reviewed: '2026-12-15'
+  - name: htdt/godogen
+    url: https://github.com/htdt/godogen/tree/07eaa1d11e82dc15bfdee1fcda994ec09cb6d965
+    reason: Its asset-gen skill sends prompts to Google Gemini and 3D requests to the Tripo service with your API keys. Skills here must not send data off the machine.
+    reviewed: '2026-12-15'
+  - name: Donchitos/Claude-Code-Game-Studios
+    url: https://github.com/Donchitos/Claude-Code-Game-Studios/tree/abc0de79d6ceb0b5d7aa693945849b3937afbe6a
+    reason: 'Very popular, but it is a whole project template rather than a skill: it replaces the project''s .claude settings with 49 agents and 15 hooks that run on every session, commit, read and write, and its session hook checks GitHub for updates. Nothing unsafe turned up in the scan, but it is too broad to recommend as a drop-in.'
+    reviewed: '2026-12-15'
+  - name: Unity-Technologies/skills
+    url: https://github.com/Unity-Technologies/skills/tree/47a7723ca7f8d4e8fccd26eeb9bb98ab29716ae3
+    reason: Official and useful, but licensed under the Unity Companion License, which is not an OSI-approved open-source licence.
+    reviewed: '2026-12-15'
+  - name: chrisgliddon/bevy-skills
+    url: https://github.com/chrisgliddon/bevy-skills/tree/475ed421de043b0a8c1d248243f1e937962dfd02
+    reason: Clean on a pattern scan, but at about 40 stars it is below our popularity bar. Bevy is covered by the bevy-ecs skill in the awesome-gamedev-agent-skills pack.
+    reviewed: '2026-12-15'

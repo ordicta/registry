@@ -256,3 +256,38 @@ test("playable slice: the slice, its brief and its handoff agree over HTTP, MCP 
   const h = await post("/v1/handoff", { goal: "Slice", brief: { intent: "Build the hillside delivery slice", slice } }); assert.ok(h.body.handoff.decisions.some((d: any) => /^Playable slice Hillside delivery/.test(d.text)));
   assert.deepEqual(JSON.parse(cli(["slices", "hillside-delivery"]).out), one); assert.equal(cli(["slices", "nope"]).code, 3);
 });
+
+test("agent skills: list, filter, read as JSON and Markdown, and turned-down skills with reasons", async () => {
+  const list = (await j("/v1/skills")).body;
+  assert.ok(list.items.length >= 10); assert.equal(list.untrusted_content, true);
+  assert.ok(list.items.every((s: any) => /^[0-9a-f]{40}$/.test(s.commit)));
+  assert.ok(list.rejected.length >= 5 && list.rejected.every((r: any) => r.reason && r.url));
+  const godot = (await j("/v1/skills?engine=godot")).body.items; assert.ok(godot.length > 0 && godot.every((s: any) => s.engines.includes("godot")));
+  assert.equal((await j("/v1/skills?engine=cryengine")).status, 400);
+  const byCard = (await j("/v1/skills?card=camera.platformer-camera")).body.items; assert.ok(byCard.some((s: any) => s.id === "gamedev-skills/camera-systems"));
+  const s = (await j("/v1/skills/gamedev-skills/game-feel")).body;
+  assert.equal(s.id, "gamedev-skills/game-feel"); assert.ok(s.audit.scripts && s.audit.permissions && s.reviewed);
+  assert.ok(s.install.some((i: any) => i.command.includes(s.source.commit.slice(0, 12))));
+  assert.ok(s.cards.some((c: any) => c.id === "gameplay.hit-stop-and-screen-shake" && c.title));
+  assert.equal((await j("/v1/skills/nobody/nothing")).status, 404);
+  const md = await fetch(BASE + "/v1/skills/gamedev-skills/game-feel?format=markdown");
+  assert.equal(md.status, 200); assert.match(md.headers.get("content-type") ?? "", /markdown/); assert.match(await md.text(), /^# game-feel/);
+  const card = (await j("/v1/cards/gameplay.hit-stop-and-screen-shake")).body; assert.ok(card.agent_skills.some((k: any) => k.id === "gamedev-skills/game-feel"));
+  assert.ok((await j("/v1/health")).body.skills >= 10);
+});
+
+test("agent skills over MCP, in llms.txt, the sitemap and the web app", async () => {
+  const client = new Client({ name: "e2e", version: "1" });
+  await client.connect(new StreamableHTTPClientTransport(new URL(BASE + "/mcp")));
+  const tools = (await client.listTools()).tools.map((t) => t.name); assert.ok(tools.includes("search_skills") && tools.includes("get_skill"));
+  const found: any = await client.callTool({ name: "search_skills", arguments: { query: "blender", engine: "blender" } });
+  assert.equal(found.structuredContent.items[0].id, "el4cteo/blender-skills");
+  const one: any = await client.callTool({ name: "get_skill", arguments: { id: "el4cteo/blender-skills" } });
+  assert.equal(one.structuredContent.licence, "MIT"); assert.ok(one.structuredContent.audit.files > 0);
+  const bad: any = await client.callTool({ name: "get_skill", arguments: { id: "nobody/nothing" } }); assert.equal(bad.isError, true);
+  await client.close();
+  const txt = await (await fetch(BASE + "/llms.txt")).text();
+  assert.ok(txt.includes("## agent skills")); assert.ok(txt.includes("/v1/skills/gamedev-skills/game-feel?format=markdown"));
+  const map = await (await fetch(BASE + "/sitemap.xml")).text(); assert.ok(map.includes("/skills</loc>") && map.includes("/skills/gamedev-skills/game-feel</loc>"));
+  for (const p of ["/skills", "/skills/gamedev-skills/game-feel"]) { const r = await fetch(BASE + p); assert.equal(r.status, 200); assert.match(r.headers.get("content-type") ?? "", /text\/html/); }
+});

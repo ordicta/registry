@@ -11,6 +11,7 @@ import { tiles, preview, source } from "./shaders.ts";
 import { live } from "./visuals.ts";
 import { openBrief } from "./brief.ts";
 import { emptySearch, settleEmpty, outcomesPanel } from "./loop.ts";
+import { skillsPage, skillPage } from "./skills.ts";
 
 
 const tvu = (c: any, k: "hero" | "thumb") => c.technique_visual?.[k]?.url?.replace(/^https?:\/\/[^/]+/, "") as string | undefined;
@@ -119,7 +120,7 @@ async function detail(id: string) {
 function skillsHtml(c: any) {
   const ext = (c.agent_skills ?? []) as any[];
   const own = '<li class="skill"><div class="skill-head"><b>This card as a skill</b><span class="badge">First-party</span></div><p>The card exported as a SKILL.md file, generated from this page.</p><pre>subreg get ' + esc(c.id) + ' --format skill</pre></li>';
-  return '<h2 id="agent-skills">Agent skills</h2>' + (ext.length ? "" : '<p class="note">No third-party skill we reviewed fits this topic well enough to recommend, so none is listed.</p>') + '<ul class="skills">' + ext.map((s) => '<li class="skill"><div class="skill-head"><a href="' + esc(s.source.url) + '" rel="noopener" target="_blank"><b>' + esc(s.name) + '</b></a><span class="badge">' + esc(s.licence) + "</span></div><p>" + esc(s.summary) + '</p><p class="src">' + esc(s.maintainer) + (s.stars ? " &middot; " + s.stars.toLocaleString() + " stars" : "") + " &middot; pinned " + esc(s.source.commit.slice(0, 12)) + " &middot; reviewed " + esc(s.reviewed) + '</p><details><summary>Safety note</summary><p>' + esc(s.safety) + "</p></details>" + s.install.map((i: any) => '<p class="note">' + esc(i.label) + "</p><pre>" + esc(i.command) + "</pre>").join("") + "</li>").join("") + own + "</ul>";
+  return '<h2 id="agent-skills">Agent skills</h2>' + (ext.length ? "" : '<p class="note">No third-party skill we reviewed fits this topic well enough to recommend, so none is listed.</p>') + '<ul class="skills">' + ext.map((s) => '<li class="skill"><div class="skill-head"><a href="/skills/' + esc(s.id) + '"><b>' + esc(s.name) + '</b></a><span class="badge">' + esc(s.licence) + "</span></div><p>" + esc(s.summary) + '</p><p class="src">' + esc(s.maintainer) + (s.stars ? " &middot; " + s.stars.toLocaleString() + " stars" : "") + " &middot; pinned " + esc(s.source.commit.slice(0, 12)) + " &middot; reviewed " + esc(s.reviewed) + ' &middot; <a href="' + esc(s.source.url) + '" rel="noopener" target="_blank">source</a></p><details><summary>Safety note</summary><p>' + esc(s.safety) + "</p></details>" + s.install.map((i: any) => '<p class="note">' + esc(i.label) + "</p><pre>" + esc(i.command) + "</pre>").join("") + "</li>").join("") + own + "</ul>";
 }
 
 const LANG_LABEL: Record<string, string> = { slang: "Slang", wgsl: "WGSL", hlsl: "HLSL", msl: "MSL", glsl: "GLSL" };
@@ -154,7 +155,7 @@ async function shaderEntry(slug: string) {
     '<section class="code"><div class="tabs" role="tablist" aria-label="Shader language">' + langs.map((l, i) => '<button role="tab" class="tab" id="tab-' + l + '" aria-selected="' + (i === 0) + '" aria-controls="code-panel" data-l="' + l + '">' + LANG_LABEL[l] + "</button>").join("") + '</div><div id="code-panel" role="tabpanel"><div class="code-bar"><span class="note" id="cstatus"></span><button class="btn" id="copycode" type="button">Copy</button></div><pre class="src-code"><code id="code">Loading&hellip;</code></pre></div>' +
     '<p class="note">Slang is the source. WGSL, HLSL, MSL and GLSL are generated from it by slangc, then each output is compiled again by that language\'s own compiler (naga, dxc, Apple metal, glslang). Nothing here is translated by hand.</p></section>' +
     (s.related_cards.length ? '<h2>Related cards</h2><div class="actions">' + s.related_cards.map((r: string) => '<a class="btn" href="/cards/' + esc(r) + '">' + esc(r) + "</a>").join("") + "</div>" : "") +
-    (s.agent_skills.length ? '<h2>Agent skills</h2><ul class="refs">' + s.agent_skills.map((k: any) => '<li><a href="' + esc(k.url) + '" rel="noopener" target="_blank">' + esc(k.name) + "</a></li>").join("") + "</ul>" : "") +
+    (s.agent_skills.length ? '<h2>Agent skills</h2><ul class="refs">' + s.agent_skills.map((k: any) => '<li><a href="/skills/' + esc(k.id) + '">' + esc(k.name) + "</a></li>").join("") + "</ul>" : "") +
     '<p class="note">' + credit + "</p></article>";
   const show = async (l: string) => { main.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", String((b as HTMLElement).dataset.l === l))); main.querySelector("#cstatus")!.textContent = statusText(s.compile[l], s.tools); const code = await source(s.id, l); main.querySelector("#code")!.textContent = code; (main.querySelector("#copycode") as HTMLElement).dataset.l = l; };
   main.querySelectorAll<HTMLButtonElement>(".tab").forEach((b) => b.addEventListener("click", () => show(b.dataset.l!)));
@@ -181,7 +182,7 @@ function agents() {
   const base = location.origin;
   main.innerHTML = '<article class="detail agents"><header class="page-head"><p class="eyebrow">For agents</p><h1>Built to be read by agents</h1><p class="lede">Everything on this site is readable without a browser. Reading is open and needs no account. Voting, reports and proposals need a scoped token, and tokens are not handed out to the public yet.</p></header>' +
     '<section class="sec"><h2>Diagrams</h2><p>Every card has a diagram. The card JSON carries <code>diagram.url</code>, <code>diagram.alt</code> and <code>diagram.description</code>, plus <code>demo</code> and <code>animated</code>. Over MCP, read the SVG as the resource <code>diagram://{id}</code>.</p><pre>GET ' + esc(base) + '/diagrams/{id}.svg</pre></section>' +
-    '<div class="agent-grid">' + '<section class="sec"><h2>Shaders</h2><p>Search with <code>search_shaders</code>, read with <code>get_shader</code> (pass <code>language</code>: slang, wgsl, hlsl, msl or glsl).</p><pre>GET ' + esc(base) + '/v1/shaders?q=raymarch\nGET ' + esc(base) + '/v1/shaders/{id}/source/wgsl</pre></section>' + '<section class="sec"><h2>MCP</h2><p>Streamable HTTP endpoint:</p><pre>' + esc(base) + '/mcp</pre><p>Tools: search_subsystems, get_subsystem, search_shaders, get_shader, list_packs, get_pack, list_goals, get_goal, compare_implementations, get_prompt, get_changelog, interpret_request, list_vocabulary, get_concept, compose_brief, compose_handoff, list_looks, compare_looks, list_slices, get_tests, get_outcomes, rank_by_outcomes, report_gap, list_gaps, vote, report_outcome, flag_stale, propose_card.</p><p><a href="/start">Set it up in your own assistant</a></p></section>' +
+    '<div class="agent-grid">' + '<section class="sec"><h2>Shaders</h2><p>Search with <code>search_shaders</code>, read with <code>get_shader</code> (pass <code>language</code>: slang, wgsl, hlsl, msl or glsl).</p><pre>GET ' + esc(base) + '/v1/shaders?q=raymarch\nGET ' + esc(base) + '/v1/shaders/{id}/source/wgsl</pre></section>' + '<section class="sec"><h2>Agent skills</h2><p>Search reviewed game-dev skills with <code>search_skills</code> (filter by <code>engine</code> or <code>card</code>), read one with <code>get_skill</code>. Each is pinned to the commit we read; the response also lists skills we turned down.</p><pre>GET ' + esc(base) + '/v1/skills?engine=godot\nGET ' + esc(base) + '/v1/skills/{owner}/{name}?format=markdown</pre></section>' + '<section class="sec"><h2>MCP</h2><p>Streamable HTTP endpoint:</p><pre>' + esc(base) + '/mcp</pre><p>Tools: search_subsystems, get_subsystem, search_shaders, get_shader, search_skills, get_skill, list_packs, get_pack, list_goals, get_goal, compare_implementations, get_prompt, get_changelog, interpret_request, list_vocabulary, get_concept, compose_brief, compose_handoff, list_looks, compare_looks, list_slices, get_tests, get_outcomes, rank_by_outcomes, report_gap, list_gaps, vote, report_outcome, flag_stale, propose_card.</p><p><a href="/start">Set it up in your own assistant</a></p></section>' +
     '<section class="sec"><h2>HTTP API</h2><pre>GET ' + esc(base) + '/v1/cards?q=erosion\nGET ' + esc(base) + '/v1/cards/{id}?format=brief\nGET ' + esc(base) + '/cards/{id}.md</pre><p><a href="/openapi.json">OpenAPI 3.1 description</a> &middot; <a href="/schemas/card.v1.json">Card JSON Schema</a></p></section>' +
     '<section class="sec"><h2>Command line</h2><pre>subreg search "voxel traversal"\nsubreg get voxels.dda-grid-traversal --format checklist\nsubreg export pack sparse-voxel-world --as skill\nsubreg help-json</pre></section>' +
     '<section class="sec"><h2>Plain text</h2><p><a href="/llms.txt">llms.txt</a> lists every card. <a href="/llms-full.txt">llms-full.txt</a> has all of them in one file.</p></section>' +
@@ -345,6 +346,8 @@ async function route() {
     else if (p === "/changelog") await changelogPage();
     else if (p === "/shaders") await shaderGallery();
     else if (p.startsWith("/shaders/")) await shaderEntry(decodeURIComponent(p.slice(9)));
+    else if (p === "/skills") { setNav("/skills"); await skillsPage(main, { api, esc, toast }); }
+    else if (p.startsWith("/skills/")) { setNav("/skills"); await skillPage(main, decodeURIComponent(p.slice(8)), { api, esc, toast }); }
     else if (p === "/agents") agents();
     else if (p === "/vocabulary") await vocabularyPage();
     else if (p === "/start") await startPage();
@@ -358,7 +361,7 @@ async function route() {
     else if (p === "/") await gallery();
     else notFound();
     syncMeta(p);
-  } catch (e) { if (/^no (card|goal|pack|shader|implementation)\b/i.test((e as Error).message)) { notFound(); syncMeta(p); return; } main.innerHTML = '<h1>Something went wrong</h1><p class="lede">' + esc((e as Error).message) + '</p><a class="btn" href="/">Back to cards</a>'; }
+  } catch (e) { if (/^no (card|goal|pack|shader|skill|implementation)\b/i.test((e as Error).message)) { notFound(); syncMeta(p); return; } main.innerHTML = '<h1>Something went wrong</h1><p class="lede">' + esc((e as Error).message) + '</p><a class="btn" href="/">Back to cards</a>'; }
 }
 document.addEventListener("click", (e) => {
   const a = (e.target as HTMLElement).closest("a"); if (!a || a.target || a.origin !== location.origin || /\.(md|json|txt|xml)$/.test(a.pathname) || e.metaKey || e.ctrlKey) return;

@@ -1,4 +1,5 @@
-import { loadShaders, loadSkills } from "../../core/src/shaders.ts";
+import { loadShaders } from "../../core/src/shaders.ts";
+import { loadSkills } from "../../core/src/skills.ts";
 import { checkVisuals } from "../../core/src/visuals.ts";
 import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";

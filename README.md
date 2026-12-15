@@ -99,4 +99,4 @@ Some techniques and extra implementations were found by browsing [Blueprintbin](
 
 ## Agent skills
 
-Vetted third-party skills are in `content/skills/skills.yaml` and appear on cards under "Agent skills", in card JSON (`agent_skills`) and over MCP. See [docs/skills.md](docs/skills.md) for the review rules.
+Vetted third-party skills for game development are in `content/skills/skills.yaml`. Each is linked and pinned to the commit we read, never copied here. They have their own section at `/skills` (filter by engine, search, one page per skill with its safety review and pinned install), appear on related cards under "Agent skills" and in card JSON (`agent_skills`), and are served at `GET /v1/skills?q=&engine=&card=&format=` and `GET /v1/skills/{owner}/{name}` (`?format=markdown` for text), over MCP as `search_skills` and `get_skill`, and in llms.txt. Skills we turned down are listed with the reason. See [docs/skills.md](docs/skills.md) for the review rules.

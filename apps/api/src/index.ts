@@ -9,6 +9,7 @@ import { starterKit } from "../../../packages/core/src/start.ts";
 import { listGoals, getGoal, compareCard, listComparable, cardPrompts, getChangelog, changelogAtom } from "./extras.ts";
 import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest, composeHandoffRequest, briefFromQuery, listTests, getCardTests, listLooks, getLook, compareLooksRequest, listSlices, getSlice } from "./ai.ts";
 import { logGap, volunteerGap, settledEmptySearch, listGaps, reportOutcomeV2, cardOutcomes, rankings } from "./loop.ts";
+import { listSkills, getSkill, getSkillMarkdown, skillCount, allSkills } from "./skills.ts";
 export { RateLimiter } from "./limiter.ts";
 
 export interface Env { DB: D1Database; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
@@ -256,6 +257,8 @@ app.get("/covers/:file{.+\\.svg}", async (c) => svgResponse(await getSvg(c.env, 
 app.get("/v1/shaders", async (c) => c.json(await searchShaders(c.env, c.req.query())));
 app.get("/v1/shaders/:id", async (c) => c.json(await getShader(c.env, c.req.param("id"), c.req.query("language"))));
 app.get("/v1/shaders/:id/source/:lang", async (c) => c.body(await getShaderSource(c.env, c.req.param("id"), c.req.param("lang")), 200, { "content-type": "text/plain; charset=utf-8", "x-untrusted-content": "true", "cache-control": "public, max-age=300" }));
+app.get("/v1/skills", (c) => c.json(listSkills(c.req.query())));
+app.get("/v1/skills/:id{.+}", (c) => { const id = c.req.param("id"); if (c.req.query("format") === "markdown") return c.body(getSkillMarkdown(id, c.env.PUBLIC_BASE), 200, { "content-type": "text/markdown; charset=utf-8", "x-untrusted-content": "true" }); return c.json(getSkill(id)); });
 app.get("/v1/domains", async (c) => c.json({ items: (await c.env.DB.prepare("SELECT domain, COUNT(*) AS cards FROM cards GROUP BY domain ORDER BY domain").all()).results }));
 app.get("/v1/packs", async (c) => c.json({ items: await listPacks(c.env) }));
 app.get("/v1/packs/:id", async (c) => { const { pack, cards } = await getPack(c.env, c.req.param("id")); return c.json({ ...pack, card_summaries: cards.map((x: any) => ({ id: x.id, title: x.title, summary: x.summary })) }); });
@@ -279,7 +282,7 @@ app.post("/v1/admin/tokens", async (c) => {
 app.get("/v1/export", async (c) => { const r = await c.env.ASSETS.fetch(new URL("/export.json", c.req.url)); if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) throw err(404, "E_NO_SNAPSHOT", "no snapshot in this build"); return new Response(r.body, { headers: { "content-type": "application/json" } }); });
 app.get("/v1/health", async (c) => {
   const n = async (t: string) => (await c.env.DB.prepare("SELECT COUNT(*) AS n FROM " + t).first<{ n: number }>())?.n ?? 0;
-  return c.json({ ok: true, commit: BUILD.commit, built: BUILD.built, cards: await n("cards"), shaders: await n("shaders"), packs: await n("packs"), goals: await n("goals"), changelog: await n("changelog"), compare: (await listComparable(c.env)).items.length });
+  return c.json({ ok: true, commit: BUILD.commit, built: BUILD.built, cards: await n("cards"), shaders: await n("shaders"), skills: skillCount(), packs: await n("packs"), goals: await n("goals"), changelog: await n("changelog"), compare: (await listComparable(c.env)).items.length });
 });
 app.get("/openapi.json", (c) => c.json(openapi(c.env.PUBLIC_BASE)));
 app.get("/schemas/card.v1.json", (c) => c.json(cardSchema));
@@ -291,13 +294,15 @@ app.get("/llms.txt", async (c) => {
  "- Every card has an accurate diagram: /diagrams/{id}.svg (alt text and description are in the card JSON under diagram). Covers at /covers/{id}.svg are decorative.", "- Every card has a technique visual rendered by running the technique: /visuals/{id}.webp (1440x810) and /visuals/{id}.thumb.webp (640x360). Alt text, seed, params and the generator path are in the card JSON under technique_visual; illustrative=true marks a simplified implementation.", "- Full text: " + c.env.PUBLIC_BASE + "/llms-full.txt", ""];
   const sh = (await c.env.DB.prepare("SELECT id, title, summary FROM shaders ORDER BY id").all<any>()).results;
   lines.push("- Goals (what you want to build, mapped to cards and packs): " + c.env.PUBLIC_BASE + "/v1/goals", "- Side-by-side compare of implementations: " + c.env.PUBLIC_BASE + "/v1/cards/{id}/compare (list: /v1/compare)", "- Ready-made agent prompts per card: " + c.env.PUBLIC_BASE + "/v1/cards/{id}/prompts?mode=research|implement|improve|verify&target=...", "- Changelog: " + c.env.PUBLIC_BASE + "/v1/changelog and Atom at /changelog.xml");
-  lines.push("- Shaders: " + c.env.PUBLIC_BASE + "/v1/shaders (each in Slang, WGSL, HLSL, MSL and GLSL at /v1/shaders/{id}/source/{language})", "");
+  lines.push("- Shaders: " + c.env.PUBLIC_BASE + "/v1/shaders (each in Slang, WGSL, HLSL, MSL and GLSL at /v1/shaders/{id}/source/{language})");
+  lines.push("- Agent skills for game development, each read in full and pinned to a commit: " + c.env.PUBLIC_BASE + "/v1/skills (filter with engine, card or q; one skill at /v1/skills/{id}, add ?format=markdown for text). Skills we turned down, with reasons, are in the same response under rejected.", "");
   let d = ""; for (const r of cards) { if (r.domain !== d) { d = r.domain; lines.push("## " + d, ""); } lines.push("- [" + r.title + "](" + c.env.PUBLIC_BASE + "/cards/" + r.id + ".md): " + r.summary); }
   lines.push("", "## shaders", ""); for (const s of sh) lines.push("- [" + s.title + "](" + c.env.PUBLIC_BASE + "/v1/shaders/" + s.id + "): " + s.summary);
+  lines.push("", "## agent skills", ""); for (const k of allSkills()) lines.push("- [" + k.name + "](" + c.env.PUBLIC_BASE + "/v1/skills/" + k.id + "?format=markdown): " + k.summary + " Engines: " + k.engines.join(", ") + ". Pinned " + k.source.commit.slice(0, 12) + ".");
   return c.text(lines.join("\n") + "\n");
 });
 app.get("/llms-full.txt", async (c) => c.text((await c.env.DB.prepare("SELECT markdown FROM cards ORDER BY domain, id").all<any>()).results.map((r: any) => r.markdown).join("\n\n---\n\n")));
-app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/changelog", "/vocabulary", "/start", "/project", "/handoff", "/board", "/looks", "/slice", "/agents", "/gaps", "/rankings"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
+app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/skills", "/changelog", "/vocabulary", "/start", "/project", "/handoff", "/board", "/looks", "/slice", "/agents", "/gaps", "/rankings"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + allSkills().map((k) => "<url><loc>" + c.env.PUBLIC_BASE + "/skills/" + k.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
 app.post("/mcp", async (c) => handleMcp(c.env, c.get("auth"), c.req.raw));
 app.get("/mcp", (c) => c.json({ error: { code: "E_METHOD", message: "use POST with JSON-RPC" } }, 405));
 app.get("/v1/goals", async (c) => c.json(await listGoals(c.env)));
