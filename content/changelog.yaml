@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: cards
+  title: "Six new cards for cut-out animation, crowds, formations, marble mazes, post-processing and squad clashes"
+  detail: "New cards cover animating cut-out characters from separate parts on a rig, seeded townsfolk that avoid look-alikes, enemy formations that follow paths by age, tilting marble mazes with support and falling edges, a WebGL post-processing overlay for games drawn on a 2D canvas, and auto-resolved squad clashes with a forecast. Technique discovered via Game DNA (https://game-dna.pages.dev/site/preview/), MIT; every card is written by the registry from the upstream code at a pinned commit, with its own diagram and a rendered visual."
+  cards: [animation.cutout-rig-part-transforms, gameplay.auto-resolved-squad-clash-forecast, gameplay.enemy-formations-on-timed-paths, physics.tilting-marble-maze-support, procedural.seeded-npc-crowd-without-lookalikes, rendering.webgl-post-overlay-for-2d-canvas]
+- date: 2026-12-15
+  kind: cards
   title: "Three new cards for entity queries, floating character controllers and dungeon layouts"
   detail: "New cards cover matching entities to queries with trait bitmasks, a character controller that floats a capsule above the ground on a spring, and dungeon layouts made by scattering rooms, separating overlaps and connecting them through a triangulation. Tools discovered via @jgrebski's open-source game dev index (https://directedgames.com/build/); every card is written by the registry from the upstream code at a pinned commit, with its own diagram and a rendered visual."
   cards: [ecs.trait-bitmask-queries, physics.floating-capsule-character-controller, procedural.scatter-separate-delaunay-dungeon]

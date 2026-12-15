@@ -1,0 +1,29 @@
+{
+  "id": "animation.cutout-rig-part-transforms",
+  "generator": "content/cards/animation/cutout-rig-part-transforms.visual.ts",
+  "generator_sha256": "4651ab391232b8541e03db81ab506b2c916bc4d0a026a0bbfa77259027359da6",
+  "seed": 61,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.4,
+  "alt": "A painted cut-out character made of separate parts: head, torso, upper and lower arms, thighs, shins and feet. On the left the parts are shown apart with pivot dots at their joints. On the right the assembled character walks, each limb rotating around its joint pivot, with far limbs drawn behind the torso and near limbs in front.",
+  "domain": "animation",
+  "hero": {
+    "file": "cutout-rig-part-transforms.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 21036
+  },
+  "thumb": {
+    "file": "cutout-rig-part-transforms.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8122
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

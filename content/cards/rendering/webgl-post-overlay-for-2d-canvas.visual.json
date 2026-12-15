@@ -1,0 +1,29 @@
+{
+  "id": "rendering.webgl-post-overlay-for-2d-canvas",
+  "generator": "content/cards/rendering/webgl-post-overlay-for-2d-canvas.visual.ts",
+  "generator_sha256": "a6e479746aa6d29b943aea522ac86bf4158f28b134cb4a6aaa2f6c41c2fb6576",
+  "seed": 65,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A diagram of a 2D game canvas with a transparent WebGL overlay canvas stacked exactly on top of it, drawn slightly offset to show the layers. The game canvas is uploaded as a texture, passes for bloom, colour grading and vignette run in order, and the result appears on the overlay with a glow and graded colours. A pointer passes through the overlay to the game.",
+  "domain": "rendering",
+  "hero": {
+    "file": "webgl-post-overlay-for-2d-canvas.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 24666
+  },
+  "thumb": {
+    "file": "webgl-post-overlay-for-2d-canvas.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8940
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
