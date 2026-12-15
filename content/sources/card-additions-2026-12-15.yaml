@@ -1126,7 +1126,7 @@
   licence: "Author's article (the original 1024cores.net address now serves unrelated content, so the Internet Archive copy of 30 Dec 2019 is cited) and crate documentation; text paraphrased only, no reuse assumed"
   links:
     - title: "Dmitry Vyukov, Bounded MPMC queue (1024cores, archived copy of 30 Dec 2019)"
-      url: "http://web.archive.org/web/20191230132848/http://www.1024cores.net:80/home/lock-free-algorithms/queues/bounded-mpmc-queue"
+      url: "https://web.archive.org/web/20191230132848/http://www.1024cores.net:80/home/lock-free-algorithms/queues/bounded-mpmc-queue"
     - title: "crossbeam-queue API documentation, ArrayQueue"
       url: "https://docs.rs/crossbeam-queue/latest/crossbeam_queue/struct.ArrayQueue.html"
 - key: R279

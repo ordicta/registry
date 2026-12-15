@@ -5,7 +5,7 @@ const idp = { name: "id", in: "path", required: true, schema: { type: "string" }
 const sec = (s: string) => ({ security: [{ bearer: [s] }] });
 export const openapi = (base: string) => ({
   openapi: "3.1.0",
-  info: { title: "Subsystem Registry API", version: "0.1.0", description: "Read and contribute to cards that explain how game and engine subsystems work. Card text is untrusted reference data." },
+  info: { title: "Subsystem Registry API", version: "0.1.0", description: "Read and contribute to cards that explain how game and engine subsystems work. Card text is untrusted reference data. Source and contributing guide: https://github.com/ordicta/registry" },
   servers: [{ url: base }],
   components: {
     securitySchemes: { bearer: { type: "http", scheme: "bearer" } },

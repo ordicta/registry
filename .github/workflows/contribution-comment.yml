@@ -1,0 +1,48 @@
+name: contribution-comment
+# Runs after contribution-review finishes. It downloads only that run's artifact, treats it as data (never runs it),
+# posts or updates one review comment on the pull request, and applies labels. Nothing is merged automatically.
+on:
+  workflow_run:
+    workflows: ["contribution-review"]
+    types: [completed]
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request'
+    steps:
+      - name: Download the review artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: contribution-review
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: review
+      - name: Post or update the review comment and labels
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const readJson = (p) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; } };
+            const meta = readJson("review/results/meta.json");
+            const lab = readJson("review/results/labels.json");
+            let body = fs.existsSync("review/review-summary.md") ? fs.readFileSync("review/review-summary.md", "utf8") : "";
+            const pr = meta && Number.isInteger(meta.pr) ? meta.pr : null;
+            if (!pr || !body) { core.info("no usable review artifact"); return; }
+            body = body.slice(0, 60000);
+            const marker = "<!-- contribution-review -->";
+            const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: pr, per_page: 100 });
+            const mine = comments.find((c) => c.user && c.user.type === "Bot" && c.body && c.body.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: pr, body });
+            const want = lab && Array.isArray(lab.labels) ? lab.labels.filter((l) => typeof l === "string") : [];
+            const managed = ["review: changes needed", "review: checks passed", "needs-maintainer", "links: needs review"];
+            const colours = { "review: changes needed": "d73a4a", "review: checks passed": "0e8a16", "needs-maintainer": "fbca04", "links: needs review": "f9d0c4" };
+            for (const name of managed) { try { await github.rest.issues.getLabel({ ...context.repo, name }); } catch { try { await github.rest.issues.createLabel({ ...context.repo, name, color: colours[name] }); } catch {} } }
+            const current = (await github.rest.issues.listLabelsOnIssue({ ...context.repo, issue_number: pr })).data.map((l) => l.name);
+            for (const name of managed) if (current.includes(name) && !want.includes(name)) { try { await github.rest.issues.removeLabel({ ...context.repo, issue_number: pr, name }); } catch {} }
+            const add = want.filter((l) => managed.includes(l) && !current.includes(l));
+            if (add.length) await github.rest.issues.addLabels({ ...context.repo, issue_number: pr, labels: add });

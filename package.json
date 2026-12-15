@@ -2,6 +2,11 @@
   "name": "subsystem-registry",
   "private": true,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ordicta/registry.git"
+  },
+  "homepage": "https://registry.ordicta.com",
   "type": "module",
   "packageManager": "pnpm@10.34.6",
   "engines": {

@@ -1,0 +1,68 @@
+name: issue-triage
+# Checks the links in new and edited card proposals and corrections. The issue text is untrusted: it is passed
+# through environment variables into a file and never interpolated into a shell command. No secrets are used.
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.labels.*.name, 'card-proposal') || contains(github.event.issue.labels.*.name, 'card-correction')
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Save the issue text as data
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          mkdir -p results
+          printf '%s\n%s\n' "$ISSUE_TITLE" "$ISSUE_BODY" > results/issue.md
+          printf 'results/issue.md\n' > results/files.txt
+      - name: Link safety
+        id: links
+        continue-on-error: true
+        run: node scripts/contrib/link-safety.ts --text results/issue.md --base . --json results/links.json
+      - name: Markup safety
+        id: markup
+        continue-on-error: true
+        run: cp results/issue.md results/issue-body.md && printf 'results/issue-body.md\n' > results/mdfiles.txt && node scripts/contrib/markup-safety.ts --files results/mdfiles.txt --root . --json results/markup.json
+      - name: Label the issue and comment when something needs attention
+        uses: actions/github-script@v7
+        env:
+          LINKS_OUTCOME: ${{ steps.links.outcome }}
+          MARKUP_OUTCOME: ${{ steps.markup.outcome }}
+        with:
+          script: |
+            const fs = require("fs");
+            const readJson = (p) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; } };
+            const links = readJson("results/links.json"); const markup = readJson("results/markup.json");
+            const n = context.issue.number;
+            const blocked = process.env.LINKS_OUTCOME !== "success" || process.env.MARKUP_OUTCOME !== "success";
+            const flagged = !!(links && links.flagged);
+            const clean = (s) => String(s ?? "").replace(/[<>|@]/g, "").slice(0, 200);
+            const managed = ["links: blocked", "links: needs review", "links: ok"];
+            const want = blocked ? "links: blocked" : flagged ? "links: needs review" : "links: ok";
+            const colours = { "links: blocked": "d73a4a", "links: needs review": "fbca04", "links: ok": "0e8a16" };
+            for (const name of managed) { try { await github.rest.issues.getLabel({ ...context.repo, name }); } catch { try { await github.rest.issues.createLabel({ ...context.repo, name, color: colours[name] }); } catch {} } }
+            const current = (await github.rest.issues.listLabelsOnIssue({ ...context.repo, issue_number: n })).data.map((l) => l.name);
+            for (const name of managed) if (name !== want && current.includes(name)) { try { await github.rest.issues.removeLabel({ ...context.repo, issue_number: n, name }); } catch {} }
+            if (!current.includes(want)) await github.rest.issues.addLabels({ ...context.repo, issue_number: n, labels: [want] });
+            if (want === "links: ok") return;
+            const marker = "<!-- issue-link-check -->";
+            const lines = [marker, "Automated link check: **" + want + "**.", ""];
+            for (const f of (links && links.findings) || []) lines.push("- [" + clean(f.level) + "] " + clean(f.url) + " (" + clean(f.reason) + ")");
+            for (const p of (markup && markup.problems) || []) lines.push("- [markup] line " + p.line + ": " + clean(p.reason));
+            lines.push("", "Links should be https, to a primary source, with no shorteners, downloads or lookalike domains. See CONTRIBUTING.md.");
+            const body = lines.join("\n");
+            const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: n, per_page: 100 });
+            const mine = comments.find((c) => c.user && c.user.type === "Bot" && c.body && c.body.includes(marker));
+            if (mine) await github.rest.issues.updateComment({ ...context.repo, comment_id: mine.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: n, body });

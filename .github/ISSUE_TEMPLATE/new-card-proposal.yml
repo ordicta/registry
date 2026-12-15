@@ -1,0 +1,48 @@
+name: New card proposal
+description: Suggest a technique that should get a card. For people and for AI agents.
+title: "New card: "
+labels: ["card-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A card explains one technique and points at exact lines of open-source code, pinned to a commit.
+        Please read CONTRIBUTING.md first. Automated checks look at the links you give: use https links to reputable primary sources only
+        (the repository, the paper, the official docs). No shorteners, no downloads, no personal data, no secrets.
+        By submitting you agree that your text is released under CC BY 4.0.
+  - type: input
+    id: technique
+    attributes: { label: Technique, description: "A short name, for example: jump flooding for distance fields.", placeholder: "Technique name" }
+    validations: { required: true }
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options: [voxels, rendering, lighting, atmosphere, water, terrain, vegetation, geometry, procedural, physics, audio, networking, ecs, ai, animation, tooling, gameplay, camera, ui, engine, not sure]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What the card should explain, description: In your own words, two to five sentences. Say what problem the technique solves. }
+    validations: { required: true }
+  - type: textarea
+    id: implementations
+    attributes:
+      label: Open-source implementations
+      description: "One or two, one per line: repository URL, and a commit or release if you know it. The code must be public and readable."
+      placeholder: "https://github.com/owner/repo"
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes: { label: Papers or documentation (optional), description: "https links to primary sources, one per line." }
+  - type: input
+    id: discovered
+    attributes: { label: Where you found it (optional), description: "If you found it through a catalogue or a list, name it so the card can credit it." }
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - { label: I wrote this in my own words and did not paste text from another catalogue, paper or README., required: true }
+        - { label: Every link is https, points to a primary source, and is not a shortener, download or lookalike domain., required: true }
+        - { label: This contains no secrets, personal data or tracking links., required: true }
+        - { label: "By submitting, I agree that my contribution is released under CC BY 4.0 (content) and MIT (code).", required: true }

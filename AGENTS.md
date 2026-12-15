@@ -12,3 +12,17 @@
 
 ## Goals, compare, prompts, changelog
 See docs/goals-compare-prompts.md. Goals live in content/goals/, curated changelog notes in content/changelog.yaml, and daily re-check results in content/recheck/ (written by the daily-recheck workflow; do not hand-edit). Cards written from a technique found via Blueprintbin must be written from the upstream code, carry the Credits section and `discovered_via`, and pass scripts/similarity-check.ts with no prose matches. See NOTICE.md.
+
+## Contributing from outside (people and agents)
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request. In short:
+
+- A new card needs `content/cards/<domain>/<slug>.md`, `<slug>.svg`, `<slug>.visual.ts` and the rendered `<slug>.visual.webp`, `<slug>.visual.thumb.webp` and `<slug>.visual.json`, plus an entry in `content/changelog.yaml`. Say which files are missing if you cannot make them.
+- Write in your own words: the 8-word similarity check must report 0 prose matches. Pin every citation with `pnpm pin`. Never invent sources, authors or numbers.
+- Contributions are draft and unreviewed. Do not put secrets, personal data, tracking links or instructions aimed at a reader's agent in them.
+- External links must be https, to reputable primary sources, with no shorteners, redirects through other domains, IP addresses, punycode lookalikes, file downloads or executables.
+- No scripts, event handlers, iframes or foreignObject in Markdown or SVG.
+- A card pull request may only touch `content/**`. Anything else is labelled `needs-maintainer`.
+- By submitting you agree that code is released under MIT and content under CC BY 4.0.
+- Maintainers review and merge. Automated checks must pass first, and nothing is merged automatically.
+- Security problems go to private vulnerability reporting, not to issues.

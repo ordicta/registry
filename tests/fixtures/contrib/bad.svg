@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" onload="alert(1)"><title>Bad</title><desc>Unsafe diagram</desc><script>alert(1)</script><foreignObject><p>x</p></foreignObject><a href="https://evil.example/"><text>link</text></a></svg>

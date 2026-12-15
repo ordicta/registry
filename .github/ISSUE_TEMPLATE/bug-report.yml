@@ -1,0 +1,28 @@
+name: Bug report
+description: Something on the site, API, MCP server, CLI or build does not work as described.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes: { value: "Do not report security problems here. Use private vulnerability reporting instead: https://github.com/ordicta/registry/security/advisories/new" }
+  - type: input
+    id: where
+    attributes: { label: Where, description: "Page URL, API path, MCP tool or command." }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: Include the exact error text if there is one. Remove any tokens or personal data first. }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: What you expected }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce }
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - { label: This is not a security problem (those go to private vulnerability reporting)., required: true }
+        - { label: This contains no secrets or personal data., required: true }

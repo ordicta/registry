@@ -1,0 +1,123 @@
+name: contribution-review
+# Read-only review of pull requests, safe for forks: no secrets, no write permissions, and the review scripts
+# come from the base branch, so a pull request cannot change the checks that judge it. The pull request's own
+# code does run in pnpm check and the tests, as in any CI, but with a read-only token and no secrets.
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: contribution-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the base branch (trusted scripts)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - name: Check out the pull request
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: pr/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Install dependencies of the pull request
+        working-directory: pr
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Install dependencies of the base branch (for the trusted checks)
+        working-directory: base
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: List changed files
+        working-directory: pr
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mkdir -p ../results
+          git diff --name-status --no-renames "$BASE_SHA" HEAD > ../results/changes.tsv
+          cut -f2 ../results/changes.tsv > ../results/changed.txt
+          wc -l ../results/changed.txt
+      - name: Schema, citations and build checks
+        id: check
+        continue-on-error: true
+        working-directory: pr
+        run: pnpm check
+      - name: Tests
+        id: test
+        continue-on-error: true
+        working-directory: pr
+        run: pnpm test
+      - name: Similarity check against Blueprintbin
+        id: similarity
+        continue-on-error: true
+        run: |
+          git clone -q --depth 1 https://github.com/portons/blueprintbin .blueprintbin
+          cd pr && node ../base/scripts/similarity-check.ts ../.blueprintbin --n 8 --json ../results/similarity.json
+      - name: Secrets scan of the change
+        id: gitleaks
+        continue-on-error: true
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz | tar xz -C /tmp gitleaks
+          cd pr && /tmp/gitleaks git --redact --no-banner --log-opts="$BASE_SHA..$HEAD_SHA" .
+      - name: Link safety
+        id: links
+        continue-on-error: true
+        run: node base/scripts/contrib/link-safety.ts --files results/changed.txt --root pr --base base --json results/links.json
+      - name: Markdown and SVG safety
+        id: markup
+        continue-on-error: true
+        run: node base/scripts/contrib/markup-safety.ts --files results/changed.txt --root pr --json results/markup.json
+      - name: Path guard and size limits
+        id: paths
+        continue-on-error: true
+        run: node base/scripts/contrib/path-guard.ts --changes results/changes.tsv --root pr --json results/paths.json
+      - name: Write the summary
+        if: always()
+        env:
+          R_CHECK: ${{ steps.check.outcome }}
+          R_TEST: ${{ steps.test.outcome }}
+          R_SIM: ${{ steps.similarity.outcome }}
+          R_GL: ${{ steps.gitleaks.outcome }}
+          R_LINKS: ${{ steps.links.outcome }}
+          R_MARKUP: ${{ steps.markup.outcome }}
+          R_PATHS: ${{ steps.paths.outcome }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          word() { case "$1" in success) echo pass ;; skipped) echo skip ;; *) echo fail ;; esac; }
+          {
+            echo "check=$(word "$R_CHECK")"
+            echo "test=$(word "$R_TEST")"
+            echo "similarity=$(word "$R_SIM")"
+            echo "gitleaks=$(word "$R_GL")"
+            echo "links=$(word "$R_LINKS")"
+            echo "markup=$(word "$R_MARKUP")"
+            echo "paths=$(word "$R_PATHS")"
+          } > results/status.txt
+          printf '{"pr": %s, "head": "%s"}' "$PR_NUMBER" "$HEAD_SHA" > results/meta.json
+          node base/scripts/contrib/summary.ts results review-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: contribution-review
+          path: |
+            results/
+            review-summary.md
+          retention-days: 14
+      - name: Fail if the contributor gate failed
+        if: always()
+        run: |
+          node -e 'const l=JSON.parse(require("fs").readFileSync("results/labels.json","utf8")); if (l.failed) { console.error("checks failed"); process.exit(1); } if (l.needsMaintainer) { console.error("needs a maintainer review"); process.exit(1); }'

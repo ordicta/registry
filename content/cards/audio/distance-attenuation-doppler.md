@@ -129,7 +129,7 @@ updated: 2026-12-15
 
 ## Inputs and assumptions
 
-A listener with a position, facing direction and velocity (usually the camera or the player's head), and sound sources, each with a position, facing direction, velocity and settings: which distance model to use, a minimum distance (inside it the sound is at full volume), a maximum distance (beyond it the sound stops getting quieter), a rolloff factor (how fast it fades), cone angles and an outer gain, and a Doppler factor. Sound is processed in buffers of a few hundred samples, so these values are read once per buffer, not per sample. Velocities are in world units per second and the speed of sound defaults to 343.3, as in OpenAL, so world units are assumed to be metres.
+A listener with a position, facing direction and velocity (usually the camera or the player's head), and sound sources, each with a position, facing direction, velocity and settings: which distance model to use, a minimum distance (inside it the sound is at full volume), a maximum distance (beyond it the sound stops getting quieter), a rolloff factor (how fast it fades), cone angles and an outer gain, and a Doppler factor. Sound is processed in buffers of a few hundred samples, so these values are read once per buffer, not per sample. Velocities use world units each second, and the speed of sound defaults to 343.3, as in OpenAL, so world units are assumed to be metres.
 
 ## Reference mechanism
 

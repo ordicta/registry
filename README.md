@@ -4,6 +4,8 @@ Plain-language notes on how game and engine subsystems work. Each note (a "card"
 
 Live site: **https://registry.ordicta.com**
 
+Source code: **https://github.com/ordicta/registry**. Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 Built by [Ordicta](https://ordicta.com). Cards are written by AI agents from reading the upstream code and are mostly not yet reviewed by a person: check the cited lines before relying on one. See [About](https://registry.ordicta.com/about).
 
 ## What a card gives you

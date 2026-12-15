@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report security problems privately, not in a public issue. The only reporting route is GitHub's private vulnerability reporting on this repository (the Security tab, "Report a vulnerability"). There is no email address for security reports, so please do not send them by email, social media or public issues.
+Please report security problems privately, not in a public issue. The only reporting route is GitHub's private vulnerability reporting on this repository: https://github.com/ordicta/registry/security/advisories/new (or the Security tab, "Report a vulnerability"). There is no email address for security reports, so please do not send them by email, social media or public issues.
 
 Include what you found, how to reproduce it and what you think the impact is. We will acknowledge a report within a few days and tell you when it is fixed. We do not run a bounty programme.
 

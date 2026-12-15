@@ -1,0 +1,28 @@
+name: Card correction
+description: Report a mistake, an out-of-date citation or something unclear on a card.
+title: "Correction: "
+labels: ["card-correction"]
+body:
+  - type: input
+    id: card
+    attributes: { label: Card id, description: "For example: voxels.dda-grid-traversal", placeholder: "domain.slug" }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes: { label: Kind of problem, options: [Wrong explanation, Citation moved or broken, Out of date, Unclear wording, Diagram or visual wrong, Licence wrong, Other] }
+    validations: { required: true }
+  - type: textarea
+    id: detail
+    attributes: { label: What is wrong, description: Quote the sentence or name the section. Say what it should say, in your own words. }
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes: { label: Evidence, description: "A pinned link to the code (repository, full commit, path, lines) or an https link to a primary source." }
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - { label: Every link is https and points to a primary source; no shorteners, downloads or lookalike domains., required: true }
+        - { label: This contains no secrets or personal data., required: true }
+        - { label: "By submitting, I agree that my contribution is released under CC BY 4.0.", required: true }
