@@ -718,5 +718,25 @@
  {
   "query": "closest points between two line segments to test whether two capsules overlap",
   "expect": "physics.segment-closest-points"
+ },
+ {
+  "query": "clip a polygon against a convex polygon one edge at a time to get the contact face between two boxes",
+  "expect": "geometry.sutherland-hodgman-clipping"
+ },
+ {
+  "query": "tone mapper that makes very bright saturated lights fade to white instead of staying flat red or blue",
+  "expect": "rendering.agx-tone-mapping"
+ },
+ {
+  "query": "simulate two chemicals with feed and kill rates to grow organic spots and stripes texture",
+  "expect": "procedural.gray-scott-reaction-diffusion"
+ },
+ {
+  "query": "search the game tree for a board game ai and skip branches that cannot change the best move",
+  "expect": "ai.alpha-beta-minimax"
+ },
+ {
+  "query": "convert 32 bit floats to 16 bit half precision to halve vertex buffer memory",
+  "expect": "engine.half-float-packing"
  }
 ]

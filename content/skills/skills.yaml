@@ -194,7 +194,7 @@ skills:
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-postprocessing ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-postprocessing .agents/skills/"
-    cards: [rendering.temporal-antialiasing, rendering.upscaling-reactive-mask, rendering.dual-kawase-blur, rendering.fxaa, rendering.depth-of-field-hexagonal-bokeh, rendering.lut-colour-grading, rendering.screen-space-god-rays]
+    cards: [rendering.temporal-antialiasing, rendering.upscaling-reactive-mask, rendering.dual-kawase-blur, rendering.fxaa, rendering.depth-of-field-hexagonal-bokeh, rendering.lut-colour-grading, rendering.screen-space-god-rays, rendering.agx-tone-mapping]
     shaders: []
   - id: cloudai-x/threejs-animation
     name: "threejs-animation"

@@ -1,0 +1,20 @@
+import { define, backdrop, tag, vignette, pal, dot, rng } from "../../../packages/visuals/src/kit.ts";
+// Sutherland-Hodgman clipping as Jolt's ClipPoly.h does it (MIT): clip against each edge of a convex polygon in turn, keeping inside corners and
+// adding crossing points. Three panels: a star clipped by a hexagon, a box face clipped by another (the contact-face use), and 24 random shapes clipped by one hexagon.
+type V = [number, number]; type S = Record<string, never>;
+function clipPlane(pg: V[], o: V, n: V): V[] { const out: V[] = []; if (pg.length < 2) return out; let e1 = pg[pg.length - 1]; let pn = (o[0] - e1[0]) * n[0] + (o[1] - e1[1]) * n[1]; let pin = pn < 0;
+  for (const e2 of pg) { const num = (o[0] - e2[0]) * n[0] + (o[1] - e2[1]) * n[1]; let cin = num < 0; if (cin !== pin) { const ex = e2[0] - e1[0], ey = e2[1] - e1[1], den = ex * n[0] + ey * n[1]; if (den !== 0) out.push([e1[0] + (pn / den) * ex, e1[1] + (pn / den) * ey]); else cin = pin; } if (cin) out.push(e2); pn = num; pin = cin; e1 = e2; } return out; }
+function clipPoly(pg: V[], cl: V[]): V[] { let cur = pg; for (let i = 0; i < cl.length; i++) { const a = cl[i], b = cl[(i + 1) % cl.length]; cur = clipPlane(cur, a, [-(b[1] - a[1]), b[0] - a[0]]); if (cur.length < 3) return []; } return cur; }
+const ngon = (cx: number, cy: number, r: number, n: number, rot: number, inner = 1): V[] => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + rot, rr = i % 2 ? r * inner : r; return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr] as V; });
+export default define<S>({ domain: "geometry", seed: 5, params: { panels: 3, randomShapes: 24 }, illustrative: true, animated: false,
+  alt: "Three panels on a dark background. Left, a dashed hexagon with a blue star outline crossing it; the part of the star inside the hexagon is filled orange and small orange dots mark the new corners on the hexagon's edges. Middle, two overlapping tilted squares, with their overlap filled orange as the clipped contact face. Right, many small random shapes scattered over a dashed hexagon; only the pieces inside the hexagon are filled, cut cleanly along its edges.",
+  setup: () => ({}),
+  draw(g) { backdrop(g, "geometry", false); const p = pal("geometry"); const { ctx } = g;
+    const fillP = (pg: V[], fill: string, stroke: string, w = 1.5, dash: number[] = []) => { if (!pg.length) return; ctx.beginPath(); pg.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.setLineDash(dash); ctx.strokeStyle = stroke; ctx.lineWidth = w; ctx.stroke(); ctx.setLineDash([]); } };
+    const orange = "rgba(255,170,80,0.55)", ostroke = "#ffb454";
+    const hex1 = ngon(110, 190, 78, 6, 0.3), star = ngon(140, 170, 92, 10, 0.2, 0.42); fillP(hex1, "", p.a, 1.5, [6, 5]); fillP(star, "", "#7cc8ff", 1.5); const r1 = clipPoly(star, hex1); fillP(r1, orange, ostroke, 2); r1.forEach((q) => dot(ctx, q[0], q[1], 2.6, ostroke));
+    const sqA = ngon(320, 190, 80, 4, 0.25), sqB = ngon(352, 214, 70, 4, 0.9); fillP(sqA, "rgba(124,200,255,0.12)", "#7cc8ff"); fillP(sqB, "rgba(154,124,255,0.12)", "#9a7cff"); const r2 = clipPoly(sqB, sqA); fillP(r2, orange, ostroke, 2); r2.forEach((q) => dot(ctx, q[0], q[1], 2.6, ostroke));
+    const hex3 = ngon(530, 196, 82, 6, 0); fillP(hex3, "", p.a, 1.5, [6, 5]); const r = rng(5);
+    for (let i = 0; i < 24; i++) { const cx = 440 + r() * 180, cy = 100 + r() * 190, n = 3 + Math.floor(r() * 4); const sh = ngon(cx, cy, 14 + r() * 22, n, r() * 6); fillP(sh, "", "rgba(200,210,230,0.25)", 1); const cl = clipPoly(sh, hex3); fillP(cl, "hsla(" + (20 + i * 9) + ",90%,62%,0.7)", "", 1); }
+    tag(g, "concave star vs hexagon", 110, 318, { align: "center", size: 10 }); tag(g, "face vs face (contact)", 330, 318, { align: "center", size: 10 }); tag(g, "24 shapes vs one hexagon", 530, 318, { align: "center", size: 10 });
+    vignette(g, 0.15); tag(g, "Sutherland-Hodgman: clip edge by edge, keep the inside", 16, 18, { maxW: 600, color: p.glow }); } });

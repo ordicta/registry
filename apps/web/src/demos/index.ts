@@ -179,4 +179,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   fallsand: () => import("./fallsand.ts").then((m) => m.default),
   crossfade: () => import("./crossfade.ts").then((m) => m.default),
   segdist: () => import("./segdist.ts").then((m) => m.default),
+  polyclip: () => import("./polyclip.ts").then((m) => m.default),
+  agx: () => import("./agx.ts").then((m) => m.default),
+  grayscott: () => import("./grayscott.ts").then((m) => m.default),
+  alphabeta: () => import("./alphabeta.ts").then((m) => m.default),
+  halffloat: () => import("./halffloat.ts").then((m) => m.default),
 };

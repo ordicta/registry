@@ -402,7 +402,12 @@
             "deferred",
             "fallsand",
             "crossfade",
-            "segdist"
+            "segdist",
+            "polyclip",
+            "agx",
+            "grayscott",
+            "alphabeta",
+            "halffloat"
           ]
         },
         "animated": {

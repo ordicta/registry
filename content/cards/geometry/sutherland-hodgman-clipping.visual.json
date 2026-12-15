@@ -1,0 +1,32 @@
+{
+  "id": "geometry.sutherland-hodgman-clipping",
+  "generator": "content/cards/geometry/sutherland-hodgman-clipping.visual.ts",
+  "generator_sha256": "13d9a3c978aee07ab01e3584f13b722531b2d1de3a3b332702233d8312e56539",
+  "seed": 5,
+  "params": {
+    "panels": 3,
+    "randomShapes": 24
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three panels on a dark background. Left, a dashed hexagon with a blue star outline crossing it; the part of the star inside the hexagon is filled orange and small orange dots mark the new corners on the hexagon's edges. Middle, two overlapping tilted squares, with their overlap filled orange as the clipped contact face. Right, many small random shapes scattered over a dashed hexagon; only the pieces inside the hexagon are filled, cut cleanly along its edges.",
+  "domain": "geometry",
+  "hero": {
+    "file": "sutherland-hodgman-clipping.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 53422
+  },
+  "thumb": {
+    "file": "sutherland-hodgman-clipping.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19734
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

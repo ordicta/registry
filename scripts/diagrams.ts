@@ -76,6 +76,8 @@ export const DEMO_FOR: Record<string, string> = {
   "rendering.kuwahara-filter": "kuwahara", "rendering.barycentric-wireframe": "barywire",
   "engine.hierarchical-timing-wheel": "timewheel", "rendering.deferred-shading": "deferred", "physics.falling-sand-cellular-automaton": "fallsand",
   "animation.weighted-clip-crossfade": "crossfade", "physics.segment-closest-points": "segdist",
+  "geometry.sutherland-hodgman-clipping": "polyclip", "rendering.agx-tone-mapping": "agx", "procedural.gray-scott-reaction-diffusion": "grayscott",
+  "ai.alpha-beta-minimax": "alphabeta", "engine.half-float-packing": "halffloat",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

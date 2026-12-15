@@ -1,0 +1,32 @@
+{
+  "id": "engine.half-float-packing",
+  "generator": "content/cards/engine/half-float-packing.visual.ts",
+  "generator_sha256": "4dc40cae602fb3f53e00aee00e8fea8643379602901cebbfbd88773168b4135d",
+  "seed": 1,
+  "params": {
+    "sweep": "1e-5 to 1e5",
+    "offsets": "0,600,3000"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, a plot with a log scale of values from 0.00001 to 100000 along the bottom and relative round-trip error up the side. The error forms a fine sawtooth that stays below about 0.05 percent across the middle, with a shaded band on the left where values flush to zero and another on the right where they become infinity. Right, three small shaded height maps of the same smooth bumps stored as half floats at offsets 0, 600 and 3000 from the origin: the first is smooth, the second shows faint terracing and the third is coarsely stepped.",
+  "domain": "engine",
+  "hero": {
+    "file": "half-float-packing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 60772
+  },
+  "thumb": {
+    "file": "half-float-packing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 22106
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

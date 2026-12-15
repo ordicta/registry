@@ -1,0 +1,33 @@
+{
+  "id": "procedural.gray-scott-reaction-diffusion",
+  "generator": "content/cards/procedural/gray-scott-reaction-diffusion.visual.ts",
+  "generator_sha256": "83069f7947a85ac9b873b12c27bfa64282262a731661d5fcfd6d37fce67792d1",
+  "seed": 21,
+  "params": {
+    "grid": 112,
+    "steps": 4000,
+    "presets": 4
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Four square tiles in a row, each a reaction-diffusion field grown for 4000 steps from the same scattered seed patches, shown as bright orange on deep blue. The first tile has grown into thick winding worms, the second into evenly spaced round spots, the third into a dense labyrinth of stripes, and the fourth into spots that are still spreading into a few empty patches. Each tile is labelled with its feed and kill pair.",
+  "domain": "procedural",
+  "hero": {
+    "file": "gray-scott-reaction-diffusion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 65364
+  },
+  "thumb": {
+    "file": "gray-scott-reaction-diffusion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23426
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.6
+  }
+}

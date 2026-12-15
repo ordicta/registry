@@ -1577,3 +1577,81 @@
       url: "https://box2d.org/documentation/"
     - title: "Christer Ericson, Real-Time Collision Detection (2005), section 5.1.9"
       url: "https://doi.org/10.1201/b14581"
+- key: R322
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Jolt Physics ClipPoly.h: ClipPolyVsPlane"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/ClipPoly.h#L14-L53"
+    - title: "Jolt Physics ClipPoly.h: ClipPolyVsPoly"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/ClipPoly.h#L64-L95"
+- key: R323
+  date: "paper and docs consulted 15 Dec 2026"
+  licence: "Paper and project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Sutherland and Hodgman, Reentrant polygon clipping (Communications of the ACM, 1974)"
+      url: "https://doi.org/10.1145/360767.360802"
+    - title: "Jolt Physics documentation"
+      url: "https://jrouwe.github.io/JoltPhysics/"
+- key: R324
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js tonemapping_pars_fragment.glsl.js: AgXToneMapping"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js#L113-L166"
+    - title: "three.js tonemapping_pars_fragment.glsl.js: agxDefaultContrastApprox"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js#L93-L106"
+    - title: "three.js tonemapping_pars_fragment.glsl.js: Rec. 2020 and sRGB conversion matrices"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js#L79-L89"
+- key: R325
+  date: "pull request and article consulted 15 Dec 2026"
+  licence: "Pull request discussion and blog article; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Filament pull request 7236, AgX tone mapping"
+      url: "https://github.com/google/filament/pull/7236"
+    - title: "Minimal AgX implementation (iolite engine blog)"
+      url: "https://iolite-engine.com/blog_posts/minimal_agx_implementation"
+- key: R326
+  date: "commit of 15 Dec 2026"
+  licence: "BSD-3-Clause checked at same revision"
+  links:
+    - title: "jsexp grayscott/index.html: Gray-Scott update shader"
+      url: "https://github.com/pmneila/jsexp/blob/09dca9404667417201017501498f2833622e51d3/grayscott/index.html#L25-L67"
+    - title: "jsexp grayscott/grayscott.js: render loop"
+      url: "https://github.com/pmneila/jsexp/blob/09dca9404667417201017501498f2833622e51d3/grayscott/grayscott.js#L187-L225"
+- key: R327
+  date: "tutorial consulted 15 Dec 2026"
+  licence: "Tutorial article; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Karl Sims, Reaction-Diffusion Tutorial"
+      url: "https://www.karlsims.com/rd.html"
+- key: R328
+  date: "commit of 15 Dec 2026"
+  licence: "GPL-3.0 checked at same revision; idea described only, no code reused"
+  links:
+    - title: "Stockfish search.cpp: best move update and beta cutoff"
+      url: "https://github.com/official-stockfish/Stockfish/blob/84eda064146c63fa3b75464ad423d6bffce4d659/src/search.cpp#L1594-L1619"
+    - title: "Stockfish search.cpp: principal variation re-search with the negated window"
+      url: "https://github.com/official-stockfish/Stockfish/blob/84eda064146c63fa3b75464ad423d6bffce4d659/src/search.cpp#L1485-L1502"
+- key: R329
+  date: "wiki consulted 15 Dec 2026"
+  licence: "Community wiki; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Chess Programming Wiki, Alpha-Beta"
+      url: "https://www.chessprogramming.org/Alpha-Beta"
+- key: R330
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "meshoptimizer quantization.cpp: meshopt_quantizeHalf"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/quantization.cpp#L14-L35"
+    - title: "meshoptimizer quantization.cpp: meshopt_dequantizeHalf"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/quantization.cpp#L60-L78"
+- key: R331
+  date: "docs consulted 15 Dec 2026"
+  licence: "Project and platform documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Microsoft Direct3D documentation, floating-point rules (16-bit float format)"
+      url: "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-float-rules"
+    - title: "meshoptimizer README, vertex quantization"
+      url: "https://github.com/zeux/meshoptimizer#vertex-quantization"

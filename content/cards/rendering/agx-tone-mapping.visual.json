@@ -1,0 +1,32 @@
+{
+  "id": "rendering.agx-tone-mapping",
+  "generator": "content/cards/rendering/agx-tone-mapping.visual.ts",
+  "generator_sha256": "a2dda5b748d578ea21faa275c8a447daca262afec80ac205b05b599c6ace70ac",
+  "seed": 3,
+  "params": {
+    "scene": "150x120 per side",
+    "lights": 3
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two copies of the same small scene side by side: three glowing spheres, red, green and blue, floating above a grey floor that they light with coloured pools. On the left, labelled AgX, the sphere centres burn towards white and their glow fades smoothly into the floor. On the right, labelled per-channel curve, the same spheres keep more of their saturated red, green and blue, with less shift towards white in their cores.",
+  "domain": "rendering",
+  "hero": {
+    "file": "agx-tone-mapping.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 31648
+  },
+  "thumb": {
+    "file": "agx-tone-mapping.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11534
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 13.9
+  }
+}
