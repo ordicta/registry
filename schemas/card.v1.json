@@ -392,7 +392,12 @@
             "halton",
             "matcap",
             "polyoffset",
-            "lightfalloff"
+            "lightfalloff",
+            "rdp",
+            "chaikin",
+            "decasteljau",
+            "kuwahara",
+            "barywire"
           ]
         },
         "animated": {

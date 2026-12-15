@@ -1,0 +1,32 @@
+{
+  "id": "rendering.barycentric-wireframe",
+  "generator": "content/cards/rendering/barycentric-wireframe.visual.ts",
+  "generator_sha256": "f8c7f88a365a15bfea7c731b8ee20b5f22da00359a78c07d6f5a323d2c48ff6d",
+  "seed": 1,
+  "params": {
+    "thickness": "1.5 and 4",
+    "mesh": "icosahedron"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two see-through twenty-sided solids float on a dark background, drawn only as lines. In each, the edges facing the viewer are bright and pale lavender while the edges at the back show through dimmer. The left solid has thin, even lines; the right one has lines several pixels wide. In both, the lines keep the same width all the way along, whether the face is near or far.",
+  "domain": "rendering",
+  "hero": {
+    "file": "barycentric-wireframe.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 56258
+  },
+  "thumb": {
+    "file": "barycentric-wireframe.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 22124
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 48.1
+  }
+}

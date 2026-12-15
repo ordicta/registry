@@ -1,0 +1,31 @@
+{
+  "id": "geometry.de-casteljau-bezier",
+  "generator": "content/cards/geometry/de-casteljau-bezier.visual.ts",
+  "generator_sha256": "f6cb3db888b6c84cf76859f402c675c9a7237d9ac40221edd82399104cdd831d",
+  "seed": 1,
+  "params": {
+    "t": 0.35
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A smooth arch-shaped cubic curve spans the frame, with four control points joined by a faint grey polygon. At t = 0.35, three orange points sit on the control edges, joined by two orange segments; two purple points sit on those, joined by one purple segment; and a bright white point on that segment lies exactly on the curve. The curve is drawn in two colours, pink up to the white point and orange after it, showing the two halves the split produces.",
+  "domain": "geometry",
+  "hero": {
+    "file": "de-casteljau-bezier.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 36260
+  },
+  "thumb": {
+    "file": "de-casteljau-bezier.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12940
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.6
+  }
+}

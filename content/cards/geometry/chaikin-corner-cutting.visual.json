@@ -1,0 +1,31 @@
+{
+  "id": "geometry.chaikin-corner-cutting",
+  "generator": "content/cards/geometry/chaikin-corner-cutting.visual.ts",
+  "generator_sha256": "b3a09860514e9437a8ef85724c849445a7d4cc8ac1ce7237cae99bbc304592a9",
+  "seed": 1,
+  "params": {
+    "rounds": "0, 1, 2, 5"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Four panels show a five-pointed star smoothed by Chaikin corner cutting. The first is the plain star with ten points. The second, after one round, has its tips and inner corners cut flat. The third, after two rounds, looks softly rounded. The fourth, after five rounds, is a smooth flower-like shape whose tips have pulled noticeably inward from the faint original star drawn behind it. Each panel is labelled with its round count and number of points.",
+  "domain": "geometry",
+  "hero": {
+    "file": "chaikin-corner-cutting.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 40372
+  },
+  "thumb": {
+    "file": "chaikin-corner-cutting.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14056
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

@@ -678,5 +678,25 @@
  {
   "query": "point light inverse square falloff that fades to exactly zero at its range so it can be culled without a visible edge",
   "expect": "lighting.windowed-light-falloff"
+ },
+ {
+  "query": "reduce the number of points in a polyline while keeping its shape within a distance tolerance, recursive farthest point split",
+  "expect": "geometry.ramer-douglas-peucker"
+ },
+ {
+  "query": "smooth a jagged polygon outline by cutting corners with points at one quarter and three quarters along each edge",
+  "expect": "geometry.chaikin-corner-cutting"
+ },
+ {
+  "query": "evaluate a cubic bezier curve at t and split it into two halves by repeated linear interpolation of control points",
+  "expect": "geometry.de-casteljau-bezier"
+ },
+ {
+  "query": "edge preserving painterly blur that picks the lowest variance of four quadrant windows around each pixel",
+  "expect": "rendering.kuwahara-filter"
+ },
+ {
+  "query": "draw constant pixel width wireframe lines in one pass using barycentric coordinates and fwidth in the fragment shader",
+  "expect": "rendering.barycentric-wireframe"
  }
 ]

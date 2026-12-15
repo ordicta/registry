@@ -1,0 +1,32 @@
+{
+  "id": "geometry.ramer-douglas-peucker",
+  "generator": "content/cards/geometry/ramer-douglas-peucker.visual.ts",
+  "generator_sha256": "8d40e79189d4bc02e16b7950a1085c10fc862a3b8fe6b343a2b4bc16c3671dbd",
+  "seed": 3,
+  "params": {
+    "points": 240,
+    "tolerances": "0.5, 2, 6"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three rows show the same wiggly line, like a stretch of coastline, in faint grey. Over each, a bright pink line simplified with Ramer-Douglas-Peucker at a larger tolerance than the row above: the top keeps most of the small wiggles, the middle keeps the main bumps, and the bottom is a handful of straight segments that still follow the overall shape. Small dots mark the kept points and labels give the tolerance and how many of the 240 points remain.",
+  "domain": "geometry",
+  "hero": {
+    "file": "ramer-douglas-peucker.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 45310
+  },
+  "thumb": {
+    "file": "ramer-douglas-peucker.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16052
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}

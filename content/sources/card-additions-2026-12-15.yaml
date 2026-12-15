@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters; then Freeverb comb and all-pass reverb, virtual voices and voice stealing, Bresenham lines on a grid, nine-slice scaling for UI panels, single-pass mip chain downsampling; then BSP rooms and corridors, Halton low-discrepancy sequences, matcap shading, polygon offsetting, windowed inverse-square light falloff).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters; then Freeverb comb and all-pass reverb, virtual voices and voice stealing, Bresenham lines on a grid, nine-slice scaling for UI panels, single-pass mip chain downsampling; then BSP rooms and corridors, Halton low-discrepancy sequences, matcap shading, polygon offsetting, windowed inverse-square light falloff; then Ramer-Douglas-Peucker line simplification, Chaikin corner cutting, De Casteljau's algorithm, the Kuwahara filter and single-pass barycentric wireframes).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -1391,3 +1391,85 @@
       url: "https://blog.selfshadow.com/publications/s2013-shading-course/"
     - title: "SIGGRAPH 2014 course, Physically Based Shading in Theory and Practice (includes Moving Frostbite to PBR, Lagarde and de Rousiers)"
       url: "https://blog.selfshadow.com/publications/s2014-shading-course/"
+- key: R302
+  date: "commit of 15 Dec 2026"
+  licence: "BSD-2-Clause checked at same revision"
+  links:
+    - title: "simplify-js simplify.js: The recursive Douglas-Peucker step"
+      url: "https://github.com/mourner/simplify-js/blob/0777f8ac6f81b15239a4dc80b6d83f956b1b7110/simplify.js#L71-L102"
+    - title: "simplify-js simplify.js: Squared point-to-segment distance"
+      url: "https://github.com/mourner/simplify-js/blob/0777f8ac6f81b15239a4dc80b6d83f956b1b7110/simplify.js#L22-L48"
+    - title: "simplify-js simplify.js: Radial distance pre-pass"
+      url: "https://github.com/mourner/simplify-js/blob/0777f8ac6f81b15239a4dc80b6d83f956b1b7110/simplify.js#L51-L68"
+    - title: "simplify-js simplify.js: Entry point"
+      url: "https://github.com/mourner/simplify-js/blob/0777f8ac6f81b15239a4dc80b6d83f956b1b7110/simplify.js#L103-L112"
+- key: R303
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Papers and project page; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Douglas and Peucker, Algorithms for the reduction of the number of points required to represent a digitized line or its caricature (1973)"
+      url: "https://doi.org/10.3138/FM57-6770-U75U-7727"
+    - title: "Ramer, An iterative procedure for the polygonal approximation of plane curves (1972)"
+      url: "https://doi.org/10.1016/S0146-664X(72)80017-0"
+    - title: "Simplify.js project page"
+      url: "https://mourner.github.io/simplify-js/"
+- key: R304
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Turf polygon-smooth index.ts: One round on a polygon"
+      url: "https://github.com/Turfjs/turf/blob/a7d3727b49d8cdb9d0ad87fb66dcab6f66abfa12/packages/turf-polygon-smooth/index.ts#L85-L119"
+    - title: "Turf polygon-smooth index.ts: Iterations"
+      url: "https://github.com/Turfjs/turf/blob/a7d3727b49d8cdb9d0ad87fb66dcab6f66abfa12/packages/turf-polygon-smooth/index.ts#L40-L59"
+- key: R305
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Paper and project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Chaikin, An algorithm for high-speed curve generation (1974)"
+      url: "https://doi.org/10.1016/0146-664X(74)90028-8"
+    - title: "Turf documentation, polygonSmooth"
+      url: "https://turfjs.org/docs/api/polygonSmooth"
+- key: R306
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "paper.js curve.ts: subdivideCurve"
+      url: "https://github.com/paperjs/paper.js/blob/02b351cc94edcc64694582ddd62e2da97b39eaae/src/values/curve.ts#L57-L87"
+- key: R307
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Online book; text paraphrased only, no reuse assumed"
+  links:
+    - title: "A Primer on Bezier Curves (Pomax), section on De Casteljau's algorithm"
+      url: "https://pomax.github.io/bezierinfo/"
+- key: R308
+  date: "commit of 15 Dec 2026"
+  licence: "GPL-2.0-or-later checked at same revision; described only, no code reused"
+  links:
+    - title: "Blender compositor_kuwahara_classic.glsl: Quadrant sums"
+      url: "https://github.com/blender/blender/blob/41624226e2de440bcb2ad070f9ec40ec7e997c87/source/blender/compositor/shaders/compositor_kuwahara_classic.glsl#L26-L55"
+    - title: "Blender compositor_kuwahara_classic.glsl: Least-variance choice"
+      url: "https://github.com/blender/blender/blob/41624226e2de440bcb2ad070f9ec40ec7e997c87/source/blender/compositor/shaders/compositor_kuwahara_classic.glsl#L58-L73"
+- key: R309
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Paper; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Kuwahara, Hachimura, Eiho and Kinoshita, Processing of RI-angiocardiographic images (1976)"
+      url: "https://doi.org/10.1007/978-1-4684-0769-3_13"
+- key: R310
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js webgl_materials_wireframe.html: Fragment shader"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/webgl_materials_wireframe.html#L35-L48"
+    - title: "three.js webgl_materials_wireframe.html: Setup"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/examples/webgl_materials_wireframe.html#L159-L176"
+- key: R311
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Paper, whitepaper and project example; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Baerentzen, Nielsen, Gjol, Larsen and Christensen, Single-pass wireframe rendering (SIGGRAPH 2006 sketch)"
+      url: "https://doi.org/10.1145/1179849.1180035"
+    - title: "NVIDIA, Solid Wireframe (Direct3D 10 SDK whitepaper)"
+      url: "https://developer.download.nvidia.com/SDK/10/direct3d/Source/SolidWireframe/Doc/SolidWireframe.pdf"
+    - title: "three.js example, materials / wireframe"
+      url: "https://threejs.org/examples/#webgl_materials_wireframe"

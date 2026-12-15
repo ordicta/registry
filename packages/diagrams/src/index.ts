@@ -35,4 +35,5 @@ import { D as X33 } from "./d33.ts";
 import { D as X34 } from "./d34.ts";
 import { D as X35 } from "./d35.ts";
 import { D as X36 } from "./d36.ts";
-export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T, ...U, ...TF, ...V, ...W, ...X22, ...X23, ...X24, ...X25, ...X26, ...X27, ...X28, ...X29, ...X30, ...X31, ...X32, ...X33, ...X34, ...X35, ...X36 };
+import { D as X37 } from "./d37.ts";
+export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T, ...U, ...TF, ...V, ...W, ...X22, ...X23, ...X24, ...X25, ...X26, ...X27, ...X28, ...X29, ...X30, ...X31, ...X32, ...X33, ...X34, ...X35, ...X36, ...X37 };

@@ -169,4 +169,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   matcap: () => import("./matcap.ts").then((m) => m.default),
   polyoffset: () => import("./polyoffset.ts").then((m) => m.default),
   lightfalloff: () => import("./lightfalloff.ts").then((m) => m.default),
+  rdp: () => import("./rdp.ts").then((m) => m.default),
+  chaikin: () => import("./chaikin.ts").then((m) => m.default),
+  decasteljau: () => import("./decasteljau.ts").then((m) => m.default),
+  kuwahara: () => import("./kuwahara.ts").then((m) => m.default),
+  barywire: () => import("./barywire.ts").then((m) => m.default),
 };

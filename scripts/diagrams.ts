@@ -72,6 +72,8 @@ export const DEMO_FOR: Record<string, string> = {
   "ui.nine-slice-scaling": "nineslice", "rendering.single-pass-downsampler": "spd",
   "procedural.bsp-room-partition": "bsp", "procedural.halton-low-discrepancy": "halton", "rendering.matcap-shading": "matcap",
   "geometry.polygon-offsetting": "polyoffset", "lighting.windowed-light-falloff": "lightfalloff",
+  "geometry.ramer-douglas-peucker": "rdp", "geometry.chaikin-corner-cutting": "chaikin", "geometry.de-casteljau-bezier": "decasteljau",
+  "rendering.kuwahara-filter": "kuwahara", "rendering.barycentric-wireframe": "barywire",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

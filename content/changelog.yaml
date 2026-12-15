@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: cards
+  title: "Five new cards for line simplification, curve smoothing, Bezier splitting, painterly filtering and wireframes"
+  detail: "New cards cover thinning a polyline to fewer points within a tolerance with Ramer-Douglas-Peucker (simplify-js), rounding outlines by cutting every corner with Chaikin's method (Turf), finding a point on a Bezier curve and splitting it there with De Casteljau's algorithm (paper.js), the edge-preserving Kuwahara filter that picks the calmest of four corner windows (Blender, described only), and drawing even-width wireframe lines in a single pass from barycentric coordinates (three.js). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
+  cards: [geometry.chaikin-corner-cutting, geometry.de-casteljau-bezier, geometry.ramer-douglas-peucker, rendering.barycentric-wireframe, rendering.kuwahara-filter]
+- date: 2026-12-15
+  kind: cards
   title: "Five new cards for dungeon layout, sampling, stylised shading, outlines and light range"
   detail: "New cards cover splitting a map into rooms and corridors with a binary space partition (libtcod), evenly spread Halton sample points (pbrt-v4), matcap shading that lights a model from a picture of a lit ball (three.js), growing and shrinking 2D outlines with mitred, round or square corners (Clipper2), and point-light falloff that follows the inverse square law but reaches exactly zero at the light's range (three.js and Godot). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
   cards: [geometry.polygon-offsetting, lighting.windowed-light-falloff, procedural.bsp-room-partition, procedural.halton-low-discrepancy, rendering.matcap-shading]

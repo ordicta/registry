@@ -1,0 +1,33 @@
+{
+  "id": "rendering.kuwahara-filter",
+  "generator": "content/cards/rendering/kuwahara-filter.visual.ts",
+  "generator_sha256": "c097348d5126cf5680c2c4ee9487bbb2ad579f4023e733b97375a5b797506c32",
+  "seed": 9,
+  "params": {
+    "radius": 4,
+    "width": 150,
+    "height": 140
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two copies of a small painted scene side by side: a sunset sky, a round orange sun, a green tree and brown hills. The left copy is speckled with grain. The right copy, after a Kuwahara filter of radius 4, is made of flat smooth patches of colour like brush strokes, yet the outlines of the sun, the tree and the hills are still crisp rather than blurred.",
+  "domain": "rendering",
+  "hero": {
+    "file": "kuwahara-filter.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 109498
+  },
+  "thumb": {
+    "file": "kuwahara-filter.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 39946
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 3.1
+  }
+}
