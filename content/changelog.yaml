@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: cards
+  title: "Two new cards for patching built-in materials and worker modules"
+  detail: "New cards cover extending built-in materials by patching shader keywords, and worker modules that run functions off the main thread together with their dependencies. Tools discovered via @jgrebski's open-source game dev index (https://directedgames.com/build/); every card is written by the registry from the upstream code at a pinned commit, with its own diagram and a rendered visual."
+  cards: [engine.worker-modules-with-dependencies, rendering.keyword-patched-built-in-materials]
+- date: 2026-12-15
+  kind: cards
   title: "Seven new cards for destructible ground, kart drifts, tactics height, camera fades and three mini-games"
   detail: "New cards cover ground carved into craters by blasts, kart drifts that charge a staged boost, movement across a terraced tactics grid with climb costs, props that fade with dithering when they block a third-person camera, sorting falling items into bins, picking doors that hide rewards or traps, and a number-climb tower where the order of rooms matters. Technique discovered via Game DNA (https://game-dna.pages.dev/site/preview/), MIT; every card is written by the registry from the upstream code at a pinned commit, with its own diagram and a rendered visual."
   cards: [camera.dither-fade-occluding-props, gameplay.falling-item-bin-sorting, gameplay.height-aware-tactics-movement, gameplay.number-climb-tower-ordering, gameplay.pick-a-door-outcome-choice, physics.kart-drift-charge-boost, terrain.blast-carved-destructible-ground]

@@ -1,0 +1,29 @@
+{
+  "id": "rendering.keyword-patched-built-in-materials",
+  "generator": "content/cards/rendering/keyword-patched-built-in-materials.visual.ts",
+  "generator_sha256": "5226b2442db590b1e3ba49227809615d3170aab8cec26902bceea88d64029696",
+  "seed": 81,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "On the left, the generated shader of a built-in lit material shown as lines of code, with the line that sets the vertex position highlighted. A patch replaces that line with custom code that adds a wave offset. On the right, a flat grid sphere is drawn with standard lighting; after the patch its vertices ripple in waves while the lighting and shading stay the same.",
+  "domain": "rendering",
+  "hero": {
+    "file": "keyword-patched-built-in-materials.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 48678
+  },
+  "thumb": {
+    "file": "keyword-patched-built-in-materials.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16224
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "engine.worker-modules-with-dependencies",
+  "generator": "content/cards/engine/worker-modules-with-dependencies.visual.ts",
+  "generator_sha256": "6f87840b69094a74af9e0ed39f563dee040288b7f2ad48819caa43e6f3fadc44",
+  "seed": 82,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.55,
+  "alt": "Two columns, the main thread on the left and a web worker on the right. A module box with two dependency boxes, a helper function and another module, moves across from the main thread into the worker on the first call. Then arguments travel to the worker, the module runs there with its dependencies, and the result travels back to the main thread as a resolved promise.",
+  "domain": "engine",
+  "hero": {
+    "file": "worker-modules-with-dependencies.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 21676
+  },
+  "thumb": {
+    "file": "worker-modules-with-dependencies.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7164
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
