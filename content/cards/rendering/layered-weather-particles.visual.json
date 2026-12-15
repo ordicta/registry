@@ -1,0 +1,31 @@
+{
+  "id": "rendering.layered-weather-particles",
+  "generator": "content/cards/rendering/layered-weather-particles.visual.ts",
+  "generator_sha256": "5a0467b336c2bc2e0de2283f9a4da27130f2e92e1d7fea115e8e9a7a99ca8b69",
+  "seed": 57,
+  "params": {
+    "layers": 3
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 3,
+  "alt": "A side-view scene with hills and a ground line, a small house and trees. Rain falls in three depth layers: small faint drops far back, medium drops, and large bright streaks in front, slanted by wind. Drops that reach the ground make small splash rings. Later the rain cross-fades into falling snow, with flakes drifting and settling briefly on the ground.",
+  "domain": "rendering",
+  "hero": {
+    "file": "layered-weather-particles.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 37552
+  },
+  "thumb": {
+    "file": "layered-weather-particles.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13182
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

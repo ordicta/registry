@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.seeded-replay-and-ghost",
+  "generator": "content/cards/gameplay/seeded-replay-and-ghost.visual.ts",
+  "generator_sha256": "82e67f8d5ef375c199331d60149b4d1250c549f769df7f1c822ba0d9e909623d",
+  "seed": 37,
+  "params": {
+    "steps": 60
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 7,
+  "alt": "An oval track. A yellow car drives a lap while a strip below records one input cell per fixed step, coloured for left, right or straight, with small hash check marks every few steps. A translucent blue ghost of the best earlier lap races alongside. In the second half the run is replayed from the recorded inputs, and the replay car follows exactly the same line while each check compares state hashes.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "seeded-replay-and-ghost.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 28450
+  },
+  "thumb": {
+    "file": "seeded-replay-and-ghost.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9806
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

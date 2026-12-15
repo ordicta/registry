@@ -1,0 +1,31 @@
+{
+  "id": "rendering.palette-swap-colour-ramps",
+  "generator": "content/cards/rendering/palette-swap-colour-ramps.visual.ts",
+  "generator_sha256": "c6b890211fae287ebb4f4c3d360d85f85b47528342609893a58a16c544a63285",
+  "seed": 49,
+  "params": {
+    "ramps": 4
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 1,
+  "alt": "One pixel hero sprite on the left, with its detected colour ramps shown as strips: a five-step clothing ramp, a skin ramp and an outline colour. To the right, three copies of the same sprite where only the clothing ramp has been swapped to blue, green and purple team colours, while skin and outline stay the same. A highlight cycles through the variants.",
+  "domain": "rendering",
+  "hero": {
+    "file": "palette-swap-colour-ramps.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 24892
+  },
+  "thumb": {
+    "file": "palette-swap-colour-ramps.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10306
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

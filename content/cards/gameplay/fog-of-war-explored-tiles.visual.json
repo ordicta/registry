@@ -1,0 +1,33 @@
+{
+  "id": "gameplay.fog-of-war-explored-tiles",
+  "generator": "content/cards/gameplay/fog-of-war-explored-tiles.visual.ts",
+  "generator_sha256": "a8e514ab7e81e6cb3b77bf7eb6b230564cfcee48368167ad90414c9c5336e8f7",
+  "seed": 31,
+  "params": {
+    "cols": 20,
+    "rows": 11,
+    "radius": 3.5
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 14,
+  "stillAt": 5,
+  "alt": "A tile map with a wall and trees. Two blue player units move around; the tiles they can see are clear, with sight stopping at the wall. Tiles seen earlier are covered by lighter drifting mist, and tiles never seen are dark. A red enemy wanders on the right; when it leaves sight a faint grey ghost stays where it was last seen.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "fog-of-war-explored-tiles.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 25692
+  },
+  "thumb": {
+    "file": "fog-of-war-explored-tiles.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10292
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

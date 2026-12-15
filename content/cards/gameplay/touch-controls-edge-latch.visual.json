@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.touch-controls-edge-latch",
+  "generator": "content/cards/gameplay/touch-controls-edge-latch.visual.ts",
+  "generator_sha256": "9fbc9e4d523ed576357029b0ea4b7efbba8e57d67edfa6b691738fade9423773",
+  "seed": 41,
+  "params": {
+    "stepMs": 16
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 5,
+  "alt": "On the left, a phone-style control pad with a D-pad and two buttons, a finger tapping the A button briefly. On the right, two timelines with vertical lines for fixed game steps. A short tap that begins and ends between two steps is missed when input is read only at steps; with latching the press stays held until the next step reads it, shown as an extended bar.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "touch-controls-edge-latch.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 21736
+  },
+  "thumb": {
+    "file": "touch-controls-edge-latch.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8098
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

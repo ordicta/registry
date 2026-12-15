@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.enemy-threat-range-overlay",
+  "generator": "content/cards/gameplay/enemy-threat-range-overlay.visual.ts",
+  "generator_sha256": "69de41e9483b9b2fc77c4963328d5775d9b6c622f252a81a8bc10c6f4291c6ae",
+  "seed": 35,
+  "params": {
+    "cols": 16,
+    "rows": 9
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 3,
+  "alt": "A tactics grid. Three red enemies stand on the right, one a melee fighter, one an archer with a minimum range, and one with reach of one to two tiles. Walls block movement. The tiles any enemy could move to and then attack are tinted red with an outline around the edge of the danger area. A blue player unit on the left moves between safe and threatened tiles, and a label says whether its tile is safe.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "enemy-threat-range-overlay.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27078
+  },
+  "thumb": {
+    "file": "enemy-threat-range-overlay.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10198
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

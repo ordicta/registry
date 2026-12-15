@@ -1,0 +1,31 @@
+{
+  "id": "rendering.sprite-stacked-props",
+  "generator": "content/cards/rendering/sprite-stacked-props.visual.ts",
+  "generator_sha256": "51953025abee1ebcd9f24ca19a0b355f28ace32e12ff0b13f99164f8b4a6006a",
+  "seed": 47,
+  "params": {
+    "slices": 22
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 3,
+  "alt": "On the left, a column of separate flat pixel slices of a barrel, each an ellipse with plank colours, shown apart. On the right, the same slices drawn from bottom to top, each shifted slightly upward, merging into a solid barrel with a shaded side, a lit top and a dark rim, standing on a ground shadow. The barrel slowly turns, and its side shading follows the light.",
+  "domain": "rendering",
+  "hero": {
+    "file": "sprite-stacked-props.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27824
+  },
+  "thumb": {
+    "file": "sprite-stacked-props.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9262
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.1
+  }
+}

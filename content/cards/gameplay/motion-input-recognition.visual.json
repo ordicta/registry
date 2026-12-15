@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.motion-input-recognition",
+  "generator": "content/cards/gameplay/motion-input-recognition.visual.ts",
+  "generator_sha256": "05dcaff55d3330698f667a823ae42db8357b4df2d173066c94301f3a9266ee69",
+  "seed": 39,
+  "params": {
+    "history": 14
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 5.5,
+  "alt": "A row of recent input steps shown as direction arrows, scrolling left as new steps arrive on the right, with button presses marked under some steps. When a punch is pressed after down, down-forward, forward, those steps light up as a quarter-circle motion and a callout reads Fireball. Later a forward, down, down-forward motion with punch lights up as Dragon punch.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "motion-input-recognition.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22900
+  },
+  "thumb": {
+    "file": "motion-input-recognition.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8286
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.isometric-height-and-jump",
+  "generator": "content/cards/gameplay/isometric-height-and-jump.visual.ts",
+  "generator_sha256": "e813aa8ea2883e53d4d62685701de7547376c9c9dc1bcbae7973450d4323bcd9",
+  "seed": 55,
+  "params": {
+    "jump": 1
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 4,
+  "alt": "An isometric tactics map of blocks, each with a height shown by its stacked side faces, rising to a plateau at the back right. A blue unit stands on low ground. Tiles it can reach are tinted blue, tiles it could attack from high ground are tinted orange, and a cliff that is too high to climb is marked with a red edge. The unit hops along a path to a higher tile.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "isometric-height-and-jump.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 31450
+  },
+  "thumb": {
+    "file": "isometric-height-and-jump.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10466
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

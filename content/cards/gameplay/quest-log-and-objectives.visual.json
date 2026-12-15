@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.quest-log-and-objectives",
+  "generator": "content/cards/gameplay/quest-log-and-objectives.visual.ts",
+  "generator_sha256": "b3082fcbd2c0b9bd34ab2ddd388817337586331b3c16d68d6c27f2c9e7219f7c",
+  "seed": 45,
+  "params": {
+    "steps": 3
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 6.5,
+  "alt": "A quest tracker panel on the right lists three ordered steps: talk to the keeper, collect three moon herbs, and light the tower lantern, each with a counter. On the left, game events appear one by one as small labelled tokens. Only events matching the current step raise its counter; an early lantern event is ignored and marked out of order. Completed steps get a tick and the next step becomes active.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "quest-log-and-objectives.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 33616
+  },
+  "thumb": {
+    "file": "quest-log-and-objectives.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11528
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
