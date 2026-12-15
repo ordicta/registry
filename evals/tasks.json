@@ -618,5 +618,25 @@
  {
   "query": "smooth a low-poly quad cage into a rounded surface by repeatedly splitting faces with face, edge and vertex points",
   "expect": "geometry.catmull-clark-subdivision"
+ },
+ {
+  "query": "hand tracking cursor shakes when held still but lags when moving fast, adaptive smoothing of noisy input",
+  "expect": "gameplay.one-euro-filter"
+ },
+ {
+  "query": "several systems need to read the same gameplay events each frame without consuming them, events cleared after two frames",
+  "expect": "ecs.double-buffered-messages"
+ },
+ {
+  "query": "shadows in every direction from a torch or lamp, render depth six times around the light",
+  "expect": "rendering.point-light-cube-shadows"
+ },
+ {
+  "query": "lock-free queue with many producer and many consumer threads on a fixed-size ring buffer, sequence number per slot",
+  "expect": "engine.bounded-mpmc-queue"
+ },
+ {
+  "query": "muffle sound behind a wall with a low-pass filter, cutoff and Q to filter coefficients",
+  "expect": "audio.biquad-filters"
  }
 ]

@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -1037,3 +1037,117 @@
       url: "https://github.com/PixarAnimationStudios/OpenSubdiv/blob/86b1a462e50e25017c6e5b23fada23d42d644d62/documentation/subdivision_surfaces.rst"
     - title: "OpenSubdiv documentation, Osd overview (stencil tables and evaluation back ends, at the pinned commit)"
       url: "https://github.com/PixarAnimationStudios/OpenSubdiv/blob/86b1a462e50e25017c6e5b23fada23d42d644d62/documentation/osd_overview.rst"
+- key: R271
+  date: "commit of 18 Nov 2026"
+  licence: "BSD-3-Clause checked at same revision (licence header in the file, licence field in typescript/package.json)"
+  links:
+    - title: "OneEuroFilter OneEuroFilter.ts: lines 204-221"
+      url: "https://github.com/casiez/OneEuroFilter/blob/3e2b68b692be3465444057698819ac258ddcdc71/typescript/src/OneEuroFilter.ts#L204-L221"
+    - title: "OneEuroFilter OneEuroFilter.ts: lines 96-100"
+      url: "https://github.com/casiez/OneEuroFilter/blob/3e2b68b692be3465444057698819ac258ddcdc71/typescript/src/OneEuroFilter.ts#L96-L100"
+    - title: "OneEuroFilter OneEuroFilter.ts: lines 50-60"
+      url: "https://github.com/casiez/OneEuroFilter/blob/3e2b68b692be3465444057698819ac258ddcdc71/typescript/src/OneEuroFilter.ts#L50-L60"
+- key: R272
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Project page and CHI 2012 paper; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Gery Casiez, Nicolas Roussel and Daniel Vogel, 1 Euro Filter (project page with tuning procedure and implementations)"
+      url: "https://gery.casiez.net/1euro/"
+    - title: "Gery Casiez, Nicolas Roussel and Daniel Vogel, 1 Euro Filter - A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems (CHI 2012)"
+      url: "https://gery.casiez.net/publications/CHI2012-casiez.pdf"
+- key: R273
+  date: "commit of 15 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision (LICENSE-MIT and LICENSE-APACHE; GitHub reports Apache-2.0)"
+  links:
+    - title: "bevy messages.rs: lines 72-80"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_ecs/src/message/messages.rs#L72-L80"
+    - title: "bevy messages.rs: lines 130-148"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_ecs/src/message/messages.rs#L130-L148"
+    - title: "bevy messages.rs: lines 227-235"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_ecs/src/message/messages.rs#L227-L235"
+    - title: "bevy iterators.rs: lines 54-76"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_ecs/src/message/iterators.rs#L54-L76"
+    - title: "bevy messages.rs: lines 304-324"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_ecs/src/message/messages.rs#L304-L324"
+    - title: "bevy update.rs: lines 27-41"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_ecs/src/message/update.rs#L27-L41"
+    - title: "bevy_time lib.rs: lines 102-106"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_time/src/lib.rs#L102-L106"
+- key: R274
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Project documentation and example under the same MIT OR Apache-2.0 licence; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Bevy API documentation, Messages (bevy::ecs::message)"
+      url: "https://docs.rs/bevy/latest/bevy/ecs/message/struct.Messages.html"
+    - title: "Bevy example, ecs/message.rs (at the pinned commit)"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/examples/ecs/message.rs"
+    - title: "Bevy migration guide 0.16 to 0.17 (the Event to Message rename)"
+      url: "https://bevy.org/learn/migration-guides/0-16-to-0-17/"
+- key: R275
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js WebGLShadowMap.js: lines 21-29"
+      url: "https://github.com/mrdoob/three.js/blob/cd1b5c48f51d253d300276e834998d5f51dbda09/src/renderers/webgl/WebGLShadowMap.js#L21-L29"
+    - title: "three.js WebGLShadowMap.js: lines 287-325"
+      url: "https://github.com/mrdoob/three.js/blob/cd1b5c48f51d253d300276e834998d5f51dbda09/src/renderers/webgl/WebGLShadowMap.js#L287-L325"
+    - title: "three.js WebGLShadowMap.js: lines 248-249"
+      url: "https://github.com/mrdoob/three.js/blob/cd1b5c48f51d253d300276e834998d5f51dbda09/src/renderers/webgl/WebGLShadowMap.js#L248-L249"
+    - title: "three.js PointLightShadow.js: lines 16-16"
+      url: "https://github.com/mrdoob/three.js/blob/cd1b5c48f51d253d300276e834998d5f51dbda09/src/lights/PointLightShadow.js#L16-L16"
+    - title: "three.js shadowmap_pars_fragment.glsl.js: lines 430-465"
+      url: "https://github.com/mrdoob/three.js/blob/cd1b5c48f51d253d300276e834998d5f51dbda09/src/renderers/shaders/ShaderChunk/shadowmap_pars_fragment.glsl.js#L430-L465"
+    - title: "three.js shadowmap_pars_fragment.glsl.js: lines 356-420"
+      url: "https://github.com/mrdoob/three.js/blob/cd1b5c48f51d253d300276e834998d5f51dbda09/src/renderers/shaders/ShaderChunk/shadowmap_pars_fragment.glsl.js#L356-L420"
+- key: R276
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "GPU Gems chapter published online by NVIDIA; three.js documentation (MIT project); text paraphrased only, no reuse assumed"
+  links:
+    - title: "Philipp Gerasimov, Omnidirectional Shadow Mapping (GPU Gems, chapter 12)"
+      url: "https://developer.nvidia.com/gpugems/gpugems/part-ii-lighting-and-shadows/chapter-12-omnidirectional-shadow-mapping"
+    - title: "three.js documentation, PointLightShadow"
+      url: "https://threejs.org/docs/pages/PointLightShadow.html"
+- key: R277
+  date: "commit of 11 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision (LICENSE-MIT and LICENSE-APACHE; GitHub reports Apache-2.0)"
+  links:
+    - title: "crossbeam array_queue.rs: lines 5-8"
+      url: "https://github.com/crossbeam-rs/crossbeam/blob/58a39b3e30e02871ac32a0f66969a9af8b2cf8d4/crossbeam-queue/src/array_queue.rs#L5-L8"
+    - title: "crossbeam array_queue.rs: lines 113-145"
+      url: "https://github.com/crossbeam-rs/crossbeam/blob/58a39b3e30e02871ac32a0f66969a9af8b2cf8d4/crossbeam-queue/src/array_queue.rs#L113-L145"
+    - title: "crossbeam array_queue.rs: lines 147-207"
+      url: "https://github.com/crossbeam-rs/crossbeam/blob/58a39b3e30e02871ac32a0f66969a9af8b2cf8d4/crossbeam-queue/src/array_queue.rs#L147-L207"
+    - title: "crossbeam array_queue.rs: lines 223-235"
+      url: "https://github.com/crossbeam-rs/crossbeam/blob/58a39b3e30e02871ac32a0f66969a9af8b2cf8d4/crossbeam-queue/src/array_queue.rs#L223-L235"
+    - title: "crossbeam array_queue.rs: lines 338-400"
+      url: "https://github.com/crossbeam-rs/crossbeam/blob/58a39b3e30e02871ac32a0f66969a9af8b2cf8d4/crossbeam-queue/src/array_queue.rs#L338-L400"
+- key: R278
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Author's article (the original 1024cores.net address now serves unrelated content, so the Internet Archive copy of 30 Dec 2019 is cited) and crate documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Dmitry Vyukov, Bounded MPMC queue (1024cores, archived copy of 30 Dec 2019)"
+      url: "http://web.archive.org/web/20191230132848/http://www.1024cores.net:80/home/lock-free-algorithms/queues/bounded-mpmc-queue"
+    - title: "crossbeam-queue API documentation, ArrayQueue"
+      url: "https://docs.rs/crossbeam-queue/latest/crossbeam_queue/struct.ArrayQueue.html"
+- key: R279
+  date: "commit of 31 Oct 2026"
+  licence: "NOASSERTION on GitHub; the repository LICENSE offers a choice of public domain (Unlicense) or MIT No Attribution, checked at same revision"
+  links:
+    - title: "miniaudio miniaudio.h: lines 47959-47987"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L47959-L47987"
+    - title: "miniaudio miniaudio.h: lines 48831-48859"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L48831-L48859"
+    - title: "miniaudio miniaudio.h: lines 50063-50093"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L50063-L50093"
+    - title: "miniaudio miniaudio.h: lines 47523-47536"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L47523-L47536"
+    - title: "miniaudio miniaudio.h: lines 47558-47583"
+      url: "https://github.com/mackron/miniaudio/blob/877ea4a7c2601c7b0f2a44e83dfac42e6470fea6/miniaudio.h#L47558-L47583"
+- key: R280
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "W3C documents under the W3C document licence; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Robert Bristow-Johnson, Audio EQ Cookbook (W3C Working Group Note)"
+      url: "https://www.w3.org/TR/audio-eq-cookbook/"
+    - title: "W3C Web Audio API (the BiquadFilterNode section refers to the Audio EQ Cookbook)"
+      url: "https://www.w3.org/TR/webaudio/"

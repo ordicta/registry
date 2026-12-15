@@ -1,0 +1,35 @@
+{
+  "id": "gameplay.one-euro-filter",
+  "generator": "content/cards/gameplay/one-euro-filter.visual.ts",
+  "generator_sha256": "6dc94710ee10cd54e81f20d0af34a8d8c011e801e65fddfc3ce181ddd0108b0d",
+  "seed": 7,
+  "params": {
+    "rate": 60,
+    "mincutoff": 1,
+    "beta": 0.05,
+    "noise": 1.6,
+    "samples": 180
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A graph of a noisy signal that sits still, rises steeply, then sits still again. Grey dots are the raw jittery samples. A purple line, a fixed smoother, is calm but bends lazily behind the rise and only catches up late. A bright line, the One Euro filter, is just as calm where the signal is still yet follows the rise almost at once. Below, an orange strip shows the cutoff frequency spiking during the rise and resting low elsewhere.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "one-euro-filter.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 34822
+  },
+  "thumb": {
+    "file": "one-euro-filter.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12562
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

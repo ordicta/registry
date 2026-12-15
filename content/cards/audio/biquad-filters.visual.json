@@ -1,0 +1,35 @@
+{
+  "id": "audio.biquad-filters",
+  "generator": "content/cards/audio/biquad-filters.visual.ts",
+  "generator_sha256": "b53d83e0ebbeff9f1da9a7be594a2f328e74ac03b7346fea972b37eafc97444d",
+  "seed": 2,
+  "params": {
+    "sampleRate": 48000,
+    "q": 4,
+    "columns": 160,
+    "hop": 512,
+    "bands": 90
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A spectrogram of noise passed through a sweeping low-pass filter, time running left to right and frequency upwards on a log scale. The coloured area rises like a hill from low frequencies to the top of the image and falls back again as the cutoff sweeps up and down. A thin bright ridge runs along the top edge of the hill where the filter's resonance boosts the frequencies right at the cutoff, and the dark region above the ridge shows everything the filter removed.",
+  "domain": "audio",
+  "hero": {
+    "file": "biquad-filters.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 89478
+  },
+  "thumb": {
+    "file": "biquad-filters.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 26394
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 17.6
+  }
+}

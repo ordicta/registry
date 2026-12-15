@@ -1,0 +1,35 @@
+{
+  "id": "rendering.point-light-cube-shadows",
+  "generator": "content/cards/rendering/point-light-cube-shadows.visual.ts",
+  "generator_sha256": "c755fddd2c88a8edffe31ad07c03bae2bca368bb438df906e86311948333be7d",
+  "seed": 12,
+  "params": {
+    "faces": 4,
+    "texelsPerFace": 256,
+    "taps": 5,
+    "bias": 0.003,
+    "boxes": 7
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A top-down view of a dark floor lit by a warm point light in the middle. Seven grey boxes are scattered around it and each throws a long, sharp-near, slightly softened shadow straight away from the light, in every direction at once. The floor is very faintly tinted in four triangular sectors meeting at the light, marking which of the cube's faces each pixel looked up, and the shadows continue seamlessly across the sector borders.",
+  "domain": "rendering",
+  "hero": {
+    "file": "point-light-cube-shadows.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 26684
+  },
+  "thumb": {
+    "file": "point-light-cube-shadows.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8676
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.7
+  }
+}

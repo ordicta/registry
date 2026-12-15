@@ -66,6 +66,8 @@ export const DEMO_FOR: Record<string, string> = {
   "rendering.separable-subsurface-scattering": "sss", "ecs.deferred-command-queues": "cmdqueue",
   "rendering.froxel-volumetric-fog": "froxelfog", "water.heightfield-water-ripples": "hfwater", "physics.polygon-mass-properties": "polymass",
   "voxels.triangle-mesh-voxelisation": "trivox", "geometry.catmull-clark-subdivision": "catmark",
+  "gameplay.one-euro-filter": "oneeuro", "ecs.double-buffered-messages": "dbmsg", "rendering.point-light-cube-shadows": "cubeshadow",
+  "engine.bounded-mpmc-queue": "mpmc", "audio.biquad-filters": "biquad",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

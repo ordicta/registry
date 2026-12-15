@@ -154,4 +154,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   polymass: () => import("./polymass.ts").then((m) => m.default),
   trivox: () => import("./trivox.ts").then((m) => m.default),
   catmark: () => import("./catmark.ts").then((m) => m.default),
+  oneeuro: () => import("./oneeuro.ts").then((m) => m.default),
+  dbmsg: () => import("./dbmsg.ts").then((m) => m.default),
+  cubeshadow: () => import("./cubeshadow.ts").then((m) => m.default),
+  mpmc: () => import("./mpmc.ts").then((m) => m.default),
+  biquad: () => import("./biquad.ts").then((m) => m.default),
 };

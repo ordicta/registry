@@ -1,0 +1,33 @@
+{
+  "id": "ecs.double-buffered-messages",
+  "generator": "content/cards/ecs/double-buffered-messages.visual.ts",
+  "generator_sha256": "835367a0a9056f3d70798be0db9f4e21f3df0a2c3aa8fa5f8bb9e80fbf389b8d",
+  "seed": 4,
+  "params": {
+    "frames": 10,
+    "slowReaderEvery": 3,
+    "messages": 26
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Ten columns, one per frame. Each column stacks the older buffer A in purple above the newer buffer B in blue, with message numbers inside the blocks; every column's A holds exactly the previous column's B, showing the swap. Below each column a blue bar grows steadily as the every-frame reader receives all messages, while an orange bar for the reader that runs every third frame grows in jumps and is crossed with red marks where messages were dropped before it looked.",
+  "domain": "ecs",
+  "hero": {
+    "file": "double-buffered-messages.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 67074
+  },
+  "thumb": {
+    "file": "double-buffered-messages.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23298
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

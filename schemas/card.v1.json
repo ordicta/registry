@@ -377,7 +377,12 @@
             "hfwater",
             "polymass",
             "trivox",
-            "catmark"
+            "catmark",
+            "oneeuro",
+            "dbmsg",
+            "cubeshadow",
+            "mpmc",
+            "biquad"
           ]
         },
         "animated": {

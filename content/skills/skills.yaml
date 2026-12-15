@@ -65,7 +65,7 @@ skills:
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-lighting ~/.claude/skills/"
       - label: "Cursor or Codex (pinned copy)"
         command: "git clone https://github.com/CloudAI-X/threejs-skills /tmp/threejs-skills && git -C /tmp/threejs-skills checkout 0e181866f095 && cp -r /tmp/threejs-skills/skills/threejs-lighting .agents/skills/"
-    cards: [rendering.pbr-brdf, rendering.clustered-light-culling, lighting.ddgi-probes, rendering.cascaded-shadow-maps, lighting.spherical-harmonics-irradiance, rendering.percentage-closer-soft-shadows, lighting.ltc-area-lights, rendering.variance-shadow-maps, rendering.screen-space-contact-shadows, lighting.split-sum-ibl, lighting.tetrahedral-probe-interpolation, rendering.shadow-bias-normal-offset]
+    cards: [rendering.pbr-brdf, rendering.clustered-light-culling, lighting.ddgi-probes, rendering.cascaded-shadow-maps, lighting.spherical-harmonics-irradiance, rendering.percentage-closer-soft-shadows, lighting.ltc-area-lights, rendering.variance-shadow-maps, rendering.screen-space-contact-shadows, lighting.split-sum-ibl, lighting.tetrahedral-probe-interpolation, rendering.shadow-bias-normal-offset, rendering.point-light-cube-shadows]
     shaders: []
   - id: cloudai-x/threejs-materials
     name: "threejs-materials"
