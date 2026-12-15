@@ -7,6 +7,24 @@
   "metal": "Apple metal version 32023.864 (metalfe-32023.864)"
  },
  "shaders": {
+  "anisotropic-brushed-metal": {
+   "source_sha256": "39107bdab86ccf3badb3251ad43d9eeef47434a4b29fadbb4c95cc59668489fc",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "atmospheric-scattering-sky": {
+   "source_sha256": "1dbb7feeb6b0e00b25f284589dc6706f47fb26eaec1849dfbc0d7c0797bdb48f",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "aurora": {
    "source_sha256": "7c03fb08e812e01c69f10199e1b9d5e291fa386cb04ff2157225c206ee618fd2",
    "slang": "compiled:slangc",
@@ -18,6 +36,15 @@
   },
   "bayer-dither": {
    "source_sha256": "6e8eb409e1f2e6d7d65ae1976f28259e4cbbca03a2321675f0d2d0b59a19a2a2",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "bloom-glow": {
+   "source_sha256": "4928341a94764db0721446c31a852099a865e32ec2b0fe81689ec9a6535bf32d",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
@@ -43,8 +70,71 @@
    "glsl": "compiled:glslang",
    "glsl_es": "compiled:glslang"
   },
+  "chromatic-aberration": {
+   "source_sha256": "00683a27b846055ced9d91dd7f726dc89b2723566939d41e6502eca206336bb3",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "clearcoat-car-paint": {
+   "source_sha256": "3ecc901f1904a6dc2e659a4945b83967a23c1e6e1d56c38ff397927a8ed9e523",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "colour-grading-lut": {
+   "source_sha256": "406a49c0a467bb085703e5697dc457190fe68359d592b0e595b1b256869b3531",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "crosshatch-sketch": {
+   "source_sha256": "366d9abdc245af67cf4c6d934fc33afee3394ada001acde0d4df2cc94025a7d1",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "depth-of-field-bokeh": {
+   "source_sha256": "9bcfa85ee790c13936dd19b5a17988a6b1bb4813e455432b96f503c5281c8953",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "dissolve-burn": {
+   "source_sha256": "66b668f1018c080689a5124b62186fc739193b1566424f760011193ca288d435",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "domain-warp-marble": {
    "source_sha256": "bf14407c6d43617372756bbde3a067625405bfd672e84b99fd0670631ac4dbdc",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "domain-warping": {
+   "source_sha256": "00a81f1340d74a91f6fd9011cefd0e38c1d06cde7db370b4960237a8e8be8178",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
@@ -70,6 +160,42 @@
    "glsl": "compiled:glslang",
    "glsl_es": "compiled:glslang"
   },
+  "foliage-wind": {
+   "source_sha256": "d766818b19f0604c527250a0d8727f54ecd3e7b0af88994d3913e362a4dad987",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "force-field-shield": {
+   "source_sha256": "4e730b45a9ab03e7501b6529a2b418b360bda4d08705422306d4fd4b6b5504ca",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "fxaa-edge-smoothing": {
+   "source_sha256": "70e73c6182dac32fab647825e2a576c0f1e1bc595cfd13d8ccc8084d19dc6372",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "gerstner-ocean": {
+   "source_sha256": "604c4610696b71e39ee965c7b32929a8163fe50f9a5d2a5338882221202d9712",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "glass-orb": {
    "source_sha256": "2f16f6ce8547d311c67fc9f1abfc0f18a8802fa98e71996792e60c1a3944da14",
    "slang": "compiled:slangc",
@@ -79,8 +205,35 @@
    "glsl": "compiled:glslang",
    "glsl_es": "compiled:glslang"
   },
+  "gpu-frustum-culling": {
+   "source_sha256": "379ae50f3878a235f022edf6b90777b4fe9febb395d8d85518363453d22d229a",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "gpu-particle-fountain": {
+   "source_sha256": "d3546eb0d18d03ca033e7ba497a75321653dba6f28821f5e63fdd57278934403",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "gyroid": {
    "source_sha256": "d348478063ebfd8ae119be0f97d51782bf8f6b9c87316d653a2627e1662d13a3",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "halftone-comic": {
+   "source_sha256": "14594fda179c41f42b86c48a01105c50a85776990b98e0c1ae4d623b62f1d9d4",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
@@ -99,6 +252,15 @@
   },
   "hex-pulse": {
    "source_sha256": "80f7a88cde955c714cd37325c1b5b38a19d6f9b81ead2bd2cb952ed8154208cc",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "hologram-effect": {
+   "source_sha256": "619493771f629169b97655e65cc0e014fa1ef713505ff617ddd8c4492cac1f89",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
@@ -169,6 +331,15 @@
    "glsl": "compiled:glslang",
    "glsl_es": "compiled:glslang"
   },
+  "mandelbulb-fractal": {
+   "source_sha256": "ff82439e793280858cac9e8bea1d62c135ee82340ee02cbfc0bbd9582855197b",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "metaball-raymarch": {
    "source_sha256": "c89a8fa267766792b78dda58d7d964f1a8dc4f676b84d421485a90840150009b",
    "slang": "compiled:slangc",
@@ -180,6 +351,15 @@
   },
   "moire": {
    "source_sha256": "cc3dad5ff1a21861545e40ccdd2c83aec886491f57a01be12998f55cbdc2158c",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "motion-blur": {
+   "source_sha256": "e245697abc425e66f5b94f152651fd29f23d0641d5c646aa9a29c9c3f5b03e7a",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
@@ -205,6 +385,60 @@
    "glsl": "compiled:glslang",
    "glsl_es": "compiled:glslang"
   },
+  "parallax-occlusion-mapping": {
+   "source_sha256": "7f349685fcc23f2ef73ff976d94094b31a2741e93f1c3ae6a31a16cd2850d3c7",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "pbr-material-grid": {
+   "source_sha256": "7fdfd3c1f421be031517bd08e27b320627185b3e2168fe66899eeb6428302883",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "pcf-soft-shadows": {
+   "source_sha256": "628f91aee3a95fbb87636d1d00188b166a6a38dc05cf1dc8680148b5ddcacfb2",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "pcss-contact-hardening": {
+   "source_sha256": "39b669d9a74c9981e0540b40c4f3313fa37f5e842fbc0c2c8a3a47065bef421a",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "perlin-noise": {
+   "source_sha256": "286c76f96e71770ed369fe8917818eb2210b44ab88c7e8aa329507086949b732",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "pixelation-retro": {
+   "source_sha256": "f670ac1109e5f516fcb711ecd6efc8f127c24e7d359be8be21f6f53a808f6647",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "plasma": {
    "source_sha256": "f2d3af9ec7d5a25dd154a0a2f37f41b8025af9ba075ef9e53d1bbf6bb1c1235f",
    "slang": "compiled:slangc",
@@ -216,6 +450,24 @@
   },
   "polar-tunnel": {
    "source_sha256": "d40606852dfccb03b28014e142f4f378d68ccc144baa2717b563def17460b9c6",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "prefix-sum-scan": {
+   "source_sha256": "94e513ca2ad6900498c5b02fd913a0d4dbbb8b3cac31b0883f7824f869bba86a",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "rain-on-glass": {
+   "source_sha256": "c7af39d2fa6432b4f2e61764ce0544375f0b98b2ffb8810e1bf8b4a53021f32d",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
@@ -250,8 +502,53 @@
    "glsl": "compiled:glslang",
    "glsl_es": "compiled:glslang"
   },
+  "screen-space-reflections": {
+   "source_sha256": "ca7517d7f59162e232f5fe6451a06b61e54d6b95abfa6ff32be659a1248d181e",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "sdf-csg-shapes": {
+   "source_sha256": "76298416c3d133cfed814a1c1537267490c133843f00d0e13884421675adebc6",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "sheen-velvet-cloth": {
+   "source_sha256": "16543cfc3193126a121ef2bc18a81897f7c882380a2bf4d645a92bd64a9e0aab",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "simplex-noise": {
+   "source_sha256": "8b25d347f66d878a85f0e4b5867bb9f09ccbb9a1597b5ea6e5014c2aa90e3407",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "snowfall": {
    "source_sha256": "1fa7f552412908227fd391d7b9c6c942938b887dbfed0c989ee260b5ca65c029",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "sobel-outline-detection": {
+   "source_sha256": "b34deb38c3d755b966d3edf1204c5c793e76ffd3ca7412c5a09efa99b942169a",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
@@ -268,8 +565,26 @@
    "glsl": "compiled:glslang",
    "glsl_es": "compiled:glslang"
   },
+  "ssao-ambient-occlusion": {
+   "source_sha256": "ae075965ebb7099fc458b0458e0d202c3bf8dc5bc433ed92e1e00af473481b0e",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "star-warp": {
    "source_sha256": "7625dea7c631e91d6c86d3a6a2d6f50aafe5f17a8f8ea30543e726799e2bc843",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "subsurface-scattering-wax": {
+   "source_sha256": "7f8fa008624faa3b1cc85b6aa4dcdac794c0040f262e5b2ed39b9adf5a94253f",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
@@ -286,8 +601,53 @@
    "glsl": "compiled:glslang",
    "glsl_es": "compiled:glslang"
   },
+  "terrain-splatting": {
+   "source_sha256": "ffe64c8e396aab9f45f3ec2ccc90e541eab2c2c9999e42cdda3b8427eae27903",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "thin-film-iridescence": {
+   "source_sha256": "53201a9cec0edfd7358b36db759a904a8789bdc21aa7f5e653413d979413a0f4",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "tonemapping-comparison": {
+   "source_sha256": "1bc7dd75fb571291d1e019ef91d7a118b109f9821005c7da6d66f19d7df8f763",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "toon-cel-shading": {
+   "source_sha256": "deaa45f78edc8d8c431da1c24d2a1d2c2a81b07642795ec0f412f07e9f90f1ea",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "torus-rings": {
    "source_sha256": "90bb3f22640a42d54f6e5307b9f0d8cdd44fa91a633a9d2f4e71407fd98ce9b4",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "triplanar-mapping": {
+   "source_sha256": "ab8ef8fe723245ad9e9e941b588d5fede8ac3c68d46c6b653b47e7d44278c4dd",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
@@ -304,8 +664,71 @@
    "glsl": "compiled:glslang",
    "glsl_es": "compiled:glslang"
   },
+  "underwater-caustic-rays": {
+   "source_sha256": "fcc4fd47588c0be00eda9c54f0f20bf0e94661cd09f6a77ddd7eedad51978574",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "value-noise": {
+   "source_sha256": "8af7cb5c5e0b338cdac568ee301523710c752cb35a76d00fda4b1064ffbc4df3",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "variance-shadow-map": {
+   "source_sha256": "689a29dd9908cdccf52a73abd391a48173430a8460bbca11e1148476c804415e",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "vignette-film-grain": {
+   "source_sha256": "ac75d491ce70fb95ed9cb394eaeae64c3242c7a410a8c54200e1c8decb62e8e3",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "volumetric-clouds": {
+   "source_sha256": "fc59e893c65917af6e0bb36493ec4ed83598640703d8dea2c35fedd6886aaa4c",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "volumetric-fog-shafts": {
+   "source_sha256": "edf30b5974c32eeae1d071cc890b49eb0033528d524f5b89ed294035b9d7fe97",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
   "voronoi-cells": {
    "source_sha256": "00750dba435eaf6a3476e7f952d7ed720aebe108fd79d169419836870fa3440a",
+   "slang": "compiled:slangc",
+   "wgsl": "validated:naga",
+   "hlsl": "compiled:dxc",
+   "metal": "compiled:metal",
+   "glsl": "compiled:glslang",
+   "glsl_es": "compiled:glslang"
+  },
+  "worley-noise": {
+   "source_sha256": "f8a90816d3bd40425e1db6fbfb0d1616539f01eb59fcc12a1acf4cb719fdc5c2",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
