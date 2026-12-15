@@ -218,6 +218,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The game's own rendering. The UI draws last, in its own pass."
+  - "Game state, which UI code reads and only changes through explicit actions."
 ---
 
 ## Inputs and assumptions

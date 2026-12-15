@@ -44,6 +44,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "The level geometry and its collision meshes. The navmesh is built from a voxelised copy and does not change them."
+  - "Runtime pathfinding queries already in use, until the new mesh has been checked against them."
 ---
 
 ## Inputs and assumptions

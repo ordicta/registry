@@ -236,6 +236,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Rigid bodies in the physics world. A kinematic controller sweeps against them but is not simulated by the solver."
+  - "Animation and camera, which read the controller's position and ground state."
 ---
 
 ## Inputs and assumptions

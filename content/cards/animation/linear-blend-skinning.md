@@ -61,6 +61,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The bind pose and inverse bind matrices. Skinning reads them every frame and never edits them."
+  - "Vertex weights and joint indices in the mesh asset. Each vertex keeps four weights that sum to 1."
 ---
 
 ## Inputs and assumptions

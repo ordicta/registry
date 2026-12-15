@@ -38,6 +38,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The random seed and map size, so a given seed erodes the same way."
+  - "Height-based placement that runs after erosion, such as rivers or scatter, which reads the eroded map."
 ---
 
 ## Inputs and assumptions

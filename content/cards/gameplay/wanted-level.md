@@ -229,6 +229,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Police and civilian AI behaviour beyond what witnesses report. The wanted level reads sight checks and crime events."
+  - "The crime events' sources (combat, driving), which only report crimes to the sink."
 ---
 
 ## Inputs and assumptions

@@ -230,6 +230,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The terrain's collision height. Tracks are a visual deformation of the snow only."
+  - "Vehicle physics, which reads the same ground it did before."
 ---
 
 ## Inputs and assumptions

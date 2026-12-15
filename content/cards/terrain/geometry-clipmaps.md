@@ -133,6 +133,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The height data. Clipmaps only choose which samples to draw at each level."
+  - "Collision and gameplay height queries, which read full-resolution heights, not the rendered mesh."
 ---
 
 ## Inputs and assumptions

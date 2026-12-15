@@ -206,6 +206,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Light definitions and their falloff. Culling only decides which lights each froxel considers."
+  - "Material shading code, which keeps its lighting maths and just loops over a shorter light list."
 ---
 
 ## Inputs and assumptions

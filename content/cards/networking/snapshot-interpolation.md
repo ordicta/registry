@@ -467,6 +467,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The server's snapshot rate and content. The client only buffers and blends what arrives."
+  - "The local player's own entity, which uses prediction instead."
 ---
 
 ## Inputs and assumptions

@@ -562,6 +562,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Hand-written shaders already in use. Compiled graphs sit alongside them."
+  - "The renderer's binding layout. Generated code uses the same uniforms and textures."
 ---
 
 ## Inputs and assumptions

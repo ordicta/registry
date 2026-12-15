@@ -265,6 +265,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The source images. Packing only decides where each goes in the atlas."
+  - "UV coordinates in meshes, which are remapped from the packing output rather than edited by hand."
 ---
 
 ## Inputs and assumptions

@@ -51,6 +51,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Lighting values and exposure upstream. Tone mapping only maps the final HDR colour to the display range."
+  - "UI and text, which are drawn after tone mapping in display space."
 ---
 
 ## Inputs and assumptions

@@ -75,6 +75,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Mesh and material data. The GPU only writes draw arguments that point at them."
+  - "The CPU draw path, which stays as a fallback until the indirect path matches it."
 ---
 
 ## Inputs and assumptions

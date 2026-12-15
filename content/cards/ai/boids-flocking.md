@@ -54,6 +54,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The physics and collision system. Flocking only produces velocities; collision response stays where it is."
+  - "Rendering and animation of each creature, which read the new positions without changing how they draw."
 ---
 
 ## Inputs and assumptions

@@ -225,6 +225,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The actions' own game logic. The scheduler only decides whose turn it is."
+  - "Rendering and animation timing, which play out actions after they are taken."
 ---
 
 ## Inputs and assumptions

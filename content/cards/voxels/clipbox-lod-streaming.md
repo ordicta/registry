@@ -566,6 +566,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The voxel data on disk or in the generator. Streaming only decides which blocks to load."
+  - "Gameplay queries near the player, which read the finest level."
 ---
 
 ## Inputs and assumptions

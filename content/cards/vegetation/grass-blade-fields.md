@@ -340,6 +340,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The terrain mesh. Grass reads height and density from it and draws on top."
+  - "Gameplay collision, which ignores grass blades."
 ---
 
 ## Inputs and assumptions

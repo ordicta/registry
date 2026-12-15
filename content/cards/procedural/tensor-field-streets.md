@@ -370,6 +370,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Terrain and water data, which the field avoids rather than reshapes."
+  - "Hand-placed main roads, kept as fixed constraints for the streamlines."
 ---
 
 ## Inputs and assumptions

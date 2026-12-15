@@ -288,6 +288,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The UI that shows lines and choices. The story runtime only hands it text and options."
+  - "Game state outside the story's variables. External functions are the only way the story touches the game."
 ---
 
 ## Inputs and assumptions

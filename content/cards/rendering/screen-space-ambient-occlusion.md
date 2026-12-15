@@ -434,6 +434,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Direct lighting and shadows. SSAO only darkens ambient light."
+  - "The depth and normal buffers, which it reads."
 ---
 
 ## Inputs and assumptions

@@ -64,6 +64,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Rigid-body physics and gameplay collision. The fluid grid is its own simulation that only takes forces and splats in."
+  - "Rendering of the scene. The dye texture is drawn as one more layer."
 ---
 
 ## Inputs and assumptions

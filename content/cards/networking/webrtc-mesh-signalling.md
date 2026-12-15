@@ -471,6 +471,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Game messages after the connection is made. The signalling server only relays handshakes."
+  - "Player accounts and lobbies outside the room server."
 ---
 
 ## Inputs and assumptions

@@ -99,6 +99,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The lane and route data that drives cars on rails. Hit cars leave it; others keep following it."
+  - "The player's vehicle physics, which stays fully simulated throughout."
 ---
 
 ## Inputs and assumptions

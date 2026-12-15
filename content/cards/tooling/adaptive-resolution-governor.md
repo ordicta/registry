@@ -79,6 +79,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "UI resolution, which stays native while the 3D scene scales."
+  - "Quality settings other than render scale. The governor changes one thing at a time."
 ---
 
 ## Inputs and assumptions

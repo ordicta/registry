@@ -362,6 +362,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The game's own action code. The model only picks commands, and generated code is checked before it runs."
+  - "The game's tick timing. Reflex modes run on the existing tick and pre-empt the model, not the game."
 ---
 
 ## Inputs and assumptions

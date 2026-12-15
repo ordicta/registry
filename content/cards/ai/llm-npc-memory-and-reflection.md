@@ -372,6 +372,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The game tick, which never waits on the model. Each character starts one tagged operation and the loop carries on."
+  - "Gameplay systems that act on a character's plan, which take results when the model replies instead of blocking for them."
 ---
 
 ## Inputs and assumptions

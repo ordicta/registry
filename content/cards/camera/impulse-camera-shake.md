@@ -278,6 +278,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The camera's follow and framing logic. Shake adds an offset on top and is removed when it ends."
+  - "Gameplay aiming and hit detection, which use the unshaken camera when they need precise rays."
 ---
 
 ## Inputs and assumptions

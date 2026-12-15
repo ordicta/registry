@@ -76,6 +76,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Rendering, which keeps running once per display frame and interpolates."
+  - "Input sampling, which stays per frame and is fed into each fixed step."
 ---
 
 ## Inputs and assumptions

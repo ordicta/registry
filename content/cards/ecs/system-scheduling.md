@@ -348,6 +348,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Each system's own logic. The scheduler only decides which systems may run at the same time."
+  - "Ordering constraints that existing systems already rely on; they become explicit edges instead of being dropped."
 ---
 
 ## Inputs and assumptions

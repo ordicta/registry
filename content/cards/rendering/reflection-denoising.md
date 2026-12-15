@@ -142,6 +142,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The ray tracing itself. The denoiser only filters its noisy output."
+  - "Other passes' history buffers, such as TAA. Reflections keep their own history."
 ---
 
 ## Inputs and assumptions

@@ -568,6 +568,15 @@
         "url"
       ],
       "additionalProperties": false
+    },
+    "leave_alone": {
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 12,
+        "maxLength": 240
+      }
     }
   },
   "required": [

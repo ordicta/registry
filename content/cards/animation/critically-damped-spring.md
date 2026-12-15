@@ -61,6 +61,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The target value's own source (input, AI or gameplay). The spring only smooths what is displayed or followed."
+  - "Physics and collision, which should not be fed spring-smoothed positions unless that is the intent."
 ---
 
 ## Inputs and assumptions

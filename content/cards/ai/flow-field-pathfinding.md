@@ -55,6 +55,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The map's own walkability and cost data. The flow field is built from it and never writes back to it."
+  - "How units move and collide once they have a direction. They read one arrow per square; their movement code keeps its own rules."
 ---
 
 ## Inputs and assumptions

@@ -41,6 +41,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "Hand-placed features such as roads and sites, which are applied after erosion."
+  - "The seed and inputs, so the same world comes out each time."
 ---
 
 ## Inputs and assumptions

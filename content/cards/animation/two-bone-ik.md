@@ -79,6 +79,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Bone lengths and the rest of the skeleton above the start joint."
+  - "The animation clips. IK adjusts the evaluated pose after sampling instead of editing clip data."
 ---
 
 ## Inputs and assumptions

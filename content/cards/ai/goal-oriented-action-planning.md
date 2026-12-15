@@ -226,6 +226,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The code that performs each action. The planner only orders action names; execution stays in the existing action code."
+  - "The world state itself. The planner searches over a copy of state bits and never edits the live game."
 ---
 
 ## Inputs and assumptions

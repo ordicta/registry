@@ -260,6 +260,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The font files. Distance fields are generated from them."
+  - "Text layout and line breaking, which keep working in the same units."
 ---
 
 ## Inputs and assumptions

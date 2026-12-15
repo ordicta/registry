@@ -351,6 +351,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The game protocol inside the packets. The relay only reads the token and forwards."
+  - "The game servers' own ports and addresses, which stay private behind the relay."
 ---
 
 ## Inputs and assumptions

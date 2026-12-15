@@ -119,6 +119,9 @@ provenance:
   review: unreviewed
   seed: tailfin-research-2026-12-14
 updated: 2026-12-14
+leave_alone:
+  - "Private or internal state. A code carries only fixed public fields."
+  - "The full save format. Share codes are a separate, short format that does not replace saves."
 ---
 
 ## Inputs and assumptions

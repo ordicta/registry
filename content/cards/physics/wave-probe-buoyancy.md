@@ -139,6 +139,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The GPU ocean's look. The CPU only keeps a few long waves for floating, so the rendered spectrum stays as it is."
+  - "Boats' own physics bodies and controls. Buoyancy adds forces through the existing body."
 ---
 
 ## Inputs and assumptions

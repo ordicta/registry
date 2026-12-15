@@ -258,6 +258,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "What each draw renders. Sort keys change submission order only."
+  - "Transparent objects' back-to-front order, which keeps its own depth field in the key."
 ---
 
 ## Inputs and assumptions

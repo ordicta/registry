@@ -410,6 +410,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The tile set and adjacency rules once authored. The solver only picks tiles that obey them."
+  - "Cells fixed in advance, which are set before propagation and never re-collapsed."
 ---
 
 ## Inputs and assumptions

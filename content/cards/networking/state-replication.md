@@ -599,6 +599,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Gameplay code that writes fields. It keeps writing them normally; dirty bits are set through the same setters."
+  - "Fields that are never replicated, which stay out of the mask."
 ---
 
 ## Inputs and assumptions

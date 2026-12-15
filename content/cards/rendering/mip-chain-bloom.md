@@ -51,6 +51,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The scene's HDR colour, which bloom reads and adds to without changing it."
+  - "Tone mapping, which runs after bloom with its own settings."
 ---
 
 ## Inputs and assumptions

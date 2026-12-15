@@ -361,6 +361,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The physics engine's own behaviour. The worker wraps it behind messages without changing its results."
+  - "Game code that reads transforms. It keeps reading the same values, now copied from the transfer array each frame."
 ---
 
 ## Inputs and assumptions

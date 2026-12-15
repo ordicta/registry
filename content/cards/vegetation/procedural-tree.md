@@ -79,6 +79,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The seed and options of trees already placed, so they regenerate the same."
+  - "The scattering that places trees, which only gets meshes from the generator."
 ---
 
 ## Inputs and assumptions

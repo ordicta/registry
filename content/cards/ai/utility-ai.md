@@ -74,6 +74,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The actions' own behaviour code. Scoring only picks which action runs next."
+  - "The game state that considerations read. Input readers are read-only views of it."
 ---
 
 ## Inputs and assumptions

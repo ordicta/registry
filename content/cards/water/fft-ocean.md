@@ -251,6 +251,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Scene geometry and terrain. The ocean is its own surface."
+  - "Buoyancy and gameplay height queries, which need a CPU path rather than reading the GPU textures directly."
 ---
 
 ## Inputs and assumptions

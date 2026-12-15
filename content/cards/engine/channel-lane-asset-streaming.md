@@ -331,6 +331,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The asset formats and decoders. Streaming only changes how bytes are read and delivered."
+  - "The main thread's frame loop, which receives responses through callbacks instead of blocking on reads."
 ---
 
 ## Inputs and assumptions

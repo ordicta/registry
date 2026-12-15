@@ -64,6 +64,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The narrow phase. The grid only returns candidate pairs to test."
+  - "Object data. The grid holds ids and boxes and is rebuilt or updated from them."
 ---
 
 ## Inputs and assumptions

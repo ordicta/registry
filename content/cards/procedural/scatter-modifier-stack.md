@@ -270,6 +270,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The terrain and its height data. Scattering reads it to place objects and does not change it."
+  - "The objects' own assets and LODs. The stack only decides where instances go."
 ---
 
 ## Inputs and assumptions

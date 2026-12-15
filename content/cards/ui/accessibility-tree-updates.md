@@ -371,6 +371,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The visual UI. The accessibility tree describes it without changing layout or drawing."
+  - "Node ids once assigned, which stay stable across updates."
 ---
 
 ## Inputs and assumptions

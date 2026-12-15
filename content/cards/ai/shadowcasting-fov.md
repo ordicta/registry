@@ -75,6 +75,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The map data and the lightPasses test's meaning. Field of view only reads the grid."
+  - "Lighting and rendering. The visible-cell callback reports cells; drawing fog of war stays a separate step."
 ---
 
 ## Inputs and assumptions

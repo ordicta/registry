@@ -239,6 +239,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Opaque scene rendering and depth. Clouds composite over it using depth and do not write into the scene."
+  - "Sky and sun lighting values, which clouds read rather than redefine."
 ---
 
 ## Inputs and assumptions

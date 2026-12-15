@@ -126,6 +126,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Frustum culling, which still runs first."
+  - "Draw data. Occlusion culling only flags which draws are visible."
 ---
 
 ## Inputs and assumptions

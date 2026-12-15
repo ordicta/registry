@@ -219,6 +219,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The original skinned character and its animation clips, kept as the source for re-baking textures."
+  - "The instancing and culling code that already draws the crowd. Each instance only gains frame data."
 ---
 
 ## Inputs and assumptions

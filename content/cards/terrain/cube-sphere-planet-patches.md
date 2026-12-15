@@ -342,6 +342,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The elevation function. Patches sample it identically on every face so edges match."
+  - "Gameplay coordinates, which stay on the sphere regardless of which face draws them."
 ---
 
 ## Inputs and assumptions

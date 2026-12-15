@@ -258,6 +258,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The scene geometry. Cover comes from a top-down height map rendered from it, not from changes to meshes."
+  - "The main lighting and post-processing passes, which draw rain as one more transparent layer."
 ---
 
 ## Inputs and assumptions

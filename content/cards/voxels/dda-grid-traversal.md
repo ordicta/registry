@@ -38,6 +38,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "The voxel storage layout and chunk indexing. Traversal only reads cells through a lookup."
+  - "The camera and picking code's ray conventions (origin, direction, units), which the traversal takes as given."
 ---
 
 ## Inputs and assumptions

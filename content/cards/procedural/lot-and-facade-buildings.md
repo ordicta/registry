@@ -439,6 +439,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The road graph. Lots are shrunk away from roads, never the reverse."
+  - "Hand-placed landmark buildings, kept out of lot subdivision."
 ---
 
 ## Inputs and assumptions

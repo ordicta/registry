@@ -61,6 +61,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "The seeded random number generator, so the same seed gives the same points."
+  - "Placement rules downstream (slope, biome), which filter the points afterwards."
 ---
 
 ## Inputs and assumptions

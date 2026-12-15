@@ -640,6 +640,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The navigation mesh data. Queries read polygons and portals and never edit the mesh."
+  - "Character movement and avoidance, which follow the straight path points without changing their own controller."
 ---
 
 ## Inputs and assumptions

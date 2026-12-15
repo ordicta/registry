@@ -85,6 +85,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The grid's walkable flags and the level data behind them. The search only reads them."
+  - "Movement and steering along the returned path, which follow the cells as before."
 ---
 
 ## Inputs and assumptions

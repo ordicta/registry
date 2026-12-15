@@ -94,6 +94,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The recorded animation database. The search reads frames and features; it does not change clips at runtime."
+  - "The character controller's simulated trajectory, which stays the source of where the character goes."
 ---
 
 ## Inputs and assumptions

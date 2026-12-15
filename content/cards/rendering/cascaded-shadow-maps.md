@@ -527,6 +527,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Materials and the lighting model. Cascades only change how shadow visibility is looked up."
+  - "The camera's near and far planes, which the splits read but do not change."
 ---
 
 ## Inputs and assumptions

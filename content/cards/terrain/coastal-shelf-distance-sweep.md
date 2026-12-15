@@ -77,6 +77,9 @@ provenance:
   review: unreviewed
   seed: tailfin-research-2026-12-14
 updated: 2026-12-14
+leave_alone:
+  - "Heights above sea level. The sweep only invents the sea floor below the shore."
+  - "The coastline itself, which comes from the existing height data."
 ---
 
 ## Inputs and assumptions

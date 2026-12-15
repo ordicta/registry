@@ -34,6 +34,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "Block occupancy data. AO only reads neighbours."
+  - "Lighting beyond ambient, such as sun and torches, which is added separately."
 ---
 
 ## Inputs and assumptions

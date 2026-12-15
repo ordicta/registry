@@ -230,6 +230,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The hair simulation. The rasteriser only draws the strands it is given."
+  - "The main mesh renderer, which hair composites over using depth."
 ---
 
 ## Inputs and assumptions

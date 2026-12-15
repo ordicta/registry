@@ -67,6 +67,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Bone lengths and the skeleton's hierarchy. FABRIK moves joints but keeps every length."
+  - "The animation clips. IK runs as a final adjustment on the evaluated pose, not by editing clip data."
 ---
 
 ## Inputs and assumptions

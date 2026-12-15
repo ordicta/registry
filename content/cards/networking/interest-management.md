@@ -429,6 +429,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Game state on the server. Interest management only filters what is sent."
+  - "Entities that every client must always see, such as the player's own, which bypass the grid."
 ---
 
 ## Inputs and assumptions

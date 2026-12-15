@@ -98,6 +98,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Pathfinding and preferred velocities. ORCA only adjusts each agent's next velocity around its neighbours."
+  - "The physics engine's collision response, which still handles contact with level geometry."
 ---
 
 ## Inputs and assumptions

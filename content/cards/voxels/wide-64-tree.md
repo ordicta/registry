@@ -33,6 +33,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "The voxel data and material ids. The tree is a storage and traversal structure over them."
+  - "The hit result format that shading reads."
 ---
 
 ## Inputs and assumptions

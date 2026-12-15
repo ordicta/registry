@@ -163,6 +163,9 @@ provenance:
   review: unreviewed
   seed: tailfin-research-2026-12-14
 updated: 2026-12-14
+leave_alone:
+  - "The tile server's URLs and terms. Streaming only decides which tiles to request."
+  - "Tiles already on screen, which stay until their replacements arrive."
 ---
 
 ## Inputs and assumptions

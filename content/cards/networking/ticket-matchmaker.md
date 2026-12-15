@@ -371,6 +371,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Game server allocation. The matchmaker only forms matches and hands them on."
+  - "Player identity and authentication, handled before a ticket is filed."
 ---
 
 ## Inputs and assumptions

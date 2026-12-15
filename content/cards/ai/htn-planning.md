@@ -74,6 +74,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The live world state during planning. The planner works on a copy and only the running primitive tasks change the game."
+  - "The operators' gameplay code. Methods and conditions choose tasks; the operators that move or attack keep their existing behaviour."
 ---
 
 ## Inputs and assumptions

@@ -278,6 +278,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The int grid itself. Autotiling reads it and writes tile choices to a separate layer."
+  - "Hand-painted tiles marked as fixed, which the rules skip."
 ---
 
 ## Inputs and assumptions

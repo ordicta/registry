@@ -271,6 +271,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Rendering, audio and UI maths, which can keep the platform's own functions as long as their results never feed the physics step."
+  - "The physics rules themselves. Only the maths functions and merge order change, so results stay the same on every machine."
 ---
 
 ## Inputs and assumptions

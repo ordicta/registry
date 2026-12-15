@@ -50,6 +50,8 @@ export const CardFrontMatter = z.object({
   render_pending: z.boolean().optional(),
   implementations: z.array(Implementation).optional(),
   discovered_via: z.object({ name: z.string(), url: z.string().url() }).strict().optional(),
+  /** What an integration of this technique must leave alone: neighbouring systems, data and behaviour outside its scope. Shown on the card and carried into briefs, baskets and setup prompts. */
+  leave_alone: z.array(z.string().min(12).max(240).refine((x) => !/\n/.test(x), "one line per rule")).max(6).optional(),
 }).strict();
 export type CardFrontMatter = z.infer<typeof CardFrontMatter>;
 

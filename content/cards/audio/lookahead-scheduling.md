@@ -170,6 +170,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The audio clock. Events are scheduled on it; the coarse timer only decides when to schedule."
+  - "The game loop's timing. Scheduling runs alongside it rather than driving it."
 ---
 
 ## Inputs and assumptions

@@ -318,6 +318,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The game types' runtime layout. The visitor names fields for saving without changing the structs."
+  - "Old save files, which must still load: new fields are added under new names with defaults."
 ---
 
 ## Inputs and assumptions

@@ -257,6 +257,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The original default bindings, kept so the player can reset an override."
+  - "Gameplay code that reads actions. Rebinding changes which control drives an action, not the action names."
 ---
 
 ## Inputs and assumptions

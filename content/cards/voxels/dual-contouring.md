@@ -65,6 +65,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The density field or voxel data. Meshing reads it and outputs a new mesh."
+  - "Collision, which can keep using the voxels or its own mesh until the new one is checked."
 ---
 
 ## Inputs and assumptions

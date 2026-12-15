@@ -409,6 +409,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Rendering and audio, which can stay non-deterministic as long as they do not feed back into the simulation."
+  - "The simulation's rules. Lockstep only controls when ticks run and which inputs they get."
 ---
 
 ## Inputs and assumptions

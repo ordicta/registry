@@ -490,6 +490,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Rendering and audio state outside the saved game state; they follow the simulation instead of being rolled back."
+  - "Game rules. Rollback depends on advance_frame being deterministic, not on changing it."
 ---
 
 ## Inputs and assumptions

@@ -51,6 +51,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Objects' bounds data, which culling reads."
+  - "Shadow and reflection passes, which use their own frustums instead of the main camera's."
 ---
 
 ## Inputs and assumptions

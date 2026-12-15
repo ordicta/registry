@@ -246,6 +246,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Direct lighting and shadows. Probes add indirect diffuse light only."
+  - "Materials and albedo values, which the probe shading reads."
 ---
 
 ## Inputs and assumptions

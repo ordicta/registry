@@ -34,6 +34,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "The narrow phase and contact generation. The tree only returns candidate pairs."
+  - "Object shapes and transforms. The tree stores fattened boxes and leaves the bodies untouched."
 ---
 
 ## Inputs and assumptions

@@ -105,6 +105,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Hand-placed rooms or features that must survive, which are stamped in after smoothing rather than smoothed away."
+  - "The seed handling elsewhere in generation. The cave step takes a seed and stays deterministic."
 ---
 
 ## Inputs and assumptions

@@ -230,6 +230,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The source mesh and its full-detail LOD, used up close and for re-baking."
+  - "LOD selection thresholds for nearer levels. Impostors only replace the farthest one."
 ---
 
 ## Inputs and assumptions

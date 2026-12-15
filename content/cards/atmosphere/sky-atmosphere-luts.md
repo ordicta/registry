@@ -117,6 +117,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Scene geometry and materials. The sky only adds lookup tables and an aerial perspective term."
+  - "The exposure and tone-mapping settings, which should stay put while the sky's brightness is checked."
 ---
 
 ## Inputs and assumptions

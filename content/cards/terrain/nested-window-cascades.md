@@ -132,6 +132,9 @@ provenance:
   review: unreviewed
   seed: tailfin-research-2026-12-14
 updated: 2026-12-14
+leave_alone:
+  - "The source height data. Windows copy from it and never write back."
+  - "The terrain mesh's vertex layout, which keeps sampling the same textures."
 ---
 
 ## Inputs and assumptions

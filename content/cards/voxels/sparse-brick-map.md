@@ -32,6 +32,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "Material ids and voxel meaning. The brick map changes storage, not content."
+  - "Ray traversal's hit format, which shading reads."
 ---
 
 ## Inputs and assumptions

@@ -168,6 +168,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The jobs themselves. The budget only spreads when they run."
+  - "Work that must finish in the same frame, such as input and simulation, which stays outside the queue."
 ---
 
 ## Inputs and assumptions

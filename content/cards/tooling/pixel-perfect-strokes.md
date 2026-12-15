@@ -181,6 +181,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The image outside the current stroke. Only pixels the stroke touched can be restored."
+  - "Undo history for whole strokes, which stays a separate step."
 ---
 
 ## Inputs and assumptions

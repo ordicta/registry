@@ -88,6 +88,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The animation clips and the state machine that chooses them. Inertialization only fades the offset at a switch."
+  - "Root motion and gameplay positions, which keep coming from the destination animation."
 ---
 
 ## Inputs and assumptions

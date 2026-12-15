@@ -226,6 +226,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Each task's own work. The scheduler only splits ranges and runs them."
+  - "Code that must stay on the main thread, such as graphics API calls in many engines."
 ---
 
 ## Inputs and assumptions

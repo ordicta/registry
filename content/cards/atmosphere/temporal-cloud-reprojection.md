@@ -117,6 +117,9 @@ provenance:
   review: unreviewed
   seed: tailfin-research-2026-12-14
 updated: 2026-12-14
+leave_alone:
+  - "The cloud density and lighting model. Reprojection only reuses last frame's result."
+  - "Other temporal effects' history buffers, such as TAA. Clouds keep their own history."
 ---
 
 ## Inputs and assumptions

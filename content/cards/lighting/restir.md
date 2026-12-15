@@ -360,6 +360,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The light list and the materials. ReSTIR changes how lights are sampled, not what they emit."
+  - "The denoiser and tone mapping, which keep their inputs in the same units."
 ---
 
 ## Inputs and assumptions

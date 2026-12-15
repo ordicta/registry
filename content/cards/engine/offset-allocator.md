@@ -225,6 +225,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The GPU buffer or heap itself and how it is bound. The allocator only hands out offsets into it."
+  - "Allocations already handed out. Their offsets stay valid until freed."
 ---
 
 ## Inputs and assumptions

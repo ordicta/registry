@@ -567,6 +567,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Game message contents and their serialisation. The layer only adds headers, ordering and resends."
+  - "Unreliable traffic such as position updates, which keeps its own channel."
 ---
 
 ## Inputs and assumptions

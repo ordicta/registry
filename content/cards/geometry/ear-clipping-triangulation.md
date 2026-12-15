@@ -117,6 +117,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The input outline's vertex order and coordinates. Triangulation returns indices into it."
+  - "Mesh data elsewhere. The output is a new index list."
 ---
 
 ## Inputs and assumptions

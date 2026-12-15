@@ -458,6 +458,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The source name lists, which are the training data and stay as written."
+  - "Names already given to saved characters or places."
 ---
 
 ## Inputs and assumptions

@@ -369,6 +369,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The live positions of players. Rewinding happens on a copy for the hit test only."
+  - "Movement and physics simulation, which keep running at the current time."
 ---
 
 ## Inputs and assumptions

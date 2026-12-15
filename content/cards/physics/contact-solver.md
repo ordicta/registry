@@ -358,6 +358,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Collision detection and contact generation. The solver only resolves contacts it is given."
+  - "Gameplay forces and joints outside contacts, which are applied as before."
 ---
 
 ## Inputs and assumptions

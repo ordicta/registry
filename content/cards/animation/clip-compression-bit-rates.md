@@ -270,6 +270,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The source animation clips. Compression writes a new compressed form and keeps the originals for re-baking."
+  - "The runtime pose format the animation system consumes. Decompressed values must come out in the same units and bone order."
 ---
 
 ## Inputs and assumptions

@@ -36,6 +36,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "The octree build step and node format. Traversal reads them."
+  - "Shading, which receives the same hit position and leaf payload."
 ---
 
 ## Inputs and assumptions

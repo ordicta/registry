@@ -421,6 +421,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The host game's data structures exposed to scripts. Field caches are an interpreter detail and do not change those objects."
+  - "Existing scripts' behaviour. The bytecode format changes how they run, not what they do."
 ---
 
 ## Inputs and assumptions

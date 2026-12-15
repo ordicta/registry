@@ -277,6 +277,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Item definitions and their stats. The inventory stores references and sizes, not item behaviour."
+  - "The rest of the UI layout. The grid owns only its own panel."
 ---
 
 ## Inputs and assumptions

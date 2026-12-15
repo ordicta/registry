@@ -279,6 +279,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The one real camera's rendering settings beyond what the active virtual camera drives, such as post-processing."
+  - "Gameplay targets. Virtual cameras follow and look at them without moving them."
 ---
 
 ## Inputs and assumptions

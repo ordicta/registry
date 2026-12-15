@@ -308,6 +308,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The acoustic simulation that produces the energy histogram. This only analyses its output."
+  - "Reverb effect presets already tuned by hand, until the estimated times have been compared with them."
 ---
 
 ## Inputs and assumptions

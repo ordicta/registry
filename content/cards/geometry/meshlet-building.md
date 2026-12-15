@@ -45,6 +45,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "The source mesh's vertex data and material assignments. Meshlets index into the existing vertex buffer."
+  - "The non-meshlet draw path, which stays available as a fallback until meshlet rendering is checked."
 ---
 
 ## Inputs and assumptions

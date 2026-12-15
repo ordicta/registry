@@ -291,6 +291,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Base stat values in saved data. Effects change the current value, recomputed from base each time."
+  - "Code that reads stats, which keeps reading the current value through the same accessor."
 ---
 
 ## Inputs and assumptions

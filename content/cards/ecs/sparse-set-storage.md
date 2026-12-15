@@ -47,6 +47,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Entity id handling and recycling elsewhere in the engine. The sparse set maps the existing ids."
+  - "Code that holds references into component arrays. Removal swaps elements, so the existing access pattern stays index-free."
 ---
 
 ## Inputs and assumptions

@@ -317,6 +317,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The mixer and the rest of the soundscape. Calls are baked buffers played through the existing audio path."
+  - "Game logic and spawning. The soundscape only listens to where creatures are."
 ---
 
 ## Inputs and assumptions

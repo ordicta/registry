@@ -38,6 +38,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "The base noise function. fBm sums octaves of it without changing it."
+  - "Existing seeds and world coordinates, so saved worlds generate the same way."
 ---
 
 ## Inputs and assumptions

@@ -35,6 +35,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "Sound effects and voice mixing. The score drives the music bus only."
+  - "Game logic. Music reads game state to pick layers and sections and never changes it."
 ---
 
 ## Inputs and assumptions

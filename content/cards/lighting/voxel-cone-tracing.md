@@ -346,6 +346,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Direct lighting and shadow maps, which stay as they are; cone tracing adds indirect light."
+  - "Scene meshes. Voxelisation renders a copy into a 3D texture."
 ---
 
 ## Inputs and assumptions

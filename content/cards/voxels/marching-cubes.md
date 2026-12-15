@@ -51,6 +51,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The scalar field. Meshing reads it and outputs a new mesh."
+  - "Edit tools that change the field, which keep writing the same values."
 ---
 
 ## Inputs and assumptions

@@ -35,6 +35,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "The voxel data itself. Distance fields are a separate acceleration structure rebuilt from it."
+  - "The hit result format that shading and picking read."
 ---
 
 ## Inputs and assumptions

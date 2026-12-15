@@ -219,6 +219,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The input coordinates and their scale, which callers already depend on."
+  - "Other noise functions in use. Simplex is added alongside, not swapped in silently."
 ---
 
 ## Inputs and assumptions

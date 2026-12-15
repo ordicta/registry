@@ -225,6 +225,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The actions' own gameplay code (movement, animation, combat). The tree only chooses which action runs and calls tick() and halt() on it."
+  - "The game's update order and tick rate. The tree is ticked from the existing AI update rather than a loop of its own."
 ---
 
 ## Inputs and assumptions

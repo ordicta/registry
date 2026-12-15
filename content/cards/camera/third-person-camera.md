@@ -176,6 +176,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The character's own collider and the physics world. The arm only runs queries that exclude the character's body."
+  - "The camera's orientation and the player's look input. The arm changes distance, not where the camera points."
 ---
 
 ## Inputs and assumptions

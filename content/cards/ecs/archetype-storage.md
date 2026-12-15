@@ -45,6 +45,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "Component types and their meaning. Storage changes how they are laid out, not what systems read."
+  - "Entity ids already held by other systems. They must keep resolving after an entity moves between tables."
 ---
 
 ## Inputs and assumptions

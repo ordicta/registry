@@ -141,6 +141,9 @@ provenance:
   review: unreviewed
   seed: tailfin-research-2026-12-14
 updated: 2026-12-14
+leave_alone:
+  - "Saved world positions and network positions, which stay in absolute coordinates and are converted at the boundary."
+  - "Systems' own logic. Each one only gains an applyOriginShift step."
 ---
 
 ## Inputs and assumptions

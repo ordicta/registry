@@ -519,6 +519,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Hand-authored vaults and special rooms, placed before carving and protected from it."
+  - "Gameplay systems that read the map, such as spawning and lighting, which keep reading tile types."
 ---
 
 ## Inputs and assumptions

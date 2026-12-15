@@ -196,6 +196,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The player's movement and physics. The camera reads position and on-ground state and never moves the player."
+  - "Level bounds data, which the clamping mode reads as given."
 ---
 
 ## Inputs and assumptions

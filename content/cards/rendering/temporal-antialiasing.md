@@ -44,6 +44,9 @@ provenance:
   review: unreviewed
   seed: engine-research-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "UI and text, drawn after TAA so they are not smeared."
+  - "Motion vectors' meaning. Every moving object must keep writing correct velocities."
 ---
 
 ## Inputs and assumptions

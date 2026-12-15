@@ -93,6 +93,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Shoreline and terrain geometry. Waves only move the water surface."
+  - "Physics height queries, which evaluate the same wave sum on the CPU."
 ---
 
 ## Inputs and assumptions

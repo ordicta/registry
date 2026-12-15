@@ -44,6 +44,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Coordinates outside the supported range (2^21 per axis for 64-bit), which need a different key."
+  - "Code that iterates in x, y, z order on purpose, which keeps its order."
 ---
 
 ## Inputs and assumptions

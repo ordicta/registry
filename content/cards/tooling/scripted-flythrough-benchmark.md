@@ -79,6 +79,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Game settings during a run. The benchmark records what is set and does not change it."
+  - "The camera path once recorded, so runs stay comparable."
 ---
 
 ## Inputs and assumptions

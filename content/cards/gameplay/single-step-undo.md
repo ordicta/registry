@@ -78,6 +78,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Any action that revealed information or changed other units; those are never undone."
+  - "The full game history and save files. Undo keeps one step in memory only."
 ---
 
 ## Inputs and assumptions

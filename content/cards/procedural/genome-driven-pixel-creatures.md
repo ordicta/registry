@@ -355,6 +355,9 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "Locked genes. Mutation and breeding change only unlocked values."
+  - "Existing creatures' saved genomes, which must still decode under the same schema version."
 ---
 
 ## Inputs and assumptions
