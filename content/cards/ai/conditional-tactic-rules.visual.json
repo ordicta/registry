@@ -1,0 +1,31 @@
+{
+  "id": "ai.conditional-tactic-rules",
+  "generator": "content/cards/ai/conditional-tactic-rules.visual.ts",
+  "generator_sha256": "40eac6252390f03f6a84b85e5d6883d9f104a69d42d9128183a28ca42e05e2d4",
+  "seed": 13,
+  "params": {
+    "rules": 4
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.35,
+  "alt": "A table of four tactic rules, each with a condition, an action and a target, listed in priority order. A highlight tests the rules from the top: the first rule fails because no ally is hurt, the second succeeds because an enemy is weak, and the chosen action is shown on a small battle view where the unit attacks the weakest enemy. Later the battle changes and a different rule is chosen.",
+  "domain": "ai",
+  "hero": {
+    "file": "conditional-tactic-rules.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 34298
+  },
+  "thumb": {
+    "file": "conditional-tactic-rules.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11702
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

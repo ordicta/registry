@@ -1,0 +1,31 @@
+{
+  "id": "audio.chip-music-tracker-synthesis",
+  "generator": "content/cards/audio/chip-music-tracker-synthesis.visual.ts",
+  "generator_sha256": "e3cf43a8bfe2e2846ab967009d15f6d1f1aa782e59741cd037e9afd94dd9a0f5",
+  "seed": 5,
+  "params": {
+    "rows": 16
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.4,
+  "alt": "A chip-music tracker pattern with sixteen rows and four columns named Pulse 1, Pulse 2, Triangle and Noise, holding note numbers. A playhead moves down the rows. Below, four small waveform displays show a square lead, a second square with a different pulse width, a stepped triangle bass and bursts of noise for drums, each flashing as its column plays a note.",
+  "domain": "audio",
+  "hero": {
+    "file": "chip-music-tracker-synthesis.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41604
+  },
+  "thumb": {
+    "file": "chip-music-tracker-synthesis.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15052
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

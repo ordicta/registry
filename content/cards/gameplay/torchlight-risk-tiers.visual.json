@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.torchlight-risk-tiers",
+  "generator": "content/cards/gameplay/torchlight-risk-tiers.visual.ts",
+  "generator_sha256": "7552b908a4d4f7b8adb9c11bafe85f90e10182b7f39ffe9e5d6e35a73760b5cb",
+  "seed": 14,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "A dungeon corridor seen from above with a party at the centre. A light meter at the top drains as the party walks, and the tier label changes from Bright to Dim, Dark and Black. The lit pool around the party shrinks and the surrounding darkness deepens, with pairs of eyes appearing in the dark at lower tiers, while the HUD text stays bright. A torch pickup refills the meter.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "torchlight-risk-tiers.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 40822
+  },
+  "thumb": {
+    "file": "torchlight-risk-tiers.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12684
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

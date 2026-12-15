@@ -1,0 +1,29 @@
+{
+  "id": "rendering.normal-mapped-sprite-lighting",
+  "generator": "content/cards/rendering/normal-mapped-sprite-lighting.visual.ts",
+  "generator_sha256": "8cbf8e0966b2bdf912314c76bd456b9cda798a91faf8b76f4637d02c5039a049",
+  "seed": 2,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.3,
+  "alt": "Two copies of the same round green sprite character. The left copy is flat and keeps the same colour as a glowing lamp moves around it. The right copy has relief from a normal map derived from its shape: its surface brightens on the side facing the lamp and darkens on the far side, with a rim of light, so it looks rounded.",
+  "domain": "rendering",
+  "hero": {
+    "file": "normal-mapped-sprite-lighting.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 17192
+  },
+  "thumb": {
+    "file": "normal-mapped-sprite-lighting.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6276
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

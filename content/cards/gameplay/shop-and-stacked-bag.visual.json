@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.shop-and-stacked-bag",
+  "generator": "content/cards/gameplay/shop-and-stacked-bag.visual.ts",
+  "generator_sha256": "69d8554a7843ac9575837e22657b3bba236c8c1731c75900b48a5467799f827e",
+  "seed": 10,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.55,
+  "alt": "A shop window on the left lists items with icons and prices and an amount picker; the cursor moves down the list and a tooltip compares a sword with the equipped one using up and down arrows. On the right the bag shows stacked items with counts and a capacity meter. Buying adds items to a stack, raises its count and lowers the gold total, and a purchase that exceeds gold is refused.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "shop-and-stacked-bag.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29022
+  },
+  "thumb": {
+    "file": "shop-and-stacked-bag.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10262
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

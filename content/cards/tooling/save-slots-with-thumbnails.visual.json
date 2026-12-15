@@ -1,0 +1,31 @@
+{
+  "id": "tooling.save-slots-with-thumbnails",
+  "generator": "content/cards/tooling/save-slots-with-thumbnails.visual.ts",
+  "generator_sha256": "972f58895cd19dd08f4d3063ff2cdefc89504eb686348b8427bd98e106400a2a",
+  "seed": 4,
+  "params": {
+    "slots": 4
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A save menu with four slots. Each used slot shows a tiny thumbnail of the scene, a place name, a level and a play time. The cursor moves between slots. Saving writes a new thumbnail and time into a slot with a progress sweep. One slot shows a checksum warning that the save is damaged, and an autosave slot at the bottom updates on its own.",
+  "domain": "tooling",
+  "hero": {
+    "file": "save-slots-with-thumbnails.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 25156
+  },
+  "thumb": {
+    "file": "save-slots-with-thumbnails.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8940
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0
+  }
+}

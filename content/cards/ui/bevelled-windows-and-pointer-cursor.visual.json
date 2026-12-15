@@ -1,0 +1,29 @@
+{
+  "id": "ui.bevelled-windows-and-pointer-cursor",
+  "generator": "content/cards/ui/bevelled-windows-and-pointer-cursor.visual.ts",
+  "generator_sha256": "7bf99a1cef44569f4ec242117d51795c4d47da2f14576c9d2363ab2ee966f42a",
+  "seed": 15,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A role-playing game menu drawn as a bevelled window with a blue gradient fill and a light and dark edge. The window grows outward from its centre when it opens. A pointing hand bobs beside the selected row, a highlighted band marks that row, and the selection moves down the list of commands. A more-text arrow blinks at the bottom of a dialogue box beside it.",
+  "domain": "ui",
+  "hero": {
+    "file": "bevelled-windows-and-pointer-cursor.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 24892
+  },
+  "thumb": {
+    "file": "bevelled-windows-and-pointer-cursor.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8480
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0
+  }
+}

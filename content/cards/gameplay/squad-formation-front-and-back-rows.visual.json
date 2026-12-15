@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.squad-formation-front-and-back-rows",
+  "generator": "content/cards/gameplay/squad-formation-front-and-back-rows.visual.ts",
+  "generator_sha256": "e58a0cd85289df7f4553feb37f9eadf3f56f820ffb7005652ddd5a37589e6e2c",
+  "seed": 11,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.45,
+  "alt": "Two squads face each other, each laid out on a small grid with a front row toward the middle and a back row behind. A melee attack from the left front row strikes the opposing front row and is shown blocked from reaching the back row. A ranged attack arcs over the front row to hit a back-row unit. As front-row units fall, the back row becomes reachable.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "squad-formation-front-and-back-rows.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 21134
+  },
+  "thumb": {
+    "file": "squad-formation-front-and-back-rows.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8240
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

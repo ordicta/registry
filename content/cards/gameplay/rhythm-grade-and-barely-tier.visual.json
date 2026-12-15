@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.rhythm-grade-and-barely-tier",
+  "generator": "content/cards/gameplay/rhythm-grade-and-barely-tier.visual.ts",
+  "generator_sha256": "15da2ea30c7d25999649faeec4df50adc58d78b605f08d1775613091747f992d",
+  "seed": 9,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.8,
+  "alt": "A horizontal timing bar centred on the beat, with nested windows labelled Perfect, Great, Good and a wider Barely tier at the edge. Notes arrive and are judged where they land, and the tier name flashes at each hit. Counters for each tier increase, the score rises by each tier's weight, and at the end the score is turned into a letter grade with a per-section result.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "rhythm-grade-and-barely-tier.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 24006
+  },
+  "thumb": {
+    "file": "rhythm-grade-and-barely-tier.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8484
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
