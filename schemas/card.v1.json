@@ -417,7 +417,12 @@
             "swisstable",
             "rnmblend",
             "caveculling",
-            "cubicspline"
+            "cubicspline",
+            "smaa",
+            "vhacd",
+            "uvatlas",
+            "flip",
+            "winding"
           ]
         },
         "animated": {

@@ -1,0 +1,33 @@
+{
+  "id": "rendering.smaa-morphological-antialiasing",
+  "generator": "content/cards/rendering/smaa-morphological-antialiasing.visual.ts",
+  "generator_sha256": "916db3a062c288b5215332b3bc1cd5b51a92f1818d819defd738ed8a85e9c099",
+  "seed": 3,
+  "params": {
+    "size": "72 x 44 pixels",
+    "threshold": 0.1,
+    "angle": 0.55
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two magnified copies of the same tiny frame: a dark blue bar tilted at an angle over a pale background with a grey sloped floor and an orange triangle. Left, labelled aliased: every edge is a hard staircase of square pixels. Right, labelled after SMAA-style blending: the same staircases with in-between shades along each step, so the bar's long edges, the floor line and the triangle's sides read as smooth lines.",
+  "domain": "rendering",
+  "hero": {
+    "file": "smaa-morphological-antialiasing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 24940
+  },
+  "thumb": {
+    "file": "smaa-morphological-antialiasing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10188
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

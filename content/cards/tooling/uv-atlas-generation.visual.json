@@ -1,0 +1,34 @@
+{
+  "id": "tooling.uv-atlas-generation",
+  "generator": "content/cards/tooling/uv-atlas-generation.visual.ts",
+  "generator_sha256": "f570ccfe50ab72762820abf3a19e85875512a826ccc2d56e03aa1a4389bddab7",
+  "seed": 8,
+  "params": {
+    "grid": "12 x 12 quads",
+    "max_cost": 0.5,
+    "padding": 1,
+    "texels_per_unit": 34
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, a small mesh seen at an angle: flat ground with a square pyramid and a gable roof, each roof face and the ground tinted a different colour to show its chart. Right, a square texture atlas with the same coloured charts laid flat and packed tightly from the top left, largest first: the big ground chart, then the roof slopes and pyramid faces, each surrounded by a thin darker ring of padding texels, with a dashed box marking the used area.",
+  "domain": "tooling",
+  "hero": {
+    "file": "uv-atlas-generation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 56090
+  },
+  "thumb": {
+    "file": "uv-atlas-generation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23238
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.7
+  }
+}

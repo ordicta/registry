@@ -1,0 +1,33 @@
+{
+  "id": "geometry.generalised-winding-numbers",
+  "generator": "content/cards/geometry/generalised-winding-numbers.visual.ts",
+  "generator_sha256": "df1aae15635f96bf621b5e14e84eb8472464aabe277dbd11048094edf4e67b58",
+  "seed": 2,
+  "params": {
+    "vertices": 28,
+    "edges_removed": 3,
+    "threshold": 0.5
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two panels of the same wavy closed outline with three of its edges missing, drawn as orange lines. Left, labelled winding number: the inside glows bright and the outside is dark, with a soft fade only near the three gaps, and a white contour at one half that follows the outline and bridges the gaps. Right, labelled ray parity: the same outline but the fill is broken into bright and dark horizontal bands that leak out through the gaps, so inside and outside are mixed up.",
+  "domain": "geometry",
+  "hero": {
+    "file": "generalised-winding-numbers.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 42800
+  },
+  "thumb": {
+    "file": "generalised-winding-numbers.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14214
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 39.3
+  }
+}

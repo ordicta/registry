@@ -11,7 +11,7 @@ References:
 
 Review states: agents may only write `draft`. A human sets `reviewed`. `verified-by-use` needs at least one "worked" outcome report from a real build.
 
-Seed provenance: `engine-research-2026-12-13` cards come from sources in Ordicta's engine research notes; `open-source-survey-2026-12-13` cards come from a survey of well-known open-source engines and libraries. All 45 seed cards, the 5 cards added on 13 Dec 2026 (seed `open-source-survey-2026-12-13`, sources in `content/sources/card-additions-2026-12-13.yaml`) the 80 added on 14 Dec 2026 (same seed, sources in `content/sources/card-additions-2026-12-14.yaml`) and the 85 added on 15 Dec 2026 (same seed, sources in `content/sources/card-additions-2026-12-15.yaml`) are `draft` and `unreviewed`.
+Seed provenance: `engine-research-2026-12-13` cards come from sources in Ordicta's engine research notes; `open-source-survey-2026-12-13` cards come from a survey of well-known open-source engines and libraries. All 45 seed cards, the 5 cards added on 13 Dec 2026 (seed `open-source-survey-2026-12-13`, sources in `content/sources/card-additions-2026-12-13.yaml`) the 80 added on 14 Dec 2026 (same seed, sources in `content/sources/card-additions-2026-12-14.yaml`) and the 90 added on 15 Dec 2026 (same seed, sources in `content/sources/card-additions-2026-12-15.yaml`) are `draft` and `unreviewed`.
 
 ## Technique visual (required)
 

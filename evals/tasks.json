@@ -778,5 +778,25 @@
  {
   "query": "evaluate animation keyframes that have separate in and out tangents like glTF cubic spline",
   "expect": "animation.gltf-cubic-spline-keyframes"
+ },
+ {
+  "query": "smooth jagged polygon edges in a post-process pass by detecting edges and blending with the neighbour pixel",
+  "expect": "rendering.smaa-morphological-antialiasing"
+ },
+ {
+  "query": "split a concave mesh into several convex hulls for physics collision",
+  "expect": "geometry.approximate-convex-decomposition"
+ },
+ {
+  "query": "generate a lightmap UV atlas where charts do not overlap, with padding between them",
+  "expect": "tooling.uv-atlas-generation"
+ },
+ {
+  "query": "splashy liquid simulation with particles and a pressure grid mixing PIC and FLIP velocities",
+  "expect": "physics.flip-fluid"
+ },
+ {
+  "query": "decide if a point is inside a broken mesh with gaps",
+  "expect": "geometry.generalised-winding-numbers"
  }
 ]

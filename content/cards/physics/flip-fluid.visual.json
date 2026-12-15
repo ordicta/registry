@@ -1,0 +1,35 @@
+{
+  "id": "physics.flip-fluid",
+  "generator": "content/cards/physics/flip-fluid.visual.ts",
+  "generator_sha256": "6bd0ddf851b1b546cad6d76f388930ba36b0b042dd2a88cfbfb8796e758d04cb",
+  "seed": 4,
+  "params": {
+    "cells_high": 32,
+    "steps": 52,
+    "flip_ratio": 0.9,
+    "pressure_iterations": 30,
+    "over_relaxation": 1.9
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A wide tank seen from the side, grey walls left, right and below. A block of water released from the left has collapsed into a wave of small dots rushing right along the floor, its front curling up near the right wall. Dots are dark blue where the water is slow, light blue where faster and white in the fast front of the wave.",
+  "domain": "physics",
+  "hero": {
+    "file": "flip-fluid.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 86064
+  },
+  "thumb": {
+    "file": "flip-fluid.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 33296
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

@@ -194,4 +194,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   rnmblend: () => import("./rnmblend.ts").then((m) => m.default),
   caveculling: () => import("./caveculling.ts").then((m) => m.default),
   cubicspline: () => import("./cubicspline.ts").then((m) => m.default),
+  smaa: () => import("./smaa.ts").then((m) => m.default),
+  vhacd: () => import("./vhacd.ts").then((m) => m.default),
+  uvatlas: () => import("./uvatlas.ts").then((m) => m.default),
+  flip: () => import("./flip.ts").then((m) => m.default),
+  winding: () => import("./winding.ts").then((m) => m.default),
 };
