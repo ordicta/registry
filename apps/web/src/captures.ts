@@ -12,7 +12,7 @@ export async function capturesPage(main: HTMLElement, toast: Toast) {
   const origin = location.origin;
   main.innerHTML = '<article class="detail">' + head("Captures", "Compare results in the editor", "Change one thing, capture before and after, and see what really changed: settings, draw calls, frame time and the picture. Captures say whether the camera, viewport and scene matched, so a framing change is not mistaken for a lighting one.") +
     '<section class="tool-box"><h2>Try it on a small scene</h2><p class="note">A three.js scene captured with the same adapter you would use in your own project. Set up variant A, capture, change one thing, capture B.</p>' +
-    '<div class="tool-grid"><div><canvas class="demo" width="480" height="270" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0a1016"></canvas><p class="note demo-note" aria-live="polite"></p></div>' +
+    '<div class="tool-grid"><div><canvas class="cap-demo" width="480" height="270" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0a1016"></canvas><p class="note demo-note" aria-live="polite"></p></div>' +
     '<form class="tool-form demo-form" novalidate><div class="row"><label>Tone mapping<select name="tm"><option value="0">None</option><option value="4">ACES filmic</option><option value="6">AgX</option><option value="7">Neutral</option></select></label><label>Exposure<input name="exp" type="number" min="0.1" max="4" step="0.1" value="1" inputmode="decimal"></label></div>' +
     '<div class="row"><label>Fog density<input name="fog" type="number" min="0" max="0.5" step="0.01" value="0.04" inputmode="decimal"></label><label>Shadows<select name="sh"><option value="1">On</option><option value="0">Off</option></select></label><label>Spheres<input name="n" type="number" min="1" max="400" step="1" value="12" inputmode="numeric"></label></div>' +
     '<div class="actions"><button class="btn" type="button" data-cap="a">Capture A</button><button class="btn" type="button" data-cap="b">Capture B</button><button class="btn" type="button" data-dl disabled>Download both</button></div></form></div></section>' +
@@ -25,7 +25,7 @@ export async function capturesPage(main: HTMLElement, toast: Toast) {
   // ----- demo scene -----
   let demo: any = null;
   const setupDemo = async () => {
-    if (demo) return demo; const THREE = await import("three"); const canvas = main.querySelector<HTMLCanvasElement>("canvas.demo")!;
+    if (demo) return demo; const THREE = await import("three"); const canvas = main.querySelector<HTMLCanvasElement>("canvas.cap-demo")!;
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.setPixelRatio(1); renderer.setSize(480, 270, false); renderer.shadowMap.enabled = true;
     const scene = new THREE.Scene(); scene.name = "registry demo"; scene.background = new THREE.Color(0x9fb8cc);
     const camera = new THREE.PerspectiveCamera(50, 480 / 270, 0.1, 200); camera.position.set(6, 4.5, 9); camera.lookAt(0, 0.6, 0);
