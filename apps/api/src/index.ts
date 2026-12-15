@@ -1,4 +1,5 @@
 import { Hono, type Context } from "hono";
+import { cursorOffset, BadCursor } from "./cursor.ts";
 import { BUILD } from "./generated/buildinfo.ts";
 import { parse as parseYaml } from "yaml";
 import { CardFrontMatter, SECTIONS, DOMAINS } from "../../../packages/core/src/schema.ts";
@@ -25,6 +26,7 @@ const err = (status: number, code: string, message: string, extra = {}) => new A
 export const app = new Hono<{ Bindings: Env; Variables: { auth: Auth | null } }>();
 
 app.onError((e, c) => {
+  if (e instanceof BadCursor) return c.json({ error: { code: e.code, message: e.message } }, 400);
   if (e instanceof ApiError) return c.json({ error: { code: e.code, message: e.message, ...e.extra } }, e.status as 400);
   console.error(e); return c.json({ error: { code: "E_INTERNAL", message: "internal error" } }, 500);
 });
@@ -68,7 +70,7 @@ export function queryTerms(q?: string) { const all = (q ?? "").toLowerCase().mat
 export interface SearchArgs { q?: string; domain?: string; licence?: string; status?: string; limit?: number; cursor?: string; }
 export async function searchCards(env: Env, a: SearchArgs) {
   const limit = Math.min(Math.max(Number(a.limit) || 20, 1), 100);
-  const offset = a.cursor ? Number(atob(a.cursor)) || 0 : 0;
+  const offset = cursorOffset(a.cursor);
   const where: string[] = []; const binds: unknown[] = [];
   if (a.domain) { if (!(DOMAINS as readonly string[]).includes(a.domain)) throw err(400, "E_BAD_DOMAIN", "unknown domain", { allowed: DOMAINS }); where.push("c.domain = ?"); binds.push(a.domain); }
   if (a.licence) { where.push("('|' || c.licences || '|') LIKE ?"); binds.push("%|" + a.licence + "|%"); }
@@ -330,6 +332,12 @@ app.get("/v1/changelog", async (c) => c.json(await getChangelog(c.env, c.req.que
 app.get("/changelog.xml", async (c) => c.body(await changelogAtom(c.env), 200, { "content-type": "application/atom+xml; charset=utf-8", "cache-control": "public, max-age=600" }));
 registerBasketRoutes(app);
 app.all("/v1/*", () => { throw err(404, "E_NOT_FOUND", "no such endpoint"); });
+// Missing hashed script and style files must be a real 404, not the app shell with status 200, so browsers report a failed load.
+app.get("/assets/*", async (c) => {
+  const r = await c.env.ASSETS.fetch(c.req.raw);
+  if (r.status === 404 || (r.headers.get("content-type") ?? "").includes("text/html")) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+  return r;
+});
 app.get("*", async (c) => c.env.ASSETS.fetch(c.req.raw));
 
 // Headers added to every response. The site and API are read-only for anonymous visitors; writes need a bearer token (not a cookie), so open CORS is safe.

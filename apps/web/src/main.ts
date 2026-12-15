@@ -14,6 +14,7 @@ import { openBrief } from "./brief.ts";
 import { emptySearch, settleEmpty, outcomesPanel } from "./loop.ts";
 import { skillsPage, skillPage } from "./skills.ts";
 import { basketButton, leaveAloneHtml, coldTestsHtml, basketPage, syncBasketNav, addToBasket, BASKET_MAX } from "./basket.ts";
+import { installChunkReload, reloadForChunkError, reloadNow, noteLoaded, isChunkLoadError } from "./chunkreload.ts";
 
 
 const tvu = (c: any, k: "hero" | "thumb") => c.technique_visual?.[k]?.url?.replace(/^https?:\/\/[^/]+/, "") as string | undefined;
@@ -340,7 +341,7 @@ async function vocabularyPage() {
       (c.cards.length ? '<div class="actions">' + c.cards.map((id: string) => '<a class="btn" href="/cards/' + esc(id) + '">' + esc(id) + '</a>').join("") + '</div>' : "") +
       '<p class="note"><a href="/v1/vocabulary/' + esc(c.id) + '">JSON</a></p></details>').join("") + '</section>').join("") + '</article>';
   gl.bindGlossary(main);
-  const open = () => { const id = decodeURIComponent(location.hash.slice(1)); const el = id ? document.getElementById(id) : null; if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); } };
+  const open = () => { let id = location.hash.slice(1); try { id = decodeURIComponent(id); } catch { /* a malformed link fragment: use it as written */ } const el = id ? document.getElementById(id) : null; if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); } };
   open(); addEventListener("hashchange", open); cleanups.push(() => removeEventListener("hashchange", open));
 }
 
@@ -381,7 +382,15 @@ async function route() {
     else if (p === "/") await gallery();
     else notFound();
     syncMeta(p);
-  } catch (e) { if (/^no (card|goal|pack|shader|skill|implementation)\b/i.test((e as Error).message)) { notFound(); syncMeta(p); return; } main.innerHTML = '<h1>Something went wrong</h1><p class="lede">' + esc((e as Error).message) + '</p><a class="btn" href="/">Back to cards</a>'; }
+  } catch (e) {
+    if (/^no (card|goal|pack|shader|skill|implementation)\b/i.test((e as Error).message)) { notFound(); syncMeta(p); return; }
+    if (reloadForChunkError(e)) { main.innerHTML = '<p class="lede" role="status">Loading the latest version of this page...</p>'; return; }
+    const stale = isChunkLoadError(e);
+    main.innerHTML = '<h1>Something went wrong</h1><p class="lede">' + (stale ? 'This page could not load part of the site. This usually happens when the site was updated while it was open. Reload to get the latest version.' : esc((e as Error).message)) + '</p><div class="actions"><button class="btn primary" type="button" data-reload>Reload</button><a class="btn" href="/">Back to cards</a></div>';
+    main.querySelector("[data-reload]")?.addEventListener("click", () => reloadNow());
+    return;
+  }
+  noteLoaded();
 }
 document.addEventListener("click", (e) => {
   const a = (e.target as HTMLElement).closest("a"); if (!a || a.target || a.origin !== location.origin || /\.(md|json|txt|xml)$/.test(a.pathname) || e.metaKey || e.ctrlKey) return;
@@ -389,5 +398,6 @@ document.addEventListener("click", (e) => {
   e.preventDefault(); history.pushState(null, "", a.pathname + a.search + a.hash); route();
 });
 addEventListener("popstate", route);
+installChunkReload();
 route();
 syncBasketNav();
