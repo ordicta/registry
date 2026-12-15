@@ -5,6 +5,9 @@ import MEASURED from "../../../content/costs/measured.json";
 import { diagnose, diagnosisText, DiagnoseInput } from "../../../packages/core/src/diagnose.ts";
 import type { Concept } from "../../../packages/core/src/vocabulary.ts";
 import { CONCEPTS } from "./generated/ai.ts";
+import { checkLevel, levelText, sampleLevel } from "../../../packages/core/src/levelplan.ts";
+import { ZodError } from "zod";
+import { compareCaptures, comparisonText, CAPTURE_FORMAT } from "../../../packages/core/src/captures.ts";
 import { ENGINES, ENGINES_VERIFIED } from "./generated/engines.ts";
 import { translate, type EnginesFile, type Verified } from "../../../packages/core/src/engines.ts";
 import { checkAsset, AssetRequirements, ValidatorReport, ASSET_CHECK_FORMAT } from "../../../packages/core/src/assetcheck.ts";
@@ -69,3 +72,21 @@ export function translateFor(cards: string | undefined, engine: string | undefin
   const r = translate(d, v, ids, engs); if (!r.engines.length) throw new ApiError(400, "E_UNKNOWN_ENGINE", "unknown engine " + engine, { engines: Object.keys(d.engines) });
   return { ...r, untrusted_content: true };
 }
+
+// ---------- plan a level in space ----------
+/** Checks a 2.5D level plan against its player capsule: route, squeeze, jumps, drops and landmark sightlines. */
+export function levelPlanCheck(raw: unknown) {
+  try { const r = checkLevel(raw); return { ...r, text: levelText(r) }; }
+  catch (e) { if (e instanceof ZodError) throw bad("E_BAD_LEVEL_PLAN", "the level plan is not valid", e); throw e; }
+}
+export const levelPlanSample = () => sampleLevel();
+
+// ---------- compare results in the editor ----------
+/** Compares two captures (pictures replaced by their measurements). Stores nothing. */
+export function capturesCompare(raw: any) {
+  if (!raw || typeof raw !== "object" || !raw.a || !raw.b) throw bad("E_BAD_CAPTURES", "send { a, b }: two captures in format " + CAPTURE_FORMAT);
+  if (raw.a.image || raw.b.image) throw bad("E_PICTURE_NOT_ACCEPTED", "pictures stay with you: replace image with image_measure (the /captures page and subreg capture compare do this)");
+  try { const r = compareCaptures(raw.a, raw.b); return { ...r, text: comparisonText(r) }; }
+  catch (e) { if (e instanceof ZodError) throw bad("E_BAD_CAPTURES", "a capture is not valid", e); throw e; }
+}
+export const capturesInfo = () => ({ format: CAPTURE_FORMAT, adapters: [{ engine: "three.js", url: "/adapters/three-capture.js", checked_with: "r187", use: "import { captureThree, downloadCapture } from '<registry>/adapters/three-capture.js'" }], compare: "POST /v1/captures/compare with { a, b }", note: "No Godot or Unity adapter yet: a capture is plain JSON, so any engine can write one by hand." });

@@ -70,3 +70,31 @@ test("translate: engines list, per-card translations with source lines, and the 
   const m: any = await mcp((c) => c.callTool({ name: "translate_for_engine", arguments: { cards: ["rendering.exponential-height-fog", "voxels.marching-cubes"], engine: "three" } })); assert.deepEqual(JSON.parse(m.content[0].text).items, t.body.items);
   const r = cli(["translate", "rendering.exponential-height-fog", "voxels.marching-cubes", "--engine", "three"]); assert.equal(r.code, 0); assert.deepEqual(JSON.parse(r.out).items, t.body.items);
 });
+
+test("level plan: the sample checks the same over API, MCP and CLI, and a broken plan names the field", async () => {
+  const s = await j("/v1/level-plan/sample"); assert.equal(s.status, 200);
+  const a = await post("/v1/level-plan/check", s.body); assert.equal(a.status, 200); assert.equal(a.body.verdict, "works for this capsule"); assert.ok(a.body.route.length > 10);
+  const m: any = await mcp((c) => c.callTool({ name: "check_level_plan", arguments: { plan: s.body } })); assert.deepEqual(JSON.parse(m.content[0].text).checks, a.body.checks);
+  const dir = mkdtempSync(join(tmpdir(), "level-")); const file = join(dir, "plan.json"); writeFileSync(file, JSON.stringify({ ...s.body, capsule: { ...s.body.capsule, radius: 2 } }));
+  const r = cli(["level-plan", "check", file]); assert.equal(r.code, 0); const narrow = JSON.parse(r.out); assert.equal(narrow.checks[0].id, "reachable"); assert.equal(narrow.checks[0].status, "fail");
+  const bad = await post("/v1/level-plan/check", { ...s.body, goal: [99, 0] }); assert.equal(bad.status, 400); assert.ok(bad.body.error.issues.some((i: any) => i.field === "goal"));
+});
+
+test("captures: compared the same over API, MCP and CLI; the CLI adds the pixel difference; pictures are refused by the API", async () => {
+  const { deflateSync } = await import("node:zlib");
+  const crc = (b: Buffer) => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; };
+  const chunk = (t: string, d: Buffer) => { const l = Buffer.alloc(4); l.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t), d]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]); };
+  const png = (v: (x: number, y: number) => number) => { const rows: Buffer[] = []; for (let y = 0; y < 20; y++) { const r = [0]; for (let x = 0; x < 20; x++) r.push(v(x, y), v(x, y), v(x, y)); rows.push(Buffer.from(r)); } const ih = Buffer.alloc(13); ih.writeUInt32BE(20, 0); ih.writeUInt32BE(20, 4); ih[8] = 8; ih[9] = 2; return "data:image/png;base64," + Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ih), chunk("IDAT", deflateSync(Buffer.concat(rows))), chunk("IEND", Buffer.alloc(0))]).toString("base64"); };
+  const cap = (label: string, tm: number, pic: string) => ({ format: "subsystem-registry.capture.v1", label, engine: { name: "three.js", version: "187" }, scene: { name: "t", draw_calls: tm ? 9 : 8 }, camera: { position: [0, 1, 4], quaternion: [0, 0, 0, 1], fov: 50 }, viewport: { width: 20, height: 20, pixel_ratio: 1 }, settings: { "renderer.toneMapping": tm }, timing: { method: "requestAnimationFrame interval", frame_ms: Array(40).fill(tm ? 9 : 8) }, image: { width: 20, height: 20, data_url: pic } });
+  const A = cap("before", 0, png(() => 90)), B = cap("after", 4, png((x) => (x < 10 ? 90 : 140)));
+  const dir = mkdtempSync(join(tmpdir(), "captures-")); writeFileSync(join(dir, "a.json"), JSON.stringify(A)); writeFileSync(join(dir, "b.json"), JSON.stringify(B));
+  const r = cli(["capture", "compare", join(dir, "a.json"), join(dir, "b.json")]); assert.equal(r.code, 0, r.out); const viaCli = JSON.parse(r.out);
+  assert.equal(viaCli.comparable, true); assert.deepEqual(viaCli.settings.changed, [{ key: "renderer.toneMapping", a: 0, b: 4 }]); assert.equal(viaCli.pixels.changed_share, 0.5); assert.ok(viaCli.picture.mean_luminance.change > 0);
+  const slim = (c: any, m: any) => { const { image, ...rest } = c; return { ...rest, image_measure: m }; };
+  const body = { a: slim(A, viaCli.picture ? undefined : undefined), b: slim(B, undefined) };
+  const api = await post("/v1/captures/compare", body); assert.equal(api.status, 200); assert.deepEqual(api.body.settings, viaCli.settings); assert.equal(api.body.timing.frame.median_change_pct, 12.5);
+  const m: any = await mcp((c) => c.callTool({ name: "compare_captures", arguments: body })); assert.deepEqual(JSON.parse(m.content[0].text).settings, viaCli.settings);
+  assert.equal((await post("/v1/captures/compare", { a: A, b: B })).body.error.code, "E_PICTURE_NOT_ACCEPTED");
+  assert.equal((await post("/v1/captures/compare", { a: body.a, b: { ...body.b, format: "x" } })).status, 400);
+  const adapter = await fetch(BASE + "/adapters/three-capture.js"); assert.equal(adapter.status, 200); assert.match(adapter.headers.get("content-type") ?? "", /javascript/); assert.match(await adapter.text(), /export async function captureThree/);
+});

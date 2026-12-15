@@ -31,6 +31,8 @@ const COMMANDS = {
   rankings: { args: "[--engine e] [--task words] [--domain d]", does: "Cards ranked by real build outcomes, with sample sizes" },
   gap: { args: "<words> [--wanted text]", does: "Say the registry has no card for this search (only normalised words are kept)" },
   gaps: { args: "", does: "Topics the registry is missing and cards to retest" },
+  capture: { args: "compare <a.capture.json> <b.capture.json> [--text]", does: "Compare two engine captures: measures their pictures locally (pixel difference when sizes match) and asks the registry what changed" },
+  "level-plan": { args: "check <plan.json> [--text] | sample", does: "Check a 2.5D level plan against its player capsule: route, narrowest squeeze, jumps, drops and landmark sightlines" },
   translate: { args: "[card-id ...] [--engine three|godot]", does: "How to reach cards' techniques in your engine, with source links into the pinned release; no ids lists engines and mapped cards" },
   diagnose: { args: "<description> [--image shot.png] [--region x,y,w,h] [--frames a.png,b.png,...] [--concept id] [--expected text] [--text]", does: "Measure a screenshot region and frame strip locally (PNG) and get a diagnosis packet for your agent" },
   "asset-check": { args: "[--model file.glb|file.gltf] [--report validator-report.json] [--req requirements.json]", does: "Check a 3D asset before import against your project's requirements; reads the files locally and sends only the fields the check needs" },
@@ -122,6 +124,20 @@ switch (cmd) {
   case "rankings": { const u = new URLSearchParams(); for (const k of ["engine", "task", "domain"]) if (opt(k)) u.set(k, opt(k)!); out(await call("/v1/rankings?" + u)); break; }
   case "gap": if (!pos[1]) fail("usage", "gap <words>"); out(await call("/v1/gaps", { method: "POST", body: JSON.stringify({ query: pos.slice(1).join(" "), ...(opt("wanted") ? { wanted: opt("wanted") } : {}) }) })); break;
   case "gaps": out(await call("/v1/gaps")); break;
+  case "capture": {
+    if (pos[1] !== "compare" || !pos[2] || !pos[3]) fail("usage", "capture compare <a.capture.json> <b.capture.json> [--text]");
+    const fs = await import("node:fs/promises"); const zlib = await import("node:zlib"); const dg = await import("../../packages/core/src/diagnose.ts"); const cp = await import("../../packages/core/src/captures.ts");
+    const load = async (f: string) => { let raw: unknown; try { raw = JSON.parse(await fs.readFile(f, "utf8")); } catch (e) { fail("usage", "cannot read " + f + ": " + (e as Error).message); } const p = cp.Capture.safeParse(raw); if (!p.success) fail("usage", f + " is not a capture: " + p.error.issues.map((i) => i.path.join(".") + " " + i.message).slice(0, 3).join("; ")); return p.data!; };
+    const pic = (c: any) => { if (!c.image) return null; const m = /^data:image\/png;base64,(.*)$/.exec(c.image.data_url); if (!m) return null; try { return dg.decodePng(new Uint8Array(Buffer.from(m[1], "base64")), (b) => new Uint8Array(zlib.inflateSync(b))); } catch { return null; } };
+    const A = await load(pos[2]), B = await load(pos[3]); const pa = pic(A), pb = pic(B);
+    const r: any = await call("/v1/captures/compare", { method: "POST", body: JSON.stringify({ a: cp.slimCapture(A, pa ? dg.measureImage(pa) : undefined), b: cp.slimCapture(B, pb ? dg.measureImage(pb) : undefined) }) });
+    let pixels: any = null; if (pa && pb) { try { const { heat, ...d } = cp.diffImages(pa, pb); pixels = d; } catch (e) { pixels = { error: (e as Error).message }; } }
+    if (argv.includes("--text")) out(r.text + (pixels && !pixels.error ? "\nPixels: " + Math.round(pixels.changed_share * 1000) / 10 + "% changed, mean change " + pixels.mean + ", largest " + pixels.max + "." : "")); else out({ ...r, pixels }); break; }
+  case "level-plan": {
+    if (pos[1] === "sample") { out(await call("/v1/level-plan/sample")); break; }
+    if (pos[1] !== "check" || !pos[2]) fail("usage", "level-plan check <plan.json> [--text], or level-plan sample");
+    const fs = await import("node:fs/promises"); let plan: unknown; try { plan = JSON.parse(await fs.readFile(pos[2], "utf8")); } catch (e) { fail("usage", "cannot read " + pos[2] + ": " + (e as Error).message); }
+    const r: any = await call("/v1/level-plan/check", { method: "POST", body: JSON.stringify(plan) }); out(argv.includes("--text") ? r.text : r); break; }
   case "translate": {
     const ids = pos.slice(1); out(ids.length ? await call("/v1/translate?cards=" + encodeURIComponent(ids.join(",")) + (opt("engine") ? "&engine=" + encodeURIComponent(opt("engine")!) : "")) : await call("/v1/engines")); break; }
   case "diagnose": {
