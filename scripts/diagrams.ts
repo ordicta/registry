@@ -52,6 +52,8 @@ export const DEMO_FOR: Record<string, string> = {
   "engine.transform-dirty-flags": "dirtyxform", "ai.dijkstra-safety-maps": "safetymap",
   "voxels.surface-nets": "surfnets", "physics.epa-penetration-depth": "epa", "networking.bit-packing-serialization": "bitpack",
   "rendering.screen-space-god-rays": "godrays", "animation.root-motion-extraction": "rootmotion",
+  "voxels.voxel-aabb-sweep": "aabbsweep", "rendering.histogram-auto-exposure": "autoexpo", "networking.ping-clock-estimation": "clocksync",
+  "animation.easing-functions": "easing",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

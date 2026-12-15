@@ -1,0 +1,33 @@
+{
+  "id": "lighting.split-sum-ibl",
+  "generator": "content/cards/lighting/split-sum-ibl.visual.ts",
+  "generator_sha256": "3a023c2e42d07460aaead8bacadfc0afa149fa6a0f8cbf57e9bc3bf97d0a16f1",
+  "seed": 1,
+  "params": {
+    "roughness": "0, 0.25, 0.5, 0.75, 1",
+    "samples": 256,
+    "lut": "24 x 24"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two rows of five glossy spheres against a dark background, lit only by a pale sky above a dark checkered ground. From left to right the roughness rises from 0 to 1: the first sphere is a mirror showing a sharp horizon line and the ground checks, and each sphere after it shows a softer, wider blur of the same sky until the last is an even soft glow. The top row is a dielectric with faint reflections that brighten towards the edges, the bottom row a metal with strong coloured reflections.",
+  "domain": "lighting",
+  "hero": {
+    "file": "split-sum-ibl.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 46410
+  },
+  "thumb": {
+    "file": "split-sum-ibl.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16480
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 21.1
+  }
+}

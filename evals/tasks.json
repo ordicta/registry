@@ -478,5 +478,25 @@
  {
   "query": "character feet slide because the walk animation and movement speed do not match",
   "expect": "animation.root-motion-extraction"
+ },
+ {
+  "query": "my player box tunnels through thin voxel walls or snags on edges when moving fast",
+  "expect": "voxels.voxel-aabb-sweep"
+ },
+ {
+  "query": "the screen should slowly brighten when walking from bright sunlight into a dark cave, like eyes adjusting",
+  "expect": "rendering.histogram-auto-exposure"
+ },
+ {
+  "query": "rough metal should reflect a blurry version of the sky environment map in real time",
+  "expect": "lighting.split-sum-ibl"
+ },
+ {
+  "query": "how does the client measure ping and estimate what time it is on the server",
+  "expect": "networking.ping-clock-estimation"
+ },
+ {
+  "query": "UI panels slide in linearly and feel stiff, add overshoot or a bounce at the end",
+  "expect": "animation.easing-functions"
  }
 ]

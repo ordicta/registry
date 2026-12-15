@@ -1,0 +1,33 @@
+{
+  "id": "voxels.voxel-aabb-sweep",
+  "generator": "content/cards/voxels/voxel-aabb-sweep.visual.ts",
+  "generator_sha256": "a59800faebf0a3244b9a4537babc434f43a9e987c258aee24e0a3fdaae253f53",
+  "seed": 5,
+  "params": {
+    "columns": "16 x 8",
+    "box": 0.8,
+    "steps": 90
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Blocky voxel terrain in purple and blue tones, a field of square columns of different heights seen from above at an angle. An orange box has been swept across it from left to right: semi-transparent copies of the box mark its position every few steps, and a glowing orange line traces its centre, dropping onto the ground, sliding along the top of the columns, hopping up when a taller column blocks it and dropping down the far side, without ever passing into a solid voxel.",
+  "domain": "voxels",
+  "hero": {
+    "file": "voxel-aabb-sweep.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 60278
+  },
+  "thumb": {
+    "file": "voxel-aabb-sweep.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 18858
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 3.4
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "networking.ping-clock-estimation",
+  "generator": "content/cards/networking/ping-clock-estimation.visual.ts",
+  "generator_sha256": "90e79554946d8dd1a4d6561d7201a59adb3952c785072ad2f0dcc6fd485bacc6",
+  "seed": 9,
+  "params": {
+    "seconds": 30,
+    "pingInterval": 0.1,
+    "rttWindow": 50,
+    "errorWindow": 20
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two stacked line charts over 30 seconds on a dark background. The top chart shows round-trip time samples as scattered dots around 90 milliseconds, rising to about 170 milliseconds between 12 and 20 seconds, with a smooth blue moving-average line that follows the rise and fall a few seconds late and a faint band for the jitter. The bottom chart shows the server's reported error, the upstream delay, as dots around 40 milliseconds rising to 120, with an orange average line that reacts faster than the round-trip average because it uses a shorter window.",
+  "domain": "networking",
+  "hero": {
+    "file": "ping-clock-estimation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 69390
+  },
+  "thumb": {
+    "file": "ping-clock-estimation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23398
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1
+  }
+}

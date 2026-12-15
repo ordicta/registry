@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -245,3 +245,131 @@
       url: "https://guillaumeblanc.github.io/ozz-animation/samples/motion_extraction/"
     - title: "ozz-animation, Motion playback sample"
       url: "https://guillaumeblanc.github.io/ozz-animation/samples/motion_playback/"
+- key: R201
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "voxel-aabb-sweep index.js: the sweep loop"
+      url: "https://github.com/fenomas/voxel-aabb-sweep/blob/031a033d724cbf1a60b3ad9fb8ea37dcbedfa807/index.js#L23-L73"
+    - title: "voxel-aabb-sweep index.js: sweep setup per axis"
+      url: "https://github.com/fenomas/voxel-aabb-sweep/blob/031a033d724cbf1a60b3ad9fb8ea37dcbedfa807/index.js#L80-L104"
+    - title: "voxel-aabb-sweep index.js: leading-face test"
+      url: "https://github.com/fenomas/voxel-aabb-sweep/blob/031a033d724cbf1a60b3ad9fb8ea37dcbedfa807/index.js#L109-L143"
+    - title: "voxel-aabb-sweep index.js: handling a hit"
+      url: "https://github.com/fenomas/voxel-aabb-sweep/blob/031a033d724cbf1a60b3ad9fb8ea37dcbedfa807/index.js#L148-L184"
+    - title: "voxel-aabb-sweep index.js: stepping forward"
+      url: "https://github.com/fenomas/voxel-aabb-sweep/blob/031a033d724cbf1a60b3ad9fb8ea37dcbedfa807/index.js#L189-L211"
+    - title: "voxel-aabb-sweep index.js: public sweep function"
+      url: "https://github.com/fenomas/voxel-aabb-sweep/blob/031a033d724cbf1a60b3ad9fb8ea37dcbedfa807/index.js#L222-L251"
+- key: R202
+  date: "paper and repositories consulted 15 Dec 2026"
+  licence: "paper and repositories' pages, no reuse assumed"
+  links:
+    - title: "John Amanatides and Andrew Woo, A Fast Voxel Traversal Algorithm for Ray Tracing (1987)"
+      url: "https://www.eecs.yorku.ca/~amana/research/grid.pdf"
+    - title: "fast-voxel-raycast, the ray walk the sweep is built on"
+      url: "https://github.com/fenomas/fast-voxel-raycast"
+    - title: "noa, the voxel engine that uses this sweep for its physics"
+      url: "https://github.com/fenomas/noa"
+- key: R203
+  date: "commit of 15 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "bevy auto_exposure.wesl: pixel to bin"
+      url: "https://github.com/bevyengine/bevy/blob/bb65af814ec54425c7953d1dfb2e43533ed79d13/crates/bevy_post_process/src/auto_exposure/auto_exposure.wesl#L91-L108"
+    - title: "bevy auto_exposure.wesl: histogram pass"
+      url: "https://github.com/bevyengine/bevy/blob/bb65af814ec54425c7953d1dfb2e43533ed79d13/crates/bevy_post_process/src/auto_exposure/auto_exposure.wesl#L127-L164"
+    - title: "bevy auto_exposure.wesl: average pass"
+      url: "https://github.com/bevyengine/bevy/blob/bb65af814ec54425c7953d1dfb2e43533ed79d13/crates/bevy_post_process/src/auto_exposure/auto_exposure.wesl#L167-L209"
+    - title: "bevy auto_exposure.wesl: target and adaptation"
+      url: "https://github.com/bevyengine/bevy/blob/bb65af814ec54425c7953d1dfb2e43533ed79d13/crates/bevy_post_process/src/auto_exposure/auto_exposure.wesl#L212-L249"
+    - title: "bevy settings.rs: defaults"
+      url: "https://github.com/bevyengine/bevy/blob/bb65af814ec54425c7953d1dfb2e43533ed79d13/crates/bevy_post_process/src/auto_exposure/settings.rs#L132-L143"
+- key: R204
+  date: "articles, course notes and release notes consulted 15 Dec 2026"
+  licence: "articles and course notes, no reuse assumed"
+  links:
+    - title: "Krzysztof Narkowicz, Automatic Exposure"
+      url: "https://knarkowicz.wordpress.com/2016/01/09/automatic-exposure/"
+    - title: "Sebastien Lagarde and Charles de Rousiers, Moving Frostbite to Physically Based Rendering (SIGGRAPH 2014 course notes)"
+      url: "https://seblagarde.wordpress.com/wp-content/uploads/2015/07/course_notes_moving_frostbite_to_pbr_v32.pdf"
+    - title: "Bevy 0.14 release notes, auto exposure"
+      url: "https://bevy.org/news/bevy-0-14/"
+- key: R205
+  date: "commits of 15 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "glTF-IBL-Sampler filter.frag: GGX importance sample"
+      url: "https://github.com/KhronosGroup/glTF-IBL-Sampler/blob/bd32f8a9ae502df5797ad18c705312eda247dbfd/lib/source/shaders/filter.frag#L156-L177"
+    - title: "glTF-IBL-Sampler filter.frag: filtered importance sampling"
+      url: "https://github.com/KhronosGroup/glTF-IBL-Sampler/blob/bd32f8a9ae502df5797ad18c705312eda247dbfd/lib/source/shaders/filter.frag#L278-L302"
+    - title: "glTF-IBL-Sampler filter.frag: prefiltering one texel"
+      url: "https://github.com/KhronosGroup/glTF-IBL-Sampler/blob/bd32f8a9ae502df5797ad18c705312eda247dbfd/lib/source/shaders/filter.frag#L304-L366"
+    - title: "glTF-IBL-Sampler filter.frag: BRDF lookup table"
+      url: "https://github.com/KhronosGroup/glTF-IBL-Sampler/blob/bd32f8a9ae502df5797ad18c705312eda247dbfd/lib/source/shaders/filter.frag#L385-L426"
+    - title: "glTF-IBL-Sampler lib.cpp: roughness per mip"
+      url: "https://github.com/KhronosGroup/glTF-IBL-Sampler/blob/bd32f8a9ae502df5797ad18c705312eda247dbfd/lib/source/lib.cpp#L988-L994"
+    - title: "glTF-Sample-Renderer ibl.glsl: Fresnel term from the table"
+      url: "https://github.com/KhronosGroup/glTF-Sample-Renderer/blob/57378065370e8f435b929a9f7dc9f15fa9f8a3a7/source/Renderer/shaders/ibl.glsl#L37-L54"
+    - title: "glTF-Sample-Renderer ibl.glsl: radiance lookup"
+      url: "https://github.com/KhronosGroup/glTF-Sample-Renderer/blob/57378065370e8f435b929a9f7dc9f15fa9f8a3a7/source/Renderer/shaders/ibl.glsl#L56-L66"
+- key: R206
+  date: "course notes, sketch and article consulted 15 Dec 2026"
+  licence: "course notes, sketch and article, no reuse assumed"
+  links:
+    - title: "Brian Karis, Real Shading in Unreal Engine 4 (SIGGRAPH 2013 course notes)"
+      url: "https://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf"
+    - title: "Mark Colbert and Jaroslav Krivanek, Real-time Shading with Filtered Importance Sampling (SIGGRAPH 2007 sketch)"
+      url: "https://cgg.mff.cuni.cz/~jaroslav/papers/2007-sketch-fis/Final_sap_0073.pdf"
+    - title: "Bruno Opsenica, Image Based Lighting with Multiple Scattering"
+      url: "https://bruop.github.io/ibl/"
+- key: R207
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Mirror NetworkTime.cs: sending pings"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Core/NetworkTime.cs#L158-L176"
+    - title: "Mirror NetworkTime.cs: server pong"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Core/NetworkTime.cs#L183-L205"
+    - title: "Mirror NetworkTime.cs: handling the pong"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Core/NetworkTime.cs#L210-L224"
+    - title: "Mirror NetworkTime.cs: predicted time"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Core/NetworkTime.cs#L125-L131"
+    - title: "Mirror ExponentialMovingAverage.cs: averaging weight"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Core/Tools/ExponentialMovingAverage.cs#L17-L25"
+    - title: "Mirror ExponentialMovingAverage.cs: adding a sample"
+      url: "https://github.com/MirrorNetworking/Mirror/blob/ff17fbdad17dd9229a9fb1e1ffd7ee58ce33e1f8/Assets/Mirror/Core/Tools/ExponentialMovingAverage.cs#L27-L43"
+- key: R208
+  date: "article and RFC consulted 15 Dec 2026"
+  licence: "encyclopedia article (CC BY-SA) and RFC, no reuse assumed"
+  links:
+    - title: "Cristian's algorithm (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Cristian%27s_algorithm"
+    - title: "RFC 5905, Network Time Protocol Version 4"
+      url: "https://www.rfc-editor.org/rfc/rfc5905"
+- key: R209
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "tween.js Easing.ts: quadratic family"
+      url: "https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/src/Easing.ts#L29-L43"
+    - title: "tween.js Easing.ts: back"
+      url: "https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/src/Easing.ts#L184-L200"
+    - title: "tween.js Easing.ts: bounce"
+      url: "https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/src/Easing.ts#L202-L223"
+    - title: "tween.js Easing.ts: generatePow"
+      url: "https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/src/Easing.ts#L225-L242"
+    - title: "tween.js Tween.ts: the update"
+      url: "https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/src/Tween.ts#L552-L579"
+    - title: "tween.js Tween.ts: applying the amount"
+      url: "https://github.com/tweenjs/tween.js/blob/09f2a635d7021d4f0c6be50a182ebc5be79ee2ba/src/Tween.ts#L641-L677"
+- key: R210
+  date: "book chapter, author's page and user guide consulted 15 Dec 2026"
+  licence: "book chapter and documentation, no reuse assumed"
+  links:
+    - title: "Robert Penner, Motion, Tweening, and Easing (chapter 7 of Robert Penner's Programming Macromedia Flash MX)"
+      url: "https://robertpenner.com/easing/penner_chapter7_tweening.pdf"
+    - title: "Robert Penner's Easing Functions"
+      url: "https://robertpenner.com/easing/"
+    - title: "tween.js user guide"
+      url: "https://tweenjs.github.io/tween.js/"

@@ -1,0 +1,33 @@
+{
+  "id": "animation.easing-functions",
+  "generator": "content/cards/animation/easing-functions.visual.ts",
+  "generator_sha256": "9c081cd8bc0f8dcad5160cf992dc363479798d0e486b67ca61754915e8847364",
+  "seed": 1,
+  "params": {
+    "families": 10,
+    "form": "Out",
+    "dots": 13
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A grid of ten small graphs, two rows of five, each plotting an easing curve from 0 to 1 in its Out form: linear, quadratic, cubic, quintic, sinusoidal, exponential, circular, back, elastic and bounce. Each curve is a glowing line with dots at equal time steps along it. The dots are evenly spaced on the linear curve, bunch up towards the end on the steep polynomial and exponential curves, and on back and elastic the line rises above the dashed line at 1 before settling, while bounce hits the top line four times in shrinking hops.",
+  "domain": "animation",
+  "hero": {
+    "file": "easing-functions.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 51886
+  },
+  "thumb": {
+    "file": "easing-functions.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19428
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}

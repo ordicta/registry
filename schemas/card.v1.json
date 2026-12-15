@@ -342,7 +342,12 @@
             "epa",
             "bitpack",
             "godrays",
-            "rootmotion"
+            "rootmotion",
+            "aabbsweep",
+            "autoexpo",
+            "splitsum",
+            "clocksync",
+            "easing"
           ]
         },
         "animated": {

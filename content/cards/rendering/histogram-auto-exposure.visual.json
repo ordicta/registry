@@ -1,0 +1,33 @@
+{
+  "id": "rendering.histogram-auto-exposure",
+  "generator": "content/cards/rendering/histogram-auto-exposure.visual.ts",
+  "generator_sha256": "1465be077d66c9f1f155696ea3e5bbcbbd72519fe5accd821b37ac60acc1fdc1",
+  "seed": 3,
+  "params": {
+    "bins": 128,
+    "range": "-8..20 EV100",
+    "filter": "10..90%"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two copies of the same high dynamic range scene side by side: a rocky cave wall around an opening onto a bright sky with a sun and a green valley. On the left, exposed from the plain mean brightness, the cave wall is almost black and only the sky is visible. On the right, exposed from the histogram average with the darkest and brightest tenth of pixels ignored, the rock texture is clearly visible while the sky and sun blow out to white. Below, a bar histogram of brightness in EV100 with a tall group of bars for the cave and a smaller group for the sky, and the metered average marked between them.",
+  "domain": "rendering",
+  "hero": {
+    "file": "histogram-auto-exposure.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 39146
+  },
+  "thumb": {
+    "file": "histogram-auto-exposure.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13622
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 4.3
+  }
+}

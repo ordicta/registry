@@ -119,4 +119,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   bitpack: () => import("./bitpack.ts").then((m) => m.default),
   godrays: () => import("./godrays.ts").then((m) => m.default),
   rootmotion: () => import("./rootmotion.ts").then((m) => m.default),
+  aabbsweep: () => import("./aabbsweep.ts").then((m) => m.default),
+  autoexpo: () => import("./autoexpo.ts").then((m) => m.default),
+  splitsum: () => import("./splitsum.ts").then((m) => m.default),
+  clocksync: () => import("./clocksync.ts").then((m) => m.default),
+  easing: () => import("./easing.ts").then((m) => m.default),
 };
