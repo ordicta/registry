@@ -1,3 +1,4 @@
+import "./guide.css";
 import { marked } from "marked";
 import DOMPurify from "dompurify";
 import { DOMAIN_COLORS } from "../../../packages/diagrams/src/palette.ts";
@@ -41,6 +42,7 @@ async function gallery() {
   const params = new URLSearchParams(location.search);
   if (!domains.length) domains = (await api("/v1/domains")).items;
   main.innerHTML = '<section class="hero"><canvas class="hero-art" aria-hidden="true"></canvas><div class="hero-in"><p class="eyebrow">Ordicta subsystem registry</p><h1>How game systems actually work</h1><p class="lede">Plain notes on ' + domains.reduce((n, d) => n + d.cards, 0) + ' engine and game techniques, each with a diagram and the exact lines of open-source code it describes, pinned to a commit.</p></div></section>' +
+    '<nav class="home-guide" aria-label="Guides and tools"><a href="/vocabulary"><b>Vocabulary</b><span>A glossary of game development terms by category</span></a><a href="/pipeline"><b>Industry pipeline</b><span>Production phases, gates and art, code, audio and QA pipelines</span></a><a href="/gdd"><b>GDD generator</b><span>Answer guided questions and get a game design document</span></a><a href="/level-plan"><b>Level plan</b><span>Paint a level and check the player can get through</span></a><a href="/captures"><b>Editor compare</b><span>Compare two captures from the editor</span></a></nav>' +
     '<form class="search" role="search"><label for="q" class="skip">Search cards</label><input id="q" type="search" name="q" placeholder="Search, or describe it: the jump feels floaty" autocomplete="off" enterkeyhint="search" value="' + esc(params.get("q")) + '"></form>' +
     '<div class="chips" role="group" aria-label="Filter by domain"><button class="chip" data-d="" aria-pressed="' + !params.get("domain") + '">All</button>' + domains.map((d) => '<button class="chip"' + dstyle(d.domain) + ' data-d="' + esc(d.domain) + '" aria-pressed="' + (params.get("domain") === d.domain) + '"><i></i>' + esc(label(d.domain)) + " <b>" + d.cards + "</b></button>").join("") + "</div>" +
     '<div class="reading-host"></div><h2 class="skip">Cards</h2><p class="count" aria-live="polite"></p><div class="grid"></div>';
@@ -325,7 +327,9 @@ async function vocabularyPage() {
   const r = await api("/v1/vocabulary");
   const kinds = Object.keys(KIND_NAMES).filter((k) => r.items.some((c: any) => c.kind === k));
   const ul = (xs: string[]) => '<ul>' + xs.map((x) => '<li>' + esc(x) + '</li>').join("") + '</ul>';
-  main.innerHTML = '<article class="detail wide vocab"><header class="page-head"><p class="eyebrow">Vocabulary</p><h1>Words for what you see and feel</h1><p class="lede">' + r.count + ' concepts that connect everyday words to the settings an agent can change and the signs that something is off. Search uses them to read requests like "the jump feels floaty".</p></header>' +
+  const gl = await import("./vocabplus.ts");
+  main.innerHTML = '<article class="detail wide vocab"><header class="page-head"><p class="eyebrow">Vocabulary</p><h1>The language of making games</h1><p class="lede">A glossary of ' + gl.TERMS.length + ' game development terms, plus ' + r.count + ' concepts that connect everyday words to the settings an agent can change and the signs that something is off. Search uses them to read requests like "the jump feels floaty".</p><p class="note"><a href="#glossary">Jump to the glossary</a> &middot; <a href="/pipeline">Industry pipeline</a> &middot; <a href="/gdd">Game design document generator</a></p></header>' +
+    gl.glossaryHtml() + '<section class="concepts-head" id="concepts"><h2>Words for what you see and feel</h2><p class="lede">' + r.count + ' concepts that connect everyday descriptions to settings, signs and checks.</p></section>' +
     '<nav class="chips" aria-label="Jump to a group">' + kinds.map((k) => '<a class="chip" href="#kind-' + k + '">' + esc(KIND_NAMES[k]) + '</a>').join("") + '</nav>' +
     kinds.map((k) => '<section class="vk" id="kind-' + k + '"><h2>' + esc(KIND_NAMES[k]) + '</h2>' + r.items.filter((c: any) => c.kind === k).map((c: any) =>
       '<details class="concept" id="' + esc(c.id) + '"><summary><b>' + esc(c.label) + '</b><span class="src">' + esc(c.id) + '</span><span class="ph">"' + esc(c.phrases[0]) + '"</span></summary><p>' + esc(c.meaning) + '</p>' +
@@ -335,6 +339,7 @@ async function vocabularyPage() {
       '<dl class="rd-dl"><dt>Could also be</dt><dd>' + esc(c.competing) + '</dd><dt>One check</dt><dd>' + esc(c.check) + '</dd>' + (c.gap ? '<dt>Gap</dt><dd>' + esc(c.gap) + '</dd>' : "") + '</dl>' +
       (c.cards.length ? '<div class="actions">' + c.cards.map((id: string) => '<a class="btn" href="/cards/' + esc(id) + '">' + esc(id) + '</a>').join("") + '</div>' : "") +
       '<p class="note"><a href="/v1/vocabulary/' + esc(c.id) + '">JSON</a></p></details>').join("") + '</section>').join("") + '</article>';
+  gl.bindGlossary(main);
   const open = () => { const id = decodeURIComponent(location.hash.slice(1)); const el = id ? document.getElementById(id) : null; if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); } };
   open(); addEventListener("hashchange", open); cleanups.push(() => removeEventListener("hashchange", open));
 }
@@ -356,6 +361,8 @@ async function route() {
     else if (p.startsWith("/skills/")) { setNav("/skills"); await skillPage(main, decodeURIComponent(p.slice(8)), { api, esc, toast }); }
     else if (p === "/agents") agents();
     else if (p === "/vocabulary") await vocabularyPage();
+    else if (p === "/pipeline") { setNav("/pipeline"); document.title = "Industry pipeline - Subsystem Registry"; (await import("./pipeline.ts")).pipelinePage(main); }
+    else if (p === "/gdd") { setNav("/gdd"); document.title = "Game design document generator - Subsystem Registry"; await (await import("./gddpage.ts")).gddPage(main, toast); }
     else if (p === "/start") await startPage();
     else if (p === "/slice") { setNav("/slice"); document.title = "Playable slice - Subsystem Registry"; cleanups.push((await import("./slice.ts")).slicePage(main, toast)); }
     else if (p === "/looks") { setNav("/looks"); document.title = "Compare looks - Subsystem Registry"; (await import("./looks.ts")).looksPage(main, toast); }

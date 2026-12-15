@@ -4,6 +4,8 @@ import { checkVisuals } from "../../core/src/visuals.ts";
 import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { validateVocabulary, type Concept } from "../../core/src/vocabulary.ts";
+import { validateGlossary, validatePipeline } from "../../core/src/glossary.ts";
+import { GDD_SECTIONS } from "../../core/src/gdd.ts";
 import { loadEngines } from "./engines.ts";
 import { validateTestSpec, type TestSpec } from "../../core/src/cardtests.ts";
 import { validateColdTest, type ColdTest } from "../../core/src/coldtest.ts";
@@ -55,10 +57,19 @@ export async function validateAll(root = "content") {
   const sk = await loadSkills(ids, new Set(sh.shaders.map((s) => s.id)), root + "/skills/skills.yaml");
   const g = await loadGoals(cards, p.packs, root + "/goals");
   const v = loadVocabulary(ids, root + "/vocabulary/concepts.yaml");
+  const gl = loadJson(root + "/vocabulary/glossary.json");
+  const gle = gl.missing ? [] : gl.error ? [{ file: root + "/vocabulary/glossary.json", code: "E_JSON", message: gl.error }] : validateGlossary(gl.data, ids, new Set(v.concepts.map((c) => c.id)), root + "/vocabulary/glossary.json").errors;
+  const pl = loadJson(root + "/pipeline/pipeline.json");
+  const ple = pl.missing ? [] : pl.error ? [{ file: root + "/pipeline/pipeline.json", code: "E_JSON", message: pl.error }] : validatePipeline(pl.data, new Set((gl.data?.terms ?? []).map((x: any) => x.id)), ids, new Set(GDD_SECTIONS.map((s) => s.id)), root + "/pipeline/pipeline.json").errors;
   const t = loadTests(ids, root + "/tests");
   const ct = loadColdTests(ids, root + "/coldtests");
   const en = loadEngines(ids, root + "/engines");
-  return { cards, packs: p.packs, goals: g.goals, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, concepts: v.concepts, tests: t.tests, coldTests: ct.records, engines: en.engines, errors: [...errors, ...ct.errors, ...en.errors, ...p.errors, ...g.errors, ...sh.errors, ...sk.errors, ...v.errors, ...t.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
+  return { cards, packs: p.packs, goals: g.goals, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, concepts: v.concepts, tests: t.tests, coldTests: ct.records, engines: en.engines, errors: [...errors, ...ct.errors, ...en.errors, ...p.errors, ...g.errors, ...sh.errors, ...sk.errors, ...v.errors, ...gle, ...ple, ...t.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
+}
+
+function loadJson(file: string): { data?: any; missing?: boolean; error?: string } {
+  if (!existsSync(file)) return { missing: true };
+  try { return { data: JSON.parse(readFileSync(file, "utf8")) }; } catch (e) { return { error: (e as Error).message }; }
 }
 
 /** The vocabulary is optional for a content tree (test fixtures have none); when present it must validate. */

@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "phases": [
+    {
+      "id": "concept", "name": "Concept", "short": "Decide what the game is and who it is for.",
+      "purpose": "Explore ideas cheaply and settle on a clear pitch: the core idea, the audience, the platform and what makes the game worth making. Most ideas are dropped or reshaped here, which is far cheaper than later.",
+      "outputs": ["A one-page pitch or concept document: hook, genre, audience, platform, comparable games", "Mood boards and early concept art", "A first list of design pillars", "A rough estimate of team, time and budget"],
+      "exit": ["The pitch can be explained in a few sentences and people understand it", "Target audience and platforms are named", "Key risks are listed", "A decision is made to fund or start pre-production, or to stop"],
+      "roles": ["Game director or lead designer", "Producer", "Concept artist", "Technical lead (feasibility)"],
+      "gdd": ["pitch", "genre", "pillars", "platforms"],
+      "terms": ["concept-phase", "pitch", "vision", "design-pillar", "greenlight"],
+      "cards": []
+    },
+    {
+      "id": "pre-production", "name": "Pre-production", "short": "Prove the idea, plan the work and set up pipelines.",
+      "purpose": "Turn the pitch into a plan. The team writes the first game design document, tests risky ideas with prototypes, chooses the engine and tools, sets up the asset pipeline and version control, and estimates scope and schedule.",
+      "outputs": ["Game design document (first full version)", "Technical design and engine choice", "Art style guide and style targets", "Prototypes of the riskiest mechanics", "Production plan: scope, milestones, staffing, budget and risks", "Pipeline and tool setup, including version control and build automation"],
+      "exit": ["The core idea has been shown to work in a prototype", "The main technical risks have a plan", "Scope, milestones and budget are agreed", "Pipelines for art, code, audio and QA are working end to end"],
+      "roles": ["Producer", "Lead designer", "Technical director or lead programmer", "Art director", "Audio lead", "QA lead"],
+      "gdd": ["core-loop", "mechanics", "tech", "scope", "risks"],
+      "terms": ["pre-production", "game-design-document", "prototype", "scope", "risk-register", "asset-pipeline", "version-control"],
+      "cards": ["engine.hot-reload"]
+    },
+    {
+      "id": "prototype", "name": "Prototype", "short": "Build rough playable tests of the core idea.",
+      "purpose": "Answer specific questions quickly with rough, disposable builds: is the core loop fun, does the control scheme work, can the technology do what the design needs. Art is placeholder and code may be thrown away.",
+      "outputs": ["Playable prototypes, often several, each testing one question", "Notes from playtests", "Decisions on mechanics to keep, change or drop"],
+      "exit": ["The core loop is fun with placeholder art", "Controls feel responsive", "Each major risk tested has a clear answer", "Findings are written into the design document"],
+      "roles": ["Gameplay programmers", "Designers", "Playtesters"],
+      "gdd": ["core-loop", "mechanics", "controls"],
+      "terms": ["prototype", "iteration", "playtesting", "greyboxing", "core-loop"],
+      "cards": ["gameplay.platformer-game-feel", "tooling.fixed-timestep"]
+    },
+    {
+      "id": "vertical-slice", "name": "Vertical slice", "short": "Build one short section at final quality.",
+      "purpose": "Make a few minutes of the game at the quality the final game should reach, across gameplay, art, audio, UI and performance. It proves the pipelines can produce final-quality content and shows publishers, platform holders or investors what the game will be.",
+      "outputs": ["A polished, playable section of the game", "Final-quality sample assets made through the real pipeline", "Measured production times for typical assets and levels", "Updated schedule and budget based on measured effort", "Performance measurements on target hardware"],
+      "exit": ["The slice plays at the intended quality from start to finish", "Assets went through the real pipeline without manual fixes", "Production rates are measured and the schedule is updated", "A greenlight decision is made for full production"],
+      "roles": ["Whole core team", "Producer", "QA"],
+      "gdd": ["core-loop", "art", "audio", "levels", "tech"],
+      "terms": ["vertical-slice", "greenlight", "gate", "milestone", "mvp"],
+      "cards": ["tooling.scripted-flythrough-benchmark", "tooling.frame-profiler"]
+    },
+    {
+      "id": "production", "name": "Production", "short": "Make the rest of the content to the slice's standard.",
+      "purpose": "The longest stage. The team builds levels, art, animation, audio, UI and systems to the standard set by the vertical slice, in milestones, while testing continuously. Scope is watched closely and cut when needed.",
+      "outputs": ["Levels, characters, environments, animations and effects", "Music, sound effects and voice recordings", "Gameplay systems and UI", "Regular playable builds", "Updated design document"],
+      "exit": ["Each milestone's planned content is delivered and reviewed", "Builds are stable enough to playtest", "Scope still fits the schedule and budget"],
+      "roles": ["Programmers", "Artists and animators", "Level and game designers", "Audio team", "QA", "Producers", "Outsource partners"],
+      "gdd": ["mechanics", "progression", "economy", "levels", "narrative", "art", "audio"],
+      "terms": ["production-phase", "milestone", "sprint", "scope-creep", "crunch-free-planning", "outsourcing"],
+      "cards": ["engine.channel-lane-asset-streaming", "tooling.gltf-vertex-welding"]
+    },
+    {
+      "id": "alpha", "name": "Alpha (feature complete)", "short": "All features are in and playable.",
+      "purpose": "Reach the point where every planned feature is implemented and the game can be played from start to finish, even if some content is placeholder and many bugs remain. From here the focus shifts from adding features to finishing content and fixing problems.",
+      "outputs": ["A build with all features implemented", "A full playthrough path", "A prioritised bug list"],
+      "exit": ["All planned features are implemented (feature complete)", "The game can be played from start to end", "No feature work remains beyond fixes and polish", "Known issues are logged and prioritised"],
+      "roles": ["Programmers", "Designers", "QA", "Producer"],
+      "gdd": ["mechanics", "progression", "scope"],
+      "terms": ["alpha", "feature-complete", "blocker", "triage"],
+      "cards": []
+    },
+    {
+      "id": "beta", "name": "Beta (content complete)", "short": "All content is in; fix, balance and polish.",
+      "purpose": "All content is in the game. Work focuses on fixing bugs, balancing, performance, accessibility, localisation and polish. External testing, such as closed or open betas, often happens here.",
+      "outputs": ["Content-complete build", "Balance and tuning changes", "Localised text", "Performance fixes on each platform", "External playtest feedback"],
+      "exit": ["All content is in (content complete)", "No blocker or critical bugs remain open", "Performance targets are met on each target platform", "Localisation, accessibility options and platform requirements are in"],
+      "roles": ["QA", "Programmers", "Designers (balancing)", "Localisation", "Platform or publishing partners"],
+      "gdd": ["economy", "progression", "platforms", "narrative"],
+      "terms": ["beta", "content-complete", "balance-testing", "localisation-testing", "performance-testing", "regression-testing"],
+      "cards": ["tooling.headless-balance-bots"]
+    },
+    {
+      "id": "release-candidate", "name": "Release candidate and gold", "short": "Prepare the final build and pass certification.",
+      "purpose": "Produce builds believed ready for release and test them fully. On consoles the build is submitted to the platform holder for certification against its technical requirements. The approved final build is the gold master, a term from disc manufacturing that is still used for digital releases.",
+      "outputs": ["Release candidate builds", "Certification submissions and fixes", "Age ratings", "Store listings, trailers and launch materials", "Day-one patch if needed"],
+      "exit": ["No release-blocking bugs remain", "Certification is passed on each console platform", "Age ratings and store pages are approved", "The final build is approved for release"],
+      "roles": ["QA and certification testers", "Programmers", "Producer", "Marketing and publishing"],
+      "gdd": ["platforms", "monetisation"],
+      "terms": ["release-candidate", "gold-master", "certification", "tcr", "submission", "rating", "day-one-patch"],
+      "cards": []
+    },
+    {
+      "id": "launch", "name": "Launch", "short": "Release the game and support the first days.",
+      "purpose": "Release the game on the planned platforms and respond quickly to problems found by players, often with a day-one or first-week patch. The team watches crashes, reviews and player feedback.",
+      "outputs": ["Released builds on each platform", "Launch patch if needed", "Crash and performance reports", "Community and support responses"],
+      "exit": ["The game is available on all planned platforms", "Critical launch issues are fixed", "Monitoring for crashes and performance is working"],
+      "roles": ["Producer", "Programmers", "QA", "Community management", "Marketing"],
+      "gdd": ["platforms", "monetisation"],
+      "terms": ["launch", "day-one-patch", "crash-reporting", "soft-launch", "early-access"],
+      "cards": []
+    },
+    {
+      "id": "live-ops", "name": "Live ops and post-launch", "short": "Keep the game healthy and add content over time.",
+      "purpose": "After launch, fix issues, release patches, and for games designed for ongoing play, run events, seasons and new content. Some games end here with a final patch; others continue for years.",
+      "outputs": ["Patches and hotfixes", "New content, events or DLC", "Analytics reports and balance changes", "A postmortem"],
+      "exit": ["Support commitments are met", "Each update is tested and, where needed, re-certified", "Lessons are recorded in a postmortem"],
+      "roles": ["Live ops team", "Community management", "Programmers", "Designers", "QA", "Analytics"],
+      "gdd": ["monetisation", "scope", "risks"],
+      "terms": ["live-ops", "patch", "season", "dlc", "analytics", "retention", "postmortem"],
+      "cards": []
+    }
+  ],
+  "tracks": [
+    {
+      "id": "art", "name": "Art asset pipeline", "summary": "How a visual asset gets from an idea to the game. Not every asset needs every step: props skip rigging, and 2D sprites skip UVs and 3D modelling.",
+      "steps": [
+        {"name": "Concept", "does": "Explore the look with sketches and paintings, guided by the art style guide.", "output": "Approved concept art"},
+        {"name": "Blockout", "does": "Build a rough model at the right size and place it in the level to check scale and silhouette.", "output": "Blockout mesh in engine"},
+        {"name": "Model", "does": "Build the detailed model, often sculpted and then retopologised into a clean, efficient mesh.", "output": "High-poly sculpt and game-ready mesh"},
+        {"name": "UV unwrap", "does": "Flatten the mesh surface into UV space so textures can be applied without stretching.", "output": "Mesh with UVs"},
+        {"name": "Texture and material", "does": "Paint or generate colour and material maps, often baking normal and ambient occlusion maps from the high-poly sculpt.", "output": "Textures and material setup"},
+        {"name": "Rig", "does": "For characters and moving objects, build a skeleton and controls and bind the mesh to it.", "output": "Rigged model"},
+        {"name": "Animate", "does": "Create animation clips or set up procedural animation.", "output": "Animation clips"},
+        {"name": "Import and validate", "does": "Bring the asset into the engine, check scale, pivots, naming, materials and budgets, and fix problems.", "output": "Engine asset passing checks"},
+        {"name": "LOD and optimisation", "does": "Create simpler versions for distance, set up collision, and check performance in the level.", "output": "Optimised asset with LODs"},
+        {"name": "Review and polish", "does": "Review in context under game lighting, then fix and polish.", "output": "Approved final asset"}
+      ],
+      "terms": ["asset-pipeline", "blockout", "modelling", "sculpting", "retopology", "uv-mapping", "baking-maps", "rigging", "import", "lod"],
+      "cards": ["tooling.gltf-vertex-welding", "geometry.mesh-simplification", "rendering.instanced-lod-selection"],
+      "gdd": ["art"]
+    },
+    {
+      "id": "code", "name": "Code, build and CI pipeline", "summary": "How code changes become tested builds. The aim is that every change is built and tested automatically, so problems are found early.",
+      "steps": [
+        {"name": "Plan", "does": "Break features into tasks with clear acceptance criteria.", "output": "Tasks in the backlog"},
+        {"name": "Implement", "does": "Write code and automated tests in small changes.", "output": "Code change with tests"},
+        {"name": "Review", "does": "Another developer reviews the change before or soon after it lands.", "output": "Reviewed change"},
+        {"name": "Commit", "does": "Commit to version control, usually to the main branch or a short-lived branch.", "output": "Commit"},
+        {"name": "Continuous integration", "does": "Automatically build the game and run tests for each change or batch of changes.", "output": "Build and test results"},
+        {"name": "Cook and package", "does": "Convert assets to platform formats and package builds for each target platform.", "output": "Packaged builds"},
+        {"name": "Automated and smoke tests", "does": "Run smoke tests on the packaged build and any automated gameplay tests.", "output": "Test report"},
+        {"name": "Distribute", "does": "Send builds to the team, QA and, later, external testers or stores.", "output": "Builds available for testing"}
+      ],
+      "terms": ["build", "ci", "continuous-delivery", "build-pipeline", "content-pipeline-automation", "smoke-test", "hot-reload", "nightly-build"],
+      "cards": ["engine.hot-reload", "tooling.camera-capture-hooks"],
+      "gdd": ["tech"]
+    },
+    {
+      "id": "design", "name": "Design pipeline", "summary": "How design ideas become tuned, tested features.",
+      "steps": [
+        {"name": "Design intent", "does": "Write what the feature should achieve and how it supports the pillars.", "output": "Short design brief"},
+        {"name": "Paper or rough design", "does": "Sketch rules, flows or layouts before building.", "output": "Sketches and notes"},
+        {"name": "Prototype", "does": "Build a rough playable version.", "output": "Prototype"},
+        {"name": "Greybox levels", "does": "Lay out levels with simple shapes and test flow and pacing.", "output": "Greybox level"},
+        {"name": "Playtest", "does": "Watch players and note confusion, difficulty and fun.", "output": "Playtest notes"},
+        {"name": "Tune and balance", "does": "Adjust numbers, timing and difficulty based on findings.", "output": "Tuned data"},
+        {"name": "Document", "does": "Update the design document so the team shares one understanding.", "output": "Updated design document"},
+        {"name": "Polish", "does": "Refine feedback, readability and feel with art and audio.", "output": "Finished feature"}
+      ],
+      "terms": ["game-design-document", "prototype", "greyboxing", "playtesting", "balancing", "level-design", "iteration"],
+      "cards": ["gameplay.platformer-game-feel", "tooling.headless-balance-bots"],
+      "gdd": ["core-loop", "mechanics", "levels", "progression", "economy"]
+    },
+    {
+      "id": "audio", "name": "Audio pipeline", "summary": "How music, sound effects and voice go from direction to the game.",
+      "steps": [
+        {"name": "Audio direction", "does": "Define the sound and music style and list audio needs.", "output": "Audio design document and asset list"},
+        {"name": "Spotting", "does": "Go through the game and note where sounds, music changes and dialogue are needed.", "output": "Spotting list"},
+        {"name": "Create or record", "does": "Compose music, design or record sound effects, and record voice acting.", "output": "Source audio"},
+        {"name": "Edit and mix", "does": "Edit, clean and balance recordings.", "output": "Edited audio files"},
+        {"name": "Implement", "does": "Set up sounds in the engine or audio middleware: triggers, variations, mixing buses, spatial audio and adaptive music states.", "output": "Implemented audio"},
+        {"name": "Test in context", "does": "Listen in play, check loudness, repetition and timing, and fix issues.", "output": "Reviewed audio"},
+        {"name": "Localise voice", "does": "Record and implement voice in other languages where planned.", "output": "Localised voice"}
+      ],
+      "terms": ["audio-direction", "adaptive-music", "sfx", "voice-acting", "audio-middleware", "mixer", "loudness", "localisation"],
+      "cards": ["audio.adaptive-music-as-code", "audio.node-graph-mixing", "audio.virtual-voices"],
+      "gdd": ["audio"]
+    },
+    {
+      "id": "qa", "name": "QA and testing pipeline", "summary": "How problems are found, reported, fixed and checked throughout development.",
+      "steps": [
+        {"name": "Test planning", "does": "Decide what to test, on which platforms, and when.", "output": "Test plan"},
+        {"name": "Smoke test", "does": "Check each new build starts and basic features work.", "output": "Build accepted or rejected"},
+        {"name": "Functional testing", "does": "Test features against expected behaviour.", "output": "Bug reports"},
+        {"name": "Report", "does": "Log bugs with reproduction steps, expected and actual results, build and platform.", "output": "Bug reports in the tracker"},
+        {"name": "Triage", "does": "Decide severity, priority and owner for each bug.", "output": "Prioritised bug list"},
+        {"name": "Fix", "does": "Developers fix bugs and add tests where useful.", "output": "Fixes"},
+        {"name": "Verify and regression test", "does": "Check fixes and make sure nothing else broke.", "output": "Verified fixes"},
+        {"name": "Specialist testing", "does": "Performance, compatibility, localisation, accessibility and compliance testing.", "output": "Specialist reports"},
+        {"name": "Certification testing", "does": "Check the release candidate against platform requirements.", "output": "Certification submission"}
+      ],
+      "terms": ["qa", "test-plan", "smoke-test", "bug-report", "triage", "regression-testing", "performance-testing", "certification"],
+      "cards": ["tooling.camera-capture-hooks", "tooling.frame-profiler"],
+      "gdd": ["scope", "platforms"]
+    },
+    {
+      "id": "vcs", "name": "Version control and branching", "summary": "How teams keep track of changes to code and assets and work in parallel.",
+      "steps": [
+        {"name": "Choose a system", "does": "Code works well in Git. Large binary assets are often stored with Git LFS or in a system with file locking, such as Perforce, so two people do not edit the same unmergeable file.", "output": "Repository setup"},
+        {"name": "Commit often", "does": "Make small, focused commits with clear messages.", "output": "Traceable history"},
+        {"name": "Pick a branching model", "does": "Many teams use trunk-based development: one main branch with short-lived feature branches. Others keep long-lived release branches to stabilise a release while work continues.", "output": "Agreed branching rules"},
+        {"name": "Protect releases", "does": "Release or certification branches take only fixes, which are merged back to the main branch.", "output": "Stable release branch"},
+        {"name": "Tag builds", "does": "Tag milestone and release builds so any shipped version can be rebuilt.", "output": "Tagged releases"},
+        {"name": "Review and merge", "does": "Review changes, resolve conflicts carefully and keep the main branch working.", "output": "Merged changes"}
+      ],
+      "terms": ["version-control", "git", "lfs", "branching", "trunk-based-development", "merge-conflict"],
+      "cards": [],
+      "gdd": ["tech"]
+    }
+  ],
+  "variants": [
+    {
+      "id": "small-team", "name": "Small teams and solo developers", "points": [
+        "The same phases apply, but one person often covers several roles and phases overlap.",
+        "Keep documents short: a one-page pitch, a short design document and a simple task list are often enough.",
+        "Prototype early and cut scope often. A small, finished game is worth more than a large unfinished one.",
+        "A vertical slice still helps, even if it is only shared with playtesters or posted for feedback.",
+        "Use ready-made engines, asset stores and middleware to save time, and check licences.",
+        "Plan for store pages, wishlists, trailers and a demo, which take real time for small teams.",
+        "Plan sustainable hours from the start; small teams are especially exposed to crunch."
+      ]
+    },
+    {
+      "id": "ai-assisted", "name": "AI-assisted development", "points": [
+        "AI tools can draft design documents, generate placeholder art, write code and tests, and summarise playtest notes. People still review and decide.",
+        "Check licences and terms of any generated content, and keep records of where assets came from.",
+        "Generated code needs the same review, tests and profiling as hand-written code.",
+        "Placeholder AI art is useful in prototypes; final art still needs art direction and consistency checks.",
+        "Some platforms and stores ask developers to disclose AI-generated content, so check current rules before submission.",
+        "Keep the design document as the shared source of truth that both people and AI assistants work from."
+      ]
+    }
+  ],
+  "roles": [
+    {"name": "Producer", "does": "Plans schedules and milestones, tracks risks and keeps communication flowing."},
+    {"name": "Game director", "does": "Owns the creative vision and makes final creative decisions."},
+    {"name": "Game designer", "does": "Designs rules, systems and content, and tunes them through playtesting."},
+    {"name": "Level designer", "does": "Builds and tunes levels, from greybox to final layout."},
+    {"name": "Narrative designer or writer", "does": "Writes story, dialogue and quests, and fits them into gameplay."},
+    {"name": "Programmer", "does": "Builds gameplay, engine features, tools and platform support."},
+    {"name": "Artist", "does": "Creates concept art, models, textures, environments and UI art."},
+    {"name": "Animator", "does": "Animates characters, creatures and objects."},
+    {"name": "Technical artist", "does": "Bridges art and code: shaders, rigs, tools and pipeline automation."},
+    {"name": "Audio designer or composer", "does": "Creates music, sound effects and audio implementation."},
+    {"name": "QA tester", "does": "Tests builds, reports bugs and verifies fixes."},
+    {"name": "User researcher", "does": "Runs playtests and usability studies and reports findings."}
+  ]
+}
