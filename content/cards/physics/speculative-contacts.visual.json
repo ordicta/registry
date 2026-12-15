@@ -1,0 +1,33 @@
+{
+  "id": "physics.speculative-contacts",
+  "generator": "content/cards/physics/speculative-contacts.visual.ts",
+  "generator_sha256": "719bd1e4b0519b7fb3b516aa95879ef78df4541d721cb2237ec685d13a9e090f",
+  "seed": 4,
+  "params": {
+    "dropSpeed": 3,
+    "subStepHz": 240,
+    "speculativeCm": 2
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two side-by-side strips over the same ground line, magnified so one centimetre is clearly visible. In each, a strobe of small dots marks a falling body's position at every sub-step, moving left to right in time. On the left, with contacts only on overlap, the dots dip below the ground line and climb back out. On the right, a shaded 2 cm band sits above the ground; once the dots enter it they slow and settle exactly on the line. Labels give the deepest overlap of each.",
+  "domain": "physics",
+  "hero": {
+    "file": "speculative-contacts.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 35490
+  },
+  "thumb": {
+    "file": "speculative-contacts.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11844
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

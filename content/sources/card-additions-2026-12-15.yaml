@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -685,3 +685,115 @@
   links:
     - title: "Matthias Müller, Bruno Heidelberger, Matthias Teschner and Markus Gross, Meshless Deformations Based on Shape Matching (SIGGRAPH 2005)"
       url: "https://matthias-research.github.io/pages/publications/MeshlessDeformations_SIG05.pdf"
+- key: R241
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "JoltPhysics Quat.h: lines 218-230"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Math/Quat.h#L218-L230"
+    - title: "JoltPhysics Quat.inl: lines 362-370"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Math/Quat.inl#L362-L370"
+    - title: "JoltPhysics Quat.inl: lines 372-387"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Math/Quat.inl#L372-L387"
+    - title: "JoltPhysics SwingTwistConstraintPart.h: lines 175-220"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Physics/Constraints/ConstraintPart/SwingTwistConstraintPart.h#L175-L220"
+    - title: "JoltPhysics SwingTwistConstraintPart.h: lines 286-297"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Physics/Constraints/ConstraintPart/SwingTwistConstraintPart.h#L286-L297"
+    - title: "JoltPhysics SwingTwistConstraintPart.h: lines 337-345"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Physics/Constraints/ConstraintPart/SwingTwistConstraintPart.h#L337-L345"
+- key: R242
+  date: "article consulted 15 Dec 2026"
+  licence: "blog article, no reuse assumed; generated from MIT-licensed source; text paraphrased only"
+  links:
+    - title: "Allen Chou, Game Math - Swing-Twist Interpolation (...Sterp?) (2018)"
+      url: "https://allenchou.net/2018/05/game-math-swing-twist-interpolation-sterp/"
+    - title: "Jolt Physics documentation, SwingTwistConstraint class reference"
+      url: "https://jrouwe.github.io/JoltPhysics/class_swing_twist_constraint.html"
+- key: R243
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "box2d constants.h: lines 59-61"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/include/box2d/constants.h#L59-L61"
+    - title: "box2d manifold.c: lines 53-57"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/manifold.c#L53-L57"
+    - title: "box2d shape.c: lines 91-99"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/shape.c#L91-L99"
+    - title: "box2d contact_solver.c: lines 345-358"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/contact_solver.c#L345-L358"
+    - title: "box2d contact_solver.c: lines 488-504"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/contact_solver.c#L488-L504"
+    - title: "box2d box2d.h: lines 47-51"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/include/box2d/box2d.h#L47-L51"
+- key: R244
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision; blog article, no reuse assumed; conference slides hosted by the author, no reuse assumed"
+  links:
+    - title: "Box2D docs/contact.md, speculative contact"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/docs/contact.md"
+    - title: "Erin Catto, Continuous Collision (GDC 2013)"
+      url: "https://box2d.org/files/ErinCatto_ContinuousCollision_GDC2013.pdf"
+    - title: "Erin Catto, Solver2D (2024), on soft constraints and relaxation"
+      url: "https://box2d.org/posts/2024/02/solver2d/"
+- key: R245
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "box2d constraint_graph.h: lines 18-24"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/constraint_graph.h#L18-L24"
+    - title: "box2d constraint_graph.c: lines 109-159"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/constraint_graph.c#L109-L159"
+    - title: "box2d solver.c: lines 1185-1195"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/solver.c#L1185-L1195"
+    - title: "box2d solver.c: lines 1587-1596"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/solver.c#L1587-L1596"
+- key: R246
+  date: "article consulted 15 Dec 2026"
+  licence: "MIT checked at same revision; blog article, no reuse assumed"
+  links:
+    - title: "Erin Catto, SIMD Matters (2024)"
+      url: "https://box2d.org/posts/2024/08/simd-matters/"
+    - title: "Box2D include/box2d/constants.h, B2_GRAPH_COLOR_COUNT"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/include/box2d/constants.h"
+- key: R247
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Reflector.js: lines 128-162"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Reflector.js#L128-L162"
+    - title: "three.js Reflector.js: lines 164-172"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Reflector.js#L164-L172"
+    - title: "three.js Reflector.js: lines 175-218"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Reflector.js#L175-L218"
+    - title: "three.js Reflector.js: lines 223-238"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Reflector.js#L223-L238"
+- key: R248
+  date: "paper consulted 15 Dec 2026"
+  licence: "MIT project documentation; text paraphrased only; journal paper hosted by the author, no reuse assumed"
+  links:
+    - title: "Eric Lengyel, Oblique View Frustum Depth Projection and Clipping (Journal of Game Development, 2005)"
+      url: "https://terathon.com/lengyel/Lengyel-Oblique.pdf"
+    - title: "three.js documentation, Reflector"
+      url: "https://threejs.org/docs/pages/Reflector.html"
+- key: R249
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "godot lightmap_gi.cpp: lines 1584-1632"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/3d/lightmap_gi.cpp#L1584-L1632"
+    - title: "godot lightmap_gi.cpp: lines 585-601"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/3d/lightmap_gi.cpp#L585-L601"
+    - title: "godot light_storage.cpp: lines 2236-2284"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/storage_rd/light_storage.cpp#L2236-L2284"
+    - title: "godot renderer_scene_cull.cpp: lines 2119-2149"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_scene_cull.cpp#L2119-L2149"
+    - title: "godot renderer_scene_cull.cpp: lines 3256-3260"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_scene_cull.cpp#L3256-L3260"
+- key: R250
+  date: "talk listing consulted 15 Dec 2026"
+  licence: "CC BY 3.0 documentation; text paraphrased only; conference talk, no reuse assumed"
+  links:
+    - title: "Robert Cupisz, Light Probe Interpolation Using Tetrahedral Tessellations (GDC 2012)"
+      url: "https://www.gdcvault.com/play/1015312/Light-Probe-Interpolation-Using-Tetrahedral"
+    - title: "Godot documentation, Using Lightmap global illumination (dynamic objects)"
+      url: "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html"

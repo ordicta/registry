@@ -1,0 +1,31 @@
+{
+  "id": "lighting.tetrahedral-probe-interpolation",
+  "generator": "content/cards/lighting/tetrahedral-probe-interpolation.visual.ts",
+  "generator_sha256": "01fad73ce7948fab12706affd6a537cf2f55760d51b992c9ceb1371ebf51f504",
+  "seed": 17,
+  "params": {
+    "probes": 26
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A room seen from above, lit warm orange near a window on the left and cool blue towards a corner on the right, with a green bounce near the floor. Twenty-six probe dots are joined by thin lines into a mesh of triangles, and every point in the room is coloured by blending the three probes of its triangle, giving smooth light with faint triangle facets. A white marker in one triangle is joined to its three probes, each labelled with its blend weight.",
+  "domain": "lighting",
+  "hero": {
+    "file": "tetrahedral-probe-interpolation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 55424
+  },
+  "thumb": {
+    "file": "tetrahedral-probe-interpolation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 18652
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 12.9
+  }
+}

@@ -362,7 +362,12 @@
             "bilup",
             "slab",
             "halfedge",
-            "shapematch"
+            "shapematch",
+            "swingtwist",
+            "speculative",
+            "graphcolour",
+            "oblique",
+            "tetprobe"
           ]
         },
         "animated": {

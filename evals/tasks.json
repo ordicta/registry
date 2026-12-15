@@ -558,5 +558,25 @@
  {
   "query": "jelly-like soft body from a cloud of particles that springs back to its rest shape, no tetrahedral mesh",
   "expect": "physics.shape-matching-soft-bodies"
+ },
+ {
+  "query": "split a joint rotation into roll around the bone and tilt of the bone so a ragdoll shoulder can have a cone limit and a twist limit",
+  "expect": "animation.swing-twist-decomposition"
+ },
+ {
+  "query": "stop boxes jittering and sinking when they land by creating contacts slightly before shapes touch",
+  "expect": "physics.speculative-contacts"
+ },
+ {
+  "query": "solve contact constraints on several threads at once without two threads writing to the same body",
+  "expect": "physics.constraint-graph-colouring"
+ },
+ {
+  "query": "render a mirror or flat water reflection with a second camera and stop objects under the water showing in the reflection",
+  "expect": "rendering.planar-reflections-oblique-clipping"
+ },
+ {
+  "query": "light a moving character from baked light probes scattered irregularly around the level, blending the nearest four smoothly",
+  "expect": "lighting.tetrahedral-probe-interpolation"
  }
 ]

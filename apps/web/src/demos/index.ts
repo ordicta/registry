@@ -139,4 +139,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   slab: () => import("./slab.ts").then((m) => m.default),
   halfedge: () => import("./halfedge.ts").then((m) => m.default),
   shapematch: () => import("./shapematch.ts").then((m) => m.default),
+  swingtwist: () => import("./swingtwist.ts").then((m) => m.default),
+  speculative: () => import("./speculative.ts").then((m) => m.default),
+  graphcolour: () => import("./graphcolour.ts").then((m) => m.default),
+  oblique: () => import("./oblique.ts").then((m) => m.default),
+  tetprobe: () => import("./tetprobe.ts").then((m) => m.default),
 };

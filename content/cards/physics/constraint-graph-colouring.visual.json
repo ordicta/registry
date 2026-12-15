@@ -1,0 +1,32 @@
+{
+  "id": "physics.constraint-graph-colouring",
+  "generator": "content/cards/physics/constraint-graph-colouring.visual.ts",
+  "generator_sha256": "988b73be8dba17b80259f9be73439ea1b02fdd41bcfe41b92e1add43fa38c7ae",
+  "seed": 3,
+  "params": {
+    "rows": 14,
+    "colours": 24
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A wide pyramid of 105 boxes, 14 rows high, on a ground line. Every contact, between two boxes side by side, between a box and the two boxes below it, and between the bottom row and the ground, is a short bar in one of a handful of bright colours. Within one colour no box touches two bars. A legend on the right lists each colour used and how many contacts it holds.",
+  "domain": "physics",
+  "hero": {
+    "file": "constraint-graph-colouring.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 55720
+  },
+  "thumb": {
+    "file": "constraint-graph-colouring.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 22734
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

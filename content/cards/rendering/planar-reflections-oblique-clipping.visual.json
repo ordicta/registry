@@ -1,0 +1,32 @@
+{
+  "id": "rendering.planar-reflections-oblique-clipping",
+  "generator": "content/cards/rendering/planar-reflections-oblique-clipping.visual.ts",
+  "generator_sha256": "43c209b24767ee87828ad9ddae9e8e47c28ebbff191dfce3623a31469b678d2b",
+  "seed": 9,
+  "params": {
+    "cameraHeight": 2,
+    "fovDeg": 40
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A side view across a horizontal water line. Above it, the main camera looks down towards the water at a post standing on the bank; below it, a mirrored reflection camera looks up through the water. The reflection camera's view wedge is shaded: the part above the water line glows blue and is kept, while a red region below the water line, including a submerged rock, marks what would leak into the reflection without an oblique near plane. The tilted oblique near plane lies along the water.",
+  "domain": "rendering",
+  "hero": {
+    "file": "planar-reflections-oblique-clipping.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 30776
+  },
+  "thumb": {
+    "file": "planar-reflections-oblique-clipping.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10564
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.3
+  }
+}
