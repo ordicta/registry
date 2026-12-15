@@ -168,3 +168,5 @@ Worked by hand from the cited code on 15 Dec 2026. Inverse model, min 1, rolloff
 ## Alternatives
 
 Hand-authored falloff curves per sound (common in middleware such as FMOD and Wwise) instead of fixed models. Distance-based low-pass filtering for air absorption on top of gain. HRTF binaural rendering for direction instead of plain panning. Simulated propagation (occlusion, portals, reverb sends) for indoor scenes. Pitch-shifting without changing playback speed when the sound's length must stay fixed.
+
+<!-- review pipeline test -->
