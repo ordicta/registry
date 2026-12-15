@@ -1,0 +1,35 @@
+{
+  "id": "rendering.screen-space-god-rays",
+  "generator": "content/cards/rendering/screen-space-god-rays.visual.ts",
+  "generator_sha256": "4ca38c17f473e447d9bf5a3f99ef1c72b630dea337c27281d8e3e46d6dffc8b0",
+  "seed": 5,
+  "params": {
+    "passes": 3,
+    "taps": 6,
+    "steps": "1/6, 1/36, 1/216",
+    "maskSize": "160x90",
+    "intensity": 0.7
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A forest edge at sunset: dark tree trunks and leafy canopies stand against a hazy orange sky with the sun low behind them. On the left side of a thin vertical split the image is plain; on the right, pale shafts of light fan out from the sun through the gaps between the trees, with darker wedges behind each trunk and canopy, produced by blurring a mask of the trees towards the sun's screen position in three passes and adding the result.",
+  "domain": "rendering",
+  "hero": {
+    "file": "screen-space-god-rays.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29502
+  },
+  "thumb": {
+    "file": "screen-space-god-rays.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10976
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 30.6
+  }
+}

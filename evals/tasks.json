@@ -458,5 +458,25 @@
  {
   "query": "scared monsters run into dead ends instead of escaping from the player",
   "expect": "ai.dijkstra-safety-maps"
+ },
+ {
+  "query": "blocky voxel terrain should look smooth and rounded without the many thin triangles of marching cubes",
+  "expect": "voxels.surface-nets"
+ },
+ {
+  "query": "two convex colliders already overlap, how far and in which direction do I push them apart",
+  "expect": "physics.epa-penetration-depth"
+ },
+ {
+  "query": "multiplayer snapshots are too big, send health and positions in fewer bits per packet",
+  "expect": "networking.bit-packing-serialization"
+ },
+ {
+  "query": "shafts of sunlight streaming through trees as a cheap post effect",
+  "expect": "rendering.screen-space-god-rays"
+ },
+ {
+  "query": "character feet slide because the walk animation and movement speed do not match",
+  "expect": "animation.root-motion-extraction"
  }
 ]

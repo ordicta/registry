@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -119,3 +119,129 @@
   links:
     - title: "Brian Walker, The Incredible Power of Dijkstra Maps (RogueBasin)"
       url: "https://www.roguebasin.com/index.php/The_Incredible_Power_of_Dijkstra_Maps"
+- key: R191
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "isosurface surfacenets.js: cube edge and edge-mask tables"
+      url: "https://github.com/mikolalysenko/isosurface/blob/22eba3c8c646a478a79a3871223bab0608fb1c04/lib/surfacenets.js#L12-L43"
+    - title: "isosurface surfacenets.js: slice march and vertex index ring buffer"
+      url: "https://github.com/mikolalysenko/isosurface/blob/22eba3c8c646a478a79a3871223bab0608fb1c04/lib/surfacenets.js#L83-L92"
+    - title: "isosurface surfacenets.js: per-cell sign mask and averaged vertex"
+      url: "https://github.com/mikolalysenko/isosurface/blob/22eba3c8c646a478a79a3871223bab0608fb1c04/lib/surfacenets.js#L94-L161"
+    - title: "isosurface surfacenets.js: one quad per crossed edge"
+      url: "https://github.com/mikolalysenko/isosurface/blob/22eba3c8c646a478a79a3871223bab0608fb1c04/lib/surfacenets.js#L163-L192"
+- key: R192
+  date: "articles consulted 15 Dec 2026"
+  licence: "blog post and technical report, no reuse assumed"
+  links:
+    - title: "Mikola Lysenko, Smooth Voxel Terrain (Part 2), 0 FPS"
+      url: "https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/"
+    - title: "Sarah F. F. Gibson, Constrained Elastic SurfaceNets, MERL TR99-24"
+      url: "https://www.merl.com/publications/TR99-24"
+- key: R193
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Jolt EPAPenetrationDepth.h: overview and the change from the paper"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/EPAPenetrationDepth.h#L16-L34"
+    - title: "Jolt EPAPenetrationDepth.h: support points of A - B"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/EPAPenetrationDepth.h#L64-L79"
+    - title: "Jolt EPAPenetrationDepth.h: GJK on shapes shrunk by convex radius"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/EPAPenetrationDepth.h#L115-L133"
+    - title: "Jolt EPAPenetrationDepth.h: topping up the GJK simplex"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/EPAPenetrationDepth.h#L160-L226"
+    - title: "Jolt EPAPenetrationDepth.h: growing the hull until it holds the origin"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/EPAPenetrationDepth.h#L243-L301"
+    - title: "Jolt EPAPenetrationDepth.h: expansion loop and stopping tests"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/EPAPenetrationDepth.h#L309-L433"
+    - title: "Jolt EPAPenetrationDepth.h: penetration vector and contact points"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/EPAPenetrationDepth.h#L435-L480"
+    - title: "Jolt EPAConvexHullBuilder.h: adding a point and the horizon"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/EPAConvexHullBuilder.h#L305-L339"
+    - title: "Jolt EPAConvexHullBuilder.h: triangle distance to the origin"
+      url: "https://github.com/jrouwe/JoltPhysics/blob/7eeabd2c0e95f018d55d0c73f4a03027ff1b7949/Jolt/Geometry/EPAConvexHullBuilder.h#L754-L791"
+- key: R194
+  date: "documentation consulted 15 Dec 2026"
+  licence: "documentation, no reuse assumed"
+  links:
+    - title: "Jolt Physics documentation (see Convex Radius)"
+      url: "https://jrouwe.github.io/JoltPhysics/"
+- key: R195
+  date: "commit of 15 Dec 2026"
+  licence: "BSD-3-Clause checked at same revision"
+  links:
+    - title: "serialize.h: bits_required"
+      url: "https://github.com/mas-bandwidth/serialize/blob/584fd93c109f2bbbc54ca5192b4580c237d8df15/serialize.h#L223-L230"
+    - title: "serialize.h: BitWriter WriteBits"
+      url: "https://github.com/mas-bandwidth/serialize/blob/584fd93c109f2bbbc54ca5192b4580c237d8df15/serialize.h#L402-L422"
+    - title: "serialize.h: FlushBits"
+      url: "https://github.com/mas-bandwidth/serialize/blob/584fd93c109f2bbbc54ca5192b4580c237d8df15/serialize.h#L500-L511"
+    - title: "serialize.h: BitReader ReadBits"
+      url: "https://github.com/mas-bandwidth/serialize/blob/584fd93c109f2bbbc54ca5192b4580c237d8df15/serialize.h#L658-L685"
+    - title: "serialize.h: WriteStream::SerializeInteger"
+      url: "https://github.com/mas-bandwidth/serialize/blob/584fd93c109f2bbbc54ca5192b4580c237d8df15/serialize.h#L902-L910"
+    - title: "serialize.h: ReadStream::SerializeInteger"
+      url: "https://github.com/mas-bandwidth/serialize/blob/584fd93c109f2bbbc54ca5192b4580c237d8df15/serialize.h#L1055-L1063"
+    - title: "serialize.h: serialize_int macro"
+      url: "https://github.com/mas-bandwidth/serialize/blob/584fd93c109f2bbbc54ca5192b4580c237d8df15/serialize.h#L1296-L1320"
+    - title: "serialize.h: compressed float"
+      url: "https://github.com/mas-bandwidth/serialize/blob/584fd93c109f2bbbc54ca5192b4580c237d8df15/serialize.h#L1434-L1464"
+    - title: "serialize.h: serialize_int_relative"
+      url: "https://github.com/mas-bandwidth/serialize/blob/584fd93c109f2bbbc54ca5192b4580c237d8df15/serialize.h#L1654-L1766"
+- key: R196
+  date: "articles consulted 15 Dec 2026"
+  licence: "blog posts, no reuse assumed"
+  links:
+    - title: "Glenn Fiedler, Reading and Writing Packets"
+      url: "https://gafferongames.com/post/reading_and_writing_packets/"
+    - title: "Glenn Fiedler, Serialization Strategies"
+      url: "https://gafferongames.com/post/serialization_strategies/"
+- key: R197
+  date: "r170 commit, consulted 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js GodRaysShader.js: overview of the approach"
+      url: "https://github.com/mrdoob/three.js/blob/beab9e845f9e5ae11d648f55b24a0e910b56a85a/examples/jsm/shaders/GodRaysShader.js#L7-L22"
+    - title: "three.js GodRaysShader.js: radial blur generate shader"
+      url: "https://github.com/mrdoob/three.js/blob/beab9e845f9e5ae11d648f55b24a0e910b56a85a/examples/jsm/shaders/GodRaysShader.js#L119-L188"
+    - title: "three.js GodRaysShader.js: combine shader"
+      url: "https://github.com/mrdoob/three.js/blob/beab9e845f9e5ae11d648f55b24a0e910b56a85a/examples/jsm/shaders/GodRaysShader.js#L241-L246"
+    - title: "three.js webgl_postprocessing_godrays.html: step size per pass"
+      url: "https://github.com/mrdoob/three.js/blob/beab9e845f9e5ae11d648f55b24a0e910b56a85a/examples/webgl_postprocessing_godrays.html#L233-L237"
+    - title: "three.js webgl_postprocessing_godrays.html: sun screen position"
+      url: "https://github.com/mrdoob/three.js/blob/beab9e845f9e5ae11d648f55b24a0e910b56a85a/examples/webgl_postprocessing_godrays.html#L268-L275"
+    - title: "three.js webgl_postprocessing_godrays.html: the frame, mask, passes and composite"
+      url: "https://github.com/mrdoob/three.js/blob/beab9e845f9e5ae11d648f55b24a0e910b56a85a/examples/webgl_postprocessing_godrays.html#L318-L366"
+- key: R198
+  date: "book chapter consulted 15 Dec 2026"
+  licence: "book chapter, no reuse assumed"
+  links:
+    - title: "Kenny Mitchell, Volumetric Light Scattering as a Post-Process, GPU Gems 3, chapter 13"
+      url: "https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process"
+- key: R199
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "ozz-animation motion_extractor.h: settings, reference and bake"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/include/ozz/animation/offline/motion_extractor.h#L43-L92"
+    - title: "ozz-animation motion_extractor.cc: extraction"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/offline/motion_extractor.cc#L119-L160"
+    - title: "ozz-animation motion_extractor.cc: bake"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/offline/motion_extractor.cc#L162-L182"
+    - title: "ozz-animation motion_extractor.cc: loopify"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/offline/motion_extractor.cc#L186-L220"
+    - title: "ozz-animation motion_extractor.cc: root translation fix-up"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/src/animation/offline/motion_extractor.cc#L222-L240"
+    - title: "ozz-animation motion_utils.cc: the accumulator"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/samples/framework/motion_utils.cc#L110-L125"
+    - title: "ozz-animation motion_utils.cc: handling loops"
+      url: "https://github.com/guillaumeblanc/ozz-animation/blob/744eb9d99f606eda849acb0b1204f7a3dc20bca1/samples/framework/motion_utils.cc#L173-L223"
+- key: R200
+  date: "documentation consulted 15 Dec 2026"
+  licence: "documentation, no reuse assumed"
+  links:
+    - title: "ozz-animation, Motion extraction sample"
+      url: "https://guillaumeblanc.github.io/ozz-animation/samples/motion_extraction/"
+    - title: "ozz-animation, Motion playback sample"
+      url: "https://guillaumeblanc.github.io/ozz-animation/samples/motion_playback/"

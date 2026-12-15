@@ -1,0 +1,33 @@
+{
+  "id": "voxels.surface-nets",
+  "generator": "content/cards/voxels/surface-nets.visual.ts",
+  "generator_sha256": "d7349f61e24b97e6881748ae099fa12b10fb2e131d3d19ee36ddaf5c79d85703",
+  "seed": 11,
+  "params": {
+    "grid": 26,
+    "balls": 5,
+    "threshold": 1
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A smooth, lumpy blob made of five merged spheres, rendered as a faceted triangle mesh with its edges drawn in thin lines on a dark background. The mesh was extracted from a 26 by 26 by 26 grid of density samples with surface nets: one vertex per grid cell the surface passes through and one four-sided face for each grid edge it crosses, so the facets form a fairly regular quad pattern over the curved surface.",
+  "domain": "voxels",
+  "hero": {
+    "file": "surface-nets.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 40654
+  },
+  "thumb": {
+    "file": "surface-nets.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11932
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 5.2
+  }
+}

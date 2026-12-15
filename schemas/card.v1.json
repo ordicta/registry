@@ -337,7 +337,12 @@
             "aimik",
             "doppler",
             "dirtyxform",
-            "safetymap"
+            "safetymap",
+            "surfnets",
+            "epa",
+            "bitpack",
+            "godrays",
+            "rootmotion"
           ]
         },
         "animated": {

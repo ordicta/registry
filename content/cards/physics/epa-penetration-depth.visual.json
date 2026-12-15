@@ -1,0 +1,33 @@
+{
+  "id": "physics.epa-penetration-depth",
+  "generator": "content/cards/physics/epa-penetration-depth.visual.ts",
+  "generator_sha256": "82cf559c27bcd17af3e6a5981ef7866f70ce97bbe253f0cd3b88dfe7d163d6b8",
+  "seed": 4,
+  "params": {
+    "tolerance": 0.0001,
+    "maxIterations": 32,
+    "dims": 2
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, two overlapping convex shapes, a hexagon and a rotated box, with the box's outline also drawn where it ends up after being pushed out along the penetration vector, just touching the hexagon; small dots mark the contact points on each shape. Right, the Minkowski difference of the two shapes with the origin inside it, and the sequence of polygons the expanding polytope algorithm built, from a small starting triangle growing outward step by step until its edge nearest the origin lies on the boundary; an arrow from the origin to that edge shows the penetration depth.",
+  "domain": "physics",
+  "hero": {
+    "file": "epa-penetration-depth.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 49646
+  },
+  "thumb": {
+    "file": "epa-penetration-depth.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16832
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

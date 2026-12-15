@@ -114,4 +114,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   doppler: () => import("./doppler.ts").then((m) => m.default),
   dirtyxform: () => import("./dirtyxform.ts").then((m) => m.default),
   safetymap: () => import("./safetymap.ts").then((m) => m.default),
+  surfnets: () => import("./surfnets.ts").then((m) => m.default),
+  epa: () => import("./epa.ts").then((m) => m.default),
+  bitpack: () => import("./bitpack.ts").then((m) => m.default),
+  godrays: () => import("./godrays.ts").then((m) => m.default),
+  rootmotion: () => import("./rootmotion.ts").then((m) => m.default),
 };

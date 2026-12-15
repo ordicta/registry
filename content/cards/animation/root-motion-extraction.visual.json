@@ -1,0 +1,34 @@
+{
+  "id": "animation.root-motion-extraction",
+  "generator": "content/cards/animation/root-motion-extraction.visual.ts",
+  "generator_sha256": "30d0796443cb9320ec75522fb7456dbc1f2b7c911d26b1125df2b8a70d6a73c8",
+  "seed": 2,
+  "params": {
+    "stride": 1.2,
+    "loops": 4.2,
+    "keys": 30,
+    "mask": "X only"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two rows of stick-figure walkers seen from the side. In the top row, labelled raw clip, the onion-skin poses move forward across one stride and then jump back to the start at every loop, so the trail of hip positions is a saw-tooth that never gets anywhere. In the bottom row, labelled extracted and accumulated, the same walk is played in place while the character is moved by the change in the root motion track each frame, so the poses march steadily from left to right across four loops with the hip trail as one continuous line.",
+  "domain": "animation",
+  "hero": {
+    "file": "root-motion-extraction.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 66444
+  },
+  "thumb": {
+    "file": "root-motion-extraction.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21818
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.7
+  }
+}
