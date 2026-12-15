@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.horde-survival-auto-weapons",
+  "generator": "content/cards/gameplay/horde-survival-auto-weapons.visual.ts",
+  "generator_sha256": "f4a3611b9238abdd9e2e8dc48d0fe7cee231697b7a52ebe9da43c7759764ced9",
+  "seed": 22,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A top-down view of a hero in the middle of a field, surrounded by many small enemies closing in. Two blades orbit the hero and cut enemies they touch, and bolts fly by themselves at the nearest enemy. A dashed ring just outside the visible area marks where new enemies appear, and an experience bar at the bottom fills toward the next level.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "horde-survival-auto-weapons.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27076
+  },
+  "thumb": {
+    "file": "horde-survival-auto-weapons.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10158
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

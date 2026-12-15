@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.creature-battle-moves-and-type-matchups",
+  "generator": "content/cards/gameplay/creature-battle-moves-and-type-matchups.visual.ts",
+  "generator_sha256": "b29b6e473e6ac7256ae67789b2863691cdb129f74fc4fcb100cfba13f045d55b",
+  "seed": 26,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A turn-based creature battle with two creatures facing each other on a field. A command menu lists four moves with uses left, each tagged with a type. The cursor picks a water move against a fire creature, a label reads super effective, the damage number appears and the foe's health bar drains; a turn order note shows the faster creature acting first.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "creature-battle-moves-and-type-matchups.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 29236
+  },
+  "thumb": {
+    "file": "creature-battle-moves-and-type-matchups.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10462
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "rendering.pseudo-3d-flight-over-tile-map",
+  "generator": "content/cards/rendering/pseudo-3d-flight-over-tile-map.visual.ts",
+  "generator_sha256": "31c310f31b1cf9860841178df8ea0f9d77b232e736cd439f9def4bdf8fba4a5c",
+  "seed": 28,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "A flight view with a horizon across the middle, a blue sky above that slides sideways as the heading changes, and the ground below drawn in perspective: a grid of green and brown tiles that shrink toward the horizon and scroll toward the viewer. A winged mount seen from behind sits in the lower centre and banks left and right, and its shadow on the ground shows its height.",
+  "domain": "rendering",
+  "hero": {
+    "file": "pseudo-3d-flight-over-tile-map.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22128
+  },
+  "thumb": {
+    "file": "pseudo-3d-flight-over-tile-map.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8122
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

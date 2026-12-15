@@ -1,0 +1,29 @@
+{
+  "id": "physics.mini-golf-ball-and-wall-collisions",
+  "generator": "content/cards/physics/mini-golf-ball-and-wall-collisions.visual.ts",
+  "generator_sha256": "245dffabd1ff606037695fb5cca432d0894c3972262cc160b0fd5f38d73d6883",
+  "seed": 24,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A top-down mini-golf hole with green grass, wooden walls and a round bumper. A dotted aim line shows the pull-back shot, the ball rolls, bounces off a wall with the reflection angle marked, glances off the bumper, slows with friction and drops into the hole with a flag. A small label shows the fixed step split into substeps.",
+  "domain": "physics",
+  "hero": {
+    "file": "mini-golf-ball-and-wall-collisions.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 17096
+  },
+  "thumb": {
+    "file": "mini-golf-ball-and-wall-collisions.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5826
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

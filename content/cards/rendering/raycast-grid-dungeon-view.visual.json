@@ -1,0 +1,29 @@
+{
+  "id": "rendering.raycast-grid-dungeon-view",
+  "generator": "content/cards/rendering/raycast-grid-dungeon-view.visual.ts",
+  "generator_sha256": "25facea72e38418506e1a36a3ca44782950cd4c4f9631e19c3c9aaccd965c146",
+  "seed": 25,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.5,
+  "alt": "On the left, a top-down grid dungeon map with the camera position and a fan of rays, one per screen column, each stopping at the first wall. On the right, the first-person view built from those rays: textured wall columns whose height comes from each ray's distance, a floor and ceiling, and a monster billboard. As the camera turns, both views change together.",
+  "domain": "rendering",
+  "hero": {
+    "file": "raycast-grid-dungeon-view.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 14484
+  },
+  "thumb": {
+    "file": "raycast-grid-dungeon-view.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5202
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

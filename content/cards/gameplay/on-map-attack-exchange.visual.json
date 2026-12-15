@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.on-map-attack-exchange",
+  "generator": "content/cards/gameplay/on-map-attack-exchange.visual.ts",
+  "generator_sha256": "7eb30c9699127c806e3fd97352daff44ea82a8d4718286e54289da5db5bebc28",
+  "seed": 27,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.4,
+  "alt": "A tactics map of square tiles with two small units on neighbouring tiles. The exchange begins: the two units ease apart so their sprites do not overlap, the left unit lunges toward the right one and stops short, the right unit flashes white and shows a damage number, then lunges back as a counterattack, and both return to the centres of their tiles.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "on-map-attack-exchange.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 17636
+  },
+  "thumb": {
+    "file": "on-map-attack-exchange.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6950
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

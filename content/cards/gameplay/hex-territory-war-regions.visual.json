@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.hex-territory-war-regions",
+  "generator": "content/cards/gameplay/hex-territory-war-regions.visual.ts",
+  "generator_sha256": "0446e8df9af6b582f298d56a43689172fca005be69e589d10e576080df9398c4",
+  "seed": 31,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.5,
+  "alt": "A top-down map of hex tiles forming islands, with sea around them. Hexes are grouped into regions coloured by the faction that owns them: red, blue or gold, with troop numbers. A selected region is outlined, an arrow points to a neighbouring enemy region, the troops clash, and the region's colour changes to the attacker. A side panel shows each faction's regions.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "hex-territory-war-regions.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41144
+  },
+  "thumb": {
+    "file": "hex-territory-war-regions.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15896
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}
