@@ -498,5 +498,25 @@
  {
   "query": "UI panels slide in linearly and feel stiff, add overshoot or a bounce at the end",
   "expect": "animation.easing-functions"
+ },
+ {
+  "query": "cheap sky that changes colour with the sun position without precomputed lookup tables",
+  "expect": "atmosphere.preetham-analytic-sky"
+ },
+ {
+  "query": "reflections in an indoor room look misaligned and slide around when the camera moves",
+  "expect": "lighting.box-projected-reflection-probes"
+ },
+ {
+  "query": "my character drifts when nobody touches the gamepad and aiming near the centre feels jumpy",
+  "expect": "gameplay.stick-dead-zones"
+ },
+ {
+  "query": "smoke sprites show a hard straight line where they intersect the ground",
+  "expect": "rendering.soft-particles-depth-fade"
+ },
+ {
+  "query": "fast lookup of all static points inside a rectangle or within a radius using flat typed arrays",
+  "expect": "geometry.static-kd-tree"
  }
 ]

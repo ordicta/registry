@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.stick-dead-zones",
+  "generator": "content/cards/gameplay/stick-dead-zones.visual.ts",
+  "generator_sha256": "12ee8fd8f3957732a481ce562985466aa7c260b945b2475e3895f02685a04ef5",
+  "seed": 1,
+  "params": {
+    "deadZone": 0.25,
+    "panels": 3
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three square panels, each showing every possible thumbstick position coloured by the strength of the input the game receives, dark for zero and bright for full. Left, the axial dead zone: a dark plus-shaped cross along both axes, so pushes near an axis lose one component and snap. Middle, the plain radial dead zone: a dark disc in the centre whose edge jumps straight to a medium brightness. Right, the rescaled radial dead zone: the same dark disc, but brightness ramps smoothly from zero at its edge to full at the rim. Orange marks show where a push of 0.62 in each of 48 directions ends up: on the rescaled panel each is pulled in towards the centre, while on the other two they stay where they started.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "stick-dead-zones.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 54808
+  },
+  "thumb": {
+    "file": "stick-dead-zones.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 18686
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.7
+  }
+}

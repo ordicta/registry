@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -373,3 +373,109 @@
       url: "https://robertpenner.com/easing/"
     - title: "tween.js user guide"
       url: "https://tweenjs.github.io/tween.js/"
+- key: R211
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Sky.js: scattering constants"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Sky.js#L317-L342"
+    - title: "three.js Sky.js: per-vertex coefficients"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Sky.js#L364-L386"
+    - title: "three.js Sky.js: optical lengths and phase functions"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Sky.js#L454-L472"
+    - title: "three.js Sky.js: per-pixel scattering"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Sky.js#L477-L520"
+- key: R212
+  date: "paper, project page and example consulted 15 Dec 2026"
+  licence: "paper, project page and example page, no reuse assumed"
+  links:
+    - title: "A. J. Preetham, Peter Shirley and Brian Smits, A Practical Analytic Model for Daylight (SIGGRAPH 1999)"
+      url: "https://courses.cs.duke.edu/cps124/fall01/resources/p91-preetham.pdf"
+    - title: "Lukas Hosek and Alexander Wilkie, An Analytic Model for Full Spectral Sky-Dome Radiance (SIGGRAPH 2012), project page"
+      url: "https://cgg.mff.cuni.cz/projects/SkylightModelling/"
+    - title: "three.js example, webgl_shaders_sky"
+      url: "https://threejs.org/examples/webgl_shaders_sky.html"
+- key: R213
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Godot scene_forward_lights_inc.glsl: reflection_process entry and blend"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl#L1314-L1332"
+    - title: "Godot scene_forward_lights_inc.glsl: box projection"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl#L1340-L1350"
+    - title: "Godot scene_forward_lights_inc.glsl: sampling and accumulation"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl#L1354-L1364"
+- key: R214
+  date: "article and documentation consulted 15 Dec 2026"
+  licence: "blog article and documentation, no reuse assumed"
+  links:
+    - title: "Sébastien Lagarde, Image-based Lighting approaches and parallax-corrected cubemap (2012)"
+      url: "https://seblagarde.wordpress.com/2012/09/29/image-based-lighting-approaches-and-parallax-corrected-cubemap/"
+    - title: "Godot Engine documentation, Reflection probes"
+      url: "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/reflection_probes.html"
+- key: R215
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Godot input.cpp: get_vector"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/core/input/input.cpp#L586-L610"
+    - title: "Godot input.cpp: get_axis"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/core/input/input.cpp#L582-L584"
+- key: R216
+  date: "article and documentation consulted 15 Dec 2026"
+  licence: "blog article and documentation, no reuse assumed"
+  links:
+    - title: "Josh Sutphin, Doing Thumbstick Dead Zones Right (2013)"
+      url: "https://www.gamedeveloper.com/business/doing-thumbstick-dead-zones-right"
+    - title: "Godot Engine documentation, Controllers, gamepads, and joysticks"
+      url: "https://docs.godotengine.org/en/stable/tutorials/inputs/controllers_gamepads_joysticks.html"
+    - title: "Godot Engine documentation, Input class reference"
+      url: "https://docs.godotengine.org/en/stable/classes/class_input.html"
+- key: R217
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Godot material.cpp: proximity fade fragment code"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/resources/material.cpp#L1839-L1848"
+    - title: "Godot material.cpp: depth texture uniform"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/resources/material.cpp#L1065-L1067"
+    - title: "Godot material.cpp: fade distance uniform"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/resources/material.cpp#L956-L957"
+    - title: "Godot material.cpp: set_proximity_fade_distance"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/resources/material.cpp#L3117-L3120"
+- key: R218
+  date: "whitepaper and documentation consulted 15 Dec 2026"
+  licence: "whitepaper and documentation, no reuse assumed"
+  links:
+    - title: "Tristan Lorach, Soft Particles (NVIDIA whitepaper, 2007)"
+      url: "https://developer.download.nvidia.com/whitepapers/2007/SDK10/SoftParticles_hi.pdf"
+    - title: "Godot Engine documentation, Standard Material 3D and ORM Material 3D"
+      url: "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+- key: R219
+  date: "commit of 15 Dec 2026"
+  licence: "ISC checked at same revision"
+  links:
+    - title: "kdbush index.js: constructor and buffer layout"
+      url: "https://github.com/mourner/kdbush/blob/a54aba994dd208665e71875e083407959c5d4617/index.js#L54-L94"
+    - title: "kdbush index.js: add"
+      url: "https://github.com/mourner/kdbush/blob/a54aba994dd208665e71875e083407959c5d4617/index.js#L102-L108"
+    - title: "kdbush index.js: finish"
+      url: "https://github.com/mourner/kdbush/blob/a54aba994dd208665e71875e083407959c5d4617/index.js#L113-L123"
+    - title: "kdbush index.js: sort"
+      url: "https://github.com/mourner/kdbush/blob/a54aba994dd208665e71875e083407959c5d4617/index.js#L265-L277"
+    - title: "kdbush index.js: select (Floyd-Rivest)"
+      url: "https://github.com/mourner/kdbush/blob/a54aba994dd208665e71875e083407959c5d4617/index.js#L289-L327"
+    - title: "kdbush index.js: range"
+      url: "https://github.com/mourner/kdbush/blob/a54aba994dd208665e71875e083407959c5d4617/index.js#L133-L181"
+    - title: "kdbush index.js: withinInto"
+      url: "https://github.com/mourner/kdbush/blob/a54aba994dd208665e71875e083407959c5d4617/index.js#L207-L254"
+- key: R220
+  date: "articles and repository consulted 15 Dec 2026"
+  licence: "encyclopedia articles (CC BY-SA) and repository page, no reuse assumed"
+  links:
+    - title: "k-d tree (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/K-d_tree"
+    - title: "Floyd-Rivest algorithm (Wikipedia)"
+      url: "https://en.wikipedia.org/wiki/Floyd%E2%80%93Rivest_algorithm"
+    - title: "kdbush repository and README"
+      url: "https://github.com/mourner/kdbush"

@@ -347,7 +347,12 @@
             "autoexpo",
             "splitsum",
             "clocksync",
-            "easing"
+            "easing",
+            "prsky",
+            "boxproj",
+            "deadzone",
+            "softpart",
+            "kdbush"
           ]
         },
         "animated": {

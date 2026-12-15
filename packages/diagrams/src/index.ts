@@ -26,4 +26,5 @@ import { D as X24 } from "./d24.ts";
 import { D as X25 } from "./d25.ts";
 import { D as X26 } from "./d26.ts";
 import { D as X27 } from "./d27.ts";
-export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T, ...U, ...TF, ...V, ...W, ...X22, ...X23, ...X24, ...X25, ...X26, ...X27 };
+import { D as X28 } from "./d28.ts";
+export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T, ...U, ...TF, ...V, ...W, ...X22, ...X23, ...X24, ...X25, ...X26, ...X27, ...X28 };

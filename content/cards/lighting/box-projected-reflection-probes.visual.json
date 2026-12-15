@@ -1,0 +1,33 @@
+{
+  "id": "lighting.box-projected-reflection-probes",
+  "generator": "content/cards/lighting/box-projected-reflection-probes.visual.ts",
+  "generator_sha256": "7b8ca10c36ca974763bc86c816211e49f21f5b4c0f1c278c0590a97f54ac9be3",
+  "seed": 1,
+  "params": {
+    "boxHalfExtents": "4,2.4,4",
+    "capture": "room centre",
+    "floorReflectance": 0.6
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A ray-traced room with coloured, striped walls and a shiny floor, split down the middle. On the left, the floor reflects the cube map looked up along the raw reflected direction, so the reflected stripes and the bright window do not meet the real walls and appear shifted and stretched. On the right, the same floor uses box projection, and the reflected stripes and window line up with the walls where they meet the floor.",
+  "domain": "lighting",
+  "hero": {
+    "file": "box-projected-reflection-probes.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 77574
+  },
+  "thumb": {
+    "file": "box-projected-reflection-probes.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 28512
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 13.6
+  }
+}

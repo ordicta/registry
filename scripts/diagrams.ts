@@ -54,6 +54,8 @@ export const DEMO_FOR: Record<string, string> = {
   "rendering.screen-space-god-rays": "godrays", "animation.root-motion-extraction": "rootmotion",
   "voxels.voxel-aabb-sweep": "aabbsweep", "rendering.histogram-auto-exposure": "autoexpo", "networking.ping-clock-estimation": "clocksync",
   "animation.easing-functions": "easing",
+  "atmosphere.preetham-analytic-sky": "prsky", "lighting.box-projected-reflection-probes": "boxproj", "gameplay.stick-dead-zones": "deadzone",
+  "rendering.soft-particles-depth-fade": "softpart", "geometry.static-kd-tree": "kdbush",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

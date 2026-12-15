@@ -1,0 +1,32 @@
+{
+  "id": "rendering.soft-particles-depth-fade",
+  "generator": "content/cards/rendering/soft-particles-depth-fade.visual.ts",
+  "generator_sha256": "d6f37b5c2507d78193b69cb3adfa972b02aeb2dff2ccfccfb4e758a018aa8c49",
+  "seed": 4,
+  "params": {
+    "fadeDistance": 1.2,
+    "sprites": 18
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two copies of the same scene side by side: white smoke puffs lying low over dark green rolling hills with a grey rock, under a dusky purple sky. On the left, the puffs are sliced by the depth test along hard edges that follow the outline of the nearer hill and the rock, so the smoke looks like a flat card stuck into the ground. On the right, the same puffs thin out smoothly as they approach the surfaces behind them, so the edges where smoke meets ground are soft.",
+  "domain": "rendering",
+  "hero": {
+    "file": "soft-particles-depth-fade.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 42838
+  },
+  "thumb": {
+    "file": "soft-particles-depth-fade.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12490
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 428.5
+  }
+}

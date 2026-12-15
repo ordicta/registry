@@ -1,0 +1,33 @@
+{
+  "id": "geometry.static-kd-tree",
+  "generator": "content/cards/geometry/static-kd-tree.visual.ts",
+  "generator_sha256": "bbc95ac7768da973e3f8f6dac8dab4c6fe52fcb420b22d278196c0310da666ff",
+  "seed": 5,
+  "params": {
+    "points": 1500,
+    "nodeSize": 16,
+    "queries": "box and radius"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A wide field of about 1500 small dots in loose clusters, divided by a hierarchy of thin lines: long bright vertical and horizontal lines for the first median splits and progressively shorter, fainter lines inside each cell for deeper splits, so dense clusters get many small cells. A dashed rectangle on the left and a dashed circle on the right are two queries; the dots in the cells each query had to visit are tinted blue, and the dots inside the rectangle and circle are orange.",
+  "domain": "geometry",
+  "hero": {
+    "file": "static-kd-tree.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 108280
+  },
+  "thumb": {
+    "file": "static-kd-tree.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 39870
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.9
+  }
+}

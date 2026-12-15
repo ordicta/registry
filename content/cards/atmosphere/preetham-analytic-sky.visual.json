@@ -1,0 +1,36 @@
+{
+  "id": "atmosphere.preetham-analytic-sky",
+  "generator": "content/cards/atmosphere/preetham-analytic-sky.visual.ts",
+  "generator_sha256": "1891347fd8c766ff573277f50196b088204881872f15abe1ae3246ab9f81c878",
+  "seed": 1,
+  "params": {
+    "sunElevations": "1,8,50",
+    "turbidity": 2,
+    "rayleigh": 3,
+    "mieCoefficient": 0.025,
+    "mieG": 0.7,
+    "exposure": 0.08
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three wide sky panoramas stacked from top to bottom, each running from the horizon at its bottom edge towards the zenith at its top, computed with the analytic scattering model. Top, sun 1 degree above the horizon: a mostly dark sky with a warm orange-white glow low on the horizon around the sun. Middle, sun at 8 degrees: deep blue overhead fading to a bright white-yellow glow around the sun near the horizon. Bottom, sun at 50 degrees: a bright blue sky that is paler near the horizon, with a whitish glow around the sun high in the strip.",
+  "domain": "atmosphere",
+  "hero": {
+    "file": "preetham-analytic-sky.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 33262
+  },
+  "thumb": {
+    "file": "preetham-analytic-sky.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10440
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 6.6
+  }
+}

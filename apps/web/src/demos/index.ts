@@ -124,4 +124,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   splitsum: () => import("./splitsum.ts").then((m) => m.default),
   clocksync: () => import("./clocksync.ts").then((m) => m.default),
   easing: () => import("./easing.ts").then((m) => m.default),
+  prsky: () => import("./prsky.ts").then((m) => m.default),
+  boxproj: () => import("./boxproj.ts").then((m) => m.default),
+  deadzone: () => import("./deadzone.ts").then((m) => m.default),
+  softpart: () => import("./softpart.ts").then((m) => m.default),
+  kdbush: () => import("./kdbush.ts").then((m) => m.default),
 };
