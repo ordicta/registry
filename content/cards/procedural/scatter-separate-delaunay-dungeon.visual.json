@@ -1,0 +1,29 @@
+{
+  "id": "procedural.scatter-separate-delaunay-dungeon",
+  "generator": "content/cards/procedural/scatter-separate-delaunay-dungeon.visual.ts",
+  "generator_sha256": "30a7038e76c87fc50af49aa6e58e3dbc88bf33f0b7ed48ef217bb9cc595d591d",
+  "seed": 53,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.7,
+  "alt": "Three panels show dungeon generation stages. In the first, rooms of different sizes are scattered and overlap. In the second, the rooms have been pushed apart so none overlap. In the third, lines join room centres into a triangulation, thicker lines show the spanning tree of corridors, and a dashed line shows a loop added back. The highlight moves through the stages.",
+  "domain": "procedural",
+  "hero": {
+    "file": "scatter-separate-delaunay-dungeon.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27344
+  },
+  "thumb": {
+    "file": "scatter-separate-delaunay-dungeon.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10832
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

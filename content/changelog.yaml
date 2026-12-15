@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: cards
+  title: "Three new cards for entity queries, floating character controllers and dungeon layouts"
+  detail: "New cards cover matching entities to queries with trait bitmasks, a character controller that floats a capsule above the ground on a spring, and dungeon layouts made by scattering rooms, separating overlaps and connecting them through a triangulation. Tools discovered via @jgrebski's open-source game dev index (https://directedgames.com/build/); every card is written by the registry from the upstream code at a pinned commit, with its own diagram and a rendered visual."
+  cards: [ecs.trait-bitmask-queries, physics.floating-capsule-character-controller, procedural.scatter-separate-delaunay-dungeon]
+- date: 2026-12-15
+  kind: cards
   title: "Seven new cards for culling, cached tile layers, shadows, assets, audio, networking and dialogue"
   detail: "New cards cover culling 2D containers against the visible view, caching tile layers into textures and redrawing only on change, soft shadows accumulated over several frames, welding duplicate vertices in glTF meshes, stereo and 3D sound panning, cached full state with delta patches for multiplayer rooms, and running compiled dialogue as bytecode in a virtual machine. Tools discovered via @jgrebski's open-source game dev index (https://directedgames.com/build/); every card is written by the registry from the upstream code at a pinned commit, with its own diagram and a rendered visual."
   cards: [audio.spatial-and-stereo-sound-panning, gameplay.dialogue-bytecode-virtual-machine, lighting.accumulative-soft-shadow-plane, networking.cached-full-state-and-delta-patches, rendering.cached-tile-layer-redraw, rendering.container-culling-against-view, tooling.gltf-vertex-welding]

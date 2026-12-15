@@ -1,0 +1,29 @@
+{
+  "id": "physics.floating-capsule-character-controller",
+  "generator": "content/cards/physics/floating-capsule-character-controller.visual.ts",
+  "generator_sha256": "a08e69aa945452c1d8520f451d25e1a429be9d4bafd32415292bdc7b227c9656",
+  "seed": 52,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A side view of ground with a small step and a gentle slope. A capsule character moves right, held a short distance above the ground. A dashed ray goes down from the capsule to the ground, the floating distance is marked, and a spring symbol between the capsule and the ground compresses as the capsule passes over the step, so the capsule rises smoothly instead of catching on the edge.",
+  "domain": "physics",
+  "hero": {
+    "file": "floating-capsule-character-controller.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 18298
+  },
+  "thumb": {
+    "file": "floating-capsule-character-controller.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6290
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
