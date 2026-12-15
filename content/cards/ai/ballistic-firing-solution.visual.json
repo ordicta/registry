@@ -1,0 +1,33 @@
+{
+  "id": "ai.ballistic-firing-solution",
+  "generator": "content/cards/ai/ballistic-firing-solution.visual.ts",
+  "generator_sha256": "3a9baf914405ecb3337a3f2030ddd9d1c2be9c95e98f3c3d3228dcc64a7e3363",
+  "seed": 2,
+  "params": {
+    "speed": 14,
+    "gravity": 9.81,
+    "targets": 7
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A side view of open ground with a launcher at the left and seven targets at different distances and heights. For each reachable target two parabolas leave the launcher: a flat low arc in blue and a tall high arc in orange, meeting at the target. A dotted dome curve marks the edge of reach. The three targets outside the dome, two far away and one high up, are marked with red crosses and have no arcs. Labels give the launch angles for each reachable target.",
+  "domain": "ai",
+  "hero": {
+    "file": "ballistic-firing-solution.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 60022
+  },
+  "thumb": {
+    "file": "ballistic-firing-solution.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20690
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

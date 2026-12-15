@@ -1,0 +1,20 @@
+import { define, backdrop, tag, vignette, pal } from "../../../packages/visuals/src/kit.ts";
+// glTF CUBICSPLINE sampling (glTF 2.0 specification; three.js GLTFCubicSplineInterpolant, MIT). A bouncing-ball height track with five keys whose
+// in and out tangents differ at each bounce: sampled with the Hermite formula (tangents times td) as the main curve, compared with the same keys
+// sampled linearly (dashed) and with the tangents left unscaled (faint). Ball positions are stamped at even time steps along the correct curve.
+type S = { good: [number, number][]; lin: [number, number][]; bad: [number, number][]; stamps: [number, number][] };
+type Key = { t: number; v: number; a: number; b: number };
+const KEYS: Key[] = [{ t: 0, v: 1, a: 0, b: 0 }, { t: 0.45, v: 0, a: -4.4, b: 3.6 }, { t: 1.25, v: 0, a: -3.6, b: 2.7 }, { t: 1.85, v: 0, a: -2.7, b: 1.9 }, { t: 2.3, v: 0.2, a: 0.2, b: 0 }];
+const sample = (time: number, scale: boolean) => { let k = 0; while (k < KEYS.length - 2 && time > KEYS[k + 1].t) k++; const k0 = KEYS[k], k1 = KEYS[k + 1]; const td = k1.t - k0.t, t = Math.max(0, Math.min(1, (time - k0.t) / td)), t2 = t * t, t3 = t2 * t, s = scale ? td : 1; return (2 * t3 - 3 * t2 + 1) * k0.v + (t3 - 2 * t2 + t) * k0.b * s + (-2 * t3 + 3 * t2) * k1.v + (t3 - t2) * k1.a * s; };
+const lin = (time: number) => { let k = 0; while (k < KEYS.length - 2 && time > KEYS[k + 1].t) k++; const k0 = KEYS[k], k1 = KEYS[k + 1]; const t = (time - k0.t) / (k1.t - k0.t); return k0.v + (k1.v - k0.v) * t; };
+export default define<S>({ domain: "animation", seed: 3, params: { keys: KEYS.length, duration: 2.3 }, illustrative: false, animated: false,
+  alt: "A height-over-time graph of a bouncing ball. Five white key dots sit at the high start, on the ground at each of three bounces and at the low end. A bright curve made of smooth arcs falls from the first key, bounces sharply off each ground key and rises again in shrinking hops, with small ball circles stamped along it at even time steps, close together near the tops and spread out near the ground. A dashed straight-line version joins the same keys and misses the arcs entirely. A faint third curve, made by forgetting to scale tangents by the key spacing, has arcs of the wrong heights.",
+  setup: () => { const good: [number, number][] = [], l: [number, number][] = [], bad: [number, number][] = [], stamps: [number, number][] = []; for (let i = 0; i <= 460; i++) { const t = (2.3 * i) / 460; good.push([t, sample(t, true)]); l.push([t, lin(t)]); bad.push([t, sample(t, false)]); } for (let i = 0; i <= 46; i++) { const t = (2.3 * i) / 46; stamps.push([t, sample(t, true)]); } return { good, lin: l, bad, stamps }; },
+  draw(g, s) { backdrop(g, "animation", true); const p = pal("animation"); const { ctx } = g; const X = (t: number) => 40 + (t / 2.3) * 560, Y = (v: number) => 310 - v * 230;
+    ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.fillRect(30, Y(0), 580, 2);
+    const curve = (pts: [number, number][], col: string, w: number, dash: number[] = []) => { ctx.setLineDash(dash); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); pts.forEach(([t, v], i) => (i ? ctx.lineTo(X(t), Y(v)) : ctx.moveTo(X(t), Y(v)))); ctx.stroke(); ctx.setLineDash([]); };
+    curve(s.bad, "rgba(255,120,120,0.35)", 1.2); curve(s.lin, "rgba(255,255,255,0.45)", 1.2, [5, 5]); curve(s.good, p.glow, 2.4);
+    for (const [t, v] of s.stamps) { ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(X(t), Y(v) - 6, 6, 0, Math.PI * 2); ctx.stroke(); }
+    for (const k of KEYS) { ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(X(k.t), Y(k.v), 4.5, 0, Math.PI * 2); ctx.fill(); }
+    tag(g, "Hermite, tangents x td", 420, 60, { size: 10, color: p.glow }); tag(g, "linear keys", 420, 78, { size: 10 }); tag(g, "tangents not scaled", 420, 96, { size: 10, color: "#ff9a9a" });
+    ctx.lineWidth = 1; vignette(g, 0.12); tag(g, "glTF cubic spline keys: a bounce from in and out tangents", 16, 18, { maxW: 610, color: p.glow }); } });

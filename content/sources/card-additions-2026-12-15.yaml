@@ -1751,3 +1751,91 @@
   links:
     - title: "Recast Navigation API documentation, dtPathCorridor"
       url: "https://recastnav.com/classdtPathCorridor.html"
+- key: R342
+  date: "commit of 15 Dec 2026"
+  licence: "Public domain (dual-licensed in the file header) checked at same revision"
+  links:
+    - title: "lib_fts fts_ballistic_trajectory.cs: solve_ballistic_arc, still target"
+      url: "https://github.com/forrestthewoods/lib_fts/blob/350529579db315c3d0c579f70d871ef13400d418/code/fts_ballistic_trajectory.cs#L285-L337"
+    - title: "lib_fts fts_ballistic_trajectory.cs: solve_ballistic_arc, moving target"
+      url: "https://github.com/forrestthewoods/lib_fts/blob/350529579db315c3d0c579f70d871ef13400d418/code/fts_ballistic_trajectory.cs#L354-L437"
+    - title: "lib_fts fts_ballistic_trajectory.cs: solve_ballistic_arc_lateral"
+      url: "https://github.com/forrestthewoods/lib_fts/blob/350529579db315c3d0c579f70d871ef13400d418/code/fts_ballistic_trajectory.cs#L454-L485"
+- key: R343
+  date: "article consulted 15 Dec 2026"
+  licence: "blog post, no reuse assumed"
+  links:
+    - title: "Forrest Smith, Solving Ballistic Trajectories"
+      url: "https://www.forrestthewoods.com/blog/solving_ballistic_trajectories/"
+- key: R344
+  date: "commit of 15 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "Abseil raw_hash_set.h: design overview"
+      url: "https://github.com/abseil/abseil-cpp/blob/6dc8cb17acfd29f4e9af004f86121b000bf742ab/absl/container/internal/raw_hash_set.h#L109-L181"
+    - title: "Abseil raw_hash_set.h: H1 and H2"
+      url: "https://github.com/abseil/abseil-cpp/blob/6dc8cb17acfd29f4e9af004f86121b000bf742ab/absl/container/internal/raw_hash_set.h#L1067-L1083"
+    - title: "Abseil raw_hash_set.h: probe_seq"
+      url: "https://github.com/abseil/abseil-cpp/blob/6dc8cb17acfd29f4e9af004f86121b000bf742ab/absl/container/internal/raw_hash_set.h#L2162-L2202"
+    - title: "Abseil raw_hash_set.h: CapacityToGrowth"
+      url: "https://github.com/abseil/abseil-cpp/blob/6dc8cb17acfd29f4e9af004f86121b000bf742ab/absl/container/internal/raw_hash_set.h#L477-L497"
+    - title: "Abseil hashtable_control_bytes.h: ctrl_t"
+      url: "https://github.com/abseil/abseil-cpp/blob/6dc8cb17acfd29f4e9af004f86121b000bf742ab/absl/container/internal/hashtable_control_bytes.h#L181-L187"
+    - title: "Abseil hashtable_control_bytes.h: GroupSse2Impl"
+      url: "https://github.com/abseil/abseil-cpp/blob/6dc8cb17acfd29f4e9af004f86121b000bf742ab/absl/container/internal/hashtable_control_bytes.h#L274-L308"
+- key: R345
+  date: "docs consulted 15 Dec 2026"
+  licence: "Project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Abseil, Swiss Tables design notes"
+      url: "https://abseil.io/about/design/swisstables"
+- key: R346
+  date: "commit of 15 Dec 2026"
+  licence: "Unity Companion License checked at same revision; described only, no code reused"
+  links:
+    - title: "Unity Graphics CommonMaterial.hlsl: BlendNormalRNM and BlendNormal"
+      url: "https://github.com/Unity-Technologies/Graphics/blob/09e812d2cbd497aa507fe67c07319cd9e384388c/Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl#L300-L316"
+    - title: "Unity Graphics CommonMaterial.hlsl: BlendNormalWorldspaceRNM"
+      url: "https://github.com/Unity-Technologies/Graphics/blob/09e812d2cbd497aa507fe67c07319cd9e384388c/Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl#L287-L298"
+- key: R347
+  date: "article consulted 15 Dec 2026"
+  licence: "blog post, no reuse assumed"
+  links:
+    - title: "Colin Barré-Brisebois and Stephen Hill, Blending in Detail (Self Shadow, 2012)"
+      url: "https://blog.selfshadow.com/publications/blending-in-detail/"
+- key: R348
+  date: "articles consulted 15 Dec 2026"
+  licence: "blog posts, no reuse assumed"
+  links:
+    - title: "Tommaso Checchi, The Advanced Cave Culling Algorithm (part 1)"
+      url: "https://tomcc.github.io/2014/08/31/visibility-1.html"
+    - title: "Tommaso Checchi, The Advanced Cave Culling Algorithm (part 2)"
+      url: "https://tomcc.github.io/2014/08/31/visibility-2.html"
+- key: R349
+  date: "commit of 15 Dec 2026"
+  licence: "PolyForm Shield 1.0.0 checked at same revision; described only, no code reused"
+  links:
+    - title: "Sodium VisibilityEncoding.java"
+      url: "https://github.com/CaffeineMC/sodium/blob/c31b8e664d2d2d9c34cd0180b0b02240a82e9f9d/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/occlusion/VisibilityEncoding.java#L8-L47"
+    - title: "Sodium OcclusionCuller.java: processQueue"
+      url: "https://github.com/CaffeineMC/sodium/blob/c31b8e664d2d2d9c34cd0180b0b02240a82e9f9d/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/occlusion/OcclusionCuller.java#L280-L336"
+    - title: "Sodium OcclusionCuller.java: getOutwardDirectionsRegular"
+      url: "https://github.com/CaffeineMC/sodium/blob/c31b8e664d2d2d9c34cd0180b0b02240a82e9f9d/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/occlusion/OcclusionCuller.java#L176-L188"
+    - title: "Sodium OcclusionCuller.java: visitNode incoming faces"
+      url: "https://github.com/CaffeineMC/sodium/blob/c31b8e664d2d2d9c34cd0180b0b02240a82e9f9d/common/src/main/java/net/caffeinemc/mods/sodium/client/render/chunk/occlusion/OcclusionCuller.java#L452-L462"
+- key: R350
+  date: "commit of 15 Dec 2026"
+  licence: "CC-BY-4.0 (specification source) checked at same revision"
+  links:
+    - title: "glTF 2.0 Specification.adoc: CUBICSPLINE output layout"
+      url: "https://github.com/KhronosGroup/glTF/blob/5fee79829eb718a9a62c5913de82ef0b02f81f05/specification/2.0/Specification.adoc#L3219-L3235"
+    - title: "glTF 2.0 Specification.adoc: cubic spline interpolation"
+      url: "https://github.com/KhronosGroup/glTF/blob/5fee79829eb718a9a62c5913de82ef0b02f81f05/specification/2.0/Specification.adoc#L3459-L3500"
+- key: R351
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js GLTFLoader.js: GLTFCubicSplineInterpolant"
+      url: "https://github.com/mrdoob/three.js/blob/039934f902a4f805f9a81176b08bb0e7cf4e537f/examples/jsm/loaders/GLTFLoader.js#L2181-L2259"
+    - title: "three.js GLTFLoader.js: cubic spline track interpolant"
+      url: "https://github.com/mrdoob/three.js/blob/039934f902a4f805f9a81176b08bb0e7cf4e537f/examples/jsm/loaders/GLTFLoader.js#L4791-L4797"

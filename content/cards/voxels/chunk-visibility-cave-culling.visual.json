@@ -1,0 +1,33 @@
+{
+  "id": "voxels.chunk-visibility-cave-culling",
+  "generator": "content/cards/voxels/chunk-visibility-cave-culling.visual.ts",
+  "generator_sha256": "e04b7486e6a3d36cd40dd8251fd023cb41e0e42182c5c5ca307d8c48c938a154",
+  "seed": 11,
+  "params": {
+    "chunk": 16,
+    "chunks": 72,
+    "slice": "2D"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two side-by-side maps of the same cave cross-section, made of dark rock with winding light tunnels, divided into square chunks by faint lines. A camera dot sits in a tunnel near the middle of each. On the left every chunk is drawn. On the right only the chunks reachable through connected tunnels in directions leading away from the camera are drawn; the rest are dark, leaving a fan of chunks that follows the open passages. A label under each map gives how many chunks are drawn.",
+  "domain": "voxels",
+  "hero": {
+    "file": "chunk-visibility-cave-culling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 117378
+  },
+  "thumb": {
+    "file": "chunk-visibility-cave-culling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 40608
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

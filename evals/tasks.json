@@ -758,5 +758,25 @@
  {
   "query": "keep an agent's navmesh path valid while it gets pushed around without replanning the whole route",
   "expect": "ai.navmesh-path-corridor"
+ },
+ {
+  "query": "compute the launch angle for a turret so a projectile with fixed speed hits a target under gravity",
+  "expect": "ai.ballistic-firing-solution"
+ },
+ {
+  "query": "fast open addressing hash map that compares 16 slots at once using one byte of the hash per slot",
+  "expect": "engine.swiss-table-hash-map"
+ },
+ {
+  "query": "combine a detail normal map with a base normal map without flattening the bumps",
+  "expect": "rendering.reoriented-normal-blending"
+ },
+ {
+  "query": "skip rendering underground cave chunks the player cannot see in a block world",
+  "expect": "voxels.chunk-visibility-cave-culling"
+ },
+ {
+  "query": "evaluate animation keyframes that have separate in and out tangents like glTF cubic spline",
+  "expect": "animation.gltf-cubic-spline-keyframes"
  }
 ]

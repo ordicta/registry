@@ -1,0 +1,32 @@
+{
+  "id": "rendering.reoriented-normal-blending",
+  "generator": "content/cards/rendering/reoriented-normal-blending.visual.ts",
+  "generator_sha256": "67cfb2eb1055b229784493a48e7bab9b16373ad7a41f749e7f3d9b2ed1b13fc6",
+  "seed": 6,
+  "params": {
+    "panels": "average, slope blend, RNM",
+    "light": "low, from the upper left"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three square-ish panels of the same stone surface made of large rounded tiles with a fine grainy texture, lit from the upper left by a low light. Left, labelled average: the tiles look softer and the grain is faint on their sloped edges. Middle, labelled slope blend: close to the right panel but slightly flatter on steep edges. Right, labelled reoriented: the tiles keep their full rounded shape and the grain stays crisp all the way over the edges.",
+  "domain": "rendering",
+  "hero": {
+    "file": "reoriented-normal-blending.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 214934
+  },
+  "thumb": {
+    "file": "reoriented-normal-blending.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 78018
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

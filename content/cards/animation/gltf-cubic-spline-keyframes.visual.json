@@ -1,0 +1,32 @@
+{
+  "id": "animation.gltf-cubic-spline-keyframes",
+  "generator": "content/cards/animation/gltf-cubic-spline-keyframes.visual.ts",
+  "generator_sha256": "0293cc647de1560c754dd0b9d21612ce3551cd891f4a196c13f2cd3f53c159fa",
+  "seed": 3,
+  "params": {
+    "keys": 5,
+    "duration": 2.3
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A height-over-time graph of a bouncing ball. Five white key dots sit at the high start, on the ground at each of three bounces and at the low end. A bright curve made of smooth arcs falls from the first key, bounces sharply off each ground key and rises again in shrinking hops, with small ball circles stamped along it at even time steps, close together near the tops and spread out near the ground. A dashed straight-line version joins the same keys and misses the arcs entirely. A faint third curve, made by forgetting to scale tangents by the key spacing, has arcs of the wrong heights.",
+  "domain": "animation",
+  "hero": {
+    "file": "gltf-cubic-spline-keyframes.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 47576
+  },
+  "thumb": {
+    "file": "gltf-cubic-spline-keyframes.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16500
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -189,4 +189,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   lensflare: () => import("./lensflare.ts").then((m) => m.default),
   overdraw: () => import("./overdraw.ts").then((m) => m.default),
   corridor: () => import("./corridor.ts").then((m) => m.default),
+  ballistic: () => import("./ballistic.ts").then((m) => m.default),
+  swisstable: () => import("./swisstable.ts").then((m) => m.default),
+  rnmblend: () => import("./rnmblend.ts").then((m) => m.default),
+  caveculling: () => import("./caveculling.ts").then((m) => m.default),
+  cubicspline: () => import("./cubicspline.ts").then((m) => m.default),
 };

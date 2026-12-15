@@ -412,7 +412,12 @@
             "retarget",
             "lensflare",
             "overdraw",
-            "corridor"
+            "corridor",
+            "ballistic",
+            "swisstable",
+            "rnmblend",
+            "caveculling",
+            "cubicspline"
           ]
         },
         "animated": {

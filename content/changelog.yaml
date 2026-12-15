@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: cards
+  title: "Five new cards for ballistic aiming, Swiss table hash maps, detail normal blending, cave culling and spline keyframes"
+  detail: "New cards cover working out the launch angles that land a projectile on a still or moving target (lib_fts), a hash map that filters 16 slots at once with one-byte tags and SIMD (Abseil), layering a detail normal map on a base normal map by rotating it instead of averaging (Unity and Self Shadow), skipping hidden underground chunks by walking only through chunks whose faces are linked by open space (Minecraft's cave culling as described by its author, and Sodium), and evaluating keyframes stored with separate in and out tangents (the glTF specification and three.js). Each card cites its sources at a pinned commit where code exists and has its own diagram, demo and rendered visual."
+  cards: [ai.ballistic-firing-solution, animation.gltf-cubic-spline-keyframes, engine.swiss-table-hash-map, rendering.reoriented-normal-blending, voxels.chunk-visibility-cave-culling]
+- date: 2026-12-15
+  kind: cards
   title: "Five new cards for sparse voxel trees, retargeting, lens flares, overdraw order and path corridors"
   detail: "New cards cover storing huge mostly empty voxel volumes in a shallow tree of fixed-size blocks with tiles for uniform space (OpenVDB), playing one skeleton's animation on another by copying world rotations and scaling the hip (three.js), fading lens flares with a tiny depth-tested occlusion probe (three.js), reordering triangles so outward-facing parts draw first to cut overdraw (meshoptimizer), and keeping a moving agent's navmesh route up to date with a path corridor (Recast Navigation). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
   cards: [ai.navmesh-path-corridor, animation.skeleton-retargeting, geometry.overdraw-optimization, rendering.lens-flare-occlusion, voxels.vdb-hierarchical-grid]
