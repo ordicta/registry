@@ -1,0 +1,31 @@
+{
+  "id": "ui.turn-order-bar",
+  "generator": "content/cards/ui/turn-order-bar.visual.ts",
+  "generator_sha256": "e481962f009b5381da7a43c79ba75e8d301258b6323a4372a5f203c4f21c8779",
+  "seed": 7,
+  "params": {
+    "slots": 6
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8.8,
+  "stillAt": 0.6,
+  "alt": "A turn-order strip along the top: the current actor in a large gold-framed portrait at the left, followed by smaller portraits of the next units in blue for allies and red for enemies. As turns end the strip slides left. Later a unit hops over its neighbours to a new place in the order, and a killed unit tilts and fades out while the gap closes.",
+  "domain": "ui",
+  "hero": {
+    "file": "turn-order-bar.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 23362
+  },
+  "thumb": {
+    "file": "turn-order-bar.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9086
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

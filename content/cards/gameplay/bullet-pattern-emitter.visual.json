@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.bullet-pattern-emitter",
+  "generator": "content/cards/gameplay/bullet-pattern-emitter.visual.ts",
+  "generator_sha256": "0d5ac2d8c1d17524c5b601e5273a5abb8e443d97c211f4960e622ff9ddadb717",
+  "seed": 13,
+  "params": {
+    "patterns": 4
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 16,
+  "stillAt": 0.6,
+  "alt": "A boss near the top centre of a play field fires bullet patterns in turn: an even ring, a rotating spiral of streams, a fan aimed at the small player ship below, and counter-rotating rings. Bullets are small glowing dots in different colours per pattern, and the pattern name is shown beside the field.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "bullet-pattern-emitter.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 21274
+  },
+  "thumb": {
+    "file": "bullet-pattern-emitter.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7316
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

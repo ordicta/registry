@@ -1,4 +1,9 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
+- date: 2026-12-15
+  kind: cards
+  title: "Twelve new cards: flight physics, terrain material caches, water ripples and nine game-system elements"
+  detail: "Three cards describe code found through Blueprintbin: a flight loop that steps physics at a fixed 180 Hz with a cap on steps per frame, nested caches of terrain material data that follow the camera, and water ripples built from four noise sheets that fade out as a pixel covers more ground, with ripples carried along streams. Nine cards describe game elements found through Game DNA: a minimap revealed by exploring, a turn-order bar, a combat forecast window, time rewind from stored snapshots, rhythm beat judging, bullet patterns, tower defence waves and placement, branching run maps and seeded upgrade drafts. Technique discovered via Blueprintbin (blueprintbin.com) and via Game DNA (https://game-dna.pages.dev/site/preview/), MIT; every card is written by the registry from the upstream code at a pinned commit, with its own diagram and a rendered visual."
+  cards: [gameplay.bullet-pattern-emitter, gameplay.rhythm-beat-judging, gameplay.time-rewind, gameplay.tower-defense-waves-and-placement, gameplay.upgrade-draft, physics.fixed-step-flight-physics, procedural.branching-run-map, terrain.material-clipmap-cache, ui.combat-forecast-window, ui.minimap, ui.turn-order-bar, water.footprint-filtered-water-ripples]
 - date: 2026-12-14
   kind: cards
   title: "Thirteen new game-feel and game-system cards from a library of browser-game elements"

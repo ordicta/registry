@@ -1,0 +1,32 @@
+{
+  "id": "procedural.branching-run-map",
+  "generator": "content/cards/procedural/branching-run-map.visual.ts",
+  "generator_sha256": "4c9713d170db9de5af04b387ce3b81ba8440e022cc3f9f2b999b03b001bdbc13",
+  "seed": 21,
+  "params": {
+    "cols": 6,
+    "floors": 9
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 6,
+  "alt": "A branching run map drawn from bottom to top. Nodes sit on a grid of columns and floors, coloured by type: fights, events, shops, rests, elites and treasure, ending in a single boss at the top. Lines connect each node to one to three nodes on the next floor, and diagonal lines never cross. Over the loop the map is drawn floor by floor, then a route is highlighted from the start to the boss, then a new seed draws a different map.",
+  "domain": "procedural",
+  "hero": {
+    "file": "branching-run-map.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41958
+  },
+  "thumb": {
+    "file": "branching-run-map.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15304
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

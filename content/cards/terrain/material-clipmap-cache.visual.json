@@ -1,0 +1,32 @@
+{
+  "id": "terrain.material-clipmap-cache",
+  "generator": "content/cards/terrain/material-clipmap-cache.visual.ts",
+  "generator_sha256": "6a192010c60221515af7e20943e523ab1274e1f2befb317d41ddaea1eb080fb9",
+  "seed": 7,
+  "params": {
+    "rings": 5,
+    "size": 128
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 14,
+  "stillAt": 0.6,
+  "alt": "Top-down view of five nested square rings of cached terrain material centred on a moving look-at point, finest and smallest in the middle, each coarser ring twice as wide per texel. Each ring is filled with a blended grass, dirt and rock pattern standing in for the cached material. As the centre moves, the thin strips of each ring that slide onto new ground are highlighted as the texels regenerated this frame.",
+  "domain": "terrain",
+  "hero": {
+    "file": "material-clipmap-cache.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 20926
+  },
+  "thumb": {
+    "file": "material-clipmap-cache.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7032
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.2
+  }
+}

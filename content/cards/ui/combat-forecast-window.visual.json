@@ -1,0 +1,31 @@
+{
+  "id": "ui.combat-forecast-window",
+  "generator": "content/cards/ui/combat-forecast-window.visual.ts",
+  "generator_sha256": "2beeb05a97d8068a3c2fea2e931396a17243bcc7ae5cc40262bd1e60ffc3581b",
+  "seed": 3,
+  "params": {
+    "targets": 3
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.6,
+  "alt": "A tactics grid in the middle with the attacking knight and three enemy units. As the cursor moves between enemies, forecast panels on the left for the attacker and on the right for the target show health bars draining to the predicted health, damage, hit and critical chances, and whether the target can counter.",
+  "domain": "ui",
+  "hero": {
+    "file": "combat-forecast-window.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27960
+  },
+  "thumb": {
+    "file": "combat-forecast-window.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10060
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

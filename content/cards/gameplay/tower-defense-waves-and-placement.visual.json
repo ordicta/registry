@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.tower-defense-waves-and-placement",
+  "generator": "content/cards/gameplay/tower-defense-waves-and-placement.visual.ts",
+  "generator_sha256": "f6dfd571c7cc3362583817ea0d0c57e644e9a9a5e2c861d8234308fa6427a840",
+  "seed": 17,
+  "params": {
+    "cols": 14,
+    "rows": 8
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 14,
+  "stillAt": 0.6,
+  "alt": "A grid with a winding path from the left entry to the right exit, enemies walking along it in waves. Towers beside the path fire at enemies inside their range circles. A placement preview ghost tower moves to candidate cells, green where the cell is buildable and showing its range, red where the cell is on the path or occupied.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "tower-defense-waves-and-placement.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 26358
+  },
+  "thumb": {
+    "file": "tower-defense-waves-and-placement.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10536
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

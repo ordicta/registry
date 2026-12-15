@@ -1,0 +1,33 @@
+{
+  "id": "ui.minimap",
+  "generator": "content/cards/ui/minimap.visual.ts",
+  "generator_sha256": "8dcd355b0f024334dace9b6bfd70eb04d6dc346a532ae0129f364846fa91b251",
+  "seed": 5,
+  "params": {
+    "cols": 40,
+    "rows": 24,
+    "reveal": 3.2
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 16,
+  "stillAt": 0.6,
+  "alt": "Left: a top-down tile level with walls, trees and a pond, a player walking a route, and a bright circle of revealed ground around the player while the rest stays dark. Right: the corner minimap of the same level drawn in parchment colours, with explored areas shown, unexplored cells under a dark checker cover with a soft edge, a white arrow for the player, a gold goal marker and a rim arrow pointing to the goal when it is outside the minimap window.",
+  "domain": "ui",
+  "hero": {
+    "file": "minimap.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 45992
+  },
+  "thumb": {
+    "file": "minimap.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16440
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.3
+  }
+}

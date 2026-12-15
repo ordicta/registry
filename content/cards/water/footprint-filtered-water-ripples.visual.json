@@ -1,0 +1,32 @@
+{
+  "id": "water.footprint-filtered-water-ripples",
+  "generator": "content/cards/water/footprint-filtered-water-ripples.visual.ts",
+  "generator_sha256": "abc15eea4d3d4e2e6b23016917601681e06899bb87eb10c6f76c84b0816d2f05",
+  "seed": 11,
+  "params": {
+    "sheets": 4,
+    "flowTurn": 2.6
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A perspective view over water lit by its surface slope. On the left, a lake shows large swell and smaller ripples in the foreground, and the small ripples fade out toward the horizon where each pixel covers more water. On the right, a narrow stream runs downward with ripples that travel along the flow, blended from two layouts that fade into each other, plus standing ripples. Labels mark the near lake, the far lake and the stream.",
+  "domain": "water",
+  "hero": {
+    "file": "footprint-filtered-water-ripples.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 89992
+  },
+  "thumb": {
+    "file": "footprint-filtered-water-ripples.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 24406
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 24.2
+  }
+}

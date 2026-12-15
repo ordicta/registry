@@ -1,0 +1,32 @@
+{
+  "id": "physics.fixed-step-flight-physics",
+  "generator": "content/cards/physics/fixed-step-flight-physics.visual.ts",
+  "generator_sha256": "24e7b5265e1465deda180e48008624e00dcfbc614d3080cdebfe3d868634f531",
+  "seed": 3,
+  "params": {
+    "stepHz": 180,
+    "cap": 45
+  },
+  "illustrative": false,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "A timeline of rendered frames along the bottom, each split into small equal flight-physics steps of 1/180 second. At normal speed each frame holds about three steps; when time runs four times faster, frames hold about twelve steps of the same length. A stalled half-second frame would need ninety steps but is clamped to forty-five, shown in red as dropped time. Marks above show the autopilot refreshing once every three steps.",
+  "domain": "physics",
+  "hero": {
+    "file": "fixed-step-flight-physics.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 62146
+  },
+  "thumb": {
+    "file": "fixed-step-flight-physics.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19796
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.1
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "gameplay.upgrade-draft",
+  "generator": "content/cards/gameplay/upgrade-draft.visual.ts",
+  "generator_sha256": "55680b818af2fd800d8933aa313fa2336559828fcc47879c377b5bfebbc8623d",
+  "seed": 23,
+  "params": {
+    "hand": 3,
+    "weights": [
+      0.6,
+      0.3,
+      0.1
+    ]
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 6.9,
+  "alt": "Three upgrade cards dealt face up side by side, each with a rarity colour band: common grey, rare blue or epic purple. The rarity weights are shown as a bar on the right. One card lifts as it is chosen, then a new draft deals three new cards; sometimes a reroll replaces the hand before the choice.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "upgrade-draft.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 28470
+  },
+  "thumb": {
+    "file": "upgrade-draft.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10196
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
