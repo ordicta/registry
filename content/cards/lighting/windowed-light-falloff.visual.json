@@ -1,0 +1,33 @@
+{
+  "id": "lighting.windowed-light-falloff",
+  "generator": "content/cards/lighting/windowed-light-falloff.visual.ts",
+  "generator_sha256": "28aeb28cefaac0e59a22d055df25a979c819627af6521546d2a222acc4a82388",
+  "seed": 1,
+  "params": {
+    "range": 5,
+    "decay": 2,
+    "lamps": 3
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A tiled floor seen from above, split down the middle. Three warm lamp glows sit on it. On the left half each glow is bright at its centre and fades smoothly into darkness with no visible edge. On the right half the same glows stop abruptly at a fixed radius, leaving a hard circular rim where the light suddenly ends.",
+  "domain": "lighting",
+  "hero": {
+    "file": "windowed-light-falloff.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22534
+  },
+  "thumb": {
+    "file": "windowed-light-falloff.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8464
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 18.8
+  }
+}

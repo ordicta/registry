@@ -387,7 +387,12 @@
             "vvoice",
             "bresenham",
             "nineslice",
-            "spd"
+            "spd",
+            "bsp",
+            "halton",
+            "matcap",
+            "polyoffset",
+            "lightfalloff"
           ]
         },
         "animated": {

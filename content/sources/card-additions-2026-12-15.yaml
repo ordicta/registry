@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters; then Freeverb comb and all-pass reverb, virtual voices and voice stealing, Bresenham lines on a grid, nine-slice scaling for UI panels, single-pass mip chain downsampling).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters; then Freeverb comb and all-pass reverb, virtual voices and voice stealing, Bresenham lines on a grid, nine-slice scaling for UI panels, single-pass mip chain downsampling; then BSP rooms and corridors, Halton low-discrepancy sequences, matcap shading, polygon offsetting, windowed inverse-square light falloff).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -1279,3 +1279,115 @@
       url: "https://gpuopen.com/fidelityfx-spd/"
     - title: "FidelityFX SPD README (at the pinned commit)"
       url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/README.md"
+- key: R291
+  date: "commit of 15 Dec 2026"
+  licence: "BSD-3-Clause checked at same revision"
+  links:
+    - title: "libtcod bsp_c.c: Recursive split"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/src/libtcod/bsp_c.c#L159-L180"
+    - title: "libtcod bsp_c.c: Child rectangles"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/src/libtcod/bsp_c.c#L62-L77"
+    - title: "libtcod bsp_c.c: Inverted level-order walk"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/src/libtcod/bsp_c.c#L117-L139"
+    - title: "libtcod samples_c.c: Leaf rooms in the sample"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/samples/samples_c.c#L976-L1009"
+    - title: "libtcod samples_c.c: Inner nodes in the sample"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/samples/samples_c.c#L1011-L1056"
+    - title: "libtcod samples_c.c: The sample's settings"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/samples/samples_c.c#L1131-L1135"
+- key: R292
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Community wiki page and project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "RogueBasin, Basic BSP Dungeon generation"
+      url: "https://www.roguebasin.com/index.php/Basic_BSP_Dungeon_generation"
+    - title: "libtcod documentation"
+      url: "https://libtcod.readthedocs.io/en/latest/"
+- key: R293
+  date: "commit of 15 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "pbrt-v4 lowdiscrepancy.h: Radical inverse"
+      url: "https://github.com/mmp/pbrt-v4/blob/20e41fd83789f12550e2c31b2047898c9e20e46c/src/pbrt/util/lowdiscrepancy.h#L86-L102"
+    - title: "pbrt-v4 lowdiscrepancy.h: Scrambled radical inverse"
+      url: "https://github.com/mmp/pbrt-v4/blob/20e41fd83789f12550e2c31b2047898c9e20e46c/src/pbrt/util/lowdiscrepancy.h#L115-L134"
+    - title: "pbrt-v4 lowdiscrepancy.h: Digit permutation tables"
+      url: "https://github.com/mmp/pbrt-v4/blob/20e41fd83789f12550e2c31b2047898c9e20e46c/src/pbrt/util/lowdiscrepancy.h#L30-L49"
+    - title: "pbrt-v4 samplers.h: Using it as a sampler"
+      url: "https://github.com/mmp/pbrt-v4/blob/20e41fd83789f12550e2c31b2047898c9e20e46c/src/pbrt/samplers.h#L74-L93"
+    - title: "pbrt-v4 samplers.h: Choosing the randomisation"
+      url: "https://github.com/mmp/pbrt-v4/blob/20e41fd83789f12550e2c31b2047898c9e20e46c/src/pbrt/samplers.h#L119-L130"
+- key: R294
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Book chapter published online; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Physically Based Rendering, 4th edition, The Halton Sampler (Pharr, Jakob and Humphreys)"
+      url: "https://pbr-book.org/4ed/Sampling_and_Reconstruction/Halton_Sampler"
+- key: R295
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js meshmatcap.glsl.js: The lookup"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderLib/meshmatcap.glsl.js#L87-L102"
+    - title: "three.js meshmatcap.glsl.js: The vertex shader passes the negated view-space position, which the fragment shader turns into the direction towards the camera."
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderLib/meshmatcap.glsl.js#L44-L44"
+- key: R296
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "three.js documentation, MeshMatcapMaterial"
+      url: "https://threejs.org/docs/#api/en/materials/MeshMatcapMaterial"
+- key: R297
+  date: "commit of 15 Dec 2026"
+  licence: "BSL-1.0 checked at same revision"
+  links:
+    - title: "Clipper2 clipper.offset.cpp: One corner"
+      url: "https://github.com/AngusJohnson/Clipper2/blob/4be4655694d7e15e76ac6bfe9024fa534eed3428/CPP/Clipper2Lib/src/clipper.offset.cpp#L311-L370"
+    - title: "Clipper2 clipper.offset.cpp: Edge normal"
+      url: "https://github.com/AngusJohnson/Clipper2/blob/4be4655694d7e15e76ac6bfe9024fa534eed3428/CPP/Clipper2Lib/src/clipper.offset.cpp#L70-L79"
+    - title: "Clipper2 clipper.offset.cpp: Miter join"
+      url: "https://github.com/AngusJohnson/Clipper2/blob/4be4655694d7e15e76ac6bfe9024fa534eed3428/CPP/Clipper2Lib/src/clipper.offset.cpp#L258-L271"
+    - title: "Clipper2 clipper.offset.cpp: Round join"
+      url: "https://github.com/AngusJohnson/Clipper2/blob/4be4655694d7e15e76ac6bfe9024fa534eed3428/CPP/Clipper2Lib/src/clipper.offset.cpp#L273-L309"
+    - title: "Clipper2 clipper.offset.cpp: Arc step size"
+      url: "https://github.com/AngusJohnson/Clipper2/blob/4be4655694d7e15e76ac6bfe9024fa534eed3428/CPP/Clipper2Lib/src/clipper.offset.cpp#L471-L486"
+    - title: "Clipper2 clipper.offset.cpp: Driver"
+      url: "https://github.com/AngusJohnson/Clipper2/blob/4be4655694d7e15e76ac6bfe9024fa534eed3428/CPP/Clipper2Lib/src/clipper.offset.cpp#L591-L633"
+    - title: "Clipper2 clipper.offset.cpp: Closed polygon"
+      url: "https://github.com/AngusJohnson/Clipper2/blob/4be4655694d7e15e76ac6bfe9024fa534eed3428/CPP/Clipper2Lib/src/clipper.offset.cpp#L372-L378"
+- key: R298
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Clipper2 documentation, ClipperOffset class"
+      url: "https://www.angusj.com/clipper2/Docs/Units/Clipper.Offset/Classes/ClipperOffset/_Body.htm"
+    - title: "Clipper2 documentation, overview"
+      url: "https://www.angusj.com/clipper2/Docs/Overview.htm"
+- key: R299
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js lights_pars_begin.glsl.js: Distance attenuation"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/lights_pars_begin.glsl.js#L13-L28"
+    - title: "three.js lights_pars_begin.glsl.js: Point light use"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/renderers/shaders/ShaderChunk/lights_pars_begin.glsl.js#L88-L100"
+    - title: "three.js PointLight.js: Defaults"
+      url: "https://github.com/mrdoob/three.js/blob/61de141e9c36721b1a339eb497f3b9f6a9d68bdb/src/lights/PointLight.js#L26-L29"
+- key: R300
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "godot scene_forward_lights_inc.glsl: Godot's omni and spot attenuation"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl#L456-L463"
+- key: R301
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Project documentation and course notes; text paraphrased only, no reuse assumed"
+  links:
+    - title: "three.js documentation, PointLight"
+      url: "https://threejs.org/docs/#api/en/lights/PointLight"
+    - title: "Godot documentation, OmniLight3D (omni_attenuation and omni_range)"
+      url: "https://docs.godotengine.org/en/stable/classes/class_omnilight3d.html"
+    - title: "SIGGRAPH 2013 course, Physically Based Shading in Theory and Practice (includes Real Shading in Unreal Engine 4, Brian Karis)"
+      url: "https://blog.selfshadow.com/publications/s2013-shading-course/"
+    - title: "SIGGRAPH 2014 course, Physically Based Shading in Theory and Practice (includes Moving Frostbite to PBR, Lagarde and de Rousiers)"
+      url: "https://blog.selfshadow.com/publications/s2014-shading-course/"

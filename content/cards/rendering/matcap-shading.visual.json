@@ -1,0 +1,33 @@
+{
+  "id": "rendering.matcap-shading",
+  "generator": "content/cards/rendering/matcap-shading.visual.ts",
+  "generator_sha256": "e077499152cb6e2bfb104d7e34e4ef75ed16aa27dd064f352b8661f068be9894",
+  "seed": 1,
+  "params": {
+    "matcaps": 3,
+    "width": 640,
+    "height": 360
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three small discs along the top show three matcap pictures: a warm clay ball, a green ball shaded in three flat bands with a dark rim, and a bright silvery ball. Below, three shapes on a dark background are shaded only by those pictures: a clay-coloured ball on the left with a soft highlight, a ring in the middle drawn in flat green toon bands with dark outlines at its edges, and a shiny silver ball on the right.",
+  "domain": "rendering",
+  "hero": {
+    "file": "matcap-shading.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 19596
+  },
+  "thumb": {
+    "file": "matcap-shading.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7420
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 21.7
+  }
+}

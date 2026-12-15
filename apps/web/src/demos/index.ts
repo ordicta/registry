@@ -164,4 +164,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   bresenham: () => import("./bresenham.ts").then((m) => m.default),
   nineslice: () => import("./nineslice.ts").then((m) => m.default),
   spd: () => import("./spd.ts").then((m) => m.default),
+  bsp: () => import("./bsp.ts").then((m) => m.default),
+  halton: () => import("./halton.ts").then((m) => m.default),
+  matcap: () => import("./matcap.ts").then((m) => m.default),
+  polyoffset: () => import("./polyoffset.ts").then((m) => m.default),
+  lightfalloff: () => import("./lightfalloff.ts").then((m) => m.default),
 };

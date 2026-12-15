@@ -1,0 +1,34 @@
+{
+  "id": "procedural.bsp-room-partition",
+  "generator": "content/cards/procedural/bsp-room-partition.visual.ts",
+  "generator_sha256": "1ecc5dbf404a1f3fc74fa28a8a762a5deab3c3843767fa2eee798e00dfb1f5a4",
+  "seed": 3,
+  "params": {
+    "width": 46,
+    "height": 20,
+    "depth": 8,
+    "minRoom": 4
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A dark grid map divided by faint dashed orange lines into rectangles of different sizes. Inside each rectangle sits a pale blue rectangular room, set one cell in from the top and left. Bright orange corridors one cell wide join neighbouring rooms, some straight and some bending in a Z shape, so every room connects to the rest.",
+  "domain": "procedural",
+  "hero": {
+    "file": "bsp-room-partition.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 57236
+  },
+  "thumb": {
+    "file": "bsp-room-partition.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21722
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

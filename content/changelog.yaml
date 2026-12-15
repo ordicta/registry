@@ -1,9 +1,15 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: cards
+<<<<<<< HEAD
   title: "Two new cards for patching built-in materials and worker modules"
   detail: "New cards cover extending built-in materials by patching shader keywords, and worker modules that run functions off the main thread together with their dependencies. Tools discovered via @jgrebski's open-source game dev index (https://directedgames.com/build/); every card is written by the registry from the upstream code at a pinned commit, with its own diagram and a rendered visual."
   cards: [engine.worker-modules-with-dependencies, rendering.keyword-patched-built-in-materials]
+=======
+  title: "Five new cards for dungeon layout, sampling, stylised shading, outlines and light range"
+  detail: "New cards cover splitting a map into rooms and corridors with a binary space partition (libtcod), evenly spread Halton sample points (pbrt-v4), matcap shading that lights a model from a picture of a lit ball (three.js), growing and shrinking 2D outlines with mitred, round or square corners (Clipper2), and point-light falloff that follows the inverse square law but reaches exactly zero at the light's range (three.js and Godot). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
+  cards: [geometry.polygon-offsetting, lighting.windowed-light-falloff, procedural.bsp-room-partition, procedural.halton-low-discrepancy, rendering.matcap-shading]
+>>>>>>> bf41be4 (Five new cards: BSP rooms and corridors, Halton low-discrepancy points, matcap shading, polygon offsetting, windowed inverse-square light falloff)
 - date: 2026-12-15
   kind: cards
   title: "Seven new cards for destructible ground, kart drifts, tactics height, camera fades and three mini-games"

@@ -658,5 +658,25 @@
  {
   "query": "build the whole mipmap chain in one compute dispatch instead of one pass per level, last workgroup finishes the small levels",
   "expect": "rendering.single-pass-downsampler"
+ },
+ {
+  "query": "split a dungeon map into rectangles recursively, put a room in each piece and join neighbouring rooms with corridors",
+  "expect": "procedural.bsp-room-partition"
+ },
+ {
+  "query": "evenly spread sample points without clumps for sub-pixel jitter, radical inverse in a prime base per dimension",
+  "expect": "procedural.halton-low-discrepancy"
+ },
+ {
+  "query": "shade a model with no lights using a picture of a lit sphere looked up by the view-space normal",
+  "expect": "rendering.matcap-shading"
+ },
+ {
+  "query": "grow or shrink a 2D polygon outline by a fixed distance with miter, round or square corners",
+  "expect": "geometry.polygon-offsetting"
+ },
+ {
+  "query": "point light inverse square falloff that fades to exactly zero at its range so it can be culled without a visible edge",
+  "expect": "lighting.windowed-light-falloff"
  }
 ]

@@ -70,6 +70,8 @@ export const DEMO_FOR: Record<string, string> = {
   "engine.bounded-mpmc-queue": "mpmc", "audio.biquad-filters": "biquad",
   "audio.freeverb-reverb": "freeverb", "audio.virtual-voices": "vvoice", "geometry.bresenham-lines": "bresenham",
   "ui.nine-slice-scaling": "nineslice", "rendering.single-pass-downsampler": "spd",
+  "procedural.bsp-room-partition": "bsp", "procedural.halton-low-discrepancy": "halton", "rendering.matcap-shading": "matcap",
+  "geometry.polygon-offsetting": "polyoffset", "lighting.windowed-light-falloff": "lightfalloff",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

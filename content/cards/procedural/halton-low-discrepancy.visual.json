@@ -1,0 +1,32 @@
+{
+  "id": "procedural.halton-low-discrepancy",
+  "generator": "content/cards/procedural/halton-low-discrepancy.visual.ts",
+  "generator_sha256": "19811e5fde75160a1d2a911cf558b0165e98c181b9e8e4383325fb597795d062",
+  "seed": 7,
+  "params": {
+    "points": 256,
+    "bases": "2,3"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two squares of 256 dots each over a faint 8 by 8 grid. The left square, labelled random, has orange dots that bunch into clumps in places and leave empty patches elsewhere. The right square, labelled Halton bases 2 and 3, has blue dots spread almost evenly, every grid cell holding a similar number with no clumps or holes.",
+  "domain": "procedural",
+  "hero": {
+    "file": "halton-low-discrepancy.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 75440
+  },
+  "thumb": {
+    "file": "halton-low-discrepancy.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 33472
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}

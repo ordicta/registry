@@ -1,0 +1,33 @@
+{
+  "id": "geometry.polygon-offsetting",
+  "generator": "content/cards/geometry/polygon-offsetting.visual.ts",
+  "generator_sha256": "c363377522b7c57e3bddb5c8bfb3295347d33ed5579ea377292c722a7cc6dcd8",
+  "seed": 1,
+  "params": {
+    "grow": 14,
+    "shrink": -8,
+    "miterLimit": 2
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Four panels show the same white outline: a box with a V-shaped notch in its top and a sharp spike rising from its top-left corner. Around each, a blue outline grown by the same distance closes the corners differently: sharp points in the first panel (except the spike, which is cut square), rounded arcs in the second, square cuts in the third and straight diagonal cuts in the fourth. At the notch, marked with an orange dot, each grown outline dips back to the corner point: that is the small loop Clipper2's final union removes. Inside each shape a dashed outline shows it shrunk, with its corners where the moved edges meet.",
+  "domain": "geometry",
+  "hero": {
+    "file": "polygon-offsetting.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 48300
+  },
+  "thumb": {
+    "file": "polygon-offsetting.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17242
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}
