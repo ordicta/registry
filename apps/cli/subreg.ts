@@ -31,6 +31,7 @@ const COMMANDS = {
   rankings: { args: "[--engine e] [--task words] [--domain d]", does: "Cards ranked by real build outcomes, with sample sizes" },
   gap: { args: "<words> [--wanted text]", does: "Say the registry has no card for this search (only normalised words are kept)" },
   gaps: { args: "", does: "Topics the registry is missing and cards to retest" },
+  diagnose: { args: "<description> [--image shot.png] [--region x,y,w,h] [--frames a.png,b.png,...] [--concept id] [--expected text] [--text]", does: "Measure a screenshot region and frame strip locally (PNG) and get a diagnosis packet for your agent" },
   "asset-check": { args: "[--model file.glb|file.gltf] [--report validator-report.json] [--req requirements.json]", does: "Check a 3D asset before import against your project's requirements; reads the files locally and sends only the fields the check needs" },
   budget: { args: "[group] [--fps 60] [--share 10]  |  measure <group> [--json]  |  evaluate --file measurement.json [--fps 60] [--share 10]", does: "Choose the affordable technique: list jobs, judge the registry machine's timings against a frame budget, time the methods on this machine, or judge your own timings" },
   flag: { args: "<id> <reason>", does: "Flag a stale card (report scope)" },
@@ -120,6 +121,14 @@ switch (cmd) {
   case "rankings": { const u = new URLSearchParams(); for (const k of ["engine", "task", "domain"]) if (opt(k)) u.set(k, opt(k)!); out(await call("/v1/rankings?" + u)); break; }
   case "gap": if (!pos[1]) fail("usage", "gap <words>"); out(await call("/v1/gaps", { method: "POST", body: JSON.stringify({ query: pos.slice(1).join(" "), ...(opt("wanted") ? { wanted: opt("wanted") } : {}) }) })); break;
   case "gaps": out(await call("/v1/gaps")); break;
+  case "diagnose": {
+    const desc = pos[1]; if (!desc) fail("usage", "diagnose needs a description, e.g. subreg diagnose \"the stone looks like plastic\" --image shot.png");
+    const fs = await import("node:fs/promises"); const zlib = await import("node:zlib"); const dg = await import("../../packages/core/src/diagnose.ts");
+    const png = async (f: string) => { try { return dg.decodePng(new Uint8Array(await fs.readFile(f)), (b) => new Uint8Array(zlib.inflateSync(b))); } catch (e) { fail("usage", f + ": " + (e as Error).message); } };
+    const b: any = { description: desc }; if (opt("concept")) b.concept = opt("concept"); if (opt("expected")) b.expected = opt("expected");
+    if (opt("image")) { const img = (await png(opt("image")!))!; let reg = null; if (opt("region")) { const v = opt("region")!.split(",").map(Number); if (v.length !== 4 || v.some((x) => !Number.isFinite(x))) fail("usage", "--region is x,y,w,h in pixels"); reg = { x: v[0], y: v[1], w: v[2], h: v[3] }; } b.image = dg.measureImage(img, reg); }
+    if (opt("frames")) { const fr = []; for (const f of opt("frames")!.split(",")) fr.push((await png(f.trim()))!); try { b.frames = dg.measureFrames(fr); } catch (e) { fail("usage", (e as Error).message); } }
+    const r: any = await call("/v1/diagnose", { method: "POST", body: JSON.stringify(b) }); out(argv.includes("--text") ? r.text : r); break; }
   case "asset-check": {
     const fs = await import("node:fs/promises"); const ac = await import("../../packages/core/src/assetcheck.ts"); const b: any = {};
     const rd = async (k: string) => { try { return await fs.readFile(opt(k)!); } catch (e) { fail("usage", "cannot read " + opt(k) + ": " + (e as Error).message); } };

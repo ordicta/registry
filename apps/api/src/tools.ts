@@ -2,6 +2,9 @@
 // diagnosis packets, engine translations, level plans and editor capture comparisons. Nothing here writes to D1.
 import { ApiError } from "./index.ts";
 import MEASURED from "../../../content/costs/measured.json";
+import { diagnose, diagnosisText, DiagnoseInput } from "../../../packages/core/src/diagnose.ts";
+import type { Concept } from "../../../packages/core/src/vocabulary.ts";
+import { CONCEPTS } from "./generated/ai.ts";
 import { checkAsset, AssetRequirements, ValidatorReport, ASSET_CHECK_FORMAT } from "../../../packages/core/src/assetcheck.ts";
 import { GROUPS, groupById, groupView, evaluate, Measurement, BudgetQuery, BUDGET_FORMAT, HARNESS_VERSION } from "../../../packages/core/src/budget.ts";
 
@@ -41,3 +44,11 @@ export function assetCheck(raw: any) {
   return { ...checkAsset({ report, gltf: raw.gltf ?? null, requirements: req.data }), untrusted_content: true };
 }
 export const assetCheckInfo = () => ({ format: ASSET_CHECK_FORMAT, post: "/v1/asset-check", body: { report: "Khronos glTF Validator JSON report (optional)", gltf: "the model's glTF JSON, or the JSON chunk of a .glb; buffers are not needed (optional)", requirements: "height_m {min,max}, pivot bottom-centre|centre|any, pivot_tolerance_m, materials {max, required_names}, budget {max_triangles, max_vertices, max_draw_calls, max_texture_px}, collision none|named-meshes|engine-generated, collision_convention godot|unreal|any, animations {required, skinned}" }, limits: "Request bodies are capped at 100 KB; the CLI and website send only the fields the check reads.", unknown_rule: "Anything the inputs cannot establish is unknown, never passed." });
+
+// ---------- show my agent what went wrong ----------
+/** Turns a description plus measurements of a screenshot region and frame strip into a diagnosis packet. No images. */
+export function diagnoseProblem(raw: unknown) {
+  const r = DiagnoseInput.safeParse(raw); if (!r.success) throw bad("E_BAD_DIAGNOSIS", "send { description, concept?, expected?, image?, frames? } where image and frames are measurements, not pictures", r.error);
+  try { const d = diagnose(r.data, CONCEPTS as unknown as Concept[]); return { ...d, text: diagnosisText(d), untrusted_content: true }; }
+  catch (e) { throw bad("E_CONCEPT_NOT_FOUND", (e as Error).message); }
+}

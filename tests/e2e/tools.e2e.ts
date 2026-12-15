@@ -44,3 +44,20 @@ test("asset check: API, MCP and CLI agree, unknowns stay unknown, and bad input 
   const dir = mkdtempSync(join(tmpdir(), "assetcheck-")); writeFileSync(join(dir, "req.json"), JSON.stringify(requirements));
   const r = cli(["asset-check", "--model", "tests/fixtures/assets/hero.gltf", "--report", "tests/fixtures/assets/hero.report.json", "--req", join(dir, "req.json")]); assert.equal(r.code, 0); assert.deepEqual(JSON.parse(r.out).checks, a.body.checks);
 });
+
+test("diagnose: a measured screenshot gives the same packet over API, MCP and CLI", async () => {
+  const { deflateSync } = await import("node:zlib");
+  const crc = (b: Buffer) => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; };
+  const chunk = (t: string, d: Buffer) => { const l = Buffer.alloc(4); l.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t), d]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]); };
+  const W = 60, H = 40; const rows: Buffer[] = []; for (let y = 0; y < H; y++) { const r = [0]; for (let x = 0; x < W; x++) { const inside = x >= 20 && x < 40 && y >= 10 && y < 30; r.push(...(inside ? [126, 124, 122] : [120, 120, 120])); } rows.push(Buffer.from(r)); }
+  const ih = Buffer.alloc(13); ih.writeUInt32BE(W, 0); ih.writeUInt32BE(H, 4); ih[8] = 8; ih[9] = 2;
+  const dir = mkdtempSync(join(tmpdir(), "diagnose-")); const file = join(dir, "shot.png");
+  writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ih), chunk("IDAT", deflateSync(Buffer.concat(rows))), chunk("IEND", Buffer.alloc(0))]));
+  const r = cli(["diagnose", "characters blend into the background", "--image", file, "--region", "20,10,20,20"]); assert.equal(r.code, 0, r.out); const viaCli = JSON.parse(r.out);
+  assert.equal(viaCli.measurements.image.region.w, 20); assert.ok(viaCli.readings.some((x: any) => x.concept.id === "look.silhouette" && x.measured_support.length));
+  const a = await post("/v1/diagnose", { description: "characters blend into the background", image: viaCli.measurements.image }); assert.equal(a.status, 200); assert.deepEqual(a.body.readings, viaCli.readings);
+  const m: any = await mcp((c) => c.callTool({ name: "diagnose_problem", arguments: { description: "characters blend into the background", image: viaCli.measurements.image } })); assert.deepEqual(JSON.parse(m.content[0].text).readings, viaCli.readings);
+  assert.equal((await post("/v1/diagnose", { description: "abc", image: { pixels: 1 } })).status, 400);
+  assert.equal((await post("/v1/diagnose", { description: "abc def", concept: "look.nope" })).status, 400);
+  assert.match(cli(["diagnose", "characters blend into the background", "--image", file, "--text"]).out, /Next test:/);
+});
