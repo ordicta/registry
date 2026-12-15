@@ -13,7 +13,7 @@ tags:
 status: draft
 diagram:
   file: verlet-secondary-motion.svg
-  alt: 'Outline of Secondary motion with damped Verlet bodies. Left: the 6 steps of the implementation sequence in order, from "Accumulate frame time and run fixed 1/240 s steps up to a cap" to "Track calm, quiet and held times and sleep the system". Right: the implementation it describes: Pocketling charms (kevintngo/pocketling2). Bottom: the main cost note.'
+  alt: 'Outline of Secondary motion with damped Verlet bodies. Left: the 6 steps of the implementation sequence in order, from "Accumulate frame time and run fixed 1/240 s steps up to a cap" to "Track calm, quiet and held times and sleep the system". Right: the 2 implementations the card compares: Pocketling charms (kevintngo/pocketling2), three-vrm spring bones (pixiv/three-vrm). Bottom: the main cost note.'
 references:
   - kind: code
     repo: kevintngo/pocketling2

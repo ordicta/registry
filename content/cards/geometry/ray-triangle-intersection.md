@@ -39,7 +39,7 @@ references:
     note: Back-facing branch with the inequalities flipped, exact zero determinant rejected as parallel, then one division - distance = dot(edge2, q) / det and the barycentrics scaled by 1 / det. No check that distance is positive.
   - kind: doc
     title: Möller and Trumbore, Fast, Minimum Storage Ray/Triangle Intersection (Journal of Graphics Tools, 1997)
-    url: https://doi.org/10.1080/10867651.1997.10487468
+    url: https://www.tandfonline.com/doi/abs/10.1080/10867651.1997.10487468
 related:
   - geometry.bvh-build-traverse
   - rendering.sdf-sphere-tracing

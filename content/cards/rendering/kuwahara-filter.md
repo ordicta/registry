@@ -39,7 +39,7 @@ references:
     note: Variance per quadrant is mean of squares minus square of mean, summed over red, green and blue; the pixel is written with the mean colour of the quadrant with the smallest variance.
   - kind: doc
     title: Kuwahara, Hachimura, Eiho and Kinoshita, Processing of RI-angiocardiographic images (1976)
-    url: https://doi.org/10.1007/978-1-4684-0769-3_13
+    url: https://link.springer.com/chapter/10.1007/978-1-4684-0769-3_13
 related:
   - rendering.toon-shading-outlines
   - rendering.depth-aware-bilateral-upsampling

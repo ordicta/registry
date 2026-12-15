@@ -1,5 +1,6 @@
 // Writes content/cards/<domain>/<slug>.svg for every card from packages/diagrams and sets the card's diagram front matter.
 import { readFile, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { parse, stringify } from "yaml";
 import { DIAGRAMS } from "../packages/diagrams/src/index.ts";
 import { outline } from "../packages/diagrams/src/outline.ts";
@@ -84,6 +85,48 @@ export const DEMO_FOR: Record<string, string> = {
   "rendering.smaa-morphological-antialiasing": "smaa", "geometry.approximate-convex-decomposition": "vhacd", "tooling.uv-atlas-generation": "uvatlas", "physics.flip-fluid": "flip", "geometry.generalised-winding-numbers": "winding",
   "physics.minkowski-portal-refinement": "mpr", "geometry.loop-subdivision": "loopsub", "rendering.alpha-coverage-mipmaps": "alphacov", "procedural.mesh-surface-sampling": "surfsample", "geometry.shadow-index-buffer": "shadowidx",
 };
+// Platform maths libraries differ in the last bits, so a coordinate that sits within floating-point noise of a
+// rounding boundary can print 0.1 apart on different machines. Treat such an SVG as unchanged.
+const NUM = /-?\d+(?:\.\d+)?/g;
+function sameUpToRounding(a: string, b: string) {
+  if (a.replace(NUM, "#") !== b.replace(NUM, "#")) return false;
+  const na = a.match(NUM) ?? [], nb = b.match(NUM) ?? [];
+  return na.length === nb.length && na.every((x, i) => Math.abs(Number(x) - Number(nb[i])) <= 0.1 + 1e-9);
+}
+async function writeSvg(file: string, svg: string) {
+  if (existsSync(file)) { const prev = await readFile(file, "utf8"); if (prev === svg || sameUpToRounding(prev, svg)) return; }
+  await writeFile(file, svg);
+}
+// Replace one "  key: value" line inside a top-level block, or add it at the end of that block.
+function setInBlock(lines: string[], block: string, key: string, value: string) {
+  const start = lines.findIndex((l) => l === block + ":" || l.startsWith(block + ": ") || l.startsWith(block + ":\t"));
+  const line = "  " + key + ": " + value;
+  if (start < 0) return false;
+  let end = start + 1; while (end < lines.length && (lines[end].startsWith("  ") || lines[end].trim() === "")) end++;
+  for (let i = start + 1; i < end; i++) if (lines[i].startsWith("  " + key + ":")) { lines[i] = line; return true; }
+  let at = end; while (at > start + 1 && lines[at - 1].trim() === "") at--;
+  lines.splice(at, 0, line); return true;
+}
+function insertBlock(lines: string[], block: string, body: string[], before: string[]) {
+  const text = [block + ":", ...body];
+  for (const b of before) { const i = lines.findIndex((l) => l === b + ":" || l.startsWith(b + ": ")); if (i >= 0) { lines.splice(i, 0, ...text); return; } }
+  lines.push(...text);
+}
+const scalar = (v: string) => stringify(v, { lineWidth: 0 }).replace(/\n$/, "");
+function updateFrontMatter(text: string, file: string, alt: string, demo: { id: string; animated: boolean } | undefined, fm: any) {
+  const lines = text.split("\n");
+  if (fm.diagram?.file !== file || fm.diagram?.alt !== alt || !fm.diagram) {
+    if (!lines.some((l) => l === "diagram:" || l.startsWith("diagram:"))) insertBlock(lines, "diagram", [], ["demo", "references", "implementations", "related", "attribution", "provenance", "updated"]);
+    if (fm.diagram?.file !== file) setInBlock(lines, "diagram", "file", file);
+    if (fm.diagram?.alt !== alt) setInBlock(lines, "diagram", "alt", scalar(alt));
+  }
+  if (demo && (fm.demo?.id !== demo.id || fm.demo?.animated !== demo.animated)) {
+    if (!lines.some((l) => l === "demo:" || l.startsWith("demo:"))) insertBlock(lines, "demo", [], ["references", "implementations", "related", "attribution", "provenance", "updated"]);
+    if (fm.demo?.id !== demo.id) setInBlock(lines, "demo", "id", demo.id);
+    if (fm.demo?.animated !== demo.animated) setInBlock(lines, "demo", "animated", String(demo.animated));
+  }
+  return lines.join("\n");
+}
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }
 let n = 0;
@@ -91,11 +134,14 @@ for (const c of cards) {
   // Cards written from the discovery pointer queue get an outline diagram until a hand-drawn one is added to packages/diagrams.
   const d = (DIAGRAMS as any)[c.id] ?? (c.provenance.seed?.startsWith("blueprintbin") ? outline(c) : null); if (!d) { console.error("NO DIAGRAM", c.id); continue; }
   const slug = c.id.split(".").slice(1).join(".");
-  await writeFile(c.file.replace(/\.md$/, ".svg"), d.svg() + "\n");
+  await writeSvg(c.file.replace(/\.md$/, ".svg"), d.svg() + "\n");
   const raw = await readFile(c.file, "utf8"); const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
-  const fm = parse(m[1]); fm.diagram = { file: slug + ".svg", alt: d.alt };
-  const demo = DEMO_FOR[c.id]; if (demo) fm.demo = { id: demo, animated: demo !== "sparse-set" }; // a demo set by hand on the card (for example the platformer jump) is kept
-  const order = ["id","title","summary","domain","tags","status","render_pending","diagram","demo","references","implementations","related","attribution","provenance","updated","stale"]; const out: any = {}; for (const k of order) if (fm[k] !== undefined) out[k] = fm[k];
-  await writeFile(c.file, "---\n" + stringify(out, { lineWidth: 0, aliasDuplicateObjects: false }) + "---\n" + m[2]); n++;
+  // Edit only the diagram (and demo) entries in place. Re-serialising the whole front matter used to
+  // drop keys the order list did not know (leave_alone, discovered_via) and restyle quotes and lists.
+  const fm = parse(m[1]);
+  const demo = DEMO_FOR[c.id];
+  const next = updateFrontMatter(m[1], slug + ".svg", d.alt, demo ? { id: demo, animated: demo !== "sparse-set" } : fm.demo, fm);
+  if (next !== m[1]) await writeFile(c.file, "---\n" + next + "\n---\n" + m[2]);
+  n++;
 }
 console.log("diagrams written", n, "of", cards.length);

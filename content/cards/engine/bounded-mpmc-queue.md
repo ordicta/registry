@@ -68,8 +68,8 @@ references:
     licence: MIT OR Apache-2.0
     note: Pop - if the slot's stamp is head + 1 the slot holds a value, so compare-and-swap the head, read the value and set the stamp to head + one lap (free for the producer one lap later); if the stamp equals the head and the tail equals the head, the queue is empty.
   - kind: doc
-    title: Dmitry Vyukov, Bounded MPMC queue (1024cores, archived copy of 30 Dec 2019)
-    url: https://web.archive.org/web/20191230132848/http://www.1024cores.net:80/home/lock-free-algorithms/queues/bounded-mpmc-queue
+    title: Dmitry Vyukov, Bounded MPMC queue (1024cores, author's Google Sites copy)
+    url: https://sites.google.com/site/1024cores/home/lock-free-algorithms/queues/bounded-mpmc-queue
   - kind: doc
     title: crossbeam-queue API documentation, ArrayQueue
     url: https://docs.rs/crossbeam-queue/latest/crossbeam_queue/struct.ArrayQueue.html

@@ -205,8 +205,8 @@
   links:
     - title: "Orkin, Three States and a Plan: The AI of F.E.A.R. (GDC 2006 recording, Internet Archive)"
       url: "https://archive.org/details/GDC2006Orkin"
-    - title: "Orkin, Three States and a Plan: The A.I. of F.E.A.R. (paper, CiteSeerX)"
-      url: "https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=012ef03d0f951092b8645b69aebdbce900ac03e4"
+    - title: "Orkin, Three States and a Plan: The A.I. of F.E.A.R. (paper)"
+      url: "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf"
 - key: R28
   date: "commit of 14 Dec 2026"
   licence: "Apache-2.0 checked at same revision (file headers)"
@@ -635,8 +635,8 @@
   date: "book, 1990 (archived free PDF consulted 14 Dec 2026)"
   licence: "book text and figures, no reuse assumed"
   links:
-    - title: "Prusinkiewicz and Lindenmayer, The Algorithmic Beauty of Plants (1990, archived PDF)"
-      url: "https://web.archive.org/web/20250105125608/https://algorithmicbotany.org/papers/abop/abop.pdf"
+    - title: "Prusinkiewicz and Lindenmayer, The Algorithmic Beauty of Plants (1990, Internet Archive copy)"
+      url: "https://archive.org/details/the-algorithmic-beauty-of-plants"
 - key: R70
   date: "commit of 14 Dec 2026"
   licence: "MIT checked at same revision (LICENSE)"
@@ -1054,9 +1054,9 @@
   licence: "publication text, no reuse assumed"
   links:
     - title: "Kocsis and Szepesvari, Bandit Based Monte-Carlo Planning (ECML 2006)"
-      url: "https://doi.org/10.1007/11871842_29"
+      url: "https://link.springer.com/chapter/10.1007/11871842_29"
     - title: "Browne et al., A Survey of Monte Carlo Tree Search Methods (IEEE TCIAIG, 2012)"
-      url: "https://doi.org/10.1109/TCIAIG.2012.2186810"
+      url: "https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf"
     - title: "OpenSpiel documentation, available algorithms"
       url: "https://openspiel.readthedocs.io/en/latest/algorithms.html"
 - key: R106
@@ -1282,7 +1282,7 @@
   licence: "publication text, no reuse assumed"
   links:
     - title: "Möller and Trumbore, Fast, Minimum Storage Ray/Triangle Intersection (Journal of Graphics Tools, 1997)"
-      url: "https://doi.org/10.1080/10867651.1997.10487468"
+      url: "https://www.tandfonline.com/doi/abs/10.1080/10867651.1997.10487468"
 - key: R124
   date: "commit of 14 Dec 2026"
   licence: "MIT checked at same revision (GLM is offered under the Happy Bunny License or MIT)"
@@ -1500,7 +1500,7 @@
   licence: "paper, no reuse assumed"
   links:
     - title: "Rong and Tan, Jump Flooding in GPU with Applications to Voronoi Diagram and Distance Transform (I3D 2006)"
-      url: "https://doi.org/10.1145/1111411.1111431"
+      url: "https://www.comp.nus.edu.sg/~tants/jfa/i3d06.pdf"
 - key: R146
   date: "commit of 14 Dec 2026"
   licence: "MIT checked at same revision"

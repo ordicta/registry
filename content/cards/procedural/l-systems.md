@@ -59,8 +59,8 @@ references:
     licence: MIT
     note: The bracketed plant from The Algorithmic Beauty of Plants (axiom X, X to F-[[X]+X]+F[+FX]-X, F to FF, 22.5 degrees, 5 iterations) drawn on a 2D canvas, with save and restore for the brackets.
   - kind: doc
-    title: Prusinkiewicz and Lindenmayer, The Algorithmic Beauty of Plants (1990, archived PDF)
-    url: https://web.archive.org/web/20250105125608/https://algorithmicbotany.org/papers/abop/abop.pdf
+    title: Prusinkiewicz and Lindenmayer, The Algorithmic Beauty of Plants (1990, Internet Archive copy)
+    url: https://archive.org/details/the-algorithmic-beauty-of-plants
   - kind: doc
     title: lindenmayer README (library usage, classic syntax, parametric L-systems)
     url: https://github.com/nylki/lindenmayer

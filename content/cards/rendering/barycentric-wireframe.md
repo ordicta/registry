@@ -39,7 +39,7 @@ references:
     note: Setup - for a non-indexed geometry, vertex i gets the unit vector (1,0,0), (0,1,0) or (0,0,1) by i mod 3, stored as the centre attribute.
   - kind: doc
     title: Baerentzen, Nielsen, Gjol, Larsen and Christensen, Single-pass wireframe rendering (SIGGRAPH 2006 sketch)
-    url: https://doi.org/10.1145/1179849.1180035
+    url: https://www2.imm.dtu.dk/pubdb/edoc/imm4884.pdf
   - kind: doc
     title: NVIDIA, Solid Wireframe (Direct3D 10 SDK whitepaper)
     url: https://developer.download.nvidia.com/SDK/10/direct3d/Source/SolidWireframe/Doc/SolidWireframe.pdf

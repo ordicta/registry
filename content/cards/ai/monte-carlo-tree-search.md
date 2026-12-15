@@ -69,10 +69,10 @@ references:
     note: RandomRolloutEvaluator.evaluate. Clone the state, play random legal actions (sampling chance outcomes by their odds) until the end or an optional length cap, and average the returns over n rollouts.
   - kind: doc
     title: Kocsis and Szepesvari, Bandit Based Monte-Carlo Planning (ECML 2006)
-    url: https://doi.org/10.1007/11871842_29
+    url: https://link.springer.com/chapter/10.1007/11871842_29
   - kind: doc
     title: Browne et al., A Survey of Monte Carlo Tree Search Methods (IEEE TCIAIG, 2012)
-    url: https://doi.org/10.1109/TCIAIG.2012.2186810
+    url: https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf
   - kind: doc
     title: OpenSpiel documentation, available algorithms
     url: https://openspiel.readthedocs.io/en/latest/algorithms.html

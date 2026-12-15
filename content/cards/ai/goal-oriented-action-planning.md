@@ -51,8 +51,8 @@ references:
     title: Jeff Orkin, Three States and a Plan, The AI of F.E.A.R. (GDC 2006, Internet Archive recording)
     url: https://archive.org/details/GDC2006Orkin
   - kind: doc
-    title: Jeff Orkin, Three States and a Plan, The A.I. of F.E.A.R. (GDC 2006 paper, CiteSeerX)
-    url: https://citeseerx.ist.psu.edu/document?repid=rep1&type=pdf&doi=012ef03d0f951092b8645b69aebdbce900ac03e4
+    title: Jeff Orkin, Three States and a Plan, The A.I. of F.E.A.R. (GDC 2006 paper)
+    url: https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf
 implementations:
   - id: crashkonijn-goap
     variant: Unity job-based GOAP resolver

@@ -1123,10 +1123,10 @@
       url: "https://github.com/crossbeam-rs/crossbeam/blob/58a39b3e30e02871ac32a0f66969a9af8b2cf8d4/crossbeam-queue/src/array_queue.rs#L338-L400"
 - key: R278
   date: "docs and papers consulted 15 Dec 2026"
-  licence: "Author's article (the original 1024cores.net address now serves unrelated content, so the Internet Archive copy of 30 Dec 2019 is cited) and crate documentation; text paraphrased only, no reuse assumed"
+  licence: "Author's article (the original 1024cores.net address now serves unrelated content, so the author's Google Sites copy of 1024cores is cited) and crate documentation; text paraphrased only, no reuse assumed"
   links:
-    - title: "Dmitry Vyukov, Bounded MPMC queue (1024cores, archived copy of 30 Dec 2019)"
-      url: "https://web.archive.org/web/20191230132848/http://www.1024cores.net:80/home/lock-free-algorithms/queues/bounded-mpmc-queue"
+    - title: "Dmitry Vyukov, Bounded MPMC queue (1024cores, author's Google Sites copy)"
+      url: "https://sites.google.com/site/1024cores/home/lock-free-algorithms/queues/bounded-mpmc-queue"
     - title: "crossbeam-queue API documentation, ArrayQueue"
       url: "https://docs.rs/crossbeam-queue/latest/crossbeam_queue/struct.ArrayQueue.html"
 - key: R279
@@ -1222,7 +1222,7 @@
   licence: "Journal paper and library documentation; text paraphrased only, no reuse assumed"
   links:
     - title: "J. E. Bresenham, Algorithm for computer control of a digital plotter (IBM Systems Journal, 1965)"
-      url: "https://doi.org/10.1147/sj.41.0025"
+      url: "https://ieeexplore.ieee.org/document/5388473"
     - title: "libtcod documentation"
       url: "https://libtcod.readthedocs.io/en/latest/"
 - key: R287
@@ -1454,7 +1454,7 @@
   licence: "Paper; text paraphrased only, no reuse assumed"
   links:
     - title: "Kuwahara, Hachimura, Eiho and Kinoshita, Processing of RI-angiocardiographic images (1976)"
-      url: "https://doi.org/10.1007/978-1-4684-0769-3_13"
+      url: "https://link.springer.com/chapter/10.1007/978-1-4684-0769-3_13"
 - key: R310
   date: "commit of 15 Dec 2026"
   licence: "MIT checked at same revision"
@@ -1468,7 +1468,7 @@
   licence: "Paper, whitepaper and project example; text paraphrased only, no reuse assumed"
   links:
     - title: "Baerentzen, Nielsen, Gjol, Larsen and Christensen, Single-pass wireframe rendering (SIGGRAPH 2006 sketch)"
-      url: "https://doi.org/10.1145/1179849.1180035"
+      url: "https://www2.imm.dtu.dk/pubdb/edoc/imm4884.pdf"
     - title: "NVIDIA, Solid Wireframe (Direct3D 10 SDK whitepaper)"
       url: "https://developer.download.nvidia.com/SDK/10/direct3d/Source/SolidWireframe/Doc/SolidWireframe.pdf"
     - title: "three.js example, materials / wireframe"

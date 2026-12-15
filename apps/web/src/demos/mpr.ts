@@ -47,7 +47,11 @@ export default (el: HTMLElement, animated: boolean) => {
         if (last) { ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(v0[0], v0[1]); ctx.lineTo(a[0], a[1]); ctx.moveTo(v0[0], v0[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); } ctx.globalAlpha = 1; });
       if (r.hit && r.n) { const n = r.n, dd = r.depth ?? 0; const q = L(cB); const q2: P = [q[0] + n[0] * dd * s, q[1] - n[1] * dd * s]; ctx.strokeStyle = "#ff7a5a"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q2[0], q2[1]); ctx.stroke(); }
       text(ctx, "world: A and B", 8, 16, c.ink, 11); text(ctx, "A - B (Minkowski difference)", half + 8, 16, c.ink, 11);
-      text(ctx, r.hit ? "overlap, depth " + (r.depth ?? 0).toFixed(3) + " along the portal normal" : "no overlap", 8, h - 22, r.hit ? "#ff7a5a" : c.mut, 11);
+      // On narrow screens the full readout would run past the centre line into the right panel, so drop the tail there.
+      ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+      const full = "overlap, depth " + (r.depth ?? 0).toFixed(3) + " along the portal normal";
+      const fits = ctx.measureText(full).width <= half - 16;
+      text(ctx, r.hit ? (fits ? full : "overlap, depth " + (r.depth ?? 0).toFixed(3)) : "no overlap", 8, h - 22, r.hit ? "#ff7a5a" : c.mut, 11);
       text(ctx, "portal steps: " + r.steps.length + " (" + r.steps.filter((x) => x.phase === "depth").length + " for depth)", 8, h - 8, c.mut, 11); },
     pointer(x, y, kind) { if (kind === "up") return false; if (x > W / 2) return false; const s = Math.min(W / 2 / 7.2, H / 5.2); drag = [(x - W / 4) / s, -(y - H * 0.55) / s]; return true; },
     extra(bar, refresh) { const b = btn(bar, "Portals: all", () => { showAll = !showAll; b.textContent = "Portals: " + (showAll ? "all" : "last"); refresh(); }); btn(bar, "Moving B", () => { drag = null; refresh(); }); } };

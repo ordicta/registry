@@ -59,7 +59,7 @@ references:
     note: Field of view by rays - cast one line to every cell on the border of the square around the viewer, going round all four sides.
   - kind: doc
     title: J. E. Bresenham, Algorithm for computer control of a digital plotter (IBM Systems Journal, 1965)
-    url: https://doi.org/10.1147/sj.41.0025
+    url: https://ieeexplore.ieee.org/document/5388473
   - kind: doc
     title: libtcod documentation
     url: https://libtcod.readthedocs.io/en/latest/

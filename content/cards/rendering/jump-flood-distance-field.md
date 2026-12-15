@@ -59,7 +59,7 @@ references:
     note: The pass loop - begin with a step no smaller than half the longer side, rounded up to a power of two, then cut the step in half until it reaches 1, alternating between two buffers and placing a barrier between passes.
   - kind: doc
     title: Rong and Tan, Jump Flooding in GPU with Applications to Voronoi Diagram and Distance Transform (I3D 2006)
-    url: https://doi.org/10.1145/1111411.1111431
+    url: https://www.comp.nus.edu.sg/~tants/jfa/i3d06.pdf
 related:
   - rendering.sdf-text
   - lighting.radiance-cascades
