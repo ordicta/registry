@@ -13,10 +13,11 @@ note: |
   A point is pushed around by a few rounds of sine-based warping. Measuring how far the warped point lands from a reference turns into thin bright filaments where the warp folds space together, which looks like the caustic network light makes on a pool floor. It is a visual stand-in, not a light-transport simulation.
 ---*/
 float4 shade(float2 fragCoord, float2 res, float time) {
-    float2 p = fragCoord / res.y * 6.0;
+    // The iterated warp expects coordinates around -250, as in the classic formulation; a 0..10 range blows the result out to white.
+    float2 p = modf2(fragCoord / res.y * TAU, float2(TAU, TAU)) - 250.0;
     float2 i = p; float c = 1.0; float inten = 0.005;
     for (int n = 0; n < 5; n++) {
-        float tt = time * 0.6 * (1.0 - 3.5 / float(n + 1));
+        float tt = (time * 0.5 + 23.0) * (1.0 - 3.5 / float(n + 1));
         i = p + float2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
         c += 1.0 / length(float2(p.x / (sin(i.x + tt) / inten), p.y / (cos(i.y + tt) / inten)));
     }

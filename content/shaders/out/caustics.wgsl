@@ -6,9 +6,14 @@ struct Uniforms_std140_0
 };
 
 @binding(0) @group(0) var<uniform> u_0 : Uniforms_std140_0;
+fn modf2_0( x_0 : vec2<f32>,  y_0 : vec2<f32>) -> vec2<f32>
+{
+    return x_0 - y_0 * floor(x_0 / y_0);
+}
+
 fn shade_0( fragCoord_0 : vec2<f32>,  res_0 : vec2<f32>,  time_1 : f32) -> vec4<f32>
 {
-    var p_0 : vec2<f32> = fragCoord_0 / vec2<f32>(res_0.y) * vec2<f32>(6.0f);
+    var p_0 : vec2<f32> = modf2_0(fragCoord_0 / vec2<f32>(res_0.y) * vec2<f32>(6.2831854820251465f), vec2<f32>(6.2831854820251465f, 6.2831854820251465f)) - vec2<f32>(250.0f);
     var i_0 : vec2<f32> = p_0;
     var n_0 : i32 = i32(0);
     var c_0 : f32 = 1.0f;
@@ -22,7 +27,7 @@ fn shade_0( fragCoord_0 : vec2<f32>,  res_0 : vec2<f32>,  time_1 : f32) -> vec4<
             break;
         }
         var _S1 : i32 = n_0 + i32(1);
-        var tt_0 : f32 = time_1 * 0.60000002384185791f * (1.0f - 3.5f / f32(_S1));
+        var tt_0 : f32 = (time_1 * 0.5f + 23.0f) * (1.0f - 3.5f / f32(_S1));
         var _S2 : f32 = i_0.x;
         var _S3 : f32 = i_0.y;
         var i_1 : vec2<f32> = p_0 + vec2<f32>(cos(tt_0 - _S2) + sin(tt_0 + _S3), sin(tt_0 - _S3) + cos(tt_0 + _S2));

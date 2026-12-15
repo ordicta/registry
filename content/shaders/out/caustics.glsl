@@ -20,9 +20,14 @@ vec3 saturate_0(vec3 x_0)
     return clamp(x_0, vec3(0.0), vec3(1.0));
 }
 
+vec2 modf2_0(vec2 x_1, vec2 y_0)
+{
+    return x_1 - y_0 * floor(x_1 / y_0);
+}
+
 vec4 shade_0(vec2 fragCoord_0, vec2 res_0, float time_1)
 {
-    vec2 p_0 = fragCoord_0 / res_0.y * 6.0;
+    vec2 p_0 = modf2_0(fragCoord_0 / res_0.y * 6.2831854820251465, vec2(6.2831854820251465, 6.2831854820251465)) - 250.0;
     vec2 i_0 = p_0;
     int n_0 = 0;
     float c_0 = 1.0;
@@ -36,7 +41,7 @@ vec4 shade_0(vec2 fragCoord_0, vec2 res_0, float time_1)
             break;
         }
         int _S1 = n_0 + 1;
-        float tt_0 = time_1 * 0.60000002384185791 * (1.0 - 3.5 / float(_S1));
+        float tt_0 = (time_1 * 0.5 + 23.0) * (1.0 - 3.5 / float(_S1));
         float _S2 = i_0.x;
         float _S3 = i_0.y;
         vec2 i_1 = p_0 + vec2(cos(tt_0 - _S2) + sin(tt_0 + _S3), sin(tt_0 - _S3) + cos(tt_0 + _S2));

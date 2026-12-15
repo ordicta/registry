@@ -53,7 +53,7 @@
    "glsl_es": "compiled:glslang"
   },
   "caustics": {
-   "source_sha256": "a234082f0ac4307432c15d7c1cd29de766a4e2d1376ee48aa63d0825baf6fa9c",
+   "source_sha256": "5198b18a91f0d205f1ebf0be955341486169b03628f42052be2936066b148f31",
    "slang": "compiled:slangc",
    "wgsl": "validated:naga",
    "hlsl": "compiled:dxc",
