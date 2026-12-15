@@ -62,6 +62,8 @@ export const DEMO_FOR: Record<string, string> = {
   "geometry.half-edge-mesh": "halfedge", "physics.shape-matching-soft-bodies": "shapematch",
   "animation.swing-twist-decomposition": "swingtwist", "physics.speculative-contacts": "speculative", "physics.constraint-graph-colouring": "graphcolour",
   "rendering.planar-reflections-oblique-clipping": "oblique", "lighting.tetrahedral-probe-interpolation": "tetprobe",
+  "rendering.shadow-bias-normal-offset": "normaloffset", "physics.semi-implicit-euler": "symplectic", "engine.hashed-string-ids": "fnvhash",
+  "rendering.separable-subsurface-scattering": "sss", "ecs.deferred-command-queues": "cmdqueue",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

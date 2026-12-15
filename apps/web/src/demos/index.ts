@@ -144,4 +144,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   graphcolour: () => import("./graphcolour.ts").then((m) => m.default),
   oblique: () => import("./oblique.ts").then((m) => m.default),
   tetprobe: () => import("./tetprobe.ts").then((m) => m.default),
+  normaloffset: () => import("./normaloffset.ts").then((m) => m.default),
+  symplectic: () => import("./symplectic.ts").then((m) => m.default),
+  fnvhash: () => import("./fnvhash.ts").then((m) => m.default),
+  sss: () => import("./sss.ts").then((m) => m.default),
+  cmdqueue: () => import("./cmdqueue.ts").then((m) => m.default),
 };

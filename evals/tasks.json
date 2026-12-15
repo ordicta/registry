@@ -578,5 +578,25 @@
  {
   "query": "light a moving character from baked light probes scattered irregularly around the level, blending the nearest four smoothly",
   "expect": "lighting.tetrahedral-probe-interpolation"
+ },
+ {
+  "query": "stripes of shadow acne on the ground when the sun is low, fix without shadows detaching from objects",
+  "expect": "rendering.shadow-bias-normal-offset"
+ },
+ {
+  "query": "my spring simulation gains energy and explodes, which order should velocity and position be updated in",
+  "expect": "physics.semi-implicit-euler"
+ },
+ {
+  "query": "use readable names for assets and events in code but compare them as integers, hash the string at compile time",
+  "expect": "engine.hashed-string-ids"
+ },
+ {
+  "query": "soft reddish light bleeding under skin at shadow edges as a screen-space blur pass",
+  "expect": "rendering.separable-subsurface-scattering"
+ },
+ {
+  "query": "spawn and despawn entities from systems running in parallel without breaking iteration, apply the changes later",
+  "expect": "ecs.deferred-command-queues"
  }
 ]

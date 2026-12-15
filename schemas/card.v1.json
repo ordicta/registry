@@ -367,7 +367,12 @@
             "speculative",
             "graphcolour",
             "oblique",
-            "tetprobe"
+            "tetprobe",
+            "normaloffset",
+            "symplectic",
+            "fnvhash",
+            "sss",
+            "cmdqueue"
           ]
         },
         "animated": {

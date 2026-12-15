@@ -1,0 +1,34 @@
+{
+  "id": "rendering.separable-subsurface-scattering",
+  "generator": "content/cards/rendering/separable-subsurface-scattering.visual.ts",
+  "generator_sha256": "3c1783d458d44f4ceba7dd4c515aa5867bb3e630b14848497c1100f7f38ad9f8",
+  "seed": 11,
+  "params": {
+    "samples": 25,
+    "stepPx": 9,
+    "passes": 2,
+    "falloffRGB": "1.0, 0.42, 0.22"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A skin-toned sphere on a dark background, lit from the upper left, with a sharp diagonal shadow cast across it by a bar. The image is split down the middle. On the left, the original diffuse lighting: the shadow edge is hard and grey. On the right, after the two blur passes: the shadow edge is soft and glows red-orange where light has spread under the surface, while the sphere's outline against the background stays sharp. Labels give the sample count and the order of the passes.",
+  "domain": "rendering",
+  "hero": {
+    "file": "separable-subsurface-scattering.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27100
+  },
+  "thumb": {
+    "file": "separable-subsurface-scattering.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8628
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 4
+  }
+}

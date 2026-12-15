@@ -1,0 +1,34 @@
+{
+  "id": "rendering.shadow-bias-normal-offset",
+  "generator": "content/cards/rendering/shadow-bias-normal-offset.visual.ts",
+  "generator_sha256": "91380aa4143bf4f47d0a7a301eb12df2b78cf4b60062b2701f184b19e14373a9",
+  "seed": 7,
+  "params": {
+    "sunDeg": 12,
+    "texelM": 0.1,
+    "depthBiasM": 0.09,
+    "normalBiasTexels": 1
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three side views of the same flat ground under a low sun from the right, each with a dark board floating above it and the ground coloured warm where lit and dark where the shadow test fails. Top, no bias: the lit ground is covered in fine dark stripes, one per shadow-map texel. Middle, a constant depth bias: stripes remain because the sun is too low for that bias. Bottom, a one-texel normal offset: the lit ground is clean and the board's shadow is a solid band, slightly shorter than the true shadow outlined above it.",
+  "domain": "rendering",
+  "hero": {
+    "file": "shadow-bias-normal-offset.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 34350
+  },
+  "thumb": {
+    "file": "shadow-bias-normal-offset.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11048
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

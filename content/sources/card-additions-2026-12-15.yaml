@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -797,3 +797,125 @@
       url: "https://www.gdcvault.com/play/1015312/Light-Probe-Interpolation-Using-Tetrahedral"
     - title: "Godot documentation, Using Lightmap global illumination (dynamic objects)"
       url: "https://docs.godotengine.org/en/stable/tutorials/3d/global_illumination/using_lightmap_gi.html"
+- key: R251
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "godot scene_forward_clustered.glsl: lines 2426-2434"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl#L2426-L2434"
+    - title: "godot light_storage.cpp: lines 849-851"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/storage_rd/light_storage.cpp#L849-L851"
+    - title: "godot renderer_scene_cull.cpp: lines 2401-2402"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_scene_cull.cpp#L2401-L2402"
+    - title: "godot scene_forward_lights_inc.glsl: lines 812-815"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl#L812-L815"
+    - title: "three.js shadowmap_vertex.glsl.js: lines 7-13"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/src/renderers/shaders/ShaderChunk/shadowmap_vertex.glsl.js#L7-L13"
+    - title: "three.js shadowmap_vertex.glsl.js: lines 33-38"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/src/renderers/shaders/ShaderChunk/shadowmap_vertex.glsl.js#L33-L38"
+    - title: "three.js shadowmap_pars_fragment.glsl.js: lines 150-163"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/src/renderers/shaders/ShaderChunk/shadowmap_pars_fragment.glsl.js#L150-L163"
+- key: R252
+  date: "articles and docs consulted 15 Dec 2026"
+  licence: "MIT project documentation (three.js); CC BY 3.0 documentation (Godot); Microsoft Learn articles; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Microsoft, Common Techniques to Improve Shadow Depth Maps"
+      url: "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/common-techniques-to-improve-shadow-depth-maps"
+    - title: "Microsoft, Depth Bias (Direct3D 11)"
+      url: "https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-output-merger-stage-depth-bias"
+    - title: "Godot documentation, 3D lights and shadows (shadow bias)"
+      url: "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html"
+    - title: "three.js documentation, LightShadow"
+      url: "https://threejs.org/docs/pages/LightShadow.html"
+- key: R253
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "box2d solver.c: lines 53-77"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/solver.c#L53-L77"
+    - title: "box2d solver.c: lines 103-122"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/solver.c#L103-L122"
+    - title: "box2d solver.c: lines 1110-1119"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/solver.c#L1110-L1119"
+    - title: "box2d math_functions.h: lines 290-300"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/include/box2d/math_functions.h#L290-L300"
+- key: R254
+  date: "article and docs consulted 15 Dec 2026"
+  licence: "MIT project documentation (Box2D); blog articles, text paraphrased only, no reuse assumed"
+  links:
+    - title: "Glenn Fiedler, Integration Basics (Gaffer On Games)"
+      url: "https://gafferongames.com/post/integration_basics/"
+    - title: "Box2D documentation, Simulation"
+      url: "https://box2d.org/documentation/md_simulation.html"
+    - title: "Erin Catto, Solver2D (2024)"
+      url: "https://box2d.org/posts/2024/02/solver2d/"
+- key: R255
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "entt hashed_string.hpp: lines 17-25"
+      url: "https://github.com/skypjack/entt/blob/1dcd7aab6548786f7672ff578639188bd2f0d837/src/entt/core/hashed_string.hpp#L17-L25"
+    - title: "entt hashed_string.hpp: lines 118-125"
+      url: "https://github.com/skypjack/entt/blob/1dcd7aab6548786f7672ff578639188bd2f0d837/src/entt/core/hashed_string.hpp#L118-L125"
+    - title: "entt hashed_string.hpp: lines 203-205"
+      url: "https://github.com/skypjack/entt/blob/1dcd7aab6548786f7672ff578639188bd2f0d837/src/entt/core/hashed_string.hpp#L203-L205"
+    - title: "entt hashed_string.hpp: lines 243-245"
+      url: "https://github.com/skypjack/entt/blob/1dcd7aab6548786f7672ff578639188bd2f0d837/src/entt/core/hashed_string.hpp#L243-L245"
+    - title: "entt config.h: lines 40-43"
+      url: "https://github.com/skypjack/entt/blob/1dcd7aab6548786f7672ff578639188bd2f0d837/src/entt/config/config.h#L40-L43"
+- key: R256
+  date: "draft and docs consulted 15 Dec 2026"
+  licence: "MIT project documentation (EnTT); IETF Internet-Draft, text paraphrased only, no reuse assumed"
+  links:
+    - title: "EnTT documentation, core.md (hashed strings and conflicts)"
+      url: "https://github.com/skypjack/entt/blob/1dcd7aab6548786f7672ff578639188bd2f0d837/docs/md/core.md"
+    - title: "Fowler, Noll, Vo, Eastlake and Hansen, The FNV Non-Cryptographic Hash Algorithm (draft-eastlake-fnv)"
+      url: "https://datatracker.ietf.org/doc/html/draft-eastlake-fnv"
+- key: R257
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "godot subsurface_scattering.glsl: lines 9-42"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/effects/subsurface_scattering.glsl#L9-L42"
+    - title: "godot subsurface_scattering.glsl: lines 109-131"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/effects/subsurface_scattering.glsl#L109-L131"
+    - title: "godot subsurface_scattering.glsl: lines 143-185"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/effects/subsurface_scattering.glsl#L143-L185"
+    - title: "godot ss_effects.cpp: lines 1912-1914"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/effects/ss_effects.cpp#L1912-L1914"
+    - title: "godot ss_effects.cpp: lines 1938-1961"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/effects/ss_effects.cpp#L1938-L1961"
+    - title: "godot scene_forward_clustered.glsl: lines 3164-3167"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl#L3164-L3167"
+- key: R258
+  date: "paper pages and docs consulted 15 Dec 2026"
+  licence: "CC BY 3.0 documentation (Godot); paper page and book chapter, text paraphrased only, no reuse assumed"
+  links:
+    - title: "Jorge Jimenez et al., Separable Subsurface Scattering (Computer Graphics Forum, 2015)"
+      url: "https://www.iryoku.com/separable-sss/"
+    - title: "Eugene d'Eon and David Luebke, Advanced Techniques for Realistic Real-Time Skin Rendering (GPU Gems 3, chapter 14)"
+      url: "https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-14-advanced-techniques-realistic-real-time-skin"
+    - title: "Godot documentation, Standard Material 3D (subsurface scattering)"
+      url: "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+- key: R259
+  date: "commit of 15 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "bevy command_queue.rs: lines 36-55"
+      url: "https://github.com/bevyengine/bevy/blob/2ac231e6737bbb0a7ab4aa9b0a0d963bbabf2d0c/crates/bevy_ecs/src/world/command_queue.rs#L36-L55"
+    - title: "bevy command_queue.rs: lines 151-174"
+      url: "https://github.com/bevyengine/bevy/blob/2ac231e6737bbb0a7ab4aa9b0a0d963bbabf2d0c/crates/bevy_ecs/src/world/command_queue.rs#L151-L174"
+    - title: "bevy command_queue.rs: lines 178-189"
+      url: "https://github.com/bevyengine/bevy/blob/2ac231e6737bbb0a7ab4aa9b0a0d963bbabf2d0c/crates/bevy_ecs/src/world/command_queue.rs#L178-L189"
+    - title: "bevy command_queue.rs: lines 294-336"
+      url: "https://github.com/bevyengine/bevy/blob/2ac231e6737bbb0a7ab4aa9b0a0d963bbabf2d0c/crates/bevy_ecs/src/world/command_queue.rs#L294-L336"
+    - title: "bevy mod.rs: lines 283-292"
+      url: "https://github.com/bevyengine/bevy/blob/2ac231e6737bbb0a7ab4aa9b0a0d963bbabf2d0c/crates/bevy_ecs/src/system/commands/mod.rs#L283-L292"
+    - title: "bevy command_queue.rs: lines 214-223"
+      url: "https://github.com/bevyengine/bevy/blob/2ac231e6737bbb0a7ab4aa9b0a0d963bbabf2d0c/crates/bevy_ecs/src/world/command_queue.rs#L214-L223"
+- key: R260
+  date: "docs consulted 15 Dec 2026"
+  licence: "MIT OR Apache-2.0 project documentation; text paraphrased only"
+  links:
+    - title: "Bevy API documentation, Commands"
+      url: "https://docs.rs/bevy/latest/bevy/ecs/system/struct.Commands.html"

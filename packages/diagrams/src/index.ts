@@ -30,4 +30,5 @@ import { D as X28 } from "./d28.ts";
 import { D as X29 } from "./d29.ts";
 import { D as X30 } from "./d30.ts";
 import { D as X31 } from "./d31.ts";
-export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T, ...U, ...TF, ...V, ...W, ...X22, ...X23, ...X24, ...X25, ...X26, ...X27, ...X28, ...X29, ...X30, ...X31 };
+import { D as X32 } from "./d32.ts";
+export const DIAGRAMS = { ...A, ...B, ...C, ...E, ...F, ...G, ...H, ...I, ...J, ...K, ...L, ...M, ...N, ...O, ...Q, ...R, ...S, ...T, ...U, ...TF, ...V, ...W, ...X22, ...X23, ...X24, ...X25, ...X26, ...X27, ...X28, ...X29, ...X30, ...X31, ...X32 };

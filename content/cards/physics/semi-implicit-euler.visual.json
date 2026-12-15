@@ -1,0 +1,34 @@
+{
+  "id": "physics.semi-implicit-euler",
+  "generator": "content/cards/physics/semi-implicit-euler.visual.ts",
+  "generator_sha256": "ea4df5983e5192f8b33a848e0bf5e4206d283e5efc095b7524dbc74833cbc7e5",
+  "seed": 2,
+  "params": {
+    "steps": 600,
+    "h": 0.05,
+    "GM": 1,
+    "radius": 1
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two orbit traces around a glowing star at the same scale. On the left, explicit Euler: the planet's path spirals steadily outwards, each loop wider than the last, as energy is added every step. On the right, semi-implicit Euler with the same time step: the path stays on one thin, closed ring of radius 1, the loops lying on top of each other. Labels name the update order of each.",
+  "domain": "physics",
+  "hero": {
+    "file": "semi-implicit-euler.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 44508
+  },
+  "thumb": {
+    "file": "semi-implicit-euler.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15664
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

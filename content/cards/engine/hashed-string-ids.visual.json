@@ -1,0 +1,33 @@
+{
+  "id": "engine.hashed-string-ids",
+  "generator": "content/cards/engine/hashed-string-ids.visual.ts",
+  "generator_sha256": "da161f69a0fb0e503d1bb2166f20d3c1a40255750b0b41b33efc2df54188b7ac",
+  "seed": 5,
+  "params": {
+    "names": 12000,
+    "bits": 32,
+    "hash": "FNV-1a"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A square field of 12,000 small dots, one per generated asset name, placed by the two halves of each name's 32-bit FNV-1a hash; they fill the square evenly with no clumps. Two highlighted rings mark collisions found by hashing: costarring and liquid land on the same point, and declinate and macallums on another. Labels give the hex value of each collision and the start value and prime of the hash.",
+  "domain": "engine",
+  "hero": {
+    "file": "hashed-string-ids.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 206312
+  },
+  "thumb": {
+    "file": "hashed-string-ids.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 54870
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.3
+  }
+}
