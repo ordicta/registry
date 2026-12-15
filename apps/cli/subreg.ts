@@ -26,7 +26,11 @@ const COMMANDS = {
   changelog: { args: "[--kind cards|feature|recheck|audit|fix] [--since YYYY-MM-DD] [--limit n]", does: "Registry changes, newest first" },
   export: { args: "pack <id> --as agents-md|skill | card <id> --as skill", does: "Export a pack or card as AGENTS.md or SKILL.md text" },
   vote: { args: "<id> <1|-1|0>", does: "Vote (needs SUBREG_TOKEN with vote scope)" },
-  report: { args: "<id> <worked|partly|failed> [--notes text] [--env text]", does: "Report an outcome (report scope)" },
+  report: { args: "<id> <worked|partly|failed> [--file report.json] [--engine e] [--version v] [--task text] [--hash card-hash] [--evidence none|description|log|test-run] [--notes text]", does: "Report how a build went (anonymous without SUBREG_TOKEN; counted under your name with a report-scope token)" },
+  outcomes: { args: "<card-id>", does: "Build reports for one card, kept apart from review status and votes" },
+  rankings: { args: "[--engine e] [--task words] [--domain d]", does: "Cards ranked by real build outcomes, with sample sizes" },
+  gap: { args: "<words> [--wanted text]", does: "Say the registry has no card for this search (only normalised words are kept)" },
+  gaps: { args: "", does: "Topics the registry is missing and cards to retest" },
   flag: { args: "<id> <reason>", does: "Flag a stale card (report scope)" },
   propose: { args: "<file.md>", does: "Submit a card draft (propose scope)" },
   "help-json": { args: "", does: "Print every command as JSON" },
@@ -107,7 +111,13 @@ switch (cmd) {
     else fail("usage", "export pack <id> --as agents-md|skill, or export card <id>"); break;
   }
   case "vote": if (!pos[1] || !pos[2]) fail("usage", "vote <id> <1|-1|0>"); out(await call("/v1/cards/" + pos[1] + "/votes", { method: "POST", body: JSON.stringify({ direction: Number(pos[2]) }) })); break;
-  case "report": if (!pos[1] || !pos[2]) fail("usage", "report <id> <result>"); out(await call("/v1/cards/" + pos[1] + "/outcomes", { method: "POST", body: JSON.stringify({ result: pos[2], notes: opt("notes"), environment: opt("env") }) })); break;
+  case "report": { if (!pos[1] || !pos[2]) fail("usage", "report <id> <result>"); let b: any = {}; if (opt("file")) { const fs = await import("node:fs/promises"); try { b = JSON.parse(await fs.readFile(opt("file")!, "utf8")); } catch (e) { fail("usage", "cannot read " + opt("file") + ": " + (e as Error).message); } }
+    b.result = pos[2]; for (const [k, f] of [["engine", "engine"], ["engine_version", "version"], ["task", "task"], ["card_hash", "hash"], ["evidence", "evidence"], ["notes", "notes"], ["environment", "env"]]) if (opt(f)) b[k] = opt(f);
+    out(await call("/v1/cards/" + pos[1] + "/outcomes", { method: "POST", body: JSON.stringify(b) })); break; }
+  case "outcomes": if (!pos[1]) fail("usage", "outcomes <card-id>"); out(await call("/v1/cards/" + encodeURIComponent(pos[1]) + "/outcomes")); break;
+  case "rankings": { const u = new URLSearchParams(); for (const k of ["engine", "task", "domain"]) if (opt(k)) u.set(k, opt(k)!); out(await call("/v1/rankings?" + u)); break; }
+  case "gap": if (!pos[1]) fail("usage", "gap <words>"); out(await call("/v1/gaps", { method: "POST", body: JSON.stringify({ query: pos.slice(1).join(" "), ...(opt("wanted") ? { wanted: opt("wanted") } : {}) }) })); break;
+  case "gaps": out(await call("/v1/gaps")); break;
   case "flag": if (!pos[1] || !pos[2]) fail("usage", "flag <id> <reason>"); out(await call("/v1/cards/" + pos[1] + "/flags", { method: "POST", body: JSON.stringify({ reason: pos.slice(2).join(" ") }) })); break;
   case "propose": { if (!pos[1]) fail("usage", "propose <file.md>"); const fs = await import("node:fs/promises"); out(await call("/v1/proposals", { method: "POST", body: JSON.stringify({ markdown: await fs.readFile(pos[1], "utf8") }) })); break; }
   case "help-json": out({ name: "subreg", version: VERSION, base_url_env: "SUBREG_URL", token_env: "SUBREG_TOKEN", access_env: ["CF_ACCESS_CLIENT_ID", "CF_ACCESS_CLIENT_SECRET"], exit_codes: EXIT, commands: Object.entries(COMMANDS).map(([name, c]) => ({ name, ...c })) }); break;

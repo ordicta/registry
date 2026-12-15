@@ -10,6 +10,7 @@ import { hero } from "./hero.ts";
 import { tiles, preview, source } from "./shaders.ts";
 import { live } from "./visuals.ts";
 import { openBrief } from "./brief.ts";
+import { emptySearch, settleEmpty, outcomesPanel } from "./loop.ts";
 
 
 const tvu = (c: any, k: "hero" | "thumb") => c.technique_visual?.[k]?.url?.replace(/^https?:\/\/[^/]+/, "") as string | undefined;
@@ -47,13 +48,15 @@ async function gallery() {
     const q = input.value.trim(); const d = main.querySelector(".chip[aria-pressed=true]")?.getAttribute("data-d") ?? "";
     const u = new URLSearchParams(); if (q) u.set("q", q); if (d) u.set("domain", d);
     history.replaceState(null, "", "/" + (u.toString() ? "?" + u : ""));
-    u.set("limit", "100"); if (cursor) u.set("cursor", cursor);
+    u.set("limit", "100"); u.set("typing", "1"); if (cursor) u.set("cursor", cursor);
     const r = await api("/v1/cards?" + u);
     if (input.value.trim() !== q) return;
     if (!cursor) await showReading(q, r.interpretation);
     const html: string = r.items.map((c: any) => '<a class="tile"' + dstyle(c.domain) + ' href="/cards/' + esc(c.id) + '"><div class="tile-art"' + (c.technique_visual?.live ? ' data-live="' + esc(c.id) + '"' : "") + '><img src="' + esc(c.technique_visual?.thumb.url ?? c.links.cover) + '" alt="' + esc(c.technique_visual?.alt ?? "") + '" width="640" height="360" loading="lazy" decoding="async">' + badges(c) + '</div><div class="tile-body"><span class="dom"><i></i>' + esc(label(c.domain)) + "</span><h3>" + esc(c.title) + "</h3><p>" + esc(c.summary) + '</p><div class="meta">' + c.licences.map((l: string) => "<span>" + esc(l) + "</span>").join("") + "</div></div></a>").join("") || '<p class="note">No cards match. Try fewer words.</p>';
     const grid = main.querySelector<HTMLElement>(".grid")!;
     if (cursor) grid.insertAdjacentHTML("beforeend", html); else grid.innerHTML = html;
+    main.querySelector(".gap-host")?.remove();
+    if (q && !cursor) { const gh = document.createElement("div"); gh.className = "gap-host"; if (r.items.length) { grid.after(gh); emptySearch(gh, q, toast, true); } else { grid.before(gh); emptySearch(gh, q, toast); if (!d) settleEmpty(q, () => input.value.trim()); } }
     const shown = grid.querySelectorAll(".tile").length; const total = q ? 0 : d ? (domains.find((x) => x.domain === d)?.cards ?? 0) : domains.reduce((n, x) => n + x.cards, 0);
     main.querySelector(".count")!.textContent = total ? shown + " of " + total + " cards" : shown + (r.next_cursor ? "+" : "") + (shown === 1 ? " card" : " cards");
     main.querySelector(".more")?.remove();
@@ -105,6 +108,7 @@ async function detail(id: string) {
   bindCardExtras(id);
   main.querySelector("#pinboard")!.addEventListener("click", () => { const n = pin([{ kind: "card", ref: c.id, name: c.title, locked: false }]); toast(n ? "Pinned to your design board" : "Already on your design board"); });
   main.querySelector("#usebrief")!.addEventListener("click", () => openBrief({ title: c.title, intent: "Add " + c.title + " to my game", cards: [c.id], concepts: (c.concepts ?? []).slice(0, 2).map((k: any) => k.id) }));
+  { const oh = document.createElement("section"); (main.querySelector("article") ?? main).append(oh); outcomesPanel(oh, c.id, toast); }
   main.querySelector("#copy")!.addEventListener("click", async () => {
     const r = await api("/v1/cards/" + encodeURIComponent(id) + "?format=skill");
     try { await navigator.clipboard.writeText(r.content); toast("Copied"); } catch { toast("Copy failed"); }
@@ -177,7 +181,7 @@ function agents() {
   const base = location.origin;
   main.innerHTML = '<article class="detail agents"><header class="page-head"><p class="eyebrow">For agents</p><h1>Built to be read by agents</h1><p class="lede">Everything on this site is readable without a browser. Reading is open and needs no account. Voting, reports and proposals need a scoped token, and tokens are not handed out to the public yet.</p></header>' +
     '<section class="sec"><h2>Diagrams</h2><p>Every card has a diagram. The card JSON carries <code>diagram.url</code>, <code>diagram.alt</code> and <code>diagram.description</code>, plus <code>demo</code> and <code>animated</code>. Over MCP, read the SVG as the resource <code>diagram://{id}</code>.</p><pre>GET ' + esc(base) + '/diagrams/{id}.svg</pre></section>' +
-    '<div class="agent-grid">' + '<section class="sec"><h2>Shaders</h2><p>Search with <code>search_shaders</code>, read with <code>get_shader</code> (pass <code>language</code>: slang, wgsl, hlsl, msl or glsl).</p><pre>GET ' + esc(base) + '/v1/shaders?q=raymarch\nGET ' + esc(base) + '/v1/shaders/{id}/source/wgsl</pre></section>' + '<section class="sec"><h2>MCP</h2><p>Streamable HTTP endpoint:</p><pre>' + esc(base) + '/mcp</pre><p>Tools: search_subsystems, get_subsystem, search_shaders, get_shader, list_packs, get_pack, list_goals, get_goal, compare_implementations, get_prompt, get_changelog, interpret_request, list_vocabulary, get_concept, compose_brief, compose_handoff, list_looks, compare_looks, list_slices, get_tests, vote, report_outcome, flag_stale, propose_card.</p><p><a href="/start">Set it up in your own assistant</a></p></section>' +
+    '<div class="agent-grid">' + '<section class="sec"><h2>Shaders</h2><p>Search with <code>search_shaders</code>, read with <code>get_shader</code> (pass <code>language</code>: slang, wgsl, hlsl, msl or glsl).</p><pre>GET ' + esc(base) + '/v1/shaders?q=raymarch\nGET ' + esc(base) + '/v1/shaders/{id}/source/wgsl</pre></section>' + '<section class="sec"><h2>MCP</h2><p>Streamable HTTP endpoint:</p><pre>' + esc(base) + '/mcp</pre><p>Tools: search_subsystems, get_subsystem, search_shaders, get_shader, list_packs, get_pack, list_goals, get_goal, compare_implementations, get_prompt, get_changelog, interpret_request, list_vocabulary, get_concept, compose_brief, compose_handoff, list_looks, compare_looks, list_slices, get_tests, get_outcomes, rank_by_outcomes, report_gap, list_gaps, vote, report_outcome, flag_stale, propose_card.</p><p><a href="/start">Set it up in your own assistant</a></p></section>' +
     '<section class="sec"><h2>HTTP API</h2><pre>GET ' + esc(base) + '/v1/cards?q=erosion\nGET ' + esc(base) + '/v1/cards/{id}?format=brief\nGET ' + esc(base) + '/cards/{id}.md</pre><p><a href="/openapi.json">OpenAPI 3.1 description</a> &middot; <a href="/schemas/card.v1.json">Card JSON Schema</a></p></section>' +
     '<section class="sec"><h2>Command line</h2><pre>subreg search "voxel traversal"\nsubreg get voxels.dda-grid-traversal --format checklist\nsubreg export pack sparse-voxel-world --as skill\nsubreg help-json</pre></section>' +
     '<section class="sec"><h2>Plain text</h2><p><a href="/llms.txt">llms.txt</a> lists every card. <a href="/llms-full.txt">llms-full.txt</a> has all of them in one file.</p></section>' +
@@ -348,6 +352,8 @@ async function route() {
     else if (p === "/looks") { setNav("/looks"); document.title = "Compare looks - Subsystem Registry"; (await import("./looks.ts")).looksPage(main, toast); }
     else if (p === "/board") { setNav("/board"); document.title = "Design board - Subsystem Registry"; boardPage(main, toast); }
     else if (p === "/handoff") { setNav("/handoff"); document.title = "Hand off - Subsystem Registry"; handoffPage(main, toast); }
+    else if (p === "/gaps") { setNav("/gaps"); document.title = "Library gaps - Subsystem Registry"; await (await import("./loop.ts")).gapsPage(main); }
+    else if (p === "/rankings") { setNav("/rankings"); document.title = "Build outcomes - Subsystem Registry"; await (await import("./loop.ts")).rankingsPage(main); }
     else if (p === "/project") { setNav("/project"); document.title = "My project - Subsystem Registry"; projectPage(main, toast); }
     else if (p === "/") await gallery();
     else notFound();

@@ -8,6 +8,7 @@ import { handleMcp, TOOLS } from "./mcp.ts";
 import { starterKit } from "../../../packages/core/src/start.ts";
 import { listGoals, getGoal, compareCard, listComparable, cardPrompts, getChangelog, changelogAtom } from "./extras.ts";
 import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest, composeHandoffRequest, briefFromQuery, listTests, getCardTests, listLooks, getLook, compareLooksRequest, listSlices, getSlice } from "./ai.ts";
+import { logGap, volunteerGap, settledEmptySearch, listGaps, reportOutcomeV2, cardOutcomes, rankings } from "./loop.ts";
 export { RateLimiter } from "./limiter.ts";
 
 export interface Env { DB: D1Database; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
@@ -90,7 +91,7 @@ export async function getCard(env: Env, id: string) {
   if (!row) throw err(404, "E_CARD_NOT_FOUND", "no card with id " + id);
   const card = JSON.parse(row.json);
   const v = await env.DB.prepare("SELECT voter_kind, COALESCE(SUM(direction),0) AS n FROM votes WHERE card_id = ? GROUP BY voter_kind").bind(id).all<any>();
-  const o = await env.DB.prepare("SELECT result, COUNT(*) AS n FROM outcomes WHERE card_id = ? GROUP BY result").bind(id).all<any>();
+  const o = await env.DB.prepare("SELECT result, COUNT(*) AS n FROM (SELECT result FROM outcomes WHERE card_id = ?1 UNION ALL SELECT result FROM outcome_reports WHERE card_id = ?1) GROUP BY result").bind(id).all<any>();
   card.votes = { human: 0, agent: 0 }; for (const r of v.results) card.votes[r.voter_kind] = r.n;
   card.outcomes = Object.fromEntries(o.results.map((r: any) => [r.result, r.n]));
   card.untrusted_content = true;
@@ -187,14 +188,6 @@ export async function vote(env: Env, a: Auth | null, id: string, direction: numb
   await audit(env, a!, "vote", id);
   return { ok: true, card: id, direction, counted_as: a!.kind === "human" ? "human" : "agent" };
 }
-export async function reportOutcome(env: Env, a: Auth | null, id: string, result: string, notes?: string, environment?: string) {
-  requireScope(a, "report");
-  if (!["worked", "partly", "failed"].includes(result)) throw err(400, "E_BAD_RESULT", "result must be worked, partly or failed");
-  await mustExist(env, id);
-  await env.DB.prepare("INSERT INTO outcomes (card_id, owner, result, notes, environment, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(id, a!.owner, result, (notes ?? "").slice(0, 2000), (environment ?? "").slice(0, 300), now()).run();
-  await audit(env, a!, "report_outcome", id);
-  return { ok: true };
-}
 export async function flagStale(env: Env, a: Auth | null, id: string, reason: string) {
   requireScope(a, "report");
   if (!reason || reason.length < 5) throw err(400, "E_REASON_REQUIRED", "give a reason of at least 5 characters");
@@ -223,7 +216,20 @@ export async function propose(env: Env, a: Auth | null, markdown: string) {
 }
 
 // ---------- routes ----------
-app.get("/v1/cards", async (c) => { const a = c.req.query() as SearchArgs; const r = await searchCards(c.env, a); return c.json({ ...r, interpretation: searchInterpretation(a.q) }); });
+const ipOf = (c: C) => c.req.header("cf-connecting-ip") ?? "local";
+/** Runs after the response when the platform allows it, so logging never slows a reply. */
+export const later = (c: C, p: Promise<unknown>) => { const q = p.catch((e) => console.error("background", e)); try { c.executionCtx.waitUntil(q); } catch { return q; } };
+app.get("/v1/cards", async (c) => {
+  const a = c.req.query() as SearchArgs & { typing?: string }; const r = await searchCards(c.env, a);
+  // A finished search that found nothing is a gap. The website marks searches made while typing, and logs the settled one itself.
+  if (a.q && !r.items.length && !a.cursor && !a.domain && !a.licence && !a.status && !a.typing) await later(c, logGap(c.env, a.q, "search"));
+  return c.json({ ...r, interpretation: searchInterpretation(a.q) });
+});
+app.get("/v1/gaps", async (c) => c.json(await listGaps(c.env)));
+app.post("/v1/gaps", async (c) => c.json(await volunteerGap(c.env, ipOf(c), await body(c))));
+app.post("/v1/gaps/search", async (c) => c.json(await settledEmptySearch(c.env, ipOf(c), (await body(c)).query)));
+app.get("/v1/rankings", async (c) => c.json(await rankings(c.env, c.req.query())));
+app.get("/v1/cards/:id/outcomes", async (c) => c.json(await cardOutcomes(c.env, c.req.param("id"))));
 app.get("/v1/interpret", async (c) => c.json(await interpretRequest(c.env, c.req.query("q"))));
 app.post("/v1/brief", async (c) => { let b: unknown; try { b = await c.req.json(); } catch { throw err(400, "E_BAD_JSON", "request body must be JSON"); } return c.json(await composeBriefRequest(c.env, b)); });
 app.post("/v1/handoff", async (c) => { let b: unknown; try { b = await c.req.json(); } catch { throw err(400, "E_BAD_JSON", "request body must be JSON"); } const r = await composeHandoffRequest(c.env, b); return c.req.query("format") === "text" ? c.text(r.text) : c.json(r); });
@@ -256,7 +262,7 @@ app.get("/v1/packs/:id", async (c) => { const { pack, cards } = await getPack(c.
 app.get("/v1/packs/:id/export", async (c) => c.json(await packExport(c.env, c.req.param("id"), c.req.query("as") ?? "agents-md")));
 const body = async (c: C) => { try { return await c.req.json<any>(); } catch { throw err(400, "E_BAD_JSON", "request body must be JSON"); } };
 app.post("/v1/cards/:id/votes", async (c) => c.json(await vote(c.env, c.get("auth"), c.req.param("id"), Number((await body(c)).direction))));
-app.post("/v1/cards/:id/outcomes", async (c) => { const b = await body(c); return c.json(await reportOutcome(c.env, c.get("auth"), c.req.param("id"), b.result, b.notes, b.environment)); });
+app.post("/v1/cards/:id/outcomes", async (c) => c.json(await reportOutcomeV2(c.env, c.get("auth"), ipOf(c), c.req.param("id"), await body(c))));
 app.post("/v1/cards/:id/flags", async (c) => c.json(await flagStale(c.env, c.get("auth"), c.req.param("id"), (await body(c)).reason)));
 app.post("/v1/proposals", async (c) => c.json(await propose(c.env, c.get("auth"), (await body(c)).markdown)));
 app.post("/v1/admin/tokens", async (c) => {
@@ -291,7 +297,7 @@ app.get("/llms.txt", async (c) => {
   return c.text(lines.join("\n") + "\n");
 });
 app.get("/llms-full.txt", async (c) => c.text((await c.env.DB.prepare("SELECT markdown FROM cards ORDER BY domain, id").all<any>()).results.map((r: any) => r.markdown).join("\n\n---\n\n")));
-app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/changelog", "/vocabulary", "/start", "/project", "/handoff", "/board", "/looks", "/slice", "/agents"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
+app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/changelog", "/vocabulary", "/start", "/project", "/handoff", "/board", "/looks", "/slice", "/agents", "/gaps", "/rankings"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
 app.post("/mcp", async (c) => handleMcp(c.env, c.get("auth"), c.req.raw));
 app.get("/mcp", (c) => c.json({ error: { code: "E_METHOD", message: "use POST with JSON-RPC" } }, 405));
 app.get("/v1/goals", async (c) => c.json(await listGoals(c.env)));

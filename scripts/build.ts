@@ -48,6 +48,10 @@ const sql: string[] = [
   "CREATE TABLE IF NOT EXISTS flags (id INTEGER PRIMARY KEY AUTOINCREMENT, card_id TEXT NOT NULL, owner TEXT NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL);",
   "CREATE TABLE IF NOT EXISTS proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL, card_id TEXT, markdown TEXT NOT NULL, valid INTEGER NOT NULL, errors TEXT, state TEXT NOT NULL DEFAULT 'queued', created_at TEXT NOT NULL);",
   "CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT, action TEXT NOT NULL, target TEXT, at TEXT NOT NULL);",
+  // Gap finding and outcome reports (kept across deploys, like votes). Searches are stored only as normalised words.
+  "CREATE TABLE IF NOT EXISTS search_gaps (key TEXT PRIMARY KEY, text TEXT NOT NULL, source TEXT NOT NULL, hits INTEGER NOT NULL DEFAULT 0, volunteered INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT 'open', first_seen TEXT NOT NULL, last_seen TEXT NOT NULL, wanted TEXT, note TEXT);",
+  "CREATE TABLE IF NOT EXISTS outcome_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, card_id TEXT NOT NULL, card_hash TEXT, result TEXT NOT NULL, engine TEXT NOT NULL DEFAULT '', engine_version TEXT NOT NULL DEFAULT '', task TEXT NOT NULL DEFAULT '', checks TEXT NOT NULL DEFAULT '[]', failures TEXT NOT NULL DEFAULT '[]', evidence TEXT NOT NULL DEFAULT 'none', evidence_url TEXT, notes TEXT, reporter_kind TEXT NOT NULL, owner TEXT, created_at TEXT NOT NULL);",
+  "CREATE INDEX IF NOT EXISTS outcome_reports_card ON outcome_reports (card_id);",
 ];
 const fs = await import("node:fs/promises");
 // D1 rejects a single SQL statement over 100 KB (SQLITE_TOOBIG), so a card row that would pass that is inserted with

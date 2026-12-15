@@ -25,7 +25,8 @@
     "screens": "node scripts/screens.ts",
     "eval": "node evals/run.ts",
     "fresh": "node packages/checker/src/freshness.ts",
-    "subreg": "node apps/cli/subreg.ts"
+    "subreg": "node apps/cli/subreg.ts",
+    "gaps": "node scripts/gaps.ts"
   },
   "devDependencies": {
     "wrangler": "^4",
