@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.dialogue-bytecode-virtual-machine",
+  "generator": "content/cards/gameplay/dialogue-bytecode-virtual-machine.visual.ts",
+  "generator_sha256": "fd66580e0e85b9366f9910c57989dbdc830faffe5524f7333393f1885e892bd9",
+  "seed": 47,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.4,
+  "alt": "On the left, a list of compiled dialogue instructions with a program counter arrow moving down them and jumping ahead on a conditional jump. In the middle, a small value stack that pushes and pops. On the right, the game's dialogue box shows the delivered line, then two options, then the line from the chosen branch.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "dialogue-bytecode-virtual-machine.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 30646
+  },
+  "thumb": {
+    "file": "dialogue-bytecode-virtual-machine.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10772
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

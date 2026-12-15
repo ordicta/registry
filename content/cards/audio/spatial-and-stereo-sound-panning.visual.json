@@ -1,0 +1,29 @@
+{
+  "id": "audio.spatial-and-stereo-sound-panning",
+  "generator": "content/cards/audio/spatial-and-stereo-sound-panning.visual.ts",
+  "generator_sha256": "8c8915ae6c05bf54748b85a38a0debad90e2b32c3179f9120e894dffb1de0d90",
+  "seed": 45,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.4,
+  "alt": "A listener shown as a head between a left and right speaker. A sound source, a small speaker icon, moves in a circle around the listener. Meters under the left and right channels grow and shrink as the source moves to each side, and a line from the listener to the source shows its direction. A label shows the pan value from -1 to 1.",
+  "domain": "audio",
+  "hero": {
+    "file": "spatial-and-stereo-sound-panning.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 17630
+  },
+  "thumb": {
+    "file": "spatial-and-stereo-sound-panning.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6476
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "rendering.container-culling-against-view",
+  "generator": "content/cards/rendering/container-culling-against-view.visual.ts",
+  "generator_sha256": "2410e420f145df0666afc65aaec3ddcf00a76fab0d81c52df6646820c170d267",
+  "seed": 41,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A large 2D world filled with small sprites, with a rectangular view window moving across it. Sprites inside the view are drawn in bright colours, while sprites outside it are drawn faint and marked as culled. A counter shows how many sprites are drawn and how many are culled as the view moves.",
+  "domain": "rendering",
+  "hero": {
+    "file": "container-culling-against-view.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 16190
+  },
+  "thumb": {
+    "file": "container-culling-against-view.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6960
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

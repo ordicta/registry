@@ -1,0 +1,29 @@
+{
+  "id": "tooling.gltf-vertex-welding",
+  "generator": "content/cards/tooling/gltf-vertex-welding.visual.ts",
+  "generator_sha256": "2e6002dacb2272d2bbd848a05697a9c9638a5bec3055a90080d4ff06f39521c4",
+  "seed": 44,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A quad made of two triangles drawn as separate triangles on the left, each with its own copies of the shared corner vertices, labelled 6 vertices, no indices. A scan moves through the vertices, and identical ones merge. On the right the same quad is shown with 4 shared vertices and an index list of two triangles.",
+  "domain": "tooling",
+  "hero": {
+    "file": "gltf-vertex-welding.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 26328
+  },
+  "thumb": {
+    "file": "gltf-vertex-welding.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8974
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

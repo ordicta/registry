@@ -1,0 +1,29 @@
+{
+  "id": "lighting.accumulative-soft-shadow-plane",
+  "generator": "content/cards/lighting/accumulative-soft-shadow-plane.visual.ts",
+  "generator_sha256": "024396e4fd2b6b1d8b08122c09a21976e993d4c69fcbad7a4b63405613d4315a",
+  "seed": 43,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.85,
+  "alt": "A ground plane seen at an angle with a box and a sphere standing on it, lit by a small area light above. At first the shadows are made of a few sharp, offset copies and look noisy. As more jittered samples accumulate, the shadows become smooth and soft, darker near the objects and fading outward, and a sample counter rises.",
+  "domain": "lighting",
+  "hero": {
+    "file": "accumulative-soft-shadow-plane.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 16904
+  },
+  "thumb": {
+    "file": "accumulative-soft-shadow-plane.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5776
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
