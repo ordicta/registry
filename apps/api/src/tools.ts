@@ -5,6 +5,8 @@ import MEASURED from "../../../content/costs/measured.json";
 import { diagnose, diagnosisText, DiagnoseInput } from "../../../packages/core/src/diagnose.ts";
 import type { Concept } from "../../../packages/core/src/vocabulary.ts";
 import { CONCEPTS } from "./generated/ai.ts";
+import { ENGINES, ENGINES_VERIFIED } from "./generated/engines.ts";
+import { translate, type EnginesFile, type Verified } from "../../../packages/core/src/engines.ts";
 import { checkAsset, AssetRequirements, ValidatorReport, ASSET_CHECK_FORMAT } from "../../../packages/core/src/assetcheck.ts";
 import { GROUPS, groupById, groupView, evaluate, Measurement, BudgetQuery, BUDGET_FORMAT, HARNESS_VERSION } from "../../../packages/core/src/budget.ts";
 
@@ -51,4 +53,19 @@ export function diagnoseProblem(raw: unknown) {
   const r = DiagnoseInput.safeParse(raw); if (!r.success) throw bad("E_BAD_DIAGNOSIS", "send { description, concept?, expected?, image?, frames? } where image and frames are measurements, not pictures", r.error);
   try { const d = diagnose(r.data, CONCEPTS as unknown as Concept[]); return { ...d, text: diagnosisText(d), untrusted_content: true }; }
   catch (e) { throw bad("E_CONCEPT_NOT_FOUND", (e as Error).message); }
+}
+
+// ---------- translate a technique for my engine ----------
+const engData = ENGINES as unknown as EnginesFile | null; const engVer = ENGINES_VERIFIED as unknown as Verified | null;
+const needEngines = () => { if (!engData || !engVer) throw new ApiError(503, "E_NO_ENGINES", "engine translations are not built"); return { d: engData, v: engVer }; };
+export function listEngines() {
+  const { d, v } = needEngines();
+  return { engines: Object.entries(d.engines).map(([id, e]) => ({ id, ...e, mapped_cards: d.mappings.filter((m: any) => m[id]).length })), cards: d.mappings.map((m: any) => ({ card: m.card, support: Object.fromEntries(Object.keys(d.engines).map((e) => [e, m[e]?.support ?? "not mapped"])) })), checked_at: v.checked_at, method: "Each claim names a file and line in the pinned engine release, checked by fetching it. Cards without an entry are not mapped, not unsupported.", use: "/v1/translate?cards=rendering.pbr-brdf&engine=three" };
+}
+export function translateFor(cards: string | undefined, engine: string | undefined) {
+  const { d, v } = needEngines();
+  const ids = String(cards ?? "").split(",").map((s) => s.trim()).filter(Boolean).slice(0, 50); if (!ids.length) throw new ApiError(400, "E_CARDS_REQUIRED", "cards is required: one or more card ids, comma separated");
+  const engs = engine ? String(engine).split(",").map((s) => s.trim()).filter(Boolean) : Object.keys(d.engines);
+  const r = translate(d, v, ids, engs); if (!r.engines.length) throw new ApiError(400, "E_UNKNOWN_ENGINE", "unknown engine " + engine, { engines: Object.keys(d.engines) });
+  return { ...r, untrusted_content: true };
 }

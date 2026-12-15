@@ -13,7 +13,7 @@ import { summariseColdTests } from "../packages/core/src/coldtest.ts";
 import { cover, DOMAIN_COLORS } from "../packages/diagrams/src/cover.ts";
 import { skillView } from "../packages/core/src/skills-view.ts";
 
-const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts, tests, coldTests } = await validateAll();
+const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts, tests, coldTests, engines } = await validateAll();
 const changelog = buildChangelog(cards);
 if (errors.length) { for (const e of errors) console.error(e.code, e.file, e.field ?? "", e.message); process.exit(1); }
 // Run every agent-runnable test spec with its reference runner. A failing case, or a broken case that passes, stops the build.
@@ -94,6 +94,8 @@ const skillViews = skills.map((k) => skillView(k, titleOf));
 await writeFile("apps/api/src/generated/skills.ts", "export const SKILLS = " + JSON.stringify(skillViews) + ";\nexport const REJECTED_SKILLS = " + JSON.stringify(rejectedSkills) + ";\n");
 // Data the Worker bundles directly: the vocabulary for plain-language matching.
 await writeFile("apps/api/src/generated/ai.ts", "export const CONCEPTS = " + JSON.stringify(concepts) + ";\n");
+// Engine translations, checked against their pinned releases (content/engines/verified.json).
+await writeFile("apps/api/src/generated/engines.ts", "export const ENGINES = " + JSON.stringify(engines?.data ?? null) + ";\nexport const ENGINES_VERIFIED = " + JSON.stringify(engines?.verified ?? null) + ";\n");
 await writeFile("apps/api/src/generated/tests.ts", "export const TESTS = " + JSON.stringify(testRuns.map(({ spec, run }) => ({ spec, run }))) + ";\n");
 await writeFile("apps/api/src/generated/schemas.ts", "export const cardSchema = " + JSON.stringify(cardJsonSchema()) + ";\nexport const packSchema = " + JSON.stringify(packJsonSchema()) + ";\n");
 await writeFile("apps/api/src/generated/buildinfo.ts", "export const BUILD = " + JSON.stringify({ commit, built: new Date().toISOString() }) + ";\n");

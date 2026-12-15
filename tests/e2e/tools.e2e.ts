@@ -61,3 +61,12 @@ test("diagnose: a measured screenshot gives the same packet over API, MCP and CL
   assert.equal((await post("/v1/diagnose", { description: "abc def", concept: "look.nope" })).status, 400);
   assert.match(cli(["diagnose", "characters blend into the background", "--image", file, "--text"]).out, /Next test:/);
 });
+
+test("translate: engines list, per-card translations with source lines, and the same answer over MCP and CLI", async () => {
+  const l = await j("/v1/engines"); assert.equal(l.status, 200); assert.deepEqual(l.body.engines.map((e: any) => e.id).sort(), ["godot", "three"]);
+  const t = await j("/v1/translate?cards=rendering.exponential-height-fog,voxels.marching-cubes&engine=three"); assert.equal(t.status, 200);
+  assert.equal(t.body.items[0].engines[0].support, "partial"); assert.ok(t.body.items[0].engines[0].sources[0].line > 0); assert.equal(t.body.items[1].engines[0].support, "not mapped");
+  assert.equal((await j("/v1/translate")).status, 400); assert.equal((await j("/v1/translate?cards=rendering.fxaa&engine=unreal")).status, 400);
+  const m: any = await mcp((c) => c.callTool({ name: "translate_for_engine", arguments: { cards: ["rendering.exponential-height-fog", "voxels.marching-cubes"], engine: "three" } })); assert.deepEqual(JSON.parse(m.content[0].text).items, t.body.items);
+  const r = cli(["translate", "rendering.exponential-height-fog", "voxels.marching-cubes", "--engine", "three"]); assert.equal(r.code, 0); assert.deepEqual(JSON.parse(r.out).items, t.body.items);
+});

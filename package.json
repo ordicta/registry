@@ -26,7 +26,8 @@
     "eval": "node evals/run.ts",
     "fresh": "node packages/checker/src/freshness.ts",
     "subreg": "node apps/cli/subreg.ts",
-    "gaps": "node scripts/gaps.ts"
+    "gaps": "node scripts/gaps.ts",
+    "engines:verify": "node scripts/engines-verify.ts"
   },
   "devDependencies": {
     "wrangler": "^4",

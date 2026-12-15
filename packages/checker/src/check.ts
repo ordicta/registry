@@ -4,6 +4,7 @@ import { checkVisuals } from "../../core/src/visuals.ts";
 import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { validateVocabulary, type Concept } from "../../core/src/vocabulary.ts";
+import { loadEngines } from "./engines.ts";
 import { validateTestSpec, type TestSpec } from "../../core/src/cardtests.ts";
 import { validateColdTest, type ColdTest } from "../../core/src/coldtest.ts";
 import { loadCards, loadPacks, loadGoals, allCodeRefs, type Card, type CardError } from "../../core/src/cards.ts";
@@ -56,7 +57,8 @@ export async function validateAll(root = "content") {
   const v = loadVocabulary(ids, root + "/vocabulary/concepts.yaml");
   const t = loadTests(ids, root + "/tests");
   const ct = loadColdTests(ids, root + "/coldtests");
-  return { cards, packs: p.packs, goals: g.goals, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, concepts: v.concepts, tests: t.tests, coldTests: ct.records, errors: [...errors, ...ct.errors, ...p.errors, ...g.errors, ...sh.errors, ...sk.errors, ...v.errors, ...t.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
+  const en = loadEngines(ids, root + "/engines");
+  return { cards, packs: p.packs, goals: g.goals, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, concepts: v.concepts, tests: t.tests, coldTests: ct.records, engines: en.engines, errors: [...errors, ...ct.errors, ...en.errors, ...p.errors, ...g.errors, ...sh.errors, ...sk.errors, ...v.errors, ...t.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
 }
 
 /** The vocabulary is optional for a content tree (test fixtures have none); when present it must validate. */

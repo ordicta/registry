@@ -31,6 +31,7 @@ const COMMANDS = {
   rankings: { args: "[--engine e] [--task words] [--domain d]", does: "Cards ranked by real build outcomes, with sample sizes" },
   gap: { args: "<words> [--wanted text]", does: "Say the registry has no card for this search (only normalised words are kept)" },
   gaps: { args: "", does: "Topics the registry is missing and cards to retest" },
+  translate: { args: "[card-id ...] [--engine three|godot]", does: "How to reach cards' techniques in your engine, with source links into the pinned release; no ids lists engines and mapped cards" },
   diagnose: { args: "<description> [--image shot.png] [--region x,y,w,h] [--frames a.png,b.png,...] [--concept id] [--expected text] [--text]", does: "Measure a screenshot region and frame strip locally (PNG) and get a diagnosis packet for your agent" },
   "asset-check": { args: "[--model file.glb|file.gltf] [--report validator-report.json] [--req requirements.json]", does: "Check a 3D asset before import against your project's requirements; reads the files locally and sends only the fields the check needs" },
   budget: { args: "[group] [--fps 60] [--share 10]  |  measure <group> [--json]  |  evaluate --file measurement.json [--fps 60] [--share 10]", does: "Choose the affordable technique: list jobs, judge the registry machine's timings against a frame budget, time the methods on this machine, or judge your own timings" },
@@ -121,6 +122,8 @@ switch (cmd) {
   case "rankings": { const u = new URLSearchParams(); for (const k of ["engine", "task", "domain"]) if (opt(k)) u.set(k, opt(k)!); out(await call("/v1/rankings?" + u)); break; }
   case "gap": if (!pos[1]) fail("usage", "gap <words>"); out(await call("/v1/gaps", { method: "POST", body: JSON.stringify({ query: pos.slice(1).join(" "), ...(opt("wanted") ? { wanted: opt("wanted") } : {}) }) })); break;
   case "gaps": out(await call("/v1/gaps")); break;
+  case "translate": {
+    const ids = pos.slice(1); out(ids.length ? await call("/v1/translate?cards=" + encodeURIComponent(ids.join(",")) + (opt("engine") ? "&engine=" + encodeURIComponent(opt("engine")!) : "")) : await call("/v1/engines")); break; }
   case "diagnose": {
     const desc = pos[1]; if (!desc) fail("usage", "diagnose needs a description, e.g. subreg diagnose \"the stone looks like plastic\" --image shot.png");
     const fs = await import("node:fs/promises"); const zlib = await import("node:zlib"); const dg = await import("../../packages/core/src/diagnose.ts");

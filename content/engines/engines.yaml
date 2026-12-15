@@ -1,0 +1,368 @@
+# Engine translations: how a card's technique is reached in a specific engine release.
+# Every ref names a file in that engine's repository at the pinned commit and a string that must appear on one line of
+# it. scripts/engines-verify.ts fetches each file at the pinned commit and records the line in verified.json; the
+# build refuses refs that are not verified against the pinned commit. support is one of:
+#   built-in  the engine's core does this
+#   add-on    shipped in the engine's own repository, imported separately
+#   partial   the engine covers part of the technique; notes say which part is missing
+#   none      nothing in the engine's core or own add-ons does this at the pinned release; build it from the card
+version: 1
+engines:
+  three:
+    label: three.js
+    release: r187
+    repo: mrdoob/three.js
+    commit: 7e89746a687bb88271253698fa108b1dd59825d0
+    licence: MIT
+  godot:
+    label: Godot
+    release: 4.8-stable
+    repo: godotengine/godot
+    commit: 6b1d9928daae3867beddb1110a99468b4b09cf34
+    licence: MIT
+mappings:
+  - card: rendering.pbr-brdf
+    three:
+      support: built-in
+      use: "MeshStandardMaterial (or MeshPhysicalMaterial) with roughness and metalness; both default to fully rough, non-metal."
+      refs:
+        - { symbol: MeshStandardMaterial.roughness, file: src/materials/MeshStandardMaterial.js, match: "this.roughness = 1.0;" }
+        - { symbol: MeshStandardMaterial.metalness, file: src/materials/MeshStandardMaterial.js, match: "this.metalness = 0.0;" }
+    godot:
+      support: built-in
+      use: "StandardMaterial3D (BaseMaterial3D) roughness and metallic."
+      refs:
+        - { symbol: BaseMaterial3D.roughness, file: doc/classes/BaseMaterial3D.xml, match: '<member name="roughness"' }
+        - { symbol: BaseMaterial3D.metallic, file: doc/classes/BaseMaterial3D.xml, match: '<member name="metallic"' }
+  - card: rendering.aces-filmic-tone-mapping
+    three:
+      support: built-in
+      use: "Set renderer.toneMapping = THREE.ACESFilmicToneMapping. AgX and Neutral are also available."
+      refs:
+        - { symbol: ACESFilmicToneMapping, file: src/constants.js, match: "export const ACESFilmicToneMapping = 4;" }
+    godot:
+      support: built-in
+      use: "Environment.tonemap_mode = TONE_MAPPER_ACES. AgX is also available."
+      refs:
+        - { symbol: Environment.tonemap_mode, file: doc/classes/Environment.xml, match: '<member name="tonemap_mode"' }
+        - { symbol: Environment.TONE_MAPPER_ACES, file: doc/classes/Environment.xml, match: '<constant name="TONE_MAPPER_ACES"' }
+  - card: rendering.exponential-height-fog
+    three:
+      support: partial
+      use: "FogExp2 gives exponential fog by distance with one density."
+      notes: "There is no height term; fog does not thin with altitude. Add the height falloff from the card in a custom shader or node material."
+      refs:
+        - { symbol: FogExp2, file: src/scenes/FogExp2.js, match: "class FogExp2 {" }
+    godot:
+      support: built-in
+      use: "Environment fog with fog_mode exponential, fog_density, and fog_height plus fog_height_density for the height falloff."
+      refs:
+        - { symbol: Environment.fog_density, file: doc/classes/Environment.xml, match: '<member name="fog_density"' }
+        - { symbol: Environment.fog_height, file: doc/classes/Environment.xml, match: '<member name="fog_height"' }
+        - { symbol: Environment.fog_height_density, file: doc/classes/Environment.xml, match: '<member name="fog_height_density"' }
+  - card: rendering.froxel-volumetric-fog
+    three:
+      support: none
+      use: "No froxel volumetric fog at r187. VolumeNodeMaterial renders a volume by marching through a mesh, which is a different technique; build the froxel grid from the card for scene-wide fog lit by many lights."
+      refs:
+        - { symbol: VolumeNodeMaterial, file: src/materials/nodes/VolumeNodeMaterial.js, match: "Volume node material." }
+    godot:
+      support: built-in
+      use: "Environment.volumetric_fog_enabled, which the docs describe as a screen-aligned froxel buffer. Forward+ only."
+      refs:
+        - { symbol: Environment.volumetric_fog_enabled, file: doc/classes/Environment.xml, match: '<member name="volumetric_fog_enabled"' }
+  - card: rendering.toon-shading-outlines
+    three:
+      support: add-on
+      use: "MeshToonMaterial with a gradientMap for banded light, plus OutlineEffect from the add-ons for inverted-hull outlines."
+      refs:
+        - { symbol: MeshToonMaterial.gradientMap, file: src/materials/MeshToonMaterial.js, match: "this.gradientMap = null;" }
+        - { symbol: OutlineEffect, file: examples/jsm/effects/OutlineEffect.js, match: "class OutlineEffect {" }
+    godot:
+      support: built-in
+      use: "BaseMaterial3D diffuse_mode DIFFUSE_TOON and specular_mode SPECULAR_TOON; for outlines, a second material pass with grow enabled and front-face culling."
+      notes: "Vertex grow cannot add vertices, so hard corners can show gaps; the card's smooth-normal advice applies."
+      refs:
+        - { symbol: BaseMaterial3D.DIFFUSE_TOON, file: doc/classes/BaseMaterial3D.xml, match: '<constant name="DIFFUSE_TOON"' }
+        - { symbol: BaseMaterial3D.SPECULAR_TOON, file: doc/classes/BaseMaterial3D.xml, match: '<constant name="SPECULAR_TOON"' }
+        - { symbol: BaseMaterial3D.grow, file: doc/classes/BaseMaterial3D.xml, match: '<member name="grow"' }
+  - card: rendering.cascaded-shadow-maps
+    three:
+      support: add-on
+      use: "CSM from the add-ons replaces a single directional shadow with cascades (3 by default)."
+      refs:
+        - { symbol: CSM, file: examples/jsm/csm/CSM.js, match: "export class CSM {" }
+        - { symbol: CSM.cascades, file: examples/jsm/csm/CSM.js, match: "this.cascades = data.cascades || 3;" }
+    godot:
+      support: built-in
+      use: "DirectionalLight3D.directional_shadow_mode SHADOW_PARALLEL_4_SPLITS (the default), with directional_shadow_split_1..3 and directional_shadow_max_distance."
+      refs:
+        - { symbol: DirectionalLight3D.directional_shadow_mode, file: doc/classes/DirectionalLight3D.xml, match: '<member name="directional_shadow_mode"' }
+        - { symbol: DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS, file: doc/classes/DirectionalLight3D.xml, match: '<constant name="SHADOW_PARALLEL_4_SPLITS"' }
+        - { symbol: DirectionalLight3D.directional_shadow_max_distance, file: doc/classes/DirectionalLight3D.xml, match: '<member name="directional_shadow_max_distance"' }
+  - card: rendering.screen-space-ambient-occlusion
+    three:
+      support: add-on
+      use: "GTAOPass or SSAOPass with EffectComposer (WebGL), or the ao() node from GTAONode with the WebGPU renderer."
+      refs:
+        - { symbol: GTAOPass, file: examples/jsm/postprocessing/GTAOPass.js, match: "class GTAOPass extends Pass {" }
+        - { symbol: SSAOPass, file: examples/jsm/postprocessing/SSAOPass.js, match: "class SSAOPass extends Pass {" }
+        - { symbol: GTAONode, file: examples/jsm/tsl/display/GTAONode.js, match: "class GTAONode extends Node {" }
+    godot:
+      support: built-in
+      use: "Environment.ssao_enabled (Forward+)."
+      refs:
+        - { symbol: Environment.ssao_enabled, file: doc/classes/Environment.xml, match: '<member name="ssao_enabled"' }
+  - card: rendering.fxaa
+    three:
+      support: add-on
+      use: "FXAAShader in a ShaderPass after rendering."
+      refs:
+        - { symbol: FXAAShader, file: examples/jsm/shaders/FXAAShader.js, match: "const FXAAShader = {" }
+    godot:
+      support: built-in
+      use: "Viewport.screen_space_aa = SCREEN_SPACE_AA_FXAA."
+      refs:
+        - { symbol: Viewport.screen_space_aa, file: doc/classes/Viewport.xml, match: '<member name="screen_space_aa"' }
+        - { symbol: Viewport.SCREEN_SPACE_AA_FXAA, file: doc/classes/Viewport.xml, match: '<constant name="SCREEN_SPACE_AA_FXAA"' }
+  - card: rendering.temporal-antialiasing
+    three:
+      support: add-on
+      use: "TRAANode (traa) with the WebGPU renderer reprojects with motion vectors. TAARenderPass for WebGL accumulates jittered frames only while the camera is still, so it is not the moving-camera technique on the card."
+      refs:
+        - { symbol: TRAANode, file: examples/jsm/tsl/display/TRAANode.js, match: "class TRAANode extends Node {" }
+        - { symbol: TAARenderPass, file: examples/jsm/postprocessing/TAARenderPass.js, match: "class TAARenderPass extends SSAARenderPass {" }
+    godot:
+      support: built-in
+      use: "Viewport.use_taa, or the project setting rendering/anti_aliasing/quality/use_taa."
+      refs:
+        - { symbol: Viewport.use_taa, file: doc/classes/Viewport.xml, match: '<member name="use_taa"' }
+        - { symbol: ProjectSettings use_taa, file: doc/classes/ProjectSettings.xml, match: '<member name="rendering/anti_aliasing/quality/use_taa"' }
+  - card: rendering.mip-chain-bloom
+    three:
+      support: add-on
+      use: "UnrealBloomPass (WebGL) blurs a chain of 5 mips; BloomNode (bloom) for the WebGPU renderer."
+      refs:
+        - { symbol: UnrealBloomPass, file: examples/jsm/postprocessing/UnrealBloomPass.js, match: "class UnrealBloomPass extends Pass {" }
+        - { symbol: UnrealBloomPass.nMips, file: examples/jsm/postprocessing/UnrealBloomPass.js, match: "this.nMips = 5;" }
+        - { symbol: BloomNode, file: examples/jsm/tsl/display/BloomNode.js, match: "class BloomNode extends Node {" }
+    godot:
+      support: built-in
+      use: "Environment.glow_enabled, with per-level glow settings."
+      refs:
+        - { symbol: Environment.glow_enabled, file: doc/classes/Environment.xml, match: '<member name="glow_enabled"' }
+  - card: rendering.screen-space-reflections
+    three:
+      support: add-on
+      use: "SSRPass (WebGL) or the ssr() node from SSRNode (WebGPU)."
+      refs:
+        - { symbol: SSRPass, file: examples/jsm/postprocessing/SSRPass.js, match: "class SSRPass extends Pass {" }
+        - { symbol: SSRNode, file: examples/jsm/tsl/display/SSRNode.js, match: "class SSRNode extends Node {" }
+    godot:
+      support: built-in
+      use: "Environment.ssr_enabled (Forward+)."
+      refs:
+        - { symbol: Environment.ssr_enabled, file: doc/classes/Environment.xml, match: '<member name="ssr_enabled"' }
+  - card: rendering.instanced-lod-selection
+    three:
+      support: partial
+      use: "LOD switches whole objects by camera distance and InstancedMesh draws many copies in one call, but LOD does not work per instance inside an InstancedMesh; split instances into one InstancedMesh per level and pick levels yourself, as the card does."
+      refs:
+        - { symbol: LOD, file: src/objects/LOD.js, match: "class LOD extends Object3D {" }
+        - { symbol: InstancedMesh, file: src/objects/InstancedMesh.js, match: "class InstancedMesh extends Mesh {" }
+    godot:
+      support: built-in
+      use: "GeometryInstance3D visibility_range_begin and visibility_range_end (with fade mode) per instance node, plus automatic mesh LOD tuned by lod_bias; MultiMeshInstance3D for many copies."
+      refs:
+        - { symbol: GeometryInstance3D.visibility_range_begin, file: doc/classes/GeometryInstance3D.xml, match: '<member name="visibility_range_begin"' }
+        - { symbol: GeometryInstance3D.visibility_range_end, file: doc/classes/GeometryInstance3D.xml, match: '<member name="visibility_range_end"' }
+        - { symbol: GeometryInstance3D.lod_bias, file: doc/classes/GeometryInstance3D.xml, match: '<member name="lod_bias"' }
+        - { symbol: MultiMeshInstance3D.multimesh, file: doc/classes/MultiMeshInstance3D.xml, match: '<member name="multimesh"' }
+  - card: rendering.frustum-culling
+    three:
+      support: built-in
+      use: "On by default for every object (Object3D.frustumCulled = true); turn it off for objects whose shader moves vertices outside their bounds."
+      refs:
+        - { symbol: Object3D.frustumCulled, file: src/core/Object3D.js, match: "this.frustumCulled = true;" }
+    godot:
+      support: built-in
+      use: "The renderer culls against the camera frustum automatically; use GeometryInstance3D.extra_cull_margin for meshes displaced in a shader."
+      refs:
+        - { symbol: GeometryInstance3D.extra_cull_margin, file: doc/classes/GeometryInstance3D.xml, match: '<member name="extra_cull_margin"' }
+  - card: lighting.split-sum-ibl
+    three:
+      support: built-in
+      use: "PMREMGenerator.fromScene or fromEquirectangular prefilters an environment by roughness; assign the result to scene.environment."
+      refs:
+        - { symbol: PMREMGenerator, file: src/extras/PMREMGenerator.js, match: "class PMREMGenerator {" }
+        - { symbol: PMREMGenerator.fromEquirectangular, file: src/extras/PMREMGenerator.js, match: "fromEquirectangular( equirectangular, renderTarget = null ) {" }
+    godot:
+      support: built-in
+      use: "A Sky on the Environment provides prefiltered radiance for reflections; Sky.radiance_size sets its resolution."
+      refs:
+        - { symbol: Sky.radiance_size, file: doc/classes/Sky.xml, match: '<member name="radiance_size"' }
+  - card: rendering.lut-colour-grading
+    three:
+      support: add-on
+      use: "LUTPass applies a 3D lookup texture after rendering."
+      refs:
+        - { symbol: LUTPass, file: examples/jsm/postprocessing/LUTPass.js, match: "class LUTPass extends ShaderPass {" }
+    godot:
+      support: built-in
+      use: "Environment.adjustment_color_correction takes a 1D gradient or 3D texture as the grading lookup (with adjustment_enabled)."
+      refs:
+        - { symbol: Environment.adjustment_color_correction, file: doc/classes/Environment.xml, match: '<member name="adjustment_color_correction"' }
+  - card: rendering.histogram-auto-exposure
+    three:
+      support: none
+      use: "No automatic exposure at r187; renderer.toneMappingExposure is a fixed value. Measure scene luminance and adapt it over time as the card describes."
+      refs: []
+    godot:
+      support: built-in
+      use: "CameraAttributes.auto_exposure_enabled on the Camera3D's attributes (or the Environment's camera attributes)."
+      refs:
+        - { symbol: CameraAttributes.auto_exposure_enabled, file: doc/classes/CameraAttributes.xml, match: '<member name="auto_exposure_enabled"' }
+        - { symbol: Camera3D.attributes, file: doc/classes/Camera3D.xml, match: '<member name="attributes"' }
+  - card: rendering.depth-of-field-hexagonal-bokeh
+    three:
+      support: partial
+      use: "BokehPass blurs by depth but does not shape the bokeh as a hexagon; add the card's hexagonal blur passes for that look."
+      refs:
+        - { symbol: BokehPass, file: examples/jsm/postprocessing/BokehPass.js, match: "class BokehPass extends Pass {" }
+    godot:
+      support: built-in
+      use: "CameraAttributesPractical dof_blur_far_enabled (and near), with the project setting rendering/camera/depth_of_field/depth_of_field_bokeh_shape set to Hexagon (the default)."
+      refs:
+        - { symbol: CameraAttributesPractical.dof_blur_far_enabled, file: doc/classes/CameraAttributesPractical.xml, match: '<member name="dof_blur_far_enabled"' }
+        - { symbol: ProjectSettings bokeh shape, file: doc/classes/ProjectSettings.xml, match: '<member name="rendering/camera/depth_of_field/depth_of_field_bokeh_shape"' }
+        - { symbol: RenderingServer.DOF_BOKEH_HEXAGON, file: doc/classes/RenderingServer.xml, match: '<constant name="DOF_BOKEH_HEXAGON"' }
+  - card: rendering.parallax-occlusion-mapping
+    three:
+      support: none
+      use: "No parallax occlusion mapping in r187 core or add-ons (displacementMap moves vertices, bumpMap only changes lighting). Write the card's ray march in a node or shader material."
+      refs: []
+    godot:
+      support: built-in
+      use: "BaseMaterial3D heightmap with heightmap_deep_parallax enabled for the layered ray march."
+      refs:
+        - { symbol: BaseMaterial3D.heightmap_deep_parallax, file: doc/classes/BaseMaterial3D.xml, match: '<member name="heightmap_deep_parallax"' }
+  - card: rendering.triplanar-mapping
+    three:
+      support: add-on
+      use: "The triplanarTexture node in TSL (WebGPU renderer and node materials)."
+      refs:
+        - { symbol: triplanarTexture, file: src/nodes/utils/TriplanarTextures.js, match: "export const triplanarTexture = ( ...params ) => triplanarTextures( ...params );" }
+    godot:
+      support: built-in
+      use: "BaseMaterial3D.uv1_triplanar."
+      refs:
+        - { symbol: BaseMaterial3D.uv1_triplanar, file: doc/classes/BaseMaterial3D.xml, match: '<member name="uv1_triplanar"' }
+  - card: rendering.soft-particles-depth-fade
+    three:
+      support: add-on
+      use: "softParticles from the TSL utilities (node materials)."
+      refs:
+        - { symbol: softParticles, file: examples/jsm/tsl/utils/SoftParticles.js, match: "@three_import import { softParticles } from 'three/addons/tsl/utils/SoftParticles.js';" }
+    godot:
+      support: built-in
+      use: "BaseMaterial3D.proximity_fade_enabled with proximity_fade_distance."
+      refs:
+        - { symbol: BaseMaterial3D.proximity_fade_enabled, file: doc/classes/BaseMaterial3D.xml, match: '<member name="proximity_fade_enabled"' }
+  - card: rendering.screen-space-god-rays
+    three:
+      support: add-on
+      use: "godrays() from GodraysNode for the WebGPU renderer."
+      refs:
+        - { symbol: GodraysNode, file: examples/jsm/tsl/display/GodraysNode.js, match: "class GodraysNode extends Node {" }
+    godot:
+      support: partial
+      use: "No screen-space light shafts pass; volumetric fog (Forward+) produces shafts from lights in the fog, at a different cost and look."
+      refs:
+        - { symbol: Environment.volumetric_fog_enabled, file: doc/classes/Environment.xml, match: '<member name="volumetric_fog_enabled"' }
+  - card: rendering.hashed-alpha-testing
+    three:
+      support: built-in
+      use: "Material.alphaHash = true."
+      refs:
+        - { symbol: Material.alphaHash, file: src/materials/Material.js, match: "this.alphaHash = false;" }
+    godot:
+      support: built-in
+      use: "BaseMaterial3D.transparency = TRANSPARENCY_ALPHA_HASH."
+      refs:
+        - { symbol: BaseMaterial3D.TRANSPARENCY_ALPHA_HASH, file: doc/classes/BaseMaterial3D.xml, match: '<constant name="TRANSPARENCY_ALPHA_HASH"' }
+  - card: rendering.specular-antialiasing
+    three:
+      support: built-in
+      use: "The physical lighting shader widens roughness from screen-space normal change (geometryRoughness) automatically for standard and physical materials."
+      notes: "Only the geometric-normal part; normal-map variance is not filtered."
+      refs:
+        - { symbol: geometryRoughness, file: src/renderers/shaders/ShaderChunk/lights_physical_fragment.glsl.js, match: "material.roughness += geometryRoughness;" }
+    godot:
+      support: built-in
+      use: "The screen-space roughness limiter, on by default (rendering/anti_aliasing/screen_space_roughness_limiter/enabled)."
+      refs:
+        - { symbol: ProjectSettings roughness limiter, file: doc/classes/ProjectSettings.xml, match: '<member name="rendering/anti_aliasing/screen_space_roughness_limiter/enabled"' }
+  - card: rendering.reversed-z-depth
+    three:
+      support: built-in
+      use: "new WebGLRenderer({ reversedDepthBuffer: true }), used only when the device supports it (capabilities.reversedDepthBuffer)."
+      refs:
+        - { symbol: WebGLRenderer reversedDepthBuffer, file: src/renderers/WebGLRenderer.js, match: "reversedDepthBuffer = false," }
+    godot:
+      support: built-in
+      use: "Godot's 3D renderer has used reversed Z since 4.3, so there is nothing to switch on; custom shaders that write POSITION directly must account for it."
+      refs:
+        - { symbol: ProjectSettings shader warning on reversed z, file: doc/classes/ProjectSettings.xml, match: "With the switch to reversed z in 4.3" }
+  - card: ai.navmesh-pathfinding
+    three:
+      support: none
+      use: "three.js is a renderer and has no navigation; use the card's approach or a separate navigation library."
+      refs: []
+    godot:
+      support: built-in
+      use: "NavigationAgent3D on the moving body; set target_position and follow get_next_path_position() each physics step."
+      refs:
+        - { symbol: NavigationAgent3D.target_position, file: doc/classes/NavigationAgent3D.xml, match: '<member name="target_position"' }
+        - { symbol: NavigationAgent3D.get_next_path_position, file: doc/classes/NavigationAgent3D.xml, match: '<method name="get_next_path_position">' }
+  - card: ai.navmesh-building
+    three:
+      support: none
+      use: "No navigation mesh baking in three.js; build it from the card or with a separate library."
+      refs: []
+    godot:
+      support: built-in
+      use: "NavigationRegion3D.bake_navigation_mesh() bakes its NavigationMesh from the scene's geometry."
+      refs:
+        - { symbol: NavigationRegion3D.bake_navigation_mesh, file: doc/classes/NavigationRegion3D.xml, match: '<method name="bake_navigation_mesh">' }
+  - card: camera.orbit-controls-damping
+    three:
+      support: add-on
+      use: "OrbitControls with enableDamping = true; call controls.update() every frame."
+      refs:
+        - { symbol: OrbitControls.enableDamping, file: examples/jsm/controls/OrbitControls.js, match: "this.enableDamping = false;" }
+    godot:
+      support: none
+      use: "No orbit camera node for games in 4.8; build it from the card on a Camera3D."
+      refs: []
+  - card: rendering.particle-system-emitters
+    three:
+      support: none
+      use: "No particle emitter system; Points or InstancedMesh draw particles, and spawning, ageing and forces are yours to write, as on the card."
+      refs: []
+    godot:
+      support: built-in
+      use: "GPUParticles3D with a process_material (ParticleProcessMaterial) and amount."
+      refs:
+        - { symbol: GPUParticles3D.process_material, file: doc/classes/GPUParticles3D.xml, match: '<member name="process_material"' }
+        - { symbol: GPUParticles3D.amount, file: doc/classes/GPUParticles3D.xml, match: '<member name="amount"' }
+  - card: ai.jump-point-search
+    three:
+      support: none
+      use: "three.js has no grid pathfinding."
+      refs: []
+    godot:
+      support: built-in
+      use: "AStarGrid2D with jumping_enabled, which skips over intermediate points as jump point search does."
+      notes: "The docs say weights are ignored while jumping is on."
+      refs:
+        - { symbol: AStarGrid2D.jumping_enabled, file: doc/classes/AStarGrid2D.xml, match: '<member name="jumping_enabled"' }
