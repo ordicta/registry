@@ -1,0 +1,29 @@
+{
+  "id": "camera.dither-fade-occluding-props",
+  "generator": "content/cards/camera/dither-fade-occluding-props.visual.ts",
+  "generator_sha256": "41aeddd705bbb47067927607b18ab0259b8ee6958bf2c274953b5196bf54f2c4",
+  "seed": 74,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A third-person view behind a small hero walking across a courtyard. A stone pillar passes between the camera and the hero; as it covers the hero it breaks up into an ordered dither pattern of dots so the hero stays visible through it, then fills back in as a solid pillar once it no longer blocks the view. A coverage meter shows the pillar's fade.",
+  "domain": "camera",
+  "hero": {
+    "file": "dither-fade-occluding-props.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 23330
+  },
+  "thumb": {
+    "file": "dither-fade-occluding-props.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8902
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "physics.kart-drift-charge-boost",
+  "generator": "content/cards/physics/kart-drift-charge-boost.visual.ts",
+  "generator_sha256": "90e0790d2974cbad8a5a8ee239c48c0a065462b6a9e6a48713a32f3aa6bdf3c0",
+  "seed": 72,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A top-down kart follows a road that bends to the right. Entering the bend it hops and slides sideways, leaving skid marks, while a charge meter beside it fills through three level segments that change colour. Leaving the bend the drift is released and the kart gets a boost shown by speed lines, longer when the meter reached a higher level.",
+  "domain": "physics",
+  "hero": {
+    "file": "kart-drift-charge-boost.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 15736
+  },
+  "thumb": {
+    "file": "kart-drift-charge-boost.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5572
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

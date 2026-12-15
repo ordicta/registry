@@ -1,0 +1,29 @@
+{
+  "id": "ai.navmesh-tile-cache-obstacles",
+  "generator": "content/cards/ai/navmesh-tile-cache-obstacles.visual.ts",
+  "generator_sha256": "4fbb41ef0d99553fada729f1613865b7352018eea7105bd460805f126853b634",
+  "seed": 61,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.55,
+  "alt": "A tiled navmesh drawn as a six by six grid of tiles, each holding walkable cells. A box obstacle appears over a few tiles, and only those tiles flash and rebuild with the blocked cells marked red. The obstacle is then removed and the same tiles rebuild again, restoring the walkable cells, while untouched tiles stay unchanged.",
+  "domain": "ai",
+  "hero": {
+    "file": "navmesh-tile-cache-obstacles.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 38546
+  },
+  "thumb": {
+    "file": "navmesh-tile-cache-obstacles.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14794
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

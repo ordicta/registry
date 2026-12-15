@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.height-aware-tactics-movement",
+  "generator": "content/cards/gameplay/height-aware-tactics-movement.visual.ts",
+  "generator_sha256": "d6eef90e4c4af42bbc7911dbdaf1fa2fe31f6a78b7d12f0fd10fe953fe2295d0",
+  "seed": 73,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.8,
+  "alt": "An isometric view of a terraced tactics map whose tiles rise in steps from the lower left to the upper right, with each tile's height level written on it. A unit stands on the lowest tile. Tiles it can reach within its move points light up one cost at a time, each showing the move cost, and high tiles beyond its jump limit or move points stay unlit.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "height-aware-tactics-movement.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 30594
+  },
+  "thumb": {
+    "file": "height-aware-tactics-movement.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10538
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

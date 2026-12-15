@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.number-climb-tower-ordering",
+  "generator": "content/cards/gameplay/number-climb-tower-ordering.visual.ts",
+  "generator_sha256": "1cc2526af7e299c244603c2a9a31f7a880a2e70d884f528155f16526cf913db4",
+  "seed": 77,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.6,
+  "alt": "A cut-away tower of three floors with two or three rooms each, holding foes shown in red with power numbers or pick-ups shown in green such as plus two and times two. A hero with a gold badge starts at three and visits rooms in an order that lets it win: it beats a foe with two and becomes five, takes plus two to become seven, and so on up the tower, with the badge counting up after each win.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "number-climb-tower-ordering.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22742
+  },
+  "thumb": {
+    "file": "number-climb-tower-ordering.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8142
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "gameplay.pick-a-door-outcome-choice",
+  "generator": "content/cards/gameplay/pick-a-door-outcome-choice.visual.ts",
+  "generator_sha256": "3cb5533ade06c8c2775857857c09a4e75816758ab20c09256242f744663d1e3e",
+  "seed": 76,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.75,
+  "alt": "A lantern-lit stone hall with three closed doors. A pointer picks the left door, which swings open to reveal spikes; the door is then boarded up with two planks. The pointer then picks the middle door, which opens to a treasure chest of gold, and a label reads that the choice is done.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "pick-a-door-outcome-choice.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22866
+  },
+  "thumb": {
+    "file": "pick-a-door-outcome-choice.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8206
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0
+  }
+}

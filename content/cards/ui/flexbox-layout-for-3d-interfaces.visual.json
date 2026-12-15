@@ -1,0 +1,29 @@
+{
+  "id": "ui.flexbox-layout-for-3d-interfaces",
+  "generator": "content/cards/ui/flexbox-layout-for-3d-interfaces.visual.ts",
+  "generator_sha256": "7668ba9ac8eccf698eec177666f3712e5ad4a1fa7a77114ed4a0c107ac5c5ed7",
+  "seed": 62,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.6,
+  "alt": "A panel in a 3D scene shown as a tilted card. At first its children, a title bar, a row of three buttons and a growing content area, are stacked loosely. The layout then computes: the children move into a column with padding and gaps, the three buttons spread across the row, and the content area grows to fill the remaining height. Labels show direction column, gap and grow.",
+  "domain": "ui",
+  "hero": {
+    "file": "flexbox-layout-for-3d-interfaces.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 35532
+  },
+  "thumb": {
+    "file": "flexbox-layout-for-3d-interfaces.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12092
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

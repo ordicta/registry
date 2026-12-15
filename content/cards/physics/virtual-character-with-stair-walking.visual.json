@@ -1,0 +1,29 @@
+{
+  "id": "physics.virtual-character-with-stair-walking",
+  "generator": "content/cards/physics/virtual-character-with-stair-walking.visual.ts",
+  "generator_sha256": "b76c9ad1eefe29d5d7089f01b4f85340ad858ce783b9dfa60f914b8f3a4bc22c",
+  "seed": 63,
+  "params": {},
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A side view of a capsule character walking right up a short staircase and then down the other side. Going up, it steps onto each stair within its step height. Going down, it stays on the steps instead of falling, showing floor sticking. A small box in its path is pushed along in front of it.",
+  "domain": "physics",
+  "hero": {
+    "file": "virtual-character-with-stair-walking.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 14634
+  },
+  "thumb": {
+    "file": "virtual-character-with-stair-walking.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5112
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
