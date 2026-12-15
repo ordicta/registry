@@ -54,10 +54,12 @@ In another terminal:
 pnpm test            # unit tests: schema, checker, freshness, deterministic build
 pnpm check           # validates cards and re-checks every cited line on GitHub
 pnpm check --links   # also checks paper and doc links
-pnpm test:e2e        # API, MCP, tokens, votes, proposals, packs, CLI (needs pnpm dev running)
-pnpm eval            # retrieval eval
-pnpm screens         # phone and desktop screenshots with layout checks (needs Chrome)
+SUBREG_URL=http://127.0.0.1:8797 pnpm test:e2e   # API, MCP, tokens, votes, proposals, packs, CLI (needs a local registry running)
+SUBREG_URL=http://127.0.0.1:8797 pnpm eval       # retrieval eval
+SUBREG_URL=http://127.0.0.1:8797 pnpm screens    # phone and desktop screenshots with layout checks (needs Chrome)
 ```
+
+`pnpm test:e2e`, `pnpm eval`, `pnpm screens`, `node scripts/visual.ts`, `node scripts/visual-shaders.ts` and `node scripts/feature-shots.ts` have no default address. They need `SUBREG_URL` (the screenshot scripts also accept the base URL as their first argument) and stop with an error before sending any request if it is missing, or if it points at port 8787, which belongs to another app on the maintainer's machine. Use a local registry on port 8797 or 8799, for example `wrangler dev --port 8797` in `apps/api` after building and seeding, or the live site.
 
 ## Adding a card
 
@@ -84,7 +86,7 @@ Some techniques and extra implementations were found by browsing [Blueprintbin](
 - **Demos.** 144 cards have a small canvas demo in `apps/web/src/demos` (one lazy-loaded chunk each, sharing `kit.ts`). Cards whose technique unfolds over time are marked `demo.animated: true`: they play by default with play/pause and a scrub bar, pause offscreen, and start paused on a still frame under reduced motion. `pnpm check` lists the animated cards.
 - **Covers.** Abstract cover art per card, generated at build time from the card id and its domain colour and motif (`packages/diagrams/src/cover.ts`). Covers are decorative; the diagram carries the facts.
 - **For agents.** Card JSON has `diagram {url, alt, description}`, `cover`, `demo` and `animated`. SVGs are served at `/diagrams/{id}.svg` and `/covers/{id}.svg`, and over MCP as the resource `diagram://{id}`.
-- **Screens.** `node scripts/visual.ts <dir>` (with `pnpm dev` running) takes screenshots at 390, 430 and 1440 wide, checks for overflow and small touch targets, records demo clips and prints a performance read.
+- **Screens.** `node scripts/visual.ts <dir>` (with `SUBREG_URL` set to a running registry) takes screenshots at 390, 430 and 1440 wide, checks for overflow and small touch targets, records demo clips and prints a performance read.
 
 ## Shaders
 

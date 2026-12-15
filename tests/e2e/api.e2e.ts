@@ -1,11 +1,13 @@
-// End-to-end tests against a running local worker (pnpm dev). Set SUBREG_URL and SUBREG_ADMIN to override.
+// End-to-end tests against a running local worker. SUBREG_URL is required (a local registry on port 8797 or 8799, or the live site);
+// the run stops if it is missing or points at port 8787. Set SUBREG_ADMIN to override the admin token.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { registryUrl } from "../../scripts/subreg-url.ts";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-const BASE = process.env.SUBREG_URL ?? "http://127.0.0.1:8787";
+const BASE = registryUrl();
 const ADMIN = process.env.SUBREG_ADMIN ?? "local-admin-dev";
 const j = async (p: string, init?: RequestInit) => { const r = await fetch(BASE + p, init); return { status: r.status, body: await r.json() as any }; };
 async function mint(scopes: string[], owner: string, kind = "agent") { return (await j("/v1/admin/tokens", { method: "POST", headers: { "x-admin-token": ADMIN, "content-type": "application/json" }, body: JSON.stringify({ owner, scopes, kind }) })).body.token as string; }

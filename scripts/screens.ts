@@ -1,8 +1,10 @@
 // Headless screenshots and layout checks at phone and desktop sizes.
-// usage: node scripts/screens.ts [baseUrl] [outDir]. Uses CHROME_PATH or a system Chrome.
+// usage: node scripts/screens.ts [baseUrl] [outDir]. The base URL, or SUBREG_URL if no base URL is given, is required
+// (a local registry on port 8797 or 8799, or the live site; port 8787 is refused). Uses CHROME_PATH or a system Chrome.
 import { chromium } from "playwright-core";
 import { existsSync, mkdirSync } from "node:fs";
-const base = process.argv[2] ?? "http://127.0.0.1:8787"; const out = process.argv[3] ?? "screens"; mkdirSync(out, { recursive: true });
+import { registryUrl } from "./subreg-url.ts";
+const base = registryUrl(process.argv[2]); const out = process.argv[3] ?? "screens"; mkdirSync(out, { recursive: true });
 const exe = process.env.CHROME_PATH ?? ["/usr/bin/google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find(existsSync);
 const browser = await chromium.launch({ executablePath: exe, args: ["--disable-gpu"] });
 const views = [{ n: "iphone-390", w: 390, h: 844, m: true }, { n: "iphone-430", w: 430, h: 932, m: true }, { n: "desktop-1440", w: 1440, h: 900, m: false }];

@@ -1,7 +1,8 @@
-// Phone screenshots of the goals, compare and prompts views. usage: node scripts/feature-shots.ts <baseUrl> <outDir>
+// Phone screenshots of the goals, compare and prompts views. usage: node scripts/feature-shots.ts <baseUrl> <outDir>. The base URL, or SUBREG_URL if none is given, is required; port 8787 is refused.
 import { chromium } from "playwright-core";
 import { mkdirSync } from "node:fs";
-const [base = "http://127.0.0.1:8799", out = "screens"] = process.argv.slice(2); mkdirSync(out, { recursive: true });
+import { registryUrl } from "./subreg-url.ts";
+const [, , given, out = "screens"] = process.argv; const base = registryUrl(given); mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", args: ["--disable-gpu"] });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, extraHTTPHeaders: process.env.CF_ACCESS_CLIENT_ID ? { "CF-Access-Client-Id": process.env.CF_ACCESS_CLIENT_ID, "CF-Access-Client-Secret": process.env.CF_ACCESS_CLIENT_SECRET ?? "" } : {} });
 const page = await ctx.newPage();

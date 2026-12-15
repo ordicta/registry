@@ -2,7 +2,8 @@
 // Usage: node scripts/visual.ts <outdir>. Needs Chrome at CHROME (default /usr/bin/google-chrome).
 import { chromium, type Page } from "playwright-core";
 import { mkdir, readdir, rename } from "node:fs/promises";
-const OUT = process.argv[2] ?? "visual"; const BASE = process.env.SUBREG_URL ?? "http://127.0.0.1:8787";
+import { registryUrl } from "./subreg-url.ts";
+const OUT = process.argv[2] ?? "visual"; const BASE = registryUrl();
 await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", args: ["--enable-unsafe-swiftshader"] });
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
