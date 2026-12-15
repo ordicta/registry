@@ -1,0 +1,23 @@
+import { define, backdrop, tag, vignette, pal, type V3 } from "../../../packages/visuals/src/kit.ts";
+// Wide lines following three.js LineMaterial's screen-space branch (examples/jsm/lines/LineMaterial.js, MIT), ported:
+// a 3D knot of 240 segments is projected with perspective; each segment's screen direction and perpendicular give a
+// body quad of constant pixel width plus two round caps, drawn back to front. Left: native 1-pixel lines of the same
+// path. Right: 8-pixel wide lines, the same width near and far, with the per-segment quads outlined on a zoomed inset.
+export default define<{ pts: V3[] }>({ domain: "rendering", seed: 2, params: { segments: 240, widthPx: 8 }, illustrative: false, animated: false,
+  alt: "Two copies of a looping 3D knot drawn in glowing cyan on a dark background. On the left it is drawn with thin one-pixel lines that look faint and broken where they cross. On the right the same knot is drawn with thick lines of constant width and smooth round joints, clearly readable at the back and the front. A small zoomed inset on the right shows a few segments outlined as quads with half-disc caps that overlap at the joints.",
+  setup: () => ({ pts: Array.from({ length: 241 }, (_, i) => { const t = (i / 240) * Math.PI * 2; return [Math.sin(t) + 2 * Math.sin(2 * t), Math.cos(t) - 2 * Math.cos(2 * t), -Math.sin(3 * t)] as V3; }) }),
+  draw(g, s) { backdrop(g, "rendering", false); const p = pal("rendering"); const ctx = g.ctx;
+    const proj = (q: V3, cx: number, cy: number): [number, number, number] => { const a = 0.6, b = 0.35; let x = q[0] * Math.cos(a) - q[2] * Math.sin(a), z = q[0] * Math.sin(a) + q[2] * Math.cos(a); let y = q[1] * Math.cos(b) - z * Math.sin(b); z = q[1] * Math.sin(b) + z * Math.cos(b) + 7; const f = 260; return [cx + (x * f) / z, cy - (y * f) / z, z]; };
+    const segs = (cx: number, cy: number) => { const P = s.pts.map((q) => proj(q, cx, cy)); return P.slice(0, -1).map((a, i) => [a, P[i + 1]] as [number, number, number][]).sort((u, v) => v[0][2] + v[1][2] - u[0][2] - u[1][2]); };
+    ctx.save(); ctx.strokeStyle = p.glow; ctx.lineWidth = 1; for (const [a, b] of segs(166, 190)) { ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); } ctx.restore();
+    const quad = (a: number[], b: number[], hw: number) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; const n = [dy / l, -dx / l]; return [[a[0] + n[0] * hw, a[1] + n[1] * hw], [b[0] + n[0] * hw, b[1] + n[1] * hw], [b[0] - n[0] * hw, b[1] - n[1] * hw], [a[0] - n[0] * hw, a[1] - n[1] * hw]]; };
+    ctx.save(); for (const [a, b] of segs(474, 190)) { const depth = Math.max(0, Math.min(1, (9 - (a[2] + b[2]) / 2) / 4)); ctx.fillStyle = "rgb(" + Math.round(60 + 80 * depth) + "," + Math.round(150 + 70 * depth) + "," + Math.round(200 + 55 * depth) + ")";
+      const q = quad(a, b, 4); ctx.beginPath(); q.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.arc(a[0], a[1], 4, 0, Math.PI * 2); ctx.arc(b[0], b[1], 4, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
+    // zoomed inset: four segments at 6x, quads and caps outlined
+    const ix = 520, iy = 236, iw = 104, ih = 74; ctx.fillStyle = "rgba(6,9,14,0.85)"; ctx.fillRect(ix, iy, iw, ih); ctx.strokeStyle = "rgba(255,255,255,0.3)"; ctx.strokeRect(ix, iy, iw, ih);
+    const Z = s.pts.slice(30, 35).map((q) => proj(q, 474, 190)); const c0 = Z[2]; const zx = (x: number) => ix + iw / 2 + (x - c0[0]) * 6, zy = (y: number) => iy + ih / 2 + (y - c0[1]) * 6;
+    ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip(); for (let i = 0; i < 4; i++) { const a = [zx(Z[i][0]), zy(Z[i][1])], b = [zx(Z[i + 1][0]), zy(Z[i + 1][1])]; const q = quad(a, b, 24);
+      ctx.fillStyle = "rgba(92,200,255,0.25)"; ctx.beginPath(); q.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fill(); ctx.strokeStyle = "#ffb454"; ctx.lineWidth = 1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(b[0], b[1], 24, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,180,84,0.6)"; ctx.stroke(); } ctx.restore();
+    tag(g, "native lines: 1 px", 166, 330, { align: "center", size: 11 }); tag(g, "instanced quads + round caps: 8 px at every depth", 430, 330, { align: "center", size: 11, maxW: 300, color: p.glow }); tag(g, "quads, 6x", ix + iw / 2, iy - 8, { align: "center", size: 9 });
+    vignette(g, 0.15); tag(g, "Wide lines: the same 3D knot as native 1-pixel lines (left) and screen-space quads with round caps (right)", 16, 16, { maxW: 600, color: p.glow }); } });

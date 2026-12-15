@@ -1,0 +1,32 @@
+{
+  "id": "rendering.screen-space-wide-lines",
+  "generator": "content/cards/rendering/screen-space-wide-lines.visual.ts",
+  "generator_sha256": "79bbc4646a5a9ff9841534b5e62b574e49e103f797224dde8cf0199be2c8029e",
+  "seed": 2,
+  "params": {
+    "segments": 240,
+    "widthPx": 8
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two copies of a looping 3D knot drawn in glowing cyan on a dark background. On the left it is drawn with thin one-pixel lines that look faint and broken where they cross. On the right the same knot is drawn with thick lines of constant width and smooth round joints, clearly readable at the back and the front. A small zoomed inset on the right shows a few segments outlined as quads with half-disc caps that overlap at the joints.",
+  "domain": "rendering",
+  "hero": {
+    "file": "screen-space-wide-lines.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 50334
+  },
+  "thumb": {
+    "file": "screen-space-wide-lines.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16924
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.8
+  }
+}

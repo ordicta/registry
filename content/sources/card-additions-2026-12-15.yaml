@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -479,3 +479,103 @@
       url: "https://en.wikipedia.org/wiki/Floyd%E2%80%93Rivest_algorithm"
     - title: "kdbush repository and README"
       url: "https://github.com/mourner/kdbush"
+- key: R221
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Water2.js: flow phase constants"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Water2.js#L74-L75"
+    - title: "three.js Water2.js: updateFlow"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Water2.js#L181-L204"
+    - title: "three.js Water2.js: flow sampling and blend in the fragment shader"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Water2.js#L360-L375"
+    - title: "three.js Water2.js: flow map or flow direction uniform"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/objects/Water2.js#L124-L139"
+- key: R222
+  date: "slides consulted 15 Dec 2026"
+  licence: "conference slides, no reuse assumed"
+  links:
+    - title: "Alex Vlachos, Water Flow in Portal 2 (SIGGRAPH 2010 course slides, Valve)"
+      url: "https://alex.vlachos.com/graphics/Vlachos-SIGGRAPH10-WaterFlow.pdf"
+- key: R223
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Godot particle_process_material.cpp: three-value noise and curl_3d"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/resources/particle_process_material.cpp#L475-L499"
+    - title: "Godot particle_process_material.cpp: get_noise_direction"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/resources/particle_process_material.cpp#L502-L508"
+    - title: "Godot particle_process_material.cpp: turbulence in the velocity update"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/resources/particle_process_material.cpp#L1131-L1152"
+    - title: "Godot particle_process_material.cpp: set_turbulence_noise_scale"
+      url: "https://github.com/godotengine/godot/blob/2940f7956aa0a23e7486bacfb6182b2b65f6825a/scene/resources/particle_process_material.cpp#L2092-L2100"
+- key: R224
+  date: "paper consulted 15 Dec 2026"
+  licence: "paper, no reuse assumed"
+  links:
+    - title: "Robert Bridson, Jim Hourihan and Marcus Nordenstam, Curl-Noise for Procedural Fluid Flow (SIGGRAPH 2007)"
+      url: "https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph2007-curlnoise.pdf"
+- key: R225
+  date: "commit of 15 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "rand_distr weighted_alias.rs: weights scaled by n"
+      url: "https://github.com/rust-random/rand_distr/blob/d65b9bbf991e56d8a097a35d934e6f93d9194ac0/src/weighted/weighted_alias.rs#L123-L130"
+    - title: "rand_distr weighted_alias.rs: shared lists and alias array"
+      url: "https://github.com/rust-random/rand_distr/blob/d65b9bbf991e56d8a097a35d934e6f93d9194ac0/src/weighted/weighted_alias.rs#L132-L142"
+    - title: "rand_distr weighted_alias.rs: push and pop"
+      url: "https://github.com/rust-random/rand_distr/blob/d65b9bbf991e56d8a097a35d934e6f93d9194ac0/src/weighted/weighted_alias.rs#L153-L171"
+    - title: "rand_distr weighted_alias.rs: Vose construction"
+      url: "https://github.com/rust-random/rand_distr/blob/d65b9bbf991e56d8a097a35d934e6f93d9194ac0/src/weighted/weighted_alias.rs#L188-L222"
+    - title: "rand_distr weighted_alias.rs: sample"
+      url: "https://github.com/rust-random/rand_distr/blob/d65b9bbf991e56d8a097a35d934e6f93d9194ac0/src/weighted/weighted_alias.rs#L274-L281"
+- key: R226
+  date: "article and documentation consulted 15 Dec 2026"
+  licence: "article and documentation, no reuse assumed"
+  links:
+    - title: "Keith Schwarz, Darts, Dice, and Coins - Sampling from a Discrete Distribution"
+      url: "https://www.keithschwarz.com/darts-dice-coins/"
+    - title: "rand_distr documentation, WeightedAliasIndex"
+      url: "https://docs.rs/rand_distr/latest/rand_distr/weighted/struct.WeightedAliasIndex.html"
+- key: R227
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js LineSegmentsGeometry.js: instance mesh"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/lines/LineSegmentsGeometry.js#L43-L47"
+    - title: "three.js LineMaterial.js: projection and screen direction"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/lines/LineMaterial.js#L164-L177"
+    - title: "three.js LineMaterial.js: screen-space corner offset"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/lines/LineMaterial.js#L222-L253"
+    - title: "three.js LineMaterial.js: trimSegmentAlpha"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/lines/LineMaterial.js#L73-L86"
+    - title: "three.js LineMaterial.js: near-plane trimming"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/lines/LineMaterial.js#L127-L149"
+    - title: "three.js LineMaterial.js: round caps"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/examples/jsm/lines/LineMaterial.js#L408-L422"
+- key: R228
+  date: "article and example consulted 15 Dec 2026"
+  licence: "blog article and example page, no reuse assumed"
+  links:
+    - title: "Matt DesLauriers, Drawing Lines is Hard (2015)"
+      url: "https://mattdesl.svbtle.com/drawing-lines-is-hard"
+    - title: "three.js example, webgl_lines_fat"
+      url: "https://threejs.org/examples/webgl_lines_fat.html"
+- key: R229
+  date: "commit of 15 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "bumpalo lib.rs: try_alloc_layout_fast"
+      url: "https://github.com/fitzgen/bumpalo/blob/0e6b2b525c00c2b3768eb2aa12bbfded9bb77ce2/src/lib.rs#L1238-L1330"
+    - title: "bumpalo lib.rs: alloc_layout_slow"
+      url: "https://github.com/fitzgen/bumpalo/blob/0e6b2b525c00c2b3768eb2aa12bbfded9bb77ce2/src/lib.rs#L1357-L1418"
+    - title: "bumpalo lib.rs: reset"
+      url: "https://github.com/fitzgen/bumpalo/blob/0e6b2b525c00c2b3768eb2aa12bbfded9bb77ce2/src/lib.rs#L809-L831"
+    - title: "bumpalo lib.rs: chunk size constants"
+      url: "https://github.com/fitzgen/bumpalo/blob/0e6b2b525c00c2b3768eb2aa12bbfded9bb77ce2/src/lib.rs#L502-L523"
+- key: R230
+  date: "article consulted 15 Dec 2026"
+  licence: "blog article, no reuse assumed"
+  links:
+    - title: "Nick Fitzgerald, Always Bump Downwards (2019)"
+      url: "https://fitzgeraldnick.com/2019/11/01/always-bump-downwards.html"

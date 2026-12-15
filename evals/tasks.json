@@ -518,5 +518,25 @@
  {
   "query": "fast lookup of all static points inside a rectangle or within a radius using flat typed arrays",
   "expect": "geometry.static-kd-tree"
+ },
+ {
+  "query": "river water ripples should curve around rocks and bends instead of scrolling in one direction",
+  "expect": "water.flow-maps"
+ },
+ {
+  "query": "smoke particles clump into lines when pushed by noise, want swirling turbulence without a fluid solver",
+  "expect": "procedural.curl-noise"
+ },
+ {
+  "query": "pick a random loot drop from a big weighted table in constant time",
+  "expect": "procedural.alias-method-sampling"
+ },
+ {
+  "query": "WebGL lines are always one pixel wide, need thick lines with round ends",
+  "expect": "rendering.screen-space-wide-lines"
+ },
+ {
+  "query": "lots of small temporary allocations every frame, free them all at once at the end of the frame",
+  "expect": "engine.bump-arena-allocator"
  }
 ]

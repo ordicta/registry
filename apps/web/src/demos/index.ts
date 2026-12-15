@@ -129,4 +129,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   deadzone: () => import("./deadzone.ts").then((m) => m.default),
   softpart: () => import("./softpart.ts").then((m) => m.default),
   kdbush: () => import("./kdbush.ts").then((m) => m.default),
+  flowmap: () => import("./flowmap.ts").then((m) => m.default),
+  curlnoise: () => import("./curlnoise.ts").then((m) => m.default),
+  alias: () => import("./alias.ts").then((m) => m.default),
+  widelines: () => import("./widelines.ts").then((m) => m.default),
+  bumparena: () => import("./bumparena.ts").then((m) => m.default),
 };

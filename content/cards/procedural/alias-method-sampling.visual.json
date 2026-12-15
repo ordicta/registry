@@ -1,0 +1,32 @@
+{
+  "id": "procedural.alias-method-sampling",
+  "generator": "content/cards/procedural/alias-method-sampling.visual.ts",
+  "generator_sha256": "0dd59c547c8640133baa29c93568caf4faa5e43bb190c23e6b9f6ccea1b0b770",
+  "seed": 21,
+  "params": {
+    "items": 8,
+    "picks": 20000
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, eight equal-height columns labelled with loot items from copper to crown. Each column is split into a lower part in its own item's colour and, for most columns, an upper part in another item's colour, its alias; the common items copper and iron fill the top parts of many rare columns. Right, horizontal bars for the eight items showing the share of 20,000 picks, each ending right at a thin white tick for its target share, from 30 percent for copper down to 2 percent for crown.",
+  "domain": "procedural",
+  "hero": {
+    "file": "alias-method-sampling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 44718
+  },
+  "thumb": {
+    "file": "alias-method-sampling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16012
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

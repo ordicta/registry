@@ -352,7 +352,12 @@
             "boxproj",
             "deadzone",
             "softpart",
-            "kdbush"
+            "kdbush",
+            "flowmap",
+            "curlnoise",
+            "alias",
+            "widelines",
+            "bumparena"
           ]
         },
         "animated": {

@@ -1,0 +1,33 @@
+{
+  "id": "procedural.curl-noise",
+  "generator": "content/cards/procedural/curl-noise.visual.ts",
+  "generator_sha256": "7e0663a79af3a79eb9ed11d9bc9c090f3ee909ebcc64dd03008ea5d1be02433c",
+  "seed": 8,
+  "params": {
+    "particles": 1400,
+    "steps": 120,
+    "waves": 10
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two square panels of short coloured particle trails, each ending in a white dot, over a dark background. The particles started evenly spread in both. Left, moved down the gradient of a smooth random field, they have collected into a few thin lines and isolated points, leaving most of the panel empty. Right, moved along the curl of the same field, the trails curve in swirls and closed eddies that fill the whole panel, and the white dots are still spread across it.",
+  "domain": "procedural",
+  "hero": {
+    "file": "curl-noise.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 164492
+  },
+  "thumb": {
+    "file": "curl-noise.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 43774
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 6.4
+  }
+}

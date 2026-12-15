@@ -1,0 +1,32 @@
+{
+  "id": "engine.bump-arena-allocator",
+  "generator": "content/cards/engine/bump-arena-allocator.visual.ts",
+  "generator_sha256": "c8b10d7775e2656c1c9c66ee046a4dbbba34892c0f9b5b48874aae0276162b6e",
+  "seed": 6,
+  "params": {
+    "frames": 12,
+    "firstChunk": 448
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Twelve horizontal rows, one per simulated game frame. In the first rows each frame needs several chunks of growing size, drawn as bars filled from the right with many thin allocation slices. From about the fourth frame onwards each row has a single large chunk that is only partly filled, and the count of chunks taken from the system, shown on the right of each row, stops rising.",
+  "domain": "engine",
+  "hero": {
+    "file": "bump-arena-allocator.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 55580
+  },
+  "thumb": {
+    "file": "bump-arena-allocator.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20926
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

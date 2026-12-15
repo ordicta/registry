@@ -1,0 +1,33 @@
+{
+  "id": "water.flow-maps",
+  "generator": "content/cards/water/flow-maps.visual.ts",
+  "generator_sha256": "9b3c879c6ff672aaf600774be6a613765caa31d95e5fade52d3b0513f8b7f50d",
+  "seed": 3,
+  "params": {
+    "cycle": 0.15,
+    "exposureSteps": 12,
+    "panels": 2
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two top-down views of the same winding river between grassy banks, with two dark rocks in the water, shown as a long exposure so moving ripples leave streaks. On the left the streaks all run in one straight horizontal direction, ignoring the bends and running straight into the rocks and banks. On the right the streaks follow the curving channel and part around each rock, so the water reads as flowing downstream around obstacles.",
+  "domain": "water",
+  "hero": {
+    "file": "flow-maps.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 62462
+  },
+  "thumb": {
+    "file": "flow-maps.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20500
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 18.7
+  }
+}
