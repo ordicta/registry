@@ -31,6 +31,7 @@ const COMMANDS = {
   rankings: { args: "[--engine e] [--task words] [--domain d]", does: "Cards ranked by real build outcomes, with sample sizes" },
   gap: { args: "<words> [--wanted text]", does: "Say the registry has no card for this search (only normalised words are kept)" },
   gaps: { args: "", does: "Topics the registry is missing and cards to retest" },
+  budget: { args: "[group] [--fps 60] [--share 10]  |  measure <group> [--json]  |  evaluate --file measurement.json [--fps 60] [--share 10]", does: "Choose the affordable technique: list jobs, judge the registry machine's timings against a frame budget, time the methods on this machine, or judge your own timings" },
   flag: { args: "<id> <reason>", does: "Flag a stale card (report scope)" },
   propose: { args: "<file.md>", does: "Submit a card draft (propose scope)" },
   "help-json": { args: "", does: "Print every command as JSON" },
@@ -118,6 +119,13 @@ switch (cmd) {
   case "rankings": { const u = new URLSearchParams(); for (const k of ["engine", "task", "domain"]) if (opt(k)) u.set(k, opt(k)!); out(await call("/v1/rankings?" + u)); break; }
   case "gap": if (!pos[1]) fail("usage", "gap <words>"); out(await call("/v1/gaps", { method: "POST", body: JSON.stringify({ query: pos.slice(1).join(" "), ...(opt("wanted") ? { wanted: opt("wanted") } : {}) }) })); break;
   case "gaps": out(await call("/v1/gaps")); break;
+  case "budget": {
+    const fs = await import("node:fs/promises"); const num = (k: string, d: number) => (opt(k) ? Number(opt(k)) : d);
+    if (pos[1] === "measure") { if (!pos[2]) fail("usage", "budget measure <group>"); const os = await import("node:os"); const b = await import("../../packages/core/src/budget.ts"); const g = b.groupById(pos[2]); if (!g) fail("not_found", "no budget group " + pos[2], { known: b.GROUPS.map((x) => x.id) });
+      const cpu = os.cpus()[0]?.model.replace(/\s+/g, " ").trim() ?? "unknown"; const env = { id: "node-local", label: "This machine: " + cpu + ", " + os.cpus().length + " cores, node " + process.versions.node, runner: "node " + process.versions.node, cpu, cores: os.cpus().length, os: os.type() + " " + os.arch() };
+      process.stderr.write("timing " + g!.methods.length * g!.tier.values.length + " cells, keep the machine idle...\n"); out(await b.measureGroup(g!, env, { warmup: 2, samples: 7, minMs: 200 })); break; }
+    if (pos[1] === "evaluate") { const file = opt("file"); if (!file) fail("usage", "budget evaluate --file measurement.json"); let m: any; try { m = JSON.parse(await fs.readFile(file!, "utf8")); } catch (e) { fail("usage", "cannot read " + file + ": " + (e as Error).message); } out(await call("/v1/budget/evaluate", { method: "POST", body: JSON.stringify({ group: m.group, fps: num("fps", 60), share: num("share", 10), measurement: m }) })); break; }
+    out(pos[1] ? await call("/v1/budget/" + encodeURIComponent(pos[1]) + "?fps=" + num("fps", 60) + "&share=" + num("share", 10)) : await call("/v1/budget")); break; }
   case "flag": if (!pos[1] || !pos[2]) fail("usage", "flag <id> <reason>"); out(await call("/v1/cards/" + pos[1] + "/flags", { method: "POST", body: JSON.stringify({ reason: pos.slice(2).join(" ") }) })); break;
   case "propose": { if (!pos[1]) fail("usage", "propose <file.md>"); const fs = await import("node:fs/promises"); out(await call("/v1/proposals", { method: "POST", body: JSON.stringify({ markdown: await fs.readFile(pos[1], "utf8") }) })); break; }
   case "help-json": out({ name: "subreg", version: VERSION, base_url_env: "SUBREG_URL", token_env: "SUBREG_TOKEN", access_env: ["CF_ACCESS_CLIENT_ID", "CF_ACCESS_CLIENT_SECRET"], exit_codes: EXIT, commands: Object.entries(COMMANDS).map(([name, c]) => ({ name, ...c })) }); break;

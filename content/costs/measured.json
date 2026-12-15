@@ -1,0 +1,275 @@
+[
+ {
+  "environment": {
+   "id": "node-121415b5e9",
+   "label": "Registry build machine: Intel(R) Xeon(R) Processor, 8 cores, node 24.22.3",
+   "runner": "node 24.22.3",
+   "cpu": "Intel(R) Xeon(R) Processor",
+   "cores": 8,
+   "os": "Linux x64"
+  },
+  "measurements": [
+   {
+    "format": "subsystem-registry.budget.v1",
+    "harness_version": 1,
+    "group": "broadphase",
+    "environment": {
+     "id": "node-121415b5e9",
+     "label": "Registry build machine: Intel(R) Xeon(R) Processor, 8 cores, node 24.22.3",
+     "runner": "node 24.22.3",
+     "cpu": "Intel(R) Xeon(R) Processor",
+     "cores": 8,
+     "os": "Linux x64"
+    },
+    "measured_at": "2026-12-15T12:53:11.332Z",
+    "conditions": {
+     "warmup": 3,
+     "samples": 9,
+     "seed": "fixed"
+    },
+    "stats": [
+     {
+      "method": "brute",
+      "tier": 4000,
+      "median_ms": 37.433,
+      "p95_ms": 49.201,
+      "min_ms": 36.197,
+      "samples": 9,
+      "answer": "823"
+     },
+     {
+      "method": "sweep-and-prune",
+      "tier": 4000,
+      "median_ms": 2.307,
+      "p95_ms": 2.665,
+      "min_ms": 2.129,
+      "samples": 129,
+      "answer": "823"
+     },
+     {
+      "method": "spatial-hash",
+      "tier": 4000,
+      "median_ms": 0.961,
+      "p95_ms": 1.734,
+      "min_ms": 0.87,
+      "samples": 200,
+      "answer": "823"
+     },
+     {
+      "method": "brute",
+      "tier": 1000,
+      "median_ms": 2.189,
+      "p95_ms": 2.871,
+      "min_ms": 2.041,
+      "samples": 129,
+      "answer": "171"
+     },
+     {
+      "method": "sweep-and-prune",
+      "tier": 1000,
+      "median_ms": 0.392,
+      "p95_ms": 0.431,
+      "min_ms": 0.364,
+      "samples": 200,
+      "answer": "171"
+     },
+     {
+      "method": "spatial-hash",
+      "tier": 1000,
+      "median_ms": 0.175,
+      "p95_ms": 0.207,
+      "min_ms": 0.16,
+      "samples": 200,
+      "answer": "171"
+     },
+     {
+      "method": "brute",
+      "tier": 250,
+      "median_ms": 0.104,
+      "p95_ms": 0.116,
+      "min_ms": 0.09,
+      "samples": 200,
+      "answer": "46"
+     },
+     {
+      "method": "sweep-and-prune",
+      "tier": 250,
+      "median_ms": 0.062,
+      "p95_ms": 0.071,
+      "min_ms": 0.058,
+      "samples": 200,
+      "answer": "46"
+     },
+     {
+      "method": "spatial-hash",
+      "tier": 250,
+      "median_ms": 0.034,
+      "p95_ms": 0.04,
+      "min_ms": 0.03,
+      "samples": 200,
+      "answer": "46"
+     }
+    ]
+   },
+   {
+    "format": "subsystem-registry.budget.v1",
+    "harness_version": 1,
+    "group": "grid-paths",
+    "environment": {
+     "id": "node-121415b5e9",
+     "label": "Registry build machine: Intel(R) Xeon(R) Processor, 8 cores, node 24.22.3",
+     "runner": "node 24.22.3",
+     "cpu": "Intel(R) Xeon(R) Processor",
+     "cores": 8,
+     "os": "Linux x64"
+    },
+    "measured_at": "2026-12-15T12:53:12.883Z",
+    "conditions": {
+     "warmup": 3,
+     "samples": 9,
+     "seed": "fixed"
+    },
+    "stats": [
+     {
+      "method": "a-star",
+      "tier": 256,
+      "median_ms": 1.136,
+      "p95_ms": 1.551,
+      "min_ms": 1.005,
+      "samples": 200,
+      "answer": "510"
+     },
+     {
+      "method": "dijkstra",
+      "tier": 256,
+      "median_ms": 6.82,
+      "p95_ms": 11.551,
+      "min_ms": 5.894,
+      "samples": 40,
+      "answer": "510"
+     },
+     {
+      "method": "flow-field",
+      "tier": 256,
+      "median_ms": 1.397,
+      "p95_ms": 1.777,
+      "min_ms": 1.164,
+      "samples": 200,
+      "answer": "510"
+     },
+     {
+      "method": "a-star",
+      "tier": 128,
+      "median_ms": 0.824,
+      "p95_ms": 1.057,
+      "min_ms": 0.731,
+      "samples": 200,
+      "answer": "256"
+     },
+     {
+      "method": "dijkstra",
+      "tier": 128,
+      "median_ms": 1.449,
+      "p95_ms": 1.758,
+      "min_ms": 1.309,
+      "samples": 200,
+      "answer": "256"
+     },
+     {
+      "method": "flow-field",
+      "tier": 128,
+      "median_ms": 0.278,
+      "p95_ms": 0.35,
+      "min_ms": 0.238,
+      "samples": 200,
+      "answer": "256"
+     },
+     {
+      "method": "a-star",
+      "tier": 64,
+      "median_ms": 0.155,
+      "p95_ms": 0.192,
+      "min_ms": 0.137,
+      "samples": 200,
+      "answer": "126"
+     },
+     {
+      "method": "dijkstra",
+      "tier": 64,
+      "median_ms": 0.321,
+      "p95_ms": 0.405,
+      "min_ms": 0.289,
+      "samples": 200,
+      "answer": "126"
+     },
+     {
+      "method": "flow-field",
+      "tier": 64,
+      "median_ms": 0.026,
+      "p95_ms": 0.029,
+      "min_ms": 0.023,
+      "samples": 200,
+      "answer": "126"
+     }
+    ]
+   },
+   {
+    "format": "subsystem-registry.budget.v1",
+    "harness_version": 1,
+    "group": "fractal-noise",
+    "environment": {
+     "id": "node-121415b5e9",
+     "label": "Registry build machine: Intel(R) Xeon(R) Processor, 8 cores, node 24.22.3",
+     "runner": "node 24.22.3",
+     "cpu": "Intel(R) Xeon(R) Processor",
+     "cores": 8,
+     "os": "Linux x64"
+    },
+    "measured_at": "2026-12-15T12:53:14.199Z",
+    "conditions": {
+     "warmup": 3,
+     "samples": 9,
+     "seed": "fixed"
+    },
+    "stats": [
+     {
+      "method": "simplex-fbm",
+      "tier": 8,
+      "median_ms": 15.614,
+      "p95_ms": 16.629,
+      "min_ms": 14.842,
+      "samples": 20,
+      "answer": "860.282"
+     },
+     {
+      "method": "simplex-fbm",
+      "tier": 4,
+      "median_ms": 8.212,
+      "p95_ms": 8.714,
+      "min_ms": 6.811,
+      "samples": 39,
+      "answer": "913.268"
+     },
+     {
+      "method": "simplex-fbm",
+      "tier": 2,
+      "median_ms": 4.06,
+      "p95_ms": 4.222,
+      "min_ms": 3.089,
+      "samples": 77,
+      "answer": "1073.072"
+     },
+     {
+      "method": "simplex-fbm",
+      "tier": 1,
+      "median_ms": 2,
+      "p95_ms": 2.249,
+      "min_ms": 1.657,
+      "samples": 151,
+      "answer": "1411.749"
+     }
+    ]
+   }
+  ]
+ }
+]

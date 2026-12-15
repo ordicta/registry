@@ -3,6 +3,7 @@ import { searchShaders, getShader, searchCards, getCard, getSvg, formatCard, lis
 import { listGoals, getGoal, compareCard, cardPrompts, getChangelog } from "./extras.ts";
 import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest, composeHandoffRequest, listTests, getCardTests, listLooks, getLook, compareLooksRequest, listSlices, getSlice } from "./ai.ts";
 import { cardPrompt, PROMPT_MODES, PROMPT_LABELS } from "../../../packages/core/src/prompts.ts";
+import { listBudget, budgetFor, evaluateBudget } from "./tools.ts";
 import { logGap, volunteerGap, listGaps, reportOutcomeV2, cardOutcomes, rankings } from "./loop.ts";
 import { listSkills, getSkill } from "./skills.ts";
 import { ENGINES } from "../../../packages/core/src/skills-view.ts";
@@ -37,6 +38,7 @@ export const TOOLS = [
   { name: "get_outcomes", description: "Build outcome reports for one card: results by engine, checks attempted, common failures, evidence quality, reports on older versions, repeatable results, kept apart from the card's human review status and votes.", inputSchema: { type: "object", properties: { id: str("Card id") }, required: ["id"] }, annotations: { readOnlyHint: true } },
   { name: "rank_by_outcomes", description: "Rank cards by real build outcomes, optionally for one engine, task words or domain. Repeatable results first, then a cautious worked share (needs 3+ reports), then sample size. Shows sample sizes; human review and votes are listed separately and never change the order.", inputSchema: { type: "object", properties: { engine: str("e.g. godot"), task: str("Words from the task"), domain: str("e.g. rendering") } }, annotations: { readOnlyHint: true } },
   { name: "report_gap", description: "Say the registry has no card for something you searched for. Only normalised words are stored; text that looks like personal details is dropped. A card written from it starts as a draft and needs a person's review.", inputSchema: { type: "object", properties: { query: str("What you searched for"), wanted: str("Optional: what you were trying to build") }, required: ["query"] } },
+  { name: "choose_affordable", description: "Compare alternative techniques for one job (broadphase pairs, grid paths, fractal noise) against a frame budget, using times measured with the registry's harness. Without group: lists jobs, methods and measuring machines. With group: judges the registry machine's numbers against fps and share. With measurement (from subreg budget measure or the website): judges your own device's numbers. Numbers from different machines are never mixed; nothing is estimated.", inputSchema: { type: "object", properties: { group: str("Job id: broadphase, grid-paths or fractal-noise"), fps: { type: "number", minimum: 10, maximum: 500 }, share: { type: "number", minimum: 0.5, maximum: 100, description: "Percent of the frame for this job" }, measurement: { type: "object", description: "A measurement JSON made on your own machine" } } }, annotations: { readOnlyHint: true } },
   { name: "list_gaps", description: "Topics the registry is missing: searches that found nothing (searched 3+ times), topics queued for research, ones a card now covers, and cards with failed build reports to retest.", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } },
   { name: "flag_stale", description: "Flag a card as out of date or wrong (needs the report scope).", inputSchema: { type: "object", properties: { id: str("Card id"), reason: str("What is wrong") }, required: ["id", "reason"] } },
   { name: "propose_card", description: "Submit a new or corrected card as Markdown with YAML front matter (needs the propose scope). It is validated and queued for review.", inputSchema: { type: "object", properties: { markdown: str("Full card file") }, required: ["markdown"] } },
@@ -50,6 +52,7 @@ async function callTool(env: Env, auth: Auth | null, name: string, a: any, ip = 
     case "rank_by_outcomes": return rankings(env, { engine: a.engine, task: a.task, domain: a.domain });
     case "report_gap": return volunteerGap(env, ip, { query: a.query, ...(a.wanted ? { wanted: a.wanted } : {}) });
     case "list_gaps": return listGaps(env);
+    case "choose_affordable": return !a.group ? listBudget() : a.measurement ? evaluateBudget({ group: a.group, fps: a.fps ?? 60, share: a.share ?? 10, measurement: a.measurement }) : budgetFor(a.group, { fps: a.fps != null ? String(a.fps) : undefined, share: a.share != null ? String(a.share) : undefined });
     case "interpret_request": return interpretRequest(env, a.query);
     case "list_vocabulary": return listVocabulary(a.kind);
     case "compose_brief": return composeBriefRequest(env, a);
