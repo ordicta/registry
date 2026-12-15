@@ -6,6 +6,7 @@ on:
     workflows: ["contribution-review"]
     types: [completed]
 permissions:
+  actions: read
   contents: read
   pull-requests: write
   issues: write

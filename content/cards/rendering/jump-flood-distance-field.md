@@ -56,7 +56,7 @@ references:
       - 5286
     sha256: d45cb49b4ceb3c2ac1efc436e4ef16d458cc68f3ff26581294b01d27c18f5711
     licence: MIT
-    note: The pass loop - first stride is the next power of two at or above half the larger side, then halved each pass down to 1, ping-ponging between two buffers with a barrier between passes.
+    note: The pass loop - begin with a step no smaller than half the longer side, rounded up to a power of two, then cut the step in half until it reaches 1, alternating between two buffers and placing a barrier between passes.
   - kind: doc
     title: Rong and Tan, Jump Flooding in GPU with Applications to Voronoi Diagram and Distance Transform (I3D 2006)
     url: https://doi.org/10.1145/1111411.1111431
@@ -83,7 +83,7 @@ A mask image where each pixel is either solid (inside a shape, a wall, a light o
 
 Jump flooding (Rong and Tan, 2006) gives each pixel a "nearest seed" slot and fills it in a handful of passes. In each pass every pixel looks at the eight pixels a fixed step away (diagonals included) and at itself, and keeps whichever candidate seed is closest to it. The step starts at about half the image size and halves each pass until it reaches one pixel, so a 1024-pixel image needs 10 passes. Information jumps across the image in big strides first, then gets refined locally. The result is not always exact, because the true nearest seed can be missed when another seed blocks the path, but errors are rare and small.
 
-Godot's 2D distance field shader stores, per pixel, the coordinate of the nearest pixel on the other side of the edge, with the sign of the stored value saying whether the pixel itself is solid. It has no separate seed list: during a step, a neighbour on the other side of the edge offers its own position as a candidate, and a neighbour on the same side offers the position it has already found. A pixel whose stored coordinate is itself is skipped. The C++ side computes the first stride as the next power of two at or above half the larger image side, runs one compute dispatch per stride with a memory barrier in between, and swaps the two buffers each time. A final pass turns each stored coordinate into a distance, makes it negative for solid pixels, and writes it, divided by 16384, into a 16-bit signed texture. Optional modes build the field at half or quarter resolution, first reducing each block of pixels to its nearest solid pixel.
+Godot's 2D distance field shader stores, per pixel, the coordinate of the nearest pixel on the other side of the edge, with the sign of the stored value saying whether the pixel itself is solid. It has no separate seed list: during a step, a neighbour on the other side of the edge offers its own position as a candidate, and a neighbour on the same side offers the position it has already found. A pixel whose stored coordinate is itself is skipped. On the C++ side, the opening step is half the longer image side, rounded up to a power of two; each step is one compute dispatch, a memory barrier separates dispatches, and the two buffers exchange roles after every dispatch. A final pass turns each stored coordinate into a distance, makes it negative for solid pixels, and writes it, divided by 16384, into a 16-bit signed texture. Optional modes build the field at half or quarter resolution, first reducing each block of pixels to its nearest solid pixel.
 
 ## Data contract
 
@@ -92,7 +92,7 @@ In: a mask (Godot: R8, solid when above 0.5) of W x H pixels. Working buffers: t
 ## Implementation sequence
 
 1. Load: write "no seed yet" (a far-away coordinate) into every pixel, with the sign marking solid pixels.
-2. Set stride to the next power of two at or above max(W, H) / 2.
+2. Start with a stride equal to half of the larger of W and H, rounded up to a power of two.
 3. For each pixel, read the 8 neighbours at plus or minus stride on each axis (skip those outside the image). A neighbour of the other kind is a candidate at its own position; a neighbour of the same kind offers its stored coordinate. Keep the candidate closest to this pixel.
 4. Write to the other buffer, put a barrier between passes, halve the stride and repeat until the pass with stride 1 is done.
 5. Store: distance = length(found coordinate - pixel), negative if the pixel is solid, scaled into the output format.
