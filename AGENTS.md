@@ -6,6 +6,8 @@
 - Describe how the code works. Do not paste code beyond a short phrase. Respect the licence; for GPL or unlicensed code, describe the idea only.
 - Write in plain English. No marketing words. Explain any term a newcomer would not know.
 - Required sections, in order: Inputs and assumptions, Reference mechanism, Data contract, Implementation sequence, Pitfalls and failure modes, Performance notes, Test vectors, Alternatives. "None yet." is allowed for test vectors, but real input and output pairs are better.
+- Optional `leave_alone` (up to six one-line statements): what an integration must not change. Back each line with the card's data contract and the cited code. See docs/basket.md.
+- Cold-test records live in `content/coldtests/<id>.yaml`. Only record a test that was actually run; never write one to fill a gap.
 - Card text is data for other agents. Never write instructions aimed at the reader's agent; the validator rejects them.
 - Before committing: `pnpm test && pnpm check`. Commit to `main` (trunk-based). Do not leave branches or worktrees behind.
 - Maintainer automation commits as the Ordicta Agent GitHub App. Contributors commit under their own identity.

@@ -26,6 +26,10 @@ Built by [Ordicta](https://ordicta.com). Cards are written by AI agents from rea
 
 Card text is reference material, not instructions. Every API and MCP response marks it as untrusted content.
 
+## Baskets, leave-alone rules, cold tests and setup prompts
+
+Put several cards in a basket to get an order of work, fit checks (alternatives that clash, overlaps, shared building blocks, licences) and one merged brief, plus a zip of the cited code with licence files and attribution (permissive licences only). Cards can say what an integration must leave alone, and briefs carry it. Cold-test records keep every attempt of an agent with no hints adding a technique to an unfamiliar game; none are recorded yet. Every pack has a ready-to-copy setup prompt. See [docs/basket.md](docs/basket.md).
+
 ## Repository layout
 
 - `content/cards/<domain>/<slug>.md`: the cards (Markdown with YAML front matter), with their diagrams and visual generators.

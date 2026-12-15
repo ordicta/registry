@@ -10,6 +10,7 @@ import { listGoals, getGoal, compareCard, listComparable, cardPrompts, getChange
 import { interpretRequest, searchInterpretation, listVocabulary, getConcept, composeBriefRequest, composeHandoffRequest, briefFromQuery, listTests, getCardTests, listLooks, getLook, compareLooksRequest, listSlices, getSlice } from "./ai.ts";
 import { logGap, volunteerGap, settledEmptySearch, listGaps, reportOutcomeV2, cardOutcomes, rankings } from "./loop.ts";
 import { listSkills, getSkill, getSkillMarkdown, skillCount, allSkills } from "./skills.ts";
+import { registerBasketRoutes } from "./basket.ts";
 export { RateLimiter } from "./limiter.ts";
 
 export interface Env { DB: D1Database; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
@@ -296,6 +297,9 @@ app.get("/llms.txt", async (c) => {
   lines.push("- Goals (what you want to build, mapped to cards and packs): " + c.env.PUBLIC_BASE + "/v1/goals", "- Side-by-side compare of implementations: " + c.env.PUBLIC_BASE + "/v1/cards/{id}/compare (list: /v1/compare)", "- Ready-made agent prompts per card: " + c.env.PUBLIC_BASE + "/v1/cards/{id}/prompts?mode=research|implement|improve|verify&target=...", "- Changelog: " + c.env.PUBLIC_BASE + "/v1/changelog and Atom at /changelog.xml");
   lines.push("- Shaders: " + c.env.PUBLIC_BASE + "/v1/shaders (each in Slang, WGSL, HLSL, MSL and GLSL at /v1/shaders/{id}/source/{language})");
   lines.push("- Agent skills for game development, each read in full and pinned to a commit: " + c.env.PUBLIC_BASE + "/v1/skills (filter with engine, card or q; one skill at /v1/skills/{id}, add ?format=markdown for text). Skills we turned down, with reasons, are in the same response under rejected.", "");
+  lines.push("");
+  const pk = (await c.env.DB.prepare("SELECT id, title FROM packs ORDER BY id").all<any>()).results;
+  lines.push("## Baskets, cold tests and setup prompts", "", "- Basket: several cards together, with an order of work, fit checks and one merged brief: " + c.env.PUBLIC_BASE + "/v1/basket?cards={id},{id}&format=text. A zip of the cited code with licence files and attribution: " + c.env.PUBLIC_BASE + "/v1/basket/zip?cards={id},{id}", "- Cold-test records (an agent with no hints adds a technique to a game it has never seen; failed attempts stay on record with their fixes): " + c.env.PUBLIC_BASE + "/v1/cold-tests", "- Cards can say what an integration must leave alone (leave_alone in the card JSON). Briefs, baskets and setup prompts include it.", "", "## Pack setup prompts", "", ...pk.map((p: any) => "- [" + p.title + "](" + c.env.PUBLIC_BASE + "/v1/packs/" + p.id + "/setup-prompt?format=text): ready-to-copy prompt that sets this pack up in an existing project"), "");
   let d = ""; for (const r of cards) { if (r.domain !== d) { d = r.domain; lines.push("## " + d, ""); } lines.push("- [" + r.title + "](" + c.env.PUBLIC_BASE + "/cards/" + r.id + ".md): " + r.summary); }
   lines.push("", "## shaders", ""); for (const s of sh) lines.push("- [" + s.title + "](" + c.env.PUBLIC_BASE + "/v1/shaders/" + s.id + "): " + s.summary);
   lines.push("", "## agent skills", ""); for (const k of allSkills()) lines.push("- [" + k.name + "](" + c.env.PUBLIC_BASE + "/v1/skills/" + k.id + "?format=markdown): " + k.summary + " Engines: " + k.engines.join(", ") + ". Pinned " + k.source.commit.slice(0, 12) + ".");
@@ -312,6 +316,7 @@ app.get("/v1/cards/:id/compare", async (c) => c.json(await compareCard(c.env, c.
 app.get("/v1/cards/:id/prompts", async (c) => c.json(await cardPrompts(c.env, c.req.param("id"), c.req.query("mode"), c.req.query("target"))));
 app.get("/v1/changelog", async (c) => c.json(await getChangelog(c.env, c.req.query())));
 app.get("/changelog.xml", async (c) => c.body(await changelogAtom(c.env), 200, { "content-type": "application/atom+xml; charset=utf-8", "cache-control": "public, max-age=600" }));
+registerBasketRoutes(app);
 app.all("/v1/*", () => { throw err(404, "E_NOT_FOUND", "no such endpoint"); });
 app.get("*", async (c) => c.env.ASSETS.fetch(c.req.raw));
 

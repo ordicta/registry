@@ -38,6 +38,10 @@ Front matter fields (the schema is [schemas/card.v1.json](schemas/card.v1.json))
 
 The eight sections, in this order: Inputs and assumptions, Reference mechanism, Data contract, Implementation sequence, Pitfalls and failure modes, Performance notes, Test vectors, Alternatives. `None yet.` is allowed for Test vectors, but real input and output pairs are better. If the technique was found through another catalogue or a person's list, add a Credits section saying so.
 
+## Cold-test records and leave-alone rules
+
+You can also add a cold-test record (an agent with only a card's URL adding the technique to a game it had never worked on, every attempt kept) as `content/coldtests/<id>.yaml`, or through the "Cold-test record" issue form. Only report a test that really happened. Cards may carry `leave_alone` lines saying what an integration must not change. The format for both is in [docs/basket.md](docs/basket.md).
+
 ## Rules every submission must follow
 
 1. **Your own words.** Write the explanation yourself, in plain English. The 8-word similarity check against Blueprintbin (`node scripts/similarity-check.ts <blueprintbin-checkout> --n 8`) must report 0 prose matches. Do not paste text from other catalogues, papers or READMEs.

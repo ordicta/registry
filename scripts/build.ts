@@ -9,10 +9,11 @@ import { implementationsOf } from "../packages/core/src/compare.ts";
 import { conceptView } from "../packages/core/src/vocabulary.ts";
 import { runTestSpec, CLAIM_LABEL } from "../packages/core/src/cardtests.ts";
 import { buildChangelog } from "../packages/core/src/changelog.ts";
+import { summariseColdTests } from "../packages/core/src/coldtest.ts";
 import { cover, DOMAIN_COLORS } from "../packages/diagrams/src/cover.ts";
 import { skillView } from "../packages/core/src/skills-view.ts";
 
-const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts, tests } = await validateAll();
+const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts, tests, coldTests } = await validateAll();
 const changelog = buildChangelog(cards);
 if (errors.length) { for (const e of errors) console.error(e.code, e.file, e.field ?? "", e.message); process.exit(1); }
 // Run every agent-runnable test spec with its reference runner. A failing case, or a broken case that passes, stops the build.
@@ -30,7 +31,7 @@ const shaderLinks = (id: string) => shaders.filter((s) => s.related.includes(id)
 const skillsFor = (id: string) => skills.filter((s) => s.cards.includes(id));
 const goalsFor = (id: string) => goals.filter((g) => g.cards.includes(id)).map((g) => ({ id: g.id, title: g.title }));
 const conceptsFor = (id: string) => concepts.filter((k) => k.cards.includes(id)).map((k) => ({ id: k.id, label: k.label }));
-const extra = (c: any) => { const impl = implementationsOf(c); return { concepts: conceptsFor(c.id), tests: testsFor(c.id), shaders: shaderLinks(c.id), agent_skills: skillsFor(c.id), goals: goalsFor(c.id), compare: impl.length >= 2 ? { count: impl.length, url: "/v1/cards/" + c.id + "/compare", page: "/compare/" + c.id } : null, prompts: { modes: ["research", "implement", "improve", "verify"], url: "/v1/cards/" + c.id + "/prompts" }, render_pending: !!c.render_pending }; };
+const extra = (c: any) => { const impl = implementationsOf(c); return { cold_tests: summariseColdTests(c.id, coldTests), concepts: conceptsFor(c.id), tests: testsFor(c.id), shaders: shaderLinks(c.id), agent_skills: skillsFor(c.id), goals: goalsFor(c.id), compare: impl.length >= 2 ? { count: impl.length, url: "/v1/cards/" + c.id + "/compare", page: "/compare/" + c.id } : null, prompts: { modes: ["research", "implement", "improve", "verify"], url: "/v1/cards/" + c.id + "/prompts" }, render_pending: !!c.render_pending }; };
 const shaderJson = (s: any) => { const { sources, glsl_es, slug, ...m } = s; return { ...m, languages: ["slang", "wgsl", "hlsl", "msl", "glsl"], links: { page: "/shaders/" + slug, source: Object.fromEntries(["slang", "wgsl", "hlsl", "msl", "glsl"].map((l) => [l, "/v1/shaders/" + s.id + "/source/" + l])) }, related_cards: s.related, agent_skills: skills.filter((k) => k.shaders.includes(s.id)).map((k) => ({ id: k.id, name: k.name, url: k.source.url })) }; };
 const index = cards.map(({ file, diagramSvg, ...c }) => ({ ...c, ...visual({ ...c, diagramSvg, file }), ...extra(c), path: file }));
 const sql: string[] = [
@@ -48,6 +49,7 @@ const sql: string[] = [
   "CREATE TABLE IF NOT EXISTS outcomes (id INTEGER PRIMARY KEY AUTOINCREMENT, card_id TEXT NOT NULL, owner TEXT NOT NULL, result TEXT NOT NULL, notes TEXT, environment TEXT, created_at TEXT NOT NULL);",
   "CREATE TABLE IF NOT EXISTS flags (id INTEGER PRIMARY KEY AUTOINCREMENT, card_id TEXT NOT NULL, owner TEXT NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL);",
   "CREATE TABLE IF NOT EXISTS proposals (id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL, card_id TEXT, markdown TEXT NOT NULL, valid INTEGER NOT NULL, errors TEXT, state TEXT NOT NULL DEFAULT 'queued', created_at TEXT NOT NULL);",
+  "CREATE TABLE IF NOT EXISTS cold_test_submissions (id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT NOT NULL, card_id TEXT NOT NULL, record TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'queued', created_at TEXT NOT NULL);",
   "CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, owner TEXT, action TEXT NOT NULL, target TEXT, at TEXT NOT NULL);",
   // Gap finding and outcome reports (kept across deploys, like votes). Searches are stored only as normalised words.
   "CREATE TABLE IF NOT EXISTS search_gaps (key TEXT PRIMARY KEY, text TEXT NOT NULL, source TEXT NOT NULL, hits INTEGER NOT NULL DEFAULT 0, volunteered INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL DEFAULT 'open', first_seen TEXT NOT NULL, last_seen TEXT NOT NULL, wanted TEXT, note TEXT);",

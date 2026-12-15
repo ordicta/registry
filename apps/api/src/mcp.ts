@@ -6,6 +6,7 @@ import { cardPrompt, PROMPT_MODES, PROMPT_LABELS } from "../../../packages/core/
 import { logGap, volunteerGap, listGaps, reportOutcomeV2, cardOutcomes, rankings } from "./loop.ts";
 import { listSkills, getSkill } from "./skills.ts";
 import { ENGINES } from "../../../packages/core/src/skills-view.ts";
+import { BASKET_TOOLS, callBasketTool } from "./basket.ts";
 
 const str = (d: string) => ({ type: "string", description: d });
 export const TOOLS = [
@@ -39,6 +40,7 @@ export const TOOLS = [
   { name: "list_gaps", description: "Topics the registry is missing: searches that found nothing (searched 3+ times), topics queued for research, ones a card now covers, and cards with failed build reports to retest.", inputSchema: { type: "object", properties: {} }, annotations: { readOnlyHint: true } },
   { name: "flag_stale", description: "Flag a card as out of date or wrong (needs the report scope).", inputSchema: { type: "object", properties: { id: str("Card id"), reason: str("What is wrong") }, required: ["id", "reason"] } },
   { name: "propose_card", description: "Submit a new or corrected card as Markdown with YAML front matter (needs the propose scope). It is validated and queued for review.", inputSchema: { type: "object", properties: { markdown: str("Full card file") }, required: ["markdown"] } },
+  ...BASKET_TOOLS,
 ];
 
 async function callTool(env: Env, auth: Auth | null, name: string, a: any, ip = "local") {
@@ -74,6 +76,7 @@ async function callTool(env: Env, auth: Auth | null, name: string, a: any, ip = 
     case "flag_stale": return flagStale(env, auth, a.id, a.reason);
     case "propose_card": return propose(env, auth, a.markdown);
   }
+  const more = await callBasketTool(env, auth, name, a); if (more !== undefined) return more;
   throw new ApiError(400, "E_UNKNOWN_TOOL", "unknown tool " + name);
 }
 
@@ -85,7 +88,7 @@ async function handleOne(env: Env, auth: Auth | null, m: any, ip = "local") {
     case "tools/list": return ok({ tools: TOOLS });
     case "tools/call": try {
       const out = await callTool(env, auth, m.params?.name, m.params?.arguments ?? {}, ip);
-      const text = m.params?.name === "compose_brief" || m.params?.name === "compose_handoff" || m.params?.name === "compare_looks" ? (out as any).text : JSON.stringify(out, null, 1);
+      const text = m.params?.name === "compose_brief" || m.params?.name === "compose_handoff" || m.params?.name === "compare_looks" || m.params?.name === "compose_basket" || m.params?.name === "get_setup_prompt" ? (out as any).text : JSON.stringify(out, null, 1);
       return ok({ content: [{ type: "text", text }], structuredContent: out, isError: false });
     } catch (e) {
       if (e instanceof ApiError) return ok({ content: [{ type: "text", text: JSON.stringify({ error: { code: e.code, message: e.message, ...e.extra } }) }], isError: true });

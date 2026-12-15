@@ -1,0 +1,44 @@
+name: Cold-test record
+description: Report a cold test you actually ran - an agent with only a card's URL adding the technique to a game it had never worked on.
+title: "Cold test: <card id>"
+labels: ["cold-test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only report a test that really happened. Keep every attempt, including the ones that failed, and say what fixed each failure. A maintainer checks the evidence before the record is added to the card. See docs/basket.md for the format.
+  - type: input
+    id: card
+    attributes: { label: Card id, placeholder: voxels.dda-grid-traversal }
+    validations: { required: true }
+  - type: textarea
+    id: given
+    attributes: { label: What the agent was given, description: "Exactly what it had. A cold test gives the card and the game, with no other hints." }
+    validations: { required: true }
+  - type: input
+    id: agent
+    attributes: { label: Agent or person, description: Name and version, and the tool it ran in }
+    validations: { required: true }
+  - type: textarea
+    id: game
+    attributes: { label: The game, description: "Name, engine, a sentence about it, and a repository and commit if public. Confirm the agent had not worked on it before." }
+    validations: { required: true }
+  - type: textarea
+    id: attempts
+    attributes: { label: Attempts, description: "One per line: number, passed or failed, what happened, and the fix tried before the next attempt." }
+    validations: { required: true }
+  - type: dropdown
+    id: outcome
+    attributes: { label: Outcome, options: [worked, partly, failed] }
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes: { label: Evidence, description: "https links to a commit, log or short video." }
+    validations: { required: true }
+  - type: checkboxes
+    id: honest
+    attributes:
+      label: Confirmation
+      options:
+        - label: This test was actually run as described, with no hints beyond what is listed.
+          required: true

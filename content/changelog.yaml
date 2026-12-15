@@ -1,6 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: feature
+  title: Baskets, leave-alone rules, cold-test records and pack setup prompts
+  detail: "Put up to 12 cards in a basket to get an order of work, fit checks (alternatives that clash, overlaps, shared building blocks and sources, licences) and one merged brief, plus a zip of the cited code with each repository's licence file and full attribution. Only permissive code whose lines still match the card is copied; copyleft and unclear code is linked. The 134 cards in packs now say what an integration must leave alone, and briefs carry it. Cards can hold cold-test records that keep every attempt, failures included, of an agent with no hints adding the technique to a game it has never seen; none are recorded yet, and the registry will not invent them. Every pack has a ready-to-copy setup prompt, listed in llms.txt. The same features are on the website, the HTTP API and the MCP server."
+- date: 2026-12-15
+  kind: feature
   title: "An agent skills section: game-dev skills we read in full, pinned to a commit"
   detail: "A new Skills page lists skills and skill packs for coding agents that cover Godot, Unity, Unreal, Bevy, three.js, Phaser, Roblox, Blender and engine-neutral topics such as game feel, cameras, procedural generation, physics tuning, shaders and game AI. Each entry says what it does in plain words, which engines it covers, its licence and popularity, what we read, which scripts it runs and what permissions it needs, and gives an install command for the exact commit we reviewed. Skills link to related cards and back. Popular skills that failed the review are listed with the reason. Agents can use /v1/skills, the search_skills and get_skill MCP tools, or llms.txt."
 - date: 2026-12-15

@@ -5,6 +5,7 @@ import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
 import { validateVocabulary, type Concept } from "../../core/src/vocabulary.ts";
 import { validateTestSpec, type TestSpec } from "../../core/src/cardtests.ts";
+import { validateColdTest, type ColdTest } from "../../core/src/coldtest.ts";
 import { loadCards, loadPacks, loadGoals, allCodeRefs, type Card, type CardError } from "../../core/src/cards.ts";
 import { githubFetcher, sliceLines, hashLines, type Fetcher } from "./source.ts";
 
@@ -54,7 +55,8 @@ export async function validateAll(root = "content") {
   const g = await loadGoals(cards, p.packs, root + "/goals");
   const v = loadVocabulary(ids, root + "/vocabulary/concepts.yaml");
   const t = loadTests(ids, root + "/tests");
-  return { cards, packs: p.packs, goals: g.goals, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, concepts: v.concepts, tests: t.tests, errors: [...errors, ...p.errors, ...g.errors, ...sh.errors, ...sk.errors, ...v.errors, ...t.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
+  const ct = loadColdTests(ids, root + "/coldtests");
+  return { cards, packs: p.packs, goals: g.goals, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, concepts: v.concepts, tests: t.tests, coldTests: ct.records, errors: [...errors, ...ct.errors, ...p.errors, ...g.errors, ...sh.errors, ...sk.errors, ...v.errors, ...t.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
 }
 
 /** The vocabulary is optional for a content tree (test fixtures have none); when present it must validate. */
@@ -77,6 +79,23 @@ export function loadTests(cardIds: Set<string>, dir: string): { tests: TestSpec[
     else if (r.spec) tests.push(r.spec);
   }
   return { tests, errors };
+}
+
+/** Cold-test records, one YAML file per record in content/coldtests (optional for a content tree). */
+export function loadColdTests(cardIds: Set<string>, dir: string): { records: ColdTest[]; errors: CardError[] } {
+  if (!existsSync(dir)) return { records: [], errors: [] };
+  const records: ColdTest[] = [], errors: CardError[] = [], seen = new Set<string>();
+  for (const f of readdirSync(dir).filter((x) => x.endsWith(".yaml")).sort()) {
+    const file = dir + "/" + f; let data: unknown;
+    try { data = parseYaml(readFileSync(file, "utf8")); } catch (e) { errors.push({ file, code: "E_YAML", message: (e as Error).message }); continue; }
+    const r = validateColdTest(data, cardIds);
+    for (const m of r.errors) errors.push({ file, code: "E_COLD_TEST", message: m });
+    if (!r.record) continue;
+    if (f !== r.record.id + ".yaml") { errors.push({ file, code: "E_COLD_TEST", message: "file name must be " + r.record.id + ".yaml" }); continue; }
+    if (seen.has(r.record.id)) { errors.push({ file, code: "E_DUPLICATE_ID", message: "duplicate cold test " + r.record.id }); continue; }
+    seen.add(r.record.id); records.push(r.record);
+  }
+  return { records, errors };
 }
 
 // The technique-visual rule applies to any content tree that has adopted visuals (the real registry always has).
