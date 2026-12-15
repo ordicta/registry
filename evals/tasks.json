@@ -698,5 +698,25 @@
  {
   "query": "draw constant pixel width wireframe lines in one pass using barycentric coordinates and fwidth in the fragment shader",
   "expect": "rendering.barycentric-wireframe"
+ },
+ {
+  "query": "schedule thousands of cooldown and respawn timers cheaply with buckets at coarser resolutions that cascade down as time passes",
+  "expect": "engine.hierarchical-timing-wheel"
+ },
+ {
+  "query": "write albedo roughness and normals to a g-buffer then light every pixel in a full screen pass so many lights are cheap",
+  "expect": "rendering.deferred-shading"
+ },
+ {
+  "query": "noita style pixel simulation where sand falls and piles and water spreads sideways on a grid of cells",
+  "expect": "physics.falling-sand-cellular-automaton"
+ },
+ {
+  "query": "fade out the walk animation and fade in the run animation over a fraction of a second with blend weights",
+  "expect": "animation.weighted-clip-crossfade"
+ },
+ {
+  "query": "closest points between two line segments to test whether two capsules overlap",
+  "expect": "physics.segment-closest-points"
  }
 ]

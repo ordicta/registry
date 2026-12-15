@@ -1,0 +1,32 @@
+{
+  "id": "rendering.deferred-shading",
+  "generator": "content/cards/rendering/deferred-shading.visual.ts",
+  "generator_sha256": "c8a02bebe407e29c2b700930845322ef31b4c6c40dd32dcdf54f16904769397b",
+  "seed": 11,
+  "params": {
+    "lights": 16,
+    "gbuffer": "192x108"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "On the left, a large image of three shiny spheres on a checkered floor lit by sixteen small coloured lights, with pools of red, green and blue light overlapping on the floor. On the right, three small tiles stacked vertically show the G-buffer the lighting pass read: flat base colours with no lighting, surface normals as pastel colours, and depth as a grey ramp that darkens with distance.",
+  "domain": "rendering",
+  "hero": {
+    "file": "deferred-shading.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 31438
+  },
+  "thumb": {
+    "file": "deferred-shading.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11310
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 14.5
+  }
+}

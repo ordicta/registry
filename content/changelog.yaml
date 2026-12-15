@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: cards
+  title: "Five new cards for timers, deferred lighting, falling sand, animation crossfades and capsule distance"
+  detail: "New cards cover keeping many pending timers in rings of slots with a hierarchical timing wheel (tokio), lighting every pixel once from a packed G-buffer with deferred shading (Bevy), simulating sand and water with local grid rules in a falling-sand cellular automaton (Sandspiel), blending from one animation clip to another with fade weights and optional time warp (three.js), and finding the closest points between two line segments for capsule collisions (Box2D). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
+  cards: [animation.weighted-clip-crossfade, engine.hierarchical-timing-wheel, physics.falling-sand-cellular-automaton, physics.segment-closest-points, rendering.deferred-shading]
+- date: 2026-12-15
+  kind: cards
   title: "Five new cards for line simplification, curve smoothing, Bezier splitting, painterly filtering and wireframes"
   detail: "New cards cover thinning a polyline to fewer points within a tolerance with Ramer-Douglas-Peucker (simplify-js), rounding outlines by cutting every corner with Chaikin's method (Turf), finding a point on a Bezier curve and splitting it there with De Casteljau's algorithm (paper.js), the edge-preserving Kuwahara filter that picks the calmest of four corner windows (Blender, described only), and drawing even-width wireframe lines in a single pass from barycentric coordinates (three.js). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
   cards: [geometry.chaikin-corner-cutting, geometry.de-casteljau-bezier, geometry.ramer-douglas-peucker, rendering.barycentric-wireframe, rendering.kuwahara-filter]

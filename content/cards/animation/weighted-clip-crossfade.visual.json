@@ -1,0 +1,34 @@
+{
+  "id": "animation.weighted-clip-crossfade",
+  "generator": "content/cards/animation/weighted-clip-crossfade.visual.ts",
+  "generator_sha256": "d4b9d016fc3a4ed493057ee5153d5cbca2a24cffcce9bb644513c509b240adc8",
+  "seed": 2,
+  "params": {
+    "fade": 0.8,
+    "walk": 1,
+    "run": 0.6,
+    "samples": 9
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Nine stick drawings of a two-segment leg in a row, moving from left to right through a walk-to-run transition: the left ones are faint and swing gently like a walk, the right ones are bright and swing wide like a run. Below them, two weight curves cross: the walk weight falls from 1 to 0 and the run weight rises from 0 to 1, meeting at one half in the middle. A label notes that the two weights always add up to one.",
+  "domain": "animation",
+  "hero": {
+    "file": "weighted-clip-crossfade.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41636
+  },
+  "thumb": {
+    "file": "weighted-clip-crossfade.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15160
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

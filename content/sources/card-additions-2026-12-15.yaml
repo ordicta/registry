@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters; then Freeverb comb and all-pass reverb, virtual voices and voice stealing, Bresenham lines on a grid, nine-slice scaling for UI panels, single-pass mip chain downsampling; then BSP rooms and corridors, Halton low-discrepancy sequences, matcap shading, polygon offsetting, windowed inverse-square light falloff; then Ramer-Douglas-Peucker line simplification, Chaikin corner cutting, De Casteljau's algorithm, the Kuwahara filter and single-pass barycentric wireframes).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters; then Freeverb comb and all-pass reverb, virtual voices and voice stealing, Bresenham lines on a grid, nine-slice scaling for UI panels, single-pass mip chain downsampling; then BSP rooms and corridors, Halton low-discrepancy sequences, matcap shading, polygon offsetting, windowed inverse-square light falloff; then Ramer-Douglas-Peucker line simplification, Chaikin corner cutting, De Casteljau's algorithm, the Kuwahara filter and single-pass barycentric wireframes; then the hierarchical timing wheel, deferred shading with a packed G-buffer, the falling-sand cellular automaton, weighted crossfades between animation clips and closest points between two line segments).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -1473,3 +1473,107 @@
       url: "https://developer.download.nvidia.com/SDK/10/direct3d/Source/SolidWireframe/Doc/SolidWireframe.pdf"
     - title: "three.js example, materials / wireframe"
       url: "https://threejs.org/examples/#webgl_materials_wireframe"
+- key: R312
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "tokio wheel/mod.rs: level_for"
+      url: "https://github.com/tokio-rs/tokio/blob/c0187b1b035d88c25f42d1fc3e60011791ad8196/tokio/src/runtime/time/wheel/mod.rs#L286-L299"
+    - title: "tokio wheel/level.rs: slot_for"
+      url: "https://github.com/tokio-rs/tokio/blob/c0187b1b035d88c25f42d1fc3e60011791ad8196/tokio/src/runtime/time/wheel/level.rs#L184-L186"
+    - title: "tokio wheel/level.rs: next_occupied_slot"
+      url: "https://github.com/tokio-rs/tokio/blob/c0187b1b035d88c25f42d1fc3e60011791ad8196/tokio/src/runtime/time/wheel/level.rs#L109-L128"
+    - title: "tokio wheel/level.rs: next_expiration"
+      url: "https://github.com/tokio-rs/tokio/blob/c0187b1b035d88c25f42d1fc3e60011791ad8196/tokio/src/runtime/time/wheel/level.rs#L52-L107"
+    - title: "tokio wheel/mod.rs: process_expiration"
+      url: "https://github.com/tokio-rs/tokio/blob/c0187b1b035d88c25f42d1fc3e60011791ad8196/tokio/src/runtime/time/wheel/mod.rs#L223-L261"
+    - title: "tokio wheel/mod.rs: poll"
+      url: "https://github.com/tokio-rs/tokio/blob/c0187b1b035d88c25f42d1fc3e60011791ad8196/tokio/src/runtime/time/wheel/mod.rs#L140-L171"
+    - title: "tokio wheel/mod.rs: insert"
+      url: "https://github.com/tokio-rs/tokio/blob/c0187b1b035d88c25f42d1fc3e60011791ad8196/tokio/src/runtime/time/wheel/mod.rs#L88-L112"
+- key: R313
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Paper and project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Varghese and Lauck, Hashed and hierarchical timing wheels (SOSP 1987)"
+      url: "https://dl.acm.org/doi/10.1145/41457.37504"
+    - title: "tokio documentation, the time module"
+      url: "https://docs.rs/tokio/latest/tokio/time/index.html"
+- key: R314
+  date: "commit of 15 Dec 2026"
+  licence: "MIT OR Apache-2.0 checked at same revision"
+  links:
+    - title: "Bevy deferred/functions.wesl: deferred_gbuffer_from_pbr_input"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_pbr/src/deferred/functions.wesl#L21-L84"
+    - title: "Bevy deferred/functions.wesl: pbr_input_from_deferred_gbuffer"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_pbr/src/deferred/functions.wesl#L87-L136"
+    - title: "Bevy deferred/deferred_lighting.wesl: full-screen vertex with lighting pass id depth"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_pbr/src/deferred/deferred_lighting.wesl#L39-L46"
+    - title: "Bevy deferred/deferred_lighting.wesl: per-pixel lighting"
+      url: "https://github.com/bevyengine/bevy/blob/a4caf9f0a0975d18427011840ffe9dd5792e4459/crates/bevy_pbr/src/deferred/deferred_lighting.wesl#L49-L78"
+- key: R315
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Paper and project example page; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Saito and Takahashi, Comprehensible rendering of 3-D shapes (SIGGRAPH 1990)"
+      url: "https://doi.org/10.1145/97880.97901"
+    - title: "Bevy example, deferred rendering"
+      url: "https://bevy.org/examples/3d-rendering/deferred-rendering/"
+- key: R316
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Sandspiel lib.rs: Universe::tick"
+      url: "https://github.com/MaxBittker/sandspiel/blob/9936e06b07a583aedfba9589c0cead2917f405fb/crate/src/lib.rs#L180-L231"
+    - title: "Sandspiel lib.rs: SandApi::set"
+      url: "https://github.com/MaxBittker/sandspiel/blob/9936e06b07a583aedfba9589c0cead2917f405fb/crate/src/lib.rs#L94-L108"
+    - title: "Sandspiel lib.rs: update_cell"
+      url: "https://github.com/MaxBittker/sandspiel/blob/9936e06b07a583aedfba9589c0cead2917f405fb/crate/src/lib.rs#L433-L439"
+    - title: "Sandspiel species.rs: update_sand"
+      url: "https://github.com/MaxBittker/sandspiel/blob/9936e06b07a583aedfba9589c0cead2917f405fb/crate/src/species.rs#L69-L89"
+    - title: "Sandspiel species.rs: update_water"
+      url: "https://github.com/MaxBittker/sandspiel/blob/9936e06b07a583aedfba9589c0cead2917f405fb/crate/src/species.rs#L167-L227"
+- key: R317
+  date: "articles and talks consulted 15 Dec 2026"
+  licence: "Blog post and conference talk page; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Max Bittker, Making Sandspiel"
+      url: "https://maxbittker.com/making-sandspiel/"
+    - title: "Petri Purho, Exploring the Tech and Design of Noita (GDC 2019)"
+      url: "https://www.gdcvault.com/play/1025695/Exploring-the-Tech-and-Design"
+- key: R318
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js AnimationAction.js: crossFadeFrom"
+      url: "https://github.com/mrdoob/three.js/blob/0142f77b52396149fec1208dabb15ea854b70351/src/animation/AnimationAction.js#L337-L361"
+    - title: "three.js AnimationAction.js: _scheduleFading"
+      url: "https://github.com/mrdoob/three.js/blob/0142f77b52396149fec1208dabb15ea854b70351/src/animation/AnimationAction.js#L938-L960"
+    - title: "three.js AnimationAction.js: _updateWeight"
+      url: "https://github.com/mrdoob/three.js/blob/0142f77b52396149fec1208dabb15ea854b70351/src/animation/AnimationAction.js#L641-L676"
+    - title: "three.js PropertyMixer.js: accumulate"
+      url: "https://github.com/mrdoob/three.js/blob/0142f77b52396149fec1208dabb15ea854b70351/src/animation/PropertyMixer.js#L130-L165"
+    - title: "three.js PropertyMixer.js: apply"
+      url: "https://github.com/mrdoob/three.js/blob/0142f77b52396149fec1208dabb15ea854b70351/src/animation/PropertyMixer.js#L198-L221"
+- key: R319
+  date: "docs consulted 15 Dec 2026"
+  licence: "Project documentation and examples; text paraphrased only, no reuse assumed"
+  links:
+    - title: "three.js documentation (AnimationAction and AnimationMixer)"
+      url: "https://threejs.org/docs/"
+    - title: "three.js examples (animation / skinning / blending)"
+      url: "https://threejs.org/examples/"
+- key: R320
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "Box2D distance.c: b2ComputeSegmentDistance"
+      url: "https://github.com/erincatto/box2d/blob/1b7aa84014e40caeb90cd80523d08f1473a2ebbc/src/distance.c#L33-L106"
+- key: R321
+  date: "docs and books consulted 15 Dec 2026"
+  licence: "Project documentation and book; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Box2D documentation"
+      url: "https://box2d.org/documentation/"
+    - title: "Christer Ericson, Real-Time Collision Detection (2005), section 5.1.9"
+      url: "https://doi.org/10.1201/b14581"

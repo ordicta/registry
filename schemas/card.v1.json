@@ -397,7 +397,12 @@
             "chaikin",
             "decasteljau",
             "kuwahara",
-            "barywire"
+            "barywire",
+            "timewheel",
+            "deferred",
+            "fallsand",
+            "crossfade",
+            "segdist"
           ]
         },
         "animated": {

@@ -174,4 +174,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   decasteljau: () => import("./decasteljau.ts").then((m) => m.default),
   kuwahara: () => import("./kuwahara.ts").then((m) => m.default),
   barywire: () => import("./barywire.ts").then((m) => m.default),
+  timewheel: () => import("./timewheel.ts").then((m) => m.default),
+  deferred: () => import("./deferred.ts").then((m) => m.default),
+  fallsand: () => import("./fallsand.ts").then((m) => m.default),
+  crossfade: () => import("./crossfade.ts").then((m) => m.default),
+  segdist: () => import("./segdist.ts").then((m) => m.default),
 };

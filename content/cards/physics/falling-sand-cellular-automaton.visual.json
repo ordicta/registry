@@ -1,0 +1,32 @@
+{
+  "id": "physics.falling-sand-cellular-automaton",
+  "generator": "content/cards/physics/falling-sand-cellular-automaton.visual.ts",
+  "generator_sha256": "511457c8c40305439e16bd0f3c177ee4908e2f7c2fdb8083f2406d7ee661a774",
+  "seed": 4,
+  "params": {
+    "grid": "160x90",
+    "steps": 900
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A pixel-grid scene on a dark background after sand and water have poured from two spouts at the top. On the left, yellow sand has slid down a sloped grey stone ledge, leaving a few grains on it, and built a tall heap with straight slopes on the floor against a stone wall. On the right, blue water has run off the other ledge and spread into a flat, level pool that fills the basin between two walls, with a thin trickle across the middle floor. A label gives the grid size and the number of steps simulated.",
+  "domain": "physics",
+  "hero": {
+    "file": "falling-sand-cellular-automaton.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22204
+  },
+  "thumb": {
+    "file": "falling-sand-cellular-automaton.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6236
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 68.2
+  }
+}
