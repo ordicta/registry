@@ -638,5 +638,25 @@
  {
   "query": "muffle sound behind a wall with a low-pass filter, cutoff and Q to filter coefficients",
   "expect": "audio.biquad-filters"
+ },
+ {
+  "query": "cheap algorithmic room reverb for game audio, parallel comb filters with damping then all-pass filters, room size and damping knobs",
+  "expect": "audio.freeverb-reverb"
+ },
+ {
+  "query": "too many sounds playing at once, keep only the loudest audible and pause the rest without losing their place",
+  "expect": "audio.virtual-voices"
+ },
+ {
+  "query": "which grid cells does a straight line pass through, integer-only line drawing for line of sight on a tile map",
+  "expect": "geometry.bresenham-lines"
+ },
+ {
+  "query": "stretch a UI panel or button texture to any size without blurring or distorting the corners and border",
+  "expect": "ui.nine-slice-scaling"
+ },
+ {
+  "query": "build the whole mipmap chain in one compute dispatch instead of one pass per level, last workgroup finishes the small levels",
+  "expect": "rendering.single-pass-downsampler"
  }
 ]

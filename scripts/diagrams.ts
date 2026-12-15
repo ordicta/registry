@@ -68,6 +68,8 @@ export const DEMO_FOR: Record<string, string> = {
   "voxels.triangle-mesh-voxelisation": "trivox", "geometry.catmull-clark-subdivision": "catmark",
   "gameplay.one-euro-filter": "oneeuro", "ecs.double-buffered-messages": "dbmsg", "rendering.point-light-cube-shadows": "cubeshadow",
   "engine.bounded-mpmc-queue": "mpmc", "audio.biquad-filters": "biquad",
+  "audio.freeverb-reverb": "freeverb", "audio.virtual-voices": "vvoice", "geometry.bresenham-lines": "bresenham",
+  "ui.nine-slice-scaling": "nineslice", "rendering.single-pass-downsampler": "spd",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

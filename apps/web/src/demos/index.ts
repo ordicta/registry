@@ -159,4 +159,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   cubeshadow: () => import("./cubeshadow.ts").then((m) => m.default),
   mpmc: () => import("./mpmc.ts").then((m) => m.default),
   biquad: () => import("./biquad.ts").then((m) => m.default),
+  freeverb: () => import("./freeverb.ts").then((m) => m.default),
+  vvoice: () => import("./vvoice.ts").then((m) => m.default),
+  bresenham: () => import("./bresenham.ts").then((m) => m.default),
+  nineslice: () => import("./nineslice.ts").then((m) => m.default),
+  spd: () => import("./spd.ts").then((m) => m.default),
 };

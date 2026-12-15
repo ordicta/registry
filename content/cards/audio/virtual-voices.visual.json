@@ -1,0 +1,33 @@
+{
+  "id": "audio.virtual-voices",
+  "generator": "content/cards/audio/virtual-voices.visual.ts",
+  "generator_sha256": "04ae6a42d37beaa7a62f20fa5d2c07e7a2a7e7af2ba33f75f9f8deede3794f2a",
+  "seed": 12,
+  "params": {
+    "sources": 60,
+    "budget": 12,
+    "maxDistance": 1.2
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A dark field with a small cross in the middle for the listener and about sixty circles scattered around it, larger when louder. Twelve of them, mostly the big ones close to the cross plus one orange circle, are filled and glowing: these are the voices being mixed. The rest are thin rings, playing but silent in the mix, and a few faint dots beyond the outer ring are inaudible.",
+  "domain": "audio",
+  "hero": {
+    "file": "virtual-voices.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 31932
+  },
+  "thumb": {
+    "file": "virtual-voices.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11664
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0
+  }
+}

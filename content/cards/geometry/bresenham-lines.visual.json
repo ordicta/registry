@@ -1,0 +1,33 @@
+{
+  "id": "geometry.bresenham-lines",
+  "generator": "content/cards/geometry/bresenham-lines.visual.ts",
+  "generator_sha256": "e1b858570400b6760c2844c7e8a9caa61c6293e853b3017319c5fe553df69ab5",
+  "seed": 3,
+  "params": {
+    "width": 40,
+    "height": 22,
+    "radius": 14
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A grid map of dark wall blocks scattered over a floor. Around a bright orange viewer near the centre, a roughly round patch of floor cells is lit in pale blue, brightest near the viewer where many lines cross. Behind each wall block a dark wedge-shaped shadow stretches away from the viewer, and near the edge of the lit patch a few cells stay dark between neighbouring rays.",
+  "domain": "geometry",
+  "hero": {
+    "file": "bresenham-lines.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 45940
+  },
+  "thumb": {
+    "file": "bresenham-lines.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19534
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

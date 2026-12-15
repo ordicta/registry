@@ -382,7 +382,12 @@
             "dbmsg",
             "cubeshadow",
             "mpmc",
-            "biquad"
+            "biquad",
+            "freeverb",
+            "vvoice",
+            "bresenham",
+            "nineslice",
+            "spd"
           ]
         },
         "animated": {

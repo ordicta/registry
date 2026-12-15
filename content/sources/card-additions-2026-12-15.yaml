@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters; then Freeverb comb and all-pass reverb, virtual voices and voice stealing, Bresenham lines on a grid, nine-slice scaling for UI panels, single-pass mip chain downsampling).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -1151,3 +1151,131 @@
       url: "https://www.w3.org/TR/audio-eq-cookbook/"
     - title: "W3C Web Audio API (the BiquadFilterNode section refers to the Audio EQ Cookbook)"
       url: "https://www.w3.org/TR/webaudio/"
+- key: R281
+  date: "commit of 13 Aug 2024"
+  licence: "Zlib checked at same revision"
+  links:
+    - title: "soloud soloud_freeverbfilter.cpp: lines 235-247"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/filter/soloud_freeverbfilter.cpp#L235-L247"
+    - title: "soloud soloud_freeverbfilter.cpp: lines 192-204"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/filter/soloud_freeverbfilter.cpp#L192-L204"
+    - title: "soloud soloud_freeverbfilter.cpp: lines 362-388"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/filter/soloud_freeverbfilter.cpp#L362-L388"
+    - title: "soloud soloud_freeverbfilter.cpp: lines 89-116"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/filter/soloud_freeverbfilter.cpp#L89-L116"
+    - title: "soloud soloud_freeverbfilter.cpp: lines 71-79"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/filter/soloud_freeverbfilter.cpp#L71-L79"
+    - title: "soloud soloud_freeverbfilter.cpp: lines 427-435"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/filter/soloud_freeverbfilter.cpp#L427-L435"
+    - title: "soloud soloud_freeverbfilter.cpp: lines 392-425"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/filter/soloud_freeverbfilter.cpp#L392-L425"
+- key: R282
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Book chapters on the author's university site; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Julius O. Smith III, Physical Audio Signal Processing - Freeverb (CCRMA, Stanford)"
+      url: "https://ccrma.stanford.edu/~jos/pasp/Freeverb.html"
+    - title: "Julius O. Smith III, Physical Audio Signal Processing - Lowpass-feedback comb filter (CCRMA, Stanford)"
+      url: "https://ccrma.stanford.edu/~jos/pasp/Lowpass_Feedback_Comb_Filter.html"
+    - title: "Julius O. Smith III, Physical Audio Signal Processing - Schroeder allpass sections (CCRMA, Stanford)"
+      url: "https://ccrma.stanford.edu/~jos/pasp/Schroeder_Allpass_Sections.html"
+- key: R283
+  date: "commit of 13 Aug 2024"
+  licence: "Zlib checked at same revision"
+  links:
+    - title: "soloud soloud.cpp: lines 1966-2053"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/core/soloud.cpp#L1966-L2053"
+    - title: "soloud soloud_core_getters.cpp: lines 309-337"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/core/soloud_core_getters.cpp#L309-L337"
+    - title: "soloud soloud_core_3d.cpp: lines 344-357"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/core/soloud_core_3d.cpp#L344-L357"
+    - title: "soloud soloud_core_voiceops.cpp: lines 148-152"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/core/soloud_core_voiceops.cpp#L148-L152"
+    - title: "soloud soloud.cpp: lines 1614-1621"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/core/soloud.cpp#L1614-L1621"
+    - title: "soloud soloud.cpp: lines 167-167"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/src/core/soloud.cpp#L167-L167"
+    - title: "soloud soloud.h: lines 89-89"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/include/soloud.h#L89-L89"
+- key: R284
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Library documentation (repository source at the cited commit and the author's published copy); text paraphrased only, no reuse assumed"
+  links:
+    - title: "SoLoud documentation source, Voice Management (at the pinned commit)"
+      url: "https://github.com/jarikomppa/soloud/blob/e82fd32c1f62183922f08c14c814a02b58db1873/docsrc/voicemanagement.mmd"
+    - title: "SoLoud documentation, Voice Management"
+      url: "https://solhsa.com/soloud/voicemanagement.html"
+- key: R285
+  date: "commit of 14 Dec 2026"
+  licence: "BSD-3-Clause checked at same revision"
+  links:
+    - title: "libtcod bresenham_c.c: lines 36-64"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/src/libtcod/bresenham_c.c#L36-L64"
+    - title: "libtcod bresenham_c.c: lines 65-86"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/src/libtcod/bresenham_c.c#L65-L86"
+    - title: "libtcod fov_circular_raycasting.c: lines 48-81"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/src/libtcod/fov_circular_raycasting.c#L48-L81"
+    - title: "libtcod fov_circular_raycasting.c: lines 100-113"
+      url: "https://github.com/libtcod/libtcod/blob/763ed83ce6f1528449f74e1e7e5206b28ae4699b/src/libtcod/fov_circular_raycasting.c#L100-L113"
+- key: R286
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Journal paper and library documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "J. E. Bresenham, Algorithm for computer control of a digital plotter (IBM Systems Journal, 1965)"
+      url: "https://doi.org/10.1147/sj.41.0025"
+    - title: "libtcod documentation"
+      url: "https://libtcod.readthedocs.io/en/latest/"
+- key: R287
+  date: "commit of 10 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "phaser NineSlice.js: lines 598-658"
+      url: "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/gameobjects/nineslice/NineSlice.js#L598-L658"
+    - title: "phaser NineSlice.js: lines 517-549"
+      url: "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/gameobjects/nineslice/NineSlice.js#L517-L549"
+    - title: "phaser NineSlice.js: lines 566-581"
+      url: "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/gameobjects/nineslice/NineSlice.js#L566-L581"
+    - title: "phaser NineSlice.js: lines 742-757"
+      url: "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/gameobjects/nineslice/NineSlice.js#L742-L757"
+    - title: "phaser NineSlice.js: lines 673-681"
+      url: "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/gameobjects/nineslice/NineSlice.js#L673-L681"
+    - title: "phaser NineSlice.js: lines 74-92"
+      url: "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/src/gameobjects/nineslice/NineSlice.js#L74-L92"
+- key: R288
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Release notes in the repository at the cited commit and platform documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Phaser 3.60 change log, Nine Slice Game Object (at the pinned commit)"
+      url: "https://github.com/phaserjs/phaser/blob/f23171b8caf432b53c2600fe4bfdb40a608ea08e/changelog/v3/3.60/NineSliceGameObject.md"
+    - title: "Android developers, Drawables overview (nine-patch images)"
+      url: "https://developer.android.com/develop/ui/views/graphics/drawables"
+- key: R289
+  date: "commit of 26 Aug 2020"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "FidelityFX-SPD ffx_spd.h: lines 811-835"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/ffx-spd/ffx_spd.h#L811-L835"
+    - title: "FidelityFX-SPD ffx_spd.h: lines 391-400"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/ffx-spd/ffx_spd.h#L391-L400"
+    - title: "FidelityFX-SPD ffx_spd.h: lines 557-608"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/ffx-spd/ffx_spd.h#L557-L608"
+    - title: "FidelityFX-SPD ffx_spd.h: lines 792-809"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/ffx-spd/ffx_spd.h#L792-L809"
+    - title: "FidelityFX-SPD ffx_spd.h: lines 762-790"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/ffx-spd/ffx_spd.h#L762-L790"
+    - title: "FidelityFX-SPD ffx_spd.h: lines 327-351"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/ffx-spd/ffx_spd.h#L327-L351"
+    - title: "FidelityFX-SPD ffx_spd.h: lines 100-112"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/ffx-spd/ffx_spd.h#L100-L112"
+    - title: "FidelityFX-SPD ffx_spd.h: lines 129-133"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/ffx-spd/ffx_spd.h#L129-L133"
+    - title: "FidelityFX-SPD ffx_spd.h: lines 158-159"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/ffx-spd/ffx_spd.h#L158-L159"
+- key: R290
+  date: "docs and papers consulted 15 Dec 2026"
+  licence: "Vendor technique page and repository README; text paraphrased only, no reuse assumed"
+  links:
+    - title: "AMD GPUOpen, FidelityFX Single Pass Downsampler (SPD)"
+      url: "https://gpuopen.com/fidelityfx-spd/"
+    - title: "FidelityFX SPD README (at the pinned commit)"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-SPD/blob/7c796c6d9fa6a9439e3610478148cfd742d97daf/README.md"

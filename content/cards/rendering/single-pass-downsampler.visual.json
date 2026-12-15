@@ -1,0 +1,35 @@
+{
+  "id": "rendering.single-pass-downsampler",
+  "generator": "content/cards/rendering/single-pass-downsampler.visual.ts",
+  "generator_sha256": "9d4dd4b96ddc2e9b3be97dab187e29a850eae12ebe419e6a23b03445180e2186",
+  "seed": 5,
+  "params": {
+    "width": 256,
+    "height": 192,
+    "tile": 64,
+    "levels": 8,
+    "reduction": "average"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, a colourful procedural image with a glowing disc, divided by thin lines into a 4 by 3 grid of square tiles. Right, its chain of smaller copies, each half the size of the last, drawn enlarged so the pixels show: the first copies look like blurrier versions of the image, then 4 by 3 blocks of averaged colour, then two pixels and finally a single pixel. The last two copies are outlined in orange because only the final workgroup builds them.",
+  "domain": "rendering",
+  "hero": {
+    "file": "single-pass-downsampler.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 57920
+  },
+  "thumb": {
+    "file": "single-pass-downsampler.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 19170
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 7.1
+  }
+}
