@@ -1,0 +1,33 @@
+{
+  "id": "physics.shape-matching-soft-bodies",
+  "generator": "content/cards/physics/shape-matching-soft-bodies.visual.ts",
+  "generator_sha256": "627c59eb77a5ee7fe10e01a0171d8f7402a80f70f999f6425341bb4598aa0f11",
+  "seed": 4,
+  "params": {
+    "particles": 24,
+    "stiffness": "0.05, 0.2, 1.0",
+    "substeps": 4
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three columns, one per stiffness: 0.05, 0.2 and 1.0. In each, a block of 24 particles joined by faint grid lines falls at a tilt onto a ground line, drawn as a fading strobe of earlier frames. On the soft left run the block flattens into a wide pancake on impact; the middle run squashes less; the stiff right run lands almost rigidly. Hollow orange circles show the goal shape, the rest shape turned and moved onto the centre of mass, at the moment of greatest squash, with the particles visibly off those circles in the softer runs.",
+  "domain": "physics",
+  "hero": {
+    "file": "shape-matching-soft-bodies.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 66300
+  },
+  "thumb": {
+    "file": "shape-matching-soft-bodies.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 22916
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

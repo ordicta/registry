@@ -1,0 +1,32 @@
+{
+  "id": "geometry.half-edge-mesh",
+  "generator": "content/cards/geometry/half-edge-mesh.visual.ts",
+  "generator_sha256": "1f67eb536d9a1973ecd71967f1f30151f777c0a87189657f1609cf14cd3db4f0",
+  "seed": 17,
+  "params": {
+    "rings": 3,
+    "layout": "triangulated disc"
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A roughly circular patch of about fifty triangles in three rings around a centre vertex. Every edge is drawn as two short arrows pointing opposite ways, one tucked inside each of the two triangles that share it, so each triangle shows a small loop of three arrows. A vertex near the middle is marked, and its outgoing half-edges are drawn bright orange, fanning out like spokes. Around the outer rim a violet chain of arrows runs along the boundary loop. Labels give the counts of vertices, half-edges, faces and boundary half-edges.",
+  "domain": "geometry",
+  "hero": {
+    "file": "half-edge-mesh.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 101958
+  },
+  "thumb": {
+    "file": "half-edge-mesh.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 32952
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.6
+  }
+}

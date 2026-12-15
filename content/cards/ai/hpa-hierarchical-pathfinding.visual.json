@@ -1,0 +1,33 @@
+{
+  "id": "ai.hpa-hierarchical-pathfinding",
+  "generator": "content/cards/ai/hpa-hierarchical-pathfinding.visual.ts",
+  "generator_sha256": "e806512d36dba5644fd2af7ad3af5c6146e157127e10e3f88b85df04ce925d44",
+  "seed": 21,
+  "params": {
+    "width": 60,
+    "height": 32,
+    "chunk": "10 x 8"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A dark tile map, 60 by 32, crossed by grey wall strokes and divided into a grid of chunks by faint lines. Small cyan dots sit in pairs on both sides of every chunk border where it is open. Thin violet lines join the dots inside each chunk, standing for cached paths. A wide violet-tinted blob of tiles around the left and middle shows what plain A* had to look at for the same trip. A bright orange route runs from a start at the top left to a goal at the bottom right, passing through border dots. Labels give the tile count plain A* expanded and the node count the hierarchical search expanded, with both path costs.",
+  "domain": "ai",
+  "hero": {
+    "file": "hpa-hierarchical-pathfinding.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 167544
+  },
+  "thumb": {
+    "file": "hpa-hierarchical-pathfinding.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 49234
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1.1
+  }
+}

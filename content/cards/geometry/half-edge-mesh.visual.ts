@@ -1,0 +1,33 @@
+import { define, backdrop, tag, vignette, pal } from "../../../packages/visuals/src/kit.ts";
+// Half-edge mesh following geometry-central (MIT), ported: a jittered triangulated disc is built with the cited
+// construction (pairs so twin = index XOR 1, next/vertex/face per half-edge, faces without a partner walked into a
+// boundary loop). Every half-edge is drawn as a short arrow inside its face; arrows are coloured by face. One vertex's
+// outgoing fan (twin then next) and the boundary loop (next around face nF) are highlighted from the arrays.
+const INV = -1;
+function build(polys: number[][]) { const next: number[] = [], vert: number[] = [], face: number[] = []; const nV = Math.max(...polys.flat()) + 1; const vHe = new Array(nV).fill(INV), fHe: number[] = []; const made = new Map<string, number>();
+  polys.forEach((poly, f) => { let prev = INV, first = INV; poly.forEach((tail, k) => { const tip = poly[(k + 1) % poly.length]; const tw = made.get(tip + "," + tail); let he: number; if (tw === undefined) { he = next.length; next.push(INV, INV); vert.push(tail, tip); face.push(INV, INV); } else he = tw ^ 1;
+      made.set(tail + "," + tip, he); face[he] = f; vHe[tail] = he; if (k === 0) { fHe[f] = he; first = he; } else next[prev] = he; prev = he; }); next[prev] = first; });
+  const nF = polys.length; let loops = 0; for (let i = 0; i < next.length; i++) { if (face[i] !== INV) continue; fHe.push(i); const L = nF + loops++; let cur = i, prv = INV; do { face[cur] = L; vHe[vert[cur ^ 1]] = cur ^ 1; prv = cur; cur = next[cur ^ 1] ^ 1; while (face[cur] !== INV) { if (cur === i) break; cur = next[cur] ^ 1; } next[cur] = prv; } while (cur !== i); }
+  return { next, vert, face, vHe, fHe, nF }; }
+type S = { P: [number, number][]; m: ReturnType<typeof build>; centre: number };
+export default define<S>({ domain: "geometry", seed: 17, params: { rings: 3, layout: "triangulated disc" }, illustrative: false, animated: false,
+  alt: "A roughly circular patch of about fifty triangles in three rings around a centre vertex. Every edge is drawn as two short arrows pointing opposite ways, one tucked inside each of the two triangles that share it, so each triangle shows a small loop of three arrows. A vertex near the middle is marked, and its outgoing half-edges are drawn bright orange, fanning out like spokes. Around the outer rim a violet chain of arrows runs along the boundary loop. Labels give the counts of vertices, half-edges, faces and boundary half-edges.",
+  setup: (rand) => { const P: [number, number][] = [[0, 0]]; const ringStart: number[] = [0]; const counts = [1, 6, 12, 18];
+    for (let r = 1; r <= 3; r++) { ringStart.push(P.length); for (let k = 0; k < counts[r]; k++) { const a = (k / counts[r]) * Math.PI * 2 + r * 0.2; const rr = r + (rand() - 0.5) * 0.25; P.push([Math.cos(a) * rr + (rand() - 0.5) * 0.15, Math.sin(a) * rr * 0.92 + (rand() - 0.5) * 0.15]); } }
+    const polys: number[][] = []; for (let k = 0; k < 6; k++) polys.push([0, 1 + k, 1 + ((k + 1) % 6)]);
+    for (let r = 1; r < 3; r++) { const a0 = ringStart[r], na = counts[r], b0 = ringStart[r + 1], nb = counts[r + 1]; let i = 0, j = 0; while (i < na || j < nb) { const ai = a0 + (i % na), aj = a0 + ((i + 1) % na), bi = b0 + (j % nb), bj = b0 + ((j + 1) % nb); if (j < nb && (i >= na || (j + 1) / nb <= (i + 1) / na)) { polys.push([ai, bi, bj]); j++; } else { polys.push([ai, bi, aj]); i++; } } }
+    const fix = polys.map((t) => { const [a, b, c] = t.map((i) => P[i]); return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) < 0 ? [t[0], t[2], t[1]] : t; });
+    return { P, m: build(fix), centre: 3 }; },
+  draw(g, s) { backdrop(g, "geometry", false); const p = pal("geometry"); const { ctx } = g; const S = 50, cx = 320, cy = 188; const X = (q: [number, number]): [number, number] => [cx + q[0] * S, cy - q[1] * S]; const m = s.m;
+    const cen = (f: number) => { let x = m.fHe[f]; let sx = 0, sy = 0, n = 0; do { const q = X(s.P[m.vert[x]]); sx += q[0]; sy += q[1]; n++; x = m.next[x]; } while (x !== m.fHe[f] && n < 64); return [sx / n, sy / n]; };
+    for (let f = 0; f < m.nF; f++) { ctx.beginPath(); let x = m.fHe[f], n = 0; do { const q = X(s.P[m.vert[x]]); if (n) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); x = m.next[x]; n++; } while (x !== m.fHe[f]); ctx.closePath(); ctx.fillStyle = f % 2 ? "rgba(92,200,255,0.10)" : "rgba(154,124,255,0.10)"; ctx.fill(); ctx.strokeStyle = "rgba(234,241,248,0.25)"; ctx.lineWidth = 1; ctx.stroke(); }
+    const fan = new Set<number>(); { const st = m.vHe[s.centre]; let h = st, n = 0; do { fan.add(h); h = m.next[h ^ 1]; n++; } while (h !== st && n < 20); }
+    const arrow = (h: number, col: string, wd: number, k: number) => { const a = X(s.P[m.vert[h]]), b = X(s.P[m.vert[h ^ 1]]); let tx: number, ty: number; if (m.face[h] < m.nF) { const c = cen(m.face[h]); tx = c[0]; ty = c[1]; } else { tx = 2 * (a[0] + b[0]) / 2 - cx; ty = 2 * (a[1] + b[1]) / 2 - cy; }
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; const vx = tx - mx, vy = ty - my, vl = Math.hypot(vx, vy) || 1; const ox = (vx / vl) * k, oy = (vy / vl) * k; const ax = a[0] + (b[0] - a[0]) * 0.22 + ox, ay = a[1] + (b[1] - a[1]) * 0.22 + oy, bx = a[0] + (b[0] - a[0]) * 0.78 + ox, by = a[1] + (b[1] - a[1]) * 0.78 + oy;
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = wd; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); const an = Math.atan2(by - ay, bx - ax); ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - 6 * Math.cos(an - 0.45), by - 6 * Math.sin(an - 0.45)); ctx.lineTo(bx - 6 * Math.cos(an + 0.45), by - 6 * Math.sin(an + 0.45)); ctx.closePath(); ctx.fill(); };
+    let nb = 0; for (let h = 0; h < m.next.length; h++) { if (m.face[h] >= m.nF) { nb++; arrow(h, "#9a7cff", 1.8, 5); } else if (!fan.has(h)) arrow(h, "rgba(234,241,248,0.6)", 1, 5); }
+    for (const h of fan) arrow(h, "#ffb454", 2.4, 5);
+    s.P.forEach((q, i) => { const v = X(q); ctx.fillStyle = i === s.centre ? "#ffb454" : p.glow; ctx.beginPath(); ctx.arc(v[0], v[1], i === s.centre ? 5 : 2.6, 0, 7); ctx.fill(); });
+    tag(g, s.P.length + " vertices, " + m.next.length + " half-edges (" + m.next.length / 2 + " edges), " + m.nF + " faces, " + nb + " boundary half-edges in 1 loop", 320, 346, { align: "center", size: 10, maxW: 600 });
+    tag(g, "orange: one vertex's outgoing half-edges (twin, then next)", 16, 44, { size: 10, color: "#ffb454" }); tag(g, "violet: the boundary loop", 16, 66, { size: 10, color: "#c9b8ff" });
+    vignette(g, 0.12); tag(g, "Half-edge mesh: two arrows per edge, twin = index XOR 1, next loops each face", 16, 16, { maxW: 600, color: p.glow }); } });

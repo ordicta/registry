@@ -134,4 +134,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   alias: () => import("./alias.ts").then((m) => m.default),
   widelines: () => import("./widelines.ts").then((m) => m.default),
   bumparena: () => import("./bumparena.ts").then((m) => m.default),
+  hpa: () => import("./hpa.ts").then((m) => m.default),
+  bilup: () => import("./bilup.ts").then((m) => m.default),
+  slab: () => import("./slab.ts").then((m) => m.default),
+  halfedge: () => import("./halfedge.ts").then((m) => m.default),
+  shapematch: () => import("./shapematch.ts").then((m) => m.default),
 };

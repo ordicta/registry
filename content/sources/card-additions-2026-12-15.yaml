@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -579,3 +579,109 @@
   links:
     - title: "Nick Fitzgerald, Always Bump Downwards (2019)"
       url: "https://fitzgeraldnick.com/2019/11/01/always-bump-downwards.html"
+- key: R231
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "hierarchical_pathfinding chunk.rs: lines 58-172"
+      url: "https://github.com/mich101mich/hierarchical_pathfinding/blob/51d1089d9fb0be99c6b97937b4b1dc80a9a667bd/src/path_cache/chunk.rs#L58-L172"
+    - title: "hierarchical_pathfinding chunk.rs: lines 174-205"
+      url: "https://github.com/mich101mich/hierarchical_pathfinding/blob/51d1089d9fb0be99c6b97937b4b1dc80a9a667bd/src/path_cache/chunk.rs#L174-L205"
+    - title: "hierarchical_pathfinding path_cache.rs: lines 1441-1477"
+      url: "https://github.com/mich101mich/hierarchical_pathfinding/blob/51d1089d9fb0be99c6b97937b4b1dc80a9a667bd/src/path_cache.rs#L1441-L1477"
+    - title: "hierarchical_pathfinding path_cache.rs: lines 445-530"
+      url: "https://github.com/mich101mich/hierarchical_pathfinding/blob/51d1089d9fb0be99c6b97937b4b1dc80a9a667bd/src/path_cache.rs#L445-L530"
+    - title: "hierarchical_pathfinding path_cache.rs: lines 939-1006"
+      url: "https://github.com/mich101mich/hierarchical_pathfinding/blob/51d1089d9fb0be99c6b97937b4b1dc80a9a667bd/src/path_cache.rs#L939-L1006"
+- key: R232
+  date: "paper record and README consulted 15 Dec 2026"
+  licence: "paper record page and the crate's README (MIT with the code), no reuse assumed for the paper"
+  links:
+    - title: "Adi Botea, Martin Müller and Jonathan Schaeffer, Near Optimal Hierarchical Path-Finding (Journal of Game Development, 2004)"
+      url: "https://www.semanticscholar.org/paper/Near-Optimal-Hierarchical-Path-Finding-Botea-M%C3%BCller/b0f0432ba69e4d730b93a75e3d19c8e9d811efac"
+    - title: "hierarchical_pathfinding README (explanation, use case, advantages and disadvantages)"
+      url: "https://github.com/mich101mich/hierarchical_pathfinding/blob/51d1089d9fb0be99c6b97937b4b1dc80a9a667bd/readme.md"
+- key: R233
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "FidelityFX-CACAO ffx_cacao.hlsl: lines 1569-1649"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-CACAO/blob/0ddca95e6714727a252ead345591ca8f2598f261/ffx-cacao/src/ffx_cacao.hlsl#L1569-L1649"
+    - title: "FidelityFX-CACAO ffx_cacao.hlsl: lines 1436-1512"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-CACAO/blob/0ddca95e6714727a252ead345591ca8f2598f261/ffx-cacao/src/ffx_cacao.hlsl#L1436-L1512"
+    - title: "FidelityFX-CACAO ffx_cacao.hlsl: lines 1652-1667"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-CACAO/blob/0ddca95e6714727a252ead345591ca8f2598f261/ffx-cacao/src/ffx_cacao.hlsl#L1652-L1667"
+    - title: "FidelityFX-CACAO ffx_cacao.h: lines 72-90"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-CACAO/blob/0ddca95e6714727a252ead345591ca8f2598f261/ffx-cacao/inc/ffx_cacao.h#L72-L90"
+    - title: "FidelityFX-CACAO ffx_cacao_impl.cpp: lines 2171-2193"
+      url: "https://github.com/GPUOpen-Effects/FidelityFX-CACAO/blob/0ddca95e6714727a252ead345591ca8f2598f261/ffx-cacao/src/ffx_cacao_impl.cpp#L2171-L2193"
+- key: R234
+  date: "paper page and product page consulted 15 Dec 2026"
+  licence: "research paper page and vendor product page, no reuse assumed"
+  links:
+    - title: "Johannes Kopf, Michael F. Cohen, Dani Lischinski and Matt Uyttendaele, Joint Bilateral Upsampling (SIGGRAPH 2007)"
+      url: "https://johanneskopf.de/publications/jbu/"
+    - title: "AMD GPUOpen, FidelityFX CACAO"
+      url: "https://gpuopen.com/fidelityfx-cacao/"
+- key: R235
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Ray.js: lines 449-513"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/src/math/Ray.js#L449-L513"
+    - title: "three.js Ray.js: lines 521-525"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/src/math/Ray.js#L521-L525"
+    - title: "three.js Mesh.js: lines 275-290"
+      url: "https://github.com/mrdoob/three.js/blob/ede1556b8c9f2f5332fa8ccf9be2254db3b54d93/src/objects/Mesh.js#L275-L290"
+- key: R236
+  date: "paper and articles consulted 15 Dec 2026"
+  licence: "journal paper and blog articles, no reuse assumed"
+  links:
+    - title: "Amy Williams, Steve Barrus, R. Keith Morley and Peter Shirley, An Efficient and Robust Ray-Box Intersection Algorithm (Journal of Graphics Tools, 2005)"
+      url: "https://people.csail.mit.edu/amy/papers/box-jgt.pdf"
+    - title: "Tavian Barnes, Fast, Branchless Ray/Bounding Box Intersections (2011)"
+      url: "https://tavianator.com/2011/ray_box.html"
+    - title: "Tavian Barnes, Fast, Branchless Ray/Bounding Box Intersections, Part 3 - Boundaries (2022)"
+      url: "https://tavianator.com/2022/ray_box_boundary.html"
+- key: R237
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "geometry-central surface_mesh.h: lines 251-255"
+      url: "https://github.com/nmwsharp/geometry-central/blob/d30963c14a74365a5de5501fcf1d231e9152e235/include/geometrycentral/surface/surface_mesh.h#L251-L255"
+    - title: "geometry-central surface_mesh.ipp: lines 58-60"
+      url: "https://github.com/nmwsharp/geometry-central/blob/d30963c14a74365a5de5501fcf1d231e9152e235/include/geometrycentral/surface/surface_mesh.ipp#L58-L60"
+    - title: "geometry-central manifold_surface_mesh.cpp: lines 84-143"
+      url: "https://github.com/nmwsharp/geometry-central/blob/d30963c14a74365a5de5501fcf1d231e9152e235/src/surface/manifold_surface_mesh.cpp#L84-L143"
+    - title: "geometry-central manifold_surface_mesh.cpp: lines 166-214"
+      url: "https://github.com/nmwsharp/geometry-central/blob/d30963c14a74365a5de5501fcf1d231e9152e235/src/surface/manifold_surface_mesh.cpp#L166-L214"
+    - title: "geometry-central surface_mesh.cpp: lines 848-928"
+      url: "https://github.com/nmwsharp/geometry-central/blob/d30963c14a74365a5de5501fcf1d231e9152e235/src/surface/surface_mesh.cpp#L848-L928"
+- key: R238
+  date: "documentation consulted 15 Dec 2026"
+  licence: "library documentation pages, no reuse assumed"
+  links:
+    - title: "geometry-central documentation, Surface mesh basics"
+      url: "https://geometry-central.net/surface/surface_mesh/basics/"
+    - title: "geometry-central documentation, Surface mesh internals"
+      url: "https://geometry-central.net/surface/surface_mesh/internals/"
+- key: R239
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "PositionBasedDynamics PositionBasedDynamics.cpp: lines 481-498"
+      url: "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/PositionBasedDynamics/PositionBasedDynamics.cpp#L481-L498"
+    - title: "PositionBasedDynamics PositionBasedDynamics.cpp: lines 501-558"
+      url: "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/PositionBasedDynamics/PositionBasedDynamics.cpp#L501-L558"
+    - title: "PositionBasedDynamics MathFunctions.cpp: lines 181-254"
+      url: "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/PositionBasedDynamics/MathFunctions.cpp#L181-L254"
+    - title: "PositionBasedDynamics Constraints.cpp: lines 2003-2028"
+      url: "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/Simulation/Constraints.cpp#L2003-L2028"
+    - title: "PositionBasedDynamics SimulationModel.cpp: lines 1311-1325"
+      url: "https://github.com/InteractiveComputerGraphics/PositionBasedDynamics/blob/10a70bc146a97873dc3c8fef372f5217e010542e/Simulation/SimulationModel.cpp#L1311-L1325"
+- key: R240
+  date: "paper consulted 15 Dec 2026"
+  licence: "conference paper hosted by an author, no reuse assumed"
+  links:
+    - title: "Matthias Müller, Bruno Heidelberger, Matthias Teschner and Markus Gross, Meshless Deformations Based on Shape Matching (SIGGRAPH 2005)"
+      url: "https://matthias-research.github.io/pages/publications/MeshlessDeformations_SIG05.pdf"

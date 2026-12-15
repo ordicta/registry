@@ -1,0 +1,32 @@
+{
+  "id": "geometry.ray-box-slab-test",
+  "generator": "content/cards/geometry/ray-box-slab-test.visual.ts",
+  "generator_sha256": "57d5222523334ac3362360b6331b78ebb9eb5aaaf16edbd88aee6de06de7da9a",
+  "seed": 9,
+  "params": {
+    "boxes": 14,
+    "rays": 40
+  },
+  "illustrative": false,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A perspective view into a dark space holding fourteen translucent boxes of different sizes. A fan of forty thin rays leaves a bright point on the left and spreads to the right. Where a ray passes through a box, that stretch from entry to exit is drawn thick and orange with a dot at the entry; rays that miss every box stay faint. A label gives how many ray-box tests were run and how many hit.",
+  "domain": "geometry",
+  "hero": {
+    "file": "ray-box-slab-test.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 72426
+  },
+  "thumb": {
+    "file": "ray-box-slab-test.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 20314
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.5
+  }
+}

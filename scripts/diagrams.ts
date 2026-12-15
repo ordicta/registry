@@ -58,6 +58,8 @@ export const DEMO_FOR: Record<string, string> = {
   "rendering.soft-particles-depth-fade": "softpart", "geometry.static-kd-tree": "kdbush",
   "water.flow-maps": "flowmap", "procedural.curl-noise": "curlnoise", "procedural.alias-method-sampling": "alias",
   "rendering.screen-space-wide-lines": "widelines", "engine.bump-arena-allocator": "bumparena",
+  "ai.hpa-hierarchical-pathfinding": "hpa", "rendering.depth-aware-bilateral-upsampling": "bilup", "geometry.ray-box-slab-test": "slab",
+  "geometry.half-edge-mesh": "halfedge", "physics.shape-matching-soft-bodies": "shapematch",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

@@ -538,5 +538,25 @@
  {
   "query": "lots of small temporary allocations every frame, free them all at once at the end of the frame",
   "expect": "engine.bump-arena-allocator"
+ },
+ {
+  "query": "A* over a huge tile map is too slow, want to path between chunk borders and cache paths inside chunks",
+  "expect": "ai.hpa-hierarchical-pathfinding"
+ },
+ {
+  "query": "ambient occlusion rendered at half resolution leaks dark halos across object edges when upscaled",
+  "expect": "rendering.depth-aware-bilateral-upsampling"
+ },
+ {
+  "query": "fast test whether a ray hits a bounding box, entry and exit distance",
+  "expect": "geometry.ray-box-slab-test"
+ },
+ {
+  "query": "mesh data structure to walk around a vertex's faces and flip edges in constant time",
+  "expect": "geometry.half-edge-mesh"
+ },
+ {
+  "query": "jelly-like soft body from a cloud of particles that springs back to its rest shape, no tetrahedral mesh",
+  "expect": "physics.shape-matching-soft-bodies"
  }
 ]

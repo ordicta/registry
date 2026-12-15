@@ -357,7 +357,12 @@
             "curlnoise",
             "alias",
             "widelines",
-            "bumparena"
+            "bumparena",
+            "hpa",
+            "bilup",
+            "slab",
+            "halfedge",
+            "shapematch"
           ]
         },
         "animated": {
