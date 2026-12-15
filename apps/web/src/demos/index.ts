@@ -184,4 +184,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   grayscott: () => import("./grayscott.ts").then((m) => m.default),
   alphabeta: () => import("./alphabeta.ts").then((m) => m.default),
   halffloat: () => import("./halffloat.ts").then((m) => m.default),
+  vdbtree: () => import("./vdbtree.ts").then((m) => m.default),
+  retarget: () => import("./retarget.ts").then((m) => m.default),
+  lensflare: () => import("./lensflare.ts").then((m) => m.default),
+  overdraw: () => import("./overdraw.ts").then((m) => m.default),
+  corridor: () => import("./corridor.ts").then((m) => m.default),
 };

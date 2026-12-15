@@ -78,6 +78,8 @@ export const DEMO_FOR: Record<string, string> = {
   "animation.weighted-clip-crossfade": "crossfade", "physics.segment-closest-points": "segdist",
   "geometry.sutherland-hodgman-clipping": "polyclip", "rendering.agx-tone-mapping": "agx", "procedural.gray-scott-reaction-diffusion": "grayscott",
   "ai.alpha-beta-minimax": "alphabeta", "engine.half-float-packing": "halffloat",
+  "voxels.vdb-hierarchical-grid": "vdbtree", "animation.skeleton-retargeting": "retarget", "rendering.lens-flare-occlusion": "lensflare",
+  "geometry.overdraw-optimization": "overdraw", "ai.navmesh-path-corridor": "corridor",
 };
 const { cards } = await loadCards();
 const missing = Object.keys(DEMO_FOR).filter((id) => !cards.some((c) => c.id === id)); if (missing.length) { console.error("demo for unknown card", missing); process.exit(1); }

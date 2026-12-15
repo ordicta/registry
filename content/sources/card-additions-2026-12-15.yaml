@@ -1655,3 +1655,99 @@
       url: "https://learn.microsoft.com/en-us/windows/win32/direct3d10/d3d10-graphics-programming-guide-resources-float-rules"
     - title: "meshoptimizer README, vertex quantization"
       url: "https://github.com/zeux/meshoptimizer#vertex-quantization"
+- key: R332
+  date: "commit of 15 Dec 2026"
+  licence: "Apache-2.0 checked at same revision"
+  links:
+    - title: "OpenVDB Tree.h: Tree4 standard configuration"
+      url: "https://github.com/AcademySoftwareFoundation/openvdb/blob/90212f3554cfb12f8ba87060ffeb39ea336b0471/openvdb/openvdb/tree/Tree.h#L1070-L1077"
+    - title: "OpenVDB InternalNode.h: coordToOffset"
+      url: "https://github.com/AcademySoftwareFoundation/openvdb/blob/90212f3554cfb12f8ba87060ffeb39ea336b0471/openvdb/openvdb/tree/InternalNode.h#L3280-L3285"
+    - title: "OpenVDB InternalNode.h: getValue"
+      url: "https://github.com/AcademySoftwareFoundation/openvdb/blob/90212f3554cfb12f8ba87060ffeb39ea336b0471/openvdb/openvdb/tree/InternalNode.h#L1781-L1786"
+    - title: "OpenVDB InternalNode.h: setValueOn"
+      url: "https://github.com/AcademySoftwareFoundation/openvdb/blob/90212f3554cfb12f8ba87060ffeb39ea336b0471/openvdb/openvdb/tree/InternalNode.h#L1931-L1946"
+    - title: "OpenVDB RootNode.h: coordToKey"
+      url: "https://github.com/AcademySoftwareFoundation/openvdb/blob/90212f3554cfb12f8ba87060ffeb39ea336b0471/openvdb/openvdb/tree/RootNode.h#L953-L953"
+- key: R333
+  date: "paper and docs consulted 15 Dec 2026"
+  licence: "Paper and project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Ken Museth, VDB: High-resolution sparse volumes with dynamic topology (ACM Transactions on Graphics, 2013)"
+      url: "https://doi.org/10.1145/2487228.2487235"
+    - title: "OpenVDB documentation, overview"
+      url: "https://www.openvdb.org/documentation/doxygen/overview.html"
+- key: R334
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js SkeletonUtils.js: retarget options"
+      url: "https://github.com/mrdoob/three.js/blob/039934f902a4f805f9a81176b08bb0e7cf4e537f/examples/jsm/utils/SkeletonUtils.js#L39-L60"
+    - title: "three.js SkeletonUtils.js: per-bone world rotation copy and local matrix"
+      url: "https://github.com/mrdoob/three.js/blob/039934f902a4f805f9a81176b08bb0e7cf4e537f/examples/jsm/utils/SkeletonUtils.js#L112-L183"
+    - title: "three.js SkeletonUtils.js: saving bone positions"
+      url: "https://github.com/mrdoob/three.js/blob/039934f902a4f805f9a81176b08bb0e7cf4e537f/examples/jsm/utils/SkeletonUtils.js#L73-L88"
+- key: R335
+  date: "docs consulted 15 Dec 2026"
+  licence: "Project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "three.js documentation, SkeletonUtils"
+      url: "https://threejs.org/docs/pages/module-SkeletonUtils.html"
+- key: R336
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js Lensflare.js: occlusion probe"
+      url: "https://github.com/mrdoob/three.js/blob/039934f902a4f805f9a81176b08bb0e7cf4e537f/examples/jsm/objects/Lensflare.js#L253-L282"
+    - title: "three.js Lensflare.js: flare element placement"
+      url: "https://github.com/mrdoob/three.js/blob/039934f902a4f805f9a81176b08bb0e7cf4e537f/examples/jsm/objects/Lensflare.js#L286-L307"
+    - title: "three.js Lensflare.js: nine-sample visibility"
+      url: "https://github.com/mrdoob/three.js/blob/039934f902a4f805f9a81176b08bb0e7cf4e537f/examples/jsm/objects/Lensflare.js#L431-L443"
+- key: R337
+  date: "docs consulted 15 Dec 2026"
+  licence: "Project documentation and example page; text paraphrased only, no reuse assumed"
+  links:
+    - title: "three.js documentation, Lensflare"
+      url: "https://threejs.org/docs/pages/Lensflare.html"
+    - title: "three.js example, lens flares"
+      url: "https://threejs.org/examples/webgl_lensflares.html"
+- key: R338
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "meshoptimizer overdrawoptimizer.cpp: meshopt_optimizeOverdraw"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/overdrawoptimizer.cpp#L270-L333"
+    - title: "meshoptimizer overdrawoptimizer.cpp: generateHardBoundaries"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/overdrawoptimizer.cpp#L161-L188"
+    - title: "meshoptimizer overdrawoptimizer.cpp: generateSoftBoundaries"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/overdrawoptimizer.cpp#L190-L266"
+    - title: "meshoptimizer overdrawoptimizer.cpp: cluster sort value"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/overdrawoptimizer.cpp#L66-L83"
+- key: R339
+  date: "paper and docs consulted 15 Dec 2026"
+  licence: "Paper and project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Sander, Nehab and Barczak, Fast triangle reordering for vertex locality and reduced overdraw (ACM Transactions on Graphics, 2007)"
+      url: "https://doi.org/10.1145/1276377.1276489"
+    - title: "meshoptimizer README, overdraw optimization"
+      url: "https://github.com/zeux/meshoptimizer/blob/master/README.md"
+- key: R340
+  date: "commit of 15 Dec 2026"
+  licence: "Zlib checked at same revision"
+  links:
+    - title: "Recast Navigation DetourPathCorridor.cpp: movePosition"
+      url: "https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/DetourCrowd/Source/DetourPathCorridor.cpp#L439-L462"
+    - title: "Recast Navigation DetourPathCorridor.cpp: dtMergeCorridorStartMoved"
+      url: "https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/DetourCrowd/Source/DetourPathCorridor.cpp#L27-L70"
+    - title: "Recast Navigation DetourPathCorridor.cpp: optimizePathVisibility"
+      url: "https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/DetourCrowd/Source/DetourPathCorridor.cpp#L310-L341"
+    - title: "Recast Navigation DetourPathCorridor.cpp: optimizePathTopology"
+      url: "https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/DetourCrowd/Source/DetourPathCorridor.cpp#L353-L378"
+    - title: "Recast Navigation DetourPathCorridor.cpp: findCorners"
+      url: "https://github.com/recastnavigation/recastnavigation/blob/9f4ce64458dfae86e1239c525ddc219c4e9e06f1/DetourCrowd/Source/DetourPathCorridor.cpp#L251-L290"
+- key: R341
+  date: "docs consulted 15 Dec 2026"
+  licence: "Project documentation; text paraphrased only, no reuse assumed"
+  links:
+    - title: "Recast Navigation API documentation, dtPathCorridor"
+      url: "https://recastnav.com/classdtPathCorridor.html"

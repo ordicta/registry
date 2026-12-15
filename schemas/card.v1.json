@@ -407,7 +407,12 @@
             "agx",
             "grayscott",
             "alphabeta",
-            "halffloat"
+            "halffloat",
+            "vdbtree",
+            "retarget",
+            "lensflare",
+            "overdraw",
+            "corridor"
           ]
         },
         "animated": {

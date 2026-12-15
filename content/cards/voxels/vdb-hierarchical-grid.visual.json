@@ -1,0 +1,33 @@
+{
+  "id": "voxels.vdb-hierarchical-grid",
+  "generator": "content/cards/voxels/vdb-hierarchical-grid.visual.ts",
+  "generator_sha256": "5af12f05e3d6819f166a3903476952f54ed09afb5c9cced97be4c2d78a8f02bc",
+  "seed": 11,
+  "params": {
+    "grid": "512x256",
+    "levels": "8 / 32 / 128",
+    "band": 3
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A wide slice of a voxel grid holding the distance to the edge of a lumpy blob shape. Thin outlined 8 by 8 blocks follow the blob's outline in a narrow band and show the distance values as a glowing gradient. Inside the blob, large flat purple squares stand for whole 32-cell or 128-cell blocks stored as one inside value; outside, the space is split into big empty squares with no values at all. Labels give the number of leaves, tiles and the share of a dense grid that is actually stored.",
+  "domain": "voxels",
+  "hero": {
+    "file": "vdb-hierarchical-grid.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 86018
+  },
+  "thumb": {
+    "file": "vdb-hierarchical-grid.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 27180
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 22.2
+  }
+}

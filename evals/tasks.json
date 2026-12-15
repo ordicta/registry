@@ -738,5 +738,25 @@
  {
   "query": "convert 32 bit floats to 16 bit half precision to halve vertex buffer memory",
   "expect": "engine.half-float-packing"
+ },
+ {
+  "query": "store a huge sparse voxel volume with a shallow tree of fixed size blocks and constant tiles for empty or solid space",
+  "expect": "voxels.vdb-hierarchical-grid"
+ },
+ {
+  "query": "play an animation made for one character skeleton on another character with different bone lengths",
+  "expect": "animation.skeleton-retargeting"
+ },
+ {
+  "query": "fade lens flare sprites when the sun goes behind trees or buildings",
+  "expect": "rendering.lens-flare-occlusion"
+ },
+ {
+  "query": "reorder mesh triangles offline so the depth test rejects more hidden pixels and reduces overdraw",
+  "expect": "geometry.overdraw-optimization"
+ },
+ {
+  "query": "keep an agent's navmesh path valid while it gets pushed around without replanning the whole route",
+  "expect": "ai.navmesh-path-corridor"
  }
 ]

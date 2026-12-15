@@ -1,0 +1,33 @@
+{
+  "id": "rendering.lens-flare-occlusion",
+  "generator": "content/cards/rendering/lens-flare-occlusion.visual.ts",
+  "generator_sha256": "fcac66e6dc3affc82090ac46055f4270809f70f63a4d46c05955875fc3fcbcdf",
+  "seed": 5,
+  "params": {
+    "probe": "16x16",
+    "samples": 9,
+    "elements": 6
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two dusk scenes side by side, each with a sun over a dark tree line and a chain of soft coloured flare discs running from the sun through the image centre to the far side. On the left the sun is in open sky and the flares are bright. On the right the sun sits low among the branches and the flares are much fainter. A small enlarged square under each scene shows the 16 by 16 pixel probe around the sun: solid magenta on the left, magenta broken by black branches on the right, with nine orange sample dots and the visibility value printed beside it.",
+  "domain": "rendering",
+  "hero": {
+    "file": "lens-flare-occlusion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 38680
+  },
+  "thumb": {
+    "file": "lens-flare-occlusion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14496
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.2
+  }
+}

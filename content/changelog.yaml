@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: cards
+  title: "Five new cards for sparse voxel trees, retargeting, lens flares, overdraw order and path corridors"
+  detail: "New cards cover storing huge mostly empty voxel volumes in a shallow tree of fixed-size blocks with tiles for uniform space (OpenVDB), playing one skeleton's animation on another by copying world rotations and scaling the hip (three.js), fading lens flares with a tiny depth-tested occlusion probe (three.js), reordering triangles so outward-facing parts draw first to cut overdraw (meshoptimizer), and keeping a moving agent's navmesh route up to date with a path corridor (Recast Navigation). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
+  cards: [ai.navmesh-path-corridor, animation.skeleton-retargeting, geometry.overdraw-optimization, rendering.lens-flare-occlusion, voxels.vdb-hierarchical-grid]
+- date: 2026-12-15
+  kind: cards
   title: "Five new cards for polygon clipping, AgX tone mapping, reaction-diffusion patterns, alpha-beta search and half floats"
   detail: "New cards cover cutting a polygon against a convex shape edge by edge with Sutherland-Hodgman clipping (Jolt), rolling bright colours off towards white with AgX tone mapping (three.js), growing spots and stripes from two simulated chemicals with Gray-Scott reaction-diffusion (jsexp), choosing moves in turn-based games with minimax and alpha-beta pruning (Stockfish, idea only), and storing floats in 16 bits with half-precision packing (meshoptimizer). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
   cards: [ai.alpha-beta-minimax, engine.half-float-packing, geometry.sutherland-hodgman-clipping, procedural.gray-scott-reaction-diffusion, rendering.agx-tone-mapping]

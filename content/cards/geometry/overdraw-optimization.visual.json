@@ -1,0 +1,33 @@
+{
+  "id": "geometry.overdraw-optimization",
+  "generator": "content/cards/geometry/overdraw-optimization.visual.ts",
+  "generator_sha256": "ca2901d951f0328155d08b6c8d3482fedfcf20d7a35a85de765e292419590e60",
+  "seed": 4,
+  "params": {
+    "spheres": 7,
+    "threshold": 1.05,
+    "views": 24
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two heat maps of the same cluster of seven overlapping spheres seen from one angle, where brighter orange means a pixel was shaded more times. On the left, drawn in the input order with the hidden middle sphere first, the overlaps glow brightly. On the right, drawn after the overdraw reordering, most of the shape is a dim even colour. Below, bars compare the average pixel-shader runs per covered pixel over 24 viewing angles for the input order, the reordered mesh at threshold 1.05, and a run with threshold 1.0 that only uses the hard clusters.",
+  "domain": "geometry",
+  "hero": {
+    "file": "overdraw-optimization.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 33316
+  },
+  "thumb": {
+    "file": "overdraw-optimization.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12246
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.6
+  }
+}

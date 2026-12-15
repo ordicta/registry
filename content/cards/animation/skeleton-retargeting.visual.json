@@ -1,0 +1,33 @@
+{
+  "id": "animation.skeleton-retargeting",
+  "generator": "content/cards/animation/skeleton-retargeting.visual.ts",
+  "generator_sha256": "10a3c864e0c5c049845a270a5c8eac44bff25548d53ef80863d56a8c331d8796",
+  "seed": 2,
+  "params": {
+    "frames": 7,
+    "legRatio": 1.5,
+    "hipScale": 1.5
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three walking stick figures, each drawn as a faded strip of seven poses across one stride over a ground line. Left, the short purple source walker. Middle, a taller blue target made by copying the source's joint positions: its legs shrink to the source's length and its body sits at the source's height, so its proportions are lost. Right, the same tall target retargeted by copying bone rotations and scaling only the hip movement: it keeps its long legs, takes longer steps, and the orange marks under its feet show they stay in place while planted.",
+  "domain": "animation",
+  "hero": {
+    "file": "skeleton-retargeting.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41910
+  },
+  "thumb": {
+    "file": "skeleton-retargeting.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14680
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
