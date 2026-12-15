@@ -1,0 +1,31 @@
+{
+  "id": "animation.beat-synced-character-motion",
+  "generator": "content/cards/animation/beat-synced-character-motion.visual.ts",
+  "generator_sha256": "6393c6f95b39f7116880c93fefd13cec5ed44a557e80b702f65307c5d4184e52",
+  "seed": 4,
+  "params": {
+    "bpm": 100
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 9.6,
+  "stillAt": 0.5,
+  "alt": "Four characters standing on a floor with a row of beat markers below that light up in time. Just before each beat the characters lean back and rise, on the beat they squash, deeper on the first beat of each bar, and afterwards they bounce, sway or hop back. A green accent flash appears when a beat is hit, and later one character lurches sideways in a stumble after a miss.",
+  "domain": "animation",
+  "hero": {
+    "file": "beat-synced-character-motion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 20850
+  },
+  "thumb": {
+    "file": "beat-synced-character-motion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7332
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

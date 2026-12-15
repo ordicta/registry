@@ -1,0 +1,31 @@
+{
+  "id": "rendering.integer-pixel-scaling",
+  "generator": "content/cards/rendering/integer-pixel-scaling.visual.ts",
+  "generator_sha256": "32ae810f975398f92ee7dc6e4f284da7093d65dc48e3b92cbdc955b3645678fc",
+  "seed": 1,
+  "params": {
+    "native": 12
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.45,
+  "alt": "A small pixel-art character shown at native size on the left. On the right, a window outline grows and shrinks, and the character inside is scaled by the largest whole number that fits: 2, 3, 4 and 5 times, always centred, so every pixel stays a square of the same size. A small inset shows fractional scaling, where some pixel rows look thicker than others.",
+  "domain": "rendering",
+  "hero": {
+    "file": "integer-pixel-scaling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 25484
+  },
+  "thumb": {
+    "file": "integer-pixel-scaling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9674
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

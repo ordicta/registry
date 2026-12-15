@@ -1,0 +1,31 @@
+{
+  "id": "ui.phase-banner-announcements",
+  "generator": "content/cards/ui/phase-banner-announcements.visual.ts",
+  "generator_sha256": "5843d9ac217968f8c69c08faba460d3e0d0ed19079c945d04b99326f39a233a6",
+  "seed": 6,
+  "params": {
+    "queue": 4
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 16,
+  "stillAt": 0.12,
+  "alt": "A game scene with a character and a health bar. Large outlined banner text slides in from the left across a shaded band, holds, then slides out to the right, with a short gap before the next banner. One banner stays until the next arrives. When a menu window opens over the band, the band moves down to avoid it.",
+  "domain": "ui",
+  "hero": {
+    "file": "phase-banner-announcements.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 21740
+  },
+  "thumb": {
+    "file": "phase-banner-announcements.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7990
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

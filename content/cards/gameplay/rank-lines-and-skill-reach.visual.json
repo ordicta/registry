@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.rank-lines-and-skill-reach",
+  "generator": "content/cards/gameplay/rank-lines-and-skill-reach.visual.ts",
+  "generator_sha256": "374099e1ad993191c82ae3e3cdcae15406291951a03501d14fe233132fc27eb9",
+  "seed": 3,
+  "params": {
+    "ranks": 4
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.3,
+  "alt": "Two rows of four characters facing each other, numbered by rank with rank 1 at the front in the middle. The archer in rank 2 is highlighted as able to use a skill, and enemy ranks 1 and 2 glow as targets it can hit, while enemy ranks 3 and 4 stay dim. Later a skill from the back rank is shown, then an enemy in front dies and the enemies behind slide forward to close the gap.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "rank-lines-and-skill-reach.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 38196
+  },
+  "thumb": {
+    "file": "rank-lines-and-skill-reach.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 13150
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

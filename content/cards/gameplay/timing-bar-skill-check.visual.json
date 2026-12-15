@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.timing-bar-skill-check",
+  "generator": "content/cards/gameplay/timing-bar-skill-check.visual.ts",
+  "generator_sha256": "c644d35f58d76292c299cf6eebcb980bbdfde199680f09923025208a91de9834",
+  "seed": 1,
+  "params": {
+    "hits": 5
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.45,
+  "alt": "A horizontal bar with a wide green good zone and a narrow gold perfect zone in the middle, and a white marker sweeping back and forth. Each time the marker is pressed a grade appears above the bar: perfect, good or miss, with a small burst at the marker. The zones get narrower and the marker faster with each hit, and a row of result pips fills below.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "timing-bar-skill-check.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 18700
+  },
+  "thumb": {
+    "file": "timing-bar-skill-check.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 6392
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

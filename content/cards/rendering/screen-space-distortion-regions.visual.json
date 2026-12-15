@@ -1,0 +1,31 @@
+{
+  "id": "rendering.screen-space-distortion-regions",
+  "generator": "content/cards/rendering/screen-space-distortion-regions.visual.ts",
+  "generator_sha256": "124c7d77a25565d120660bbaad39230cf02c31ab5f5c6db489f699ed54455195",
+  "seed": 4,
+  "params": {
+    "regions": 3
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.3,
+  "alt": "A striped sky over grass, with a campfire on the left and a pond on the right. Above the fire the stripes shimmer and bend upward like heat haze, and inside the pond they ripple. A bright ring spreads outward from an impact in the middle, pushing the picture outward along the ring and fading as it grows.",
+  "domain": "rendering",
+  "hero": {
+    "file": "screen-space-distortion-regions.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 36576
+  },
+  "thumb": {
+    "file": "screen-space-distortion-regions.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9964
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2
+  }
+}

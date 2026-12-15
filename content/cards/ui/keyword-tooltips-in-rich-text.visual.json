@@ -1,0 +1,31 @@
+{
+  "id": "ui.keyword-tooltips-in-rich-text",
+  "generator": "content/cards/ui/keyword-tooltips-in-rich-text.visual.ts",
+  "generator_sha256": "fffb1722b0ef31c93cc948d9e4b383b2ebd8d883055ca376d9376fa84c070f8c",
+  "seed": 3,
+  "params": {
+    "keywords": 3
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.55,
+  "alt": "A parchment text panel with a sentence in which the words Burning, armour and Frost are drawn in highlight colours. A pointer moves to Burning and a tooltip opens beside it explaining the status, and that tooltip contains the word fire in a highlight colour. The pointer then moves onto fire and a second, nested tooltip explains fire damage.",
+  "domain": "ui",
+  "hero": {
+    "file": "keyword-tooltips-in-rich-text.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 33386
+  },
+  "thumb": {
+    "file": "keyword-tooltips-in-rich-text.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 11992
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
