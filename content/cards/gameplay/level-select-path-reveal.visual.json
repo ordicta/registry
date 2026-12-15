@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.level-select-path-reveal",
+  "generator": "content/cards/gameplay/level-select-path-reveal.visual.ts",
+  "generator_sha256": "db326eb8876fd5c0001c9164b7f7f1c5e42180b8fd7a196f941b69866e08198a",
+  "seed": 7,
+  "params": {
+    "nodes": 8
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 14,
+  "stillAt": 0.55,
+  "alt": "An overworld map on grass with level nodes, a shop and a castle joined by dotted paths. The hero walks from node to node. When a level is cleared it gains a star and the paths leaving it appear dot by dot. A secret path below stays hidden because the secret exit was not found, and the castle remains locked until the path to it opens.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "level-select-path-reveal.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 27348
+  },
+  "thumb": {
+    "file": "level-select-path-reveal.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9850
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

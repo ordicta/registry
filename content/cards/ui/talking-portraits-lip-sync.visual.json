@@ -1,0 +1,31 @@
+{
+  "id": "ui.talking-portraits-lip-sync",
+  "generator": "content/cards/ui/talking-portraits-lip-sync.visual.ts",
+  "generator_sha256": "c7ade9a1f73e72074bc527b8fc99186519bc6498e13819283e01f6cfee433db9",
+  "seed": 4,
+  "params": {
+    "chars": 38
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.35,
+  "alt": "A dialogue box with a bust portrait of a character on the left and text typing out letter by letter on the right. The portrait's mouth is open while a letter is being typed, closed on spaces and after punctuation, and the eyes blink now and then. Below, a strip shows each character of the line coloured as speech, space or pause, with a marker at the current character.",
+  "domain": "ui",
+  "hero": {
+    "file": "talking-portraits-lip-sync.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 28120
+  },
+  "thumb": {
+    "file": "talking-portraits-lip-sync.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9634
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

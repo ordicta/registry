@@ -1,0 +1,31 @@
+{
+  "id": "water.spring-surface-splashes",
+  "generator": "content/cards/water/spring-surface-splashes.visual.ts",
+  "generator_sha256": "0b1e1d90c7ef77d43c450aa40c521cba9247e98c0a1c1c96880be417312dbfc7",
+  "seed": 3,
+  "params": {
+    "columns": 64
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.3,
+  "alt": "A side view of a stone-lined pool. A rock falls in and pushes the surface down, throwing a crown of droplets from both sides. Waves run along the surface toward the walls and bounce back. A small wooden float bobs and tilts with the waves, and the surface slowly calms.",
+  "domain": "water",
+  "hero": {
+    "file": "spring-surface-splashes.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 16956
+  },
+  "thumb": {
+    "file": "spring-surface-splashes.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 5466
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.level-up-stat-growth",
+  "generator": "content/cards/gameplay/level-up-stat-growth.visual.ts",
+  "generator_sha256": "b663b1edf9a37fa477e41b0c262c141baedfd070a44cfc2d7a8b49af2032b367",
+  "seed": 6,
+  "params": {
+    "stats": 5
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.7,
+  "alt": "A battle results window. Experience and gold counters count up, and three party members' experience gauges fill, wrapping around with a LV UP! flash. Then a level-up panel lists one hero's stats with the gain beside each: HP +12, ATK +3, DEF +1, SPD +2, and MAG with no gain but a small mark showing the minimum-gain rule did not need it.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "level-up-stat-growth.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 31958
+  },
+  "thumb": {
+    "file": "level-up-stat-growth.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 12356
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

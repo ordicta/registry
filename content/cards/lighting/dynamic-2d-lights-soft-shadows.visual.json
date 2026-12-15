@@ -1,0 +1,31 @@
+{
+  "id": "lighting.dynamic-2d-lights-soft-shadows",
+  "generator": "content/cards/lighting/dynamic-2d-lights-soft-shadows.visual.ts",
+  "generator_sha256": "dada067b455b0ee472f7bf1a79fc803488c0216940b3de4471d709360e4b1c52",
+  "seed": 5,
+  "params": {
+    "walls": 4
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.5,
+  "alt": "A dark top-down dungeon with grey stone walls. A hero carrying a warm flickering torch walks around, lighting a pool of orange light that is blocked by walls, leaving soft-edged shadows stretching behind them. A cool blue lamp glows in the upper right. A health bar in the top-left corner stays fully bright.",
+  "domain": "lighting",
+  "hero": {
+    "file": "dynamic-2d-lights-soft-shadows.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 14684
+  },
+  "thumb": {
+    "file": "dynamic-2d-lights-soft-shadows.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 4912
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 4.1
+  }
+}

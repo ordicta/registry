@@ -1,0 +1,31 @@
+{
+  "id": "rendering.pixel-bitmap-font",
+  "generator": "content/cards/rendering/pixel-bitmap-font.visual.ts",
+  "generator_sha256": "47de649fd3563bd0f148bb8d963ba15d10d52c158445c9f0a3eceaa1d95736e3",
+  "seed": 1,
+  "params": {
+    "scale": 6
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.7,
+  "alt": "Large pixel-art text reading LEVEL CLEAR! types out letter by letter, with LEVEL in white and CLEAR in gold from an inline colour code, and +300 below. On the right, a magnified inset compares the bitmap letters, whose edges are crisp square pixels, with ordinary scaled text whose edges are blurry.",
+  "domain": "rendering",
+  "hero": {
+    "file": "pixel-bitmap-font.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 24202
+  },
+  "thumb": {
+    "file": "pixel-bitmap-font.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9278
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

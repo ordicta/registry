@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.meta-progression-unlock-tree",
+  "generator": "content/cards/gameplay/meta-progression-unlock-tree.visual.ts",
+  "generator_sha256": "e989c1fc62399d650f6a9fa3d38cdf4615e1b269ac4969b4e2069d730e302890",
+  "seed": 8,
+  "params": {
+    "nodes": 6
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 11,
+  "stillAt": 0.6,
+  "alt": "A between-runs hub with a tree of six upgrade nodes linked by lines. Owned nodes glow gold, nodes whose prerequisites are owned are lit and show a cost, and locked nodes are dark with a padlock. A wallet counter at the top drops as nodes are bought, and links light up when a node is owned. A note shows the bonuses that the next run will receive.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "meta-progression-unlock-tree.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 42766
+  },
+  "thumb": {
+    "file": "meta-progression-unlock-tree.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 14568
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

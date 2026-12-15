@@ -1,0 +1,32 @@
+{
+  "id": "gameplay.shaped-inventory-polyomino-packing",
+  "generator": "content/cards/gameplay/shaped-inventory-polyomino-packing.visual.ts",
+  "generator_sha256": "5faf5385f9548f4e3cfbd3560e78f6b50b20b80b278668b1a5ad4a43db8ce648",
+  "seed": 2,
+  "params": {
+    "cols": 7,
+    "rows": 5
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.55,
+  "alt": "A 7 by 5 grid bag holding shaped items: a vertical brown staff, a blue square, a purple T and two single-cell items. A green L-shaped item is carried by the cursor, turns a quarter turn, hovers over cells that glow green where it fits and red where it would overlap, and is dropped into a free spot.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "shaped-inventory-polyomino-packing.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 20582
+  },
+  "thumb": {
+    "file": "shaped-inventory-polyomino-packing.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8052
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

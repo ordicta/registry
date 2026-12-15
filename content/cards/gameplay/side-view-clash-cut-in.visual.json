@@ -1,0 +1,31 @@
+{
+  "id": "gameplay.side-view-clash-cut-in",
+  "generator": "content/cards/gameplay/side-view-clash-cut-in.visual.ts",
+  "generator_sha256": "c6b0dfb948db3f552ecc7551662b7fc18f52a89ee1b1cb2970b614873c627b34",
+  "seed": 6,
+  "params": {
+    "strikes": 1
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 9,
+  "stillAt": 0.5,
+  "alt": "A tactics map with small units fades into a side-view battle scene with a sky, hills and a ground strip. A blue swordsman on the left crouches, dashes toward a red enemy on the right, swings, and a burst appears at the impact with the number 14. The enemy flashes and its health bar drains, then the swordsman returns to his spot and the scene fades back to the map.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "side-view-clash-cut-in.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22380
+  },
+  "thumb": {
+    "file": "side-view-clash-cut-in.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 7450
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

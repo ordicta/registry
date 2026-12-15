@@ -1,0 +1,31 @@
+{
+  "id": "ui.springy-window-motion",
+  "generator": "content/cards/ui/springy-window-motion.visual.ts",
+  "generator_sha256": "e9184635b8901ff8b4357e662a213b4342b2edab659609bae4613483b4a5d742",
+  "seed": 2,
+  "params": {
+    "overshoot": 0.12
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 8,
+  "stillAt": 0.2,
+  "alt": "Left: a menu window pops open from small to full size, slightly overshooting and settling, its four list rows sliding in one after another, then the window closes quickly. Right: a plot of the open curve rising past 1 and settling, and the close curve falling, with the open and close durations marked.",
+  "domain": "ui",
+  "hero": {
+    "file": "springy-window-motion.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 26574
+  },
+  "thumb": {
+    "file": "springy-window-motion.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 9490
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

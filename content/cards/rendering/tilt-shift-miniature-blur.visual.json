@@ -1,0 +1,31 @@
+{
+  "id": "rendering.tilt-shift-miniature-blur",
+  "generator": "content/cards/rendering/tilt-shift-miniature-blur.visual.ts",
+  "generator_sha256": "502280be7e9fe59f775aeb8d34eaf9f5f6d2be7cda7cb182c13e1a5227df6cb9",
+  "seed": 2,
+  "params": {
+    "band": 0.18
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.5,
+  "alt": "A top-down village with houses, trees and crossing paths. A horizontal band across the middle stays sharp, while the top and bottom of the picture are blurred, more so farther from the band, so the village looks like a miniature model. The sharp band slowly moves up and down. A small HUD panel in the corner stays sharp.",
+  "domain": "rendering",
+  "hero": {
+    "file": "tilt-shift-miniature-blur.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 22146
+  },
+  "thumb": {
+    "file": "tilt-shift-miniature-blur.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 8038
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 3.6
+  }
+}
