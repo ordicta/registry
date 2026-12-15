@@ -199,4 +199,9 @@ export const DEMOS: Record<string, () => Promise<(el: HTMLElement, animated: boo
   uvatlas: () => import("./uvatlas.ts").then((m) => m.default),
   flip: () => import("./flip.ts").then((m) => m.default),
   winding: () => import("./winding.ts").then((m) => m.default),
+  mpr: () => import("./mpr.ts").then((m) => m.default),
+  loopsub: () => import("./loopsub.ts").then((m) => m.default),
+  alphacov: () => import("./alphacov.ts").then((m) => m.default),
+  surfsample: () => import("./surfsample.ts").then((m) => m.default),
+  shadowidx: () => import("./shadowidx.ts").then((m) => m.default),
 };

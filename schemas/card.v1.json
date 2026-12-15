@@ -422,7 +422,12 @@
             "vhacd",
             "uvatlas",
             "flip",
-            "winding"
+            "winding",
+            "mpr",
+            "loopsub",
+            "alphacov",
+            "surfsample",
+            "shadowidx"
           ]
         },
         "animated": {

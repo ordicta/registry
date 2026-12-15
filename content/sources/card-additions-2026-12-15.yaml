@@ -1,4 +1,4 @@
-# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters; then Freeverb comb and all-pass reverb, virtual voices and voice stealing, Bresenham lines on a grid, nine-slice scaling for UI panels, single-pass mip chain downsampling; then BSP rooms and corridors, Halton low-discrepancy sequences, matcap shading, polygon offsetting, windowed inverse-square light falloff; then Ramer-Douglas-Peucker line simplification, Chaikin corner cutting, De Casteljau's algorithm, the Kuwahara filter and single-pass barycentric wireframes; then the hierarchical timing wheel, deferred shading with a packed G-buffer, the falling-sand cellular automaton, weighted crossfades between animation clips and closest points between two line segments; then SMAA morphological anti-aliasing, approximate convex decomposition, UV atlas generation, FLIP fluid and generalised winding numbers).
+# Sources for the cards added on 15 Dec 2026 (hex-tiling, aim IK for look-at chains, distance attenuation with cones and Doppler, scene graph dirty flags, safety maps for fleeing monsters; then surface nets, EPA penetration depth, bit-packed serialization, screen-space god rays, root motion extraction; then the swept box against voxels, histogram auto exposure, split-sum image-based lighting, ping clock estimation, easing functions; then the analytic daylight sky, box-projected reflection probes, radial stick dead zones, soft particles, static k-d tree; then flow maps, curl noise, the alias method, screen-space wide lines, bump arena allocation; then hierarchical pathfinding, depth-aware bilateral upsampling, the ray-box slab test, the half-edge mesh, shape matching for soft bodies; then swing-twist decomposition, speculative contacts, constraint graph colouring, planar reflections with an oblique near plane, tetrahedral light probe interpolation; then shadow bias and normal offset, semi-implicit Euler integration, hashed string IDs, screen-space subsurface scattering, deferred command queues; then froxel volumetric fog, height-field water ripples, polygon mass properties, triangle mesh voxelisation, Catmull-Clark subdivision; then the One Euro filter, double-buffered event messages, point light cube shadows, the bounded MPMC queue, biquad filters; then Freeverb comb and all-pass reverb, virtual voices and voice stealing, Bresenham lines on a grid, nine-slice scaling for UI panels, single-pass mip chain downsampling; then BSP rooms and corridors, Halton low-discrepancy sequences, matcap shading, polygon offsetting, windowed inverse-square light falloff; then Ramer-Douglas-Peucker line simplification, Chaikin corner cutting, De Casteljau's algorithm, the Kuwahara filter and single-pass barycentric wireframes; then the hierarchical timing wheel, deferred shading with a packed G-buffer, the falling-sand cellular automaton, weighted crossfades between animation clips and closest points between two line segments; then SMAA morphological anti-aliasing, approximate convex decomposition, UV atlas generation, FLIP fluid and generalised winding numbers; then Minkowski portal refinement, Loop subdivision, alpha-test coverage preserving mipmaps, area-weighted mesh surface sampling and shadow index buffers).
 # Same layout as the research register. Every link was fetched on 15 Dec 2026; code links are pinned to the commit the card cites.
 # Licence notes cover the code only. A licence on code does not cover the paper, article or images.
 - key: R181
@@ -1983,3 +1983,105 @@
       url: "https://igl.ethz.ch/projects/winding-number/"
     - title: "Gavin Barill, Nia Dickson, Ryan Schmidt, David I.W. Levin and Alec Jacobson, Fast Winding Numbers for Soups and Clouds (ACM SIGGRAPH 2018)"
       url: "https://www.dgp.toronto.edu/projects/fast-winding-numbers/"
+- key: R362
+  date: "commit of 15 Dec 2026"
+  licence: "BSD-3-Clause checked at same revision"
+  links:
+    - title: "libccd mpr.c: ccdMPRPenetration"
+      url: "https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/mpr.c#L117-L148"
+    - title: "libccd mpr.c: discoverPortal"
+      url: "https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/mpr.c#L167-L272"
+    - title: "libccd mpr.c: refinePortal"
+      url: "https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/mpr.c#L281-L305"
+    - title: "libccd mpr.c: findPenetr"
+      url: "https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/mpr.c#L316-L352"
+    - title: "libccd mpr.c: expandPortal"
+      url: "https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/mpr.c#L472-L489"
+    - title: "libccd mpr.c: portalReachTolerance"
+      url: "https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/src/mpr.c#L519-L534"
+- key: R363
+  date: "articles consulted 15 Dec 2026"
+  licence: "repository and article pages, licence as noted for the code"
+  links:
+    - title: "Gary Snethen, XenoCollide (the original description of Minkowski portal refinement, Game Programming Gems 7)"
+      url: "https://xenocollide.snethen.com/"
+    - title: "libccd README (GJK, EPA and MPR, with usage of ccdMPRIntersect and ccdMPRPenetration)"
+      url: "https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443376c699bbc9c6d4fba8/README.md"
+- key: R364
+  date: "commit of 15 Dec 2026"
+  licence: "MPL-2.0 checked at same revision"
+  links:
+    - title: "libigl loop.cpp: edge numbering and boundary marks"
+      url: "https://github.com/libigl/libigl/blob/fef4d6da6a192c91eed6b269c3e9c420c495907a/include/igl/loop.cpp#L37-L64"
+    - title: "libigl loop.cpp: old vertex rows"
+      url: "https://github.com/libigl/libigl/blob/fef4d6da6a192c91eed6b269c3e9c420c495907a/include/igl/loop.cpp#L70-L100"
+    - title: "libigl loop.cpp: new edge vertex rows"
+      url: "https://github.com/libigl/libigl/blob/fef4d6da6a192c91eed6b269c3e9c420c495907a/include/igl/loop.cpp#L103-L124"
+    - title: "libigl loop.cpp: new topology"
+      url: "https://github.com/libigl/libigl/blob/fef4d6da6a192c91eed6b269c3e9c420c495907a/include/igl/loop.cpp#L126-L143"
+    - title: "libigl loop.cpp: repeated levels"
+      url: "https://github.com/libigl/libigl/blob/fef4d6da6a192c91eed6b269c3e9c420c495907a/include/igl/loop.cpp#L158-L167"
+- key: R365
+  date: "articles consulted 15 Dec 2026"
+  licence: "thesis and course pages, no reuse assumed"
+  links:
+    - title: "Charles Loop, Smooth Subdivision Surfaces Based on Triangles (master's thesis, University of Utah, 1987)"
+      url: "https://www.microsoft.com/en-us/research/publication/smooth-subdivision-surfaces-based-on-triangles/"
+    - title: "Matt Fisher, Subdivision surfaces notes (the reference named in the libigl source)"
+      url: "https://graphics.stanford.edu/~mdfisher/subdivision.html"
+- key: R366
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "NVTT FloatImage.cpp: alphaTestCoverage"
+      url: "https://github.com/castano/nvidia-texture-tools/blob/aeddd65f81d36d8cb7b169b469ef25156666077e/src/nvimage/FloatImage.cpp#L1379-L1422"
+    - title: "NVTT FloatImage.cpp: scaleAlphaToCoverage"
+      url: "https://github.com/castano/nvidia-texture-tools/blob/aeddd65f81d36d8cb7b169b469ef25156666077e/src/nvimage/FloatImage.cpp#L1424-L1490"
+    - title: "NVTT process_alpha_map.cpp: coverage-preserving mip loop"
+      url: "https://github.com/castano/nvidia-texture-tools/blob/aeddd65f81d36d8cb7b169b469ef25156666077e/src/nvtt/tests/process_alpha_map.cpp#L117-L140"
+- key: R367
+  date: "article consulted 15 Dec 2026"
+  licence: "article, no reuse assumed"
+  links:
+    - title: "Ignacio Castaño, Computing Alpha Mipmaps (The Witness development blog, 2010)"
+      url: "https://www.the-witness.net/news/2010/09/computing-alpha-mipmaps/"
+- key: R368
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "three.js MeshSurfaceSampler.js: build"
+      url: "https://github.com/mrdoob/three.js/blob/2f17eb319bd73a9b6ad6cbec61abccea3f726f23/examples/jsm/math/MeshSurfaceSampler.js#L94-L154"
+    - title: "three.js MeshSurfaceSampler.js: _sampleFaceIndex"
+      url: "https://github.com/mrdoob/three.js/blob/2f17eb319bd73a9b6ad6cbec61abccea3f726f23/examples/jsm/math/MeshSurfaceSampler.js#L189-L194"
+    - title: "three.js MeshSurfaceSampler.js: _binarySearch"
+      url: "https://github.com/mrdoob/three.js/blob/2f17eb319bd73a9b6ad6cbec61abccea3f726f23/examples/jsm/math/MeshSurfaceSampler.js#L196-L228"
+    - title: "three.js MeshSurfaceSampler.js: _sampleFace"
+      url: "https://github.com/mrdoob/three.js/blob/2f17eb319bd73a9b6ad6cbec61abccea3f726f23/examples/jsm/math/MeshSurfaceSampler.js#L230-L311"
+- key: R369
+  date: "article consulted 15 Dec 2026"
+  licence: "example page, licence as noted for the code"
+  links:
+    - title: "three.js example, instancing scatter (flowers placed on a mesh with MeshSurfaceSampler)"
+      url: "https://threejs.org/examples/webgl_instancing_scatter.html"
+- key: R370
+  date: "commit of 15 Dec 2026"
+  licence: "MIT checked at same revision"
+  links:
+    - title: "meshoptimizer indexgenerator.cpp: generateShadowBuffer"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/indexgenerator.cpp#L311-L337"
+    - title: "meshoptimizer indexgenerator.cpp: VertexHasher"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/indexgenerator.cpp#L46-L61"
+    - title: "meshoptimizer indexgenerator.cpp: hashLookup"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/indexgenerator.cpp#L211-L235"
+    - title: "meshoptimizer indexgenerator.cpp: meshopt_generateShadowIndexBuffer"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/indexgenerator.cpp#L530-L542"
+    - title: "meshoptimizer meshoptimizer.h: shadow index buffer API notes"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/src/meshoptimizer.h#L128-L135"
+    - title: "meshoptimizer README.md: Shadow indexing"
+      url: "https://github.com/zeux/meshoptimizer/blob/67a14bf4845963b35b67f857234ab3baf62260d9/README.md#L161-L181"
+- key: R371
+  date: "article consulted 15 Dec 2026"
+  licence: "documentation site, licence as noted for the code"
+  links:
+    - title: "meshoptimizer documentation site"
+      url: "https://meshoptimizer.org/"

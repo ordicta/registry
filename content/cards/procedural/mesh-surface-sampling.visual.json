@@ -1,0 +1,32 @@
+{
+  "id": "procedural.mesh-surface-sampling",
+  "generator": "content/cards/procedural/mesh-surface-sampling.visual.ts",
+  "generator_sha256": "c9cc3feccb798ae98e240d8fa2693f05df6d302fcf51119bde84f651083081e2",
+  "seed": 3,
+  "params": {
+    "triangles": 48,
+    "points": 1800
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two copies of the same flat triangle mesh side by side, with very thin triangles packed on the left of each and wide ones on the right, and 1800 orange dots scattered on each. Left, labelled area-weighted: the dots are spread evenly across the whole mesh. Right, labelled same chance per triangle: the thin triangles on the left are crowded with dots and the wide ones on the right are sparse.",
+  "domain": "procedural",
+  "hero": {
+    "file": "mesh-surface-sampling.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 182128
+  },
+  "thumb": {
+    "file": "mesh-surface-sampling.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 61904
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 1
+  }
+}

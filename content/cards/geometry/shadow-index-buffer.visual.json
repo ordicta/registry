@@ -1,0 +1,33 @@
+{
+  "id": "geometry.shadow-index-buffer",
+  "generator": "content/cards/geometry/shadow-index-buffer.visual.ts",
+  "generator_sha256": "3f67e4c5afb0da7aa8e770e600a413e7cc6d1f8b459e41a8cb76468b72bd66fb",
+  "seed": 1,
+  "params": {
+    "quads": "5 x 4",
+    "vertices": 80,
+    "positions": 30
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two copies of a 5 by 4 grid of square cells split into triangles. Left, labelled original index buffer, 80 vertices: every grid corner has a small cluster of up to four orange dots, one per cell that touches it. Right, labelled shadow index buffer, 30 vertices: each corner has a single blue dot. Below each, the number of vertex loads through a 16-entry cache, 80 and 30.",
+  "domain": "geometry",
+  "hero": {
+    "file": "shadow-index-buffer.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 53218
+  },
+  "thumb": {
+    "file": "shadow-index-buffer.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 21314
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}

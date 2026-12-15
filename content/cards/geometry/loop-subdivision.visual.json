@@ -1,0 +1,32 @@
+{
+  "id": "geometry.loop-subdivision",
+  "generator": "content/cards/geometry/loop-subdivision.visual.ts",
+  "generator_sha256": "0817f8e7ab9f5731833bc5cf810d8000f708315e5de77e6b4ef6dac42a18b68b",
+  "seed": 1,
+  "params": {
+    "input": "cube, 12 triangles",
+    "levels": 3
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Four shaded meshes in a row on a dark background, each with thin orange edges. The first is a cube made of 12 triangles. The second, after one Loop step, has 48 triangles and already looks like a faceted rounded box. The third has 192 triangles and the fourth 768, and both are smooth rounded blobs that sit well inside the faint outline of the original cube drawn around each one.",
+  "domain": "geometry",
+  "hero": {
+    "file": "loop-subdivision.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 62946
+  },
+  "thumb": {
+    "file": "loop-subdivision.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 18258
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 9.2
+  }
+}

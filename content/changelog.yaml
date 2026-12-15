@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-15
   kind: cards
+  title: "Five new cards for MPR collision, Loop subdivision, alpha coverage mipmaps, mesh surface sampling and shadow index buffers"
+  detail: "New cards cover testing two convex shapes for overlap and depth by pushing a portal through their Minkowski difference towards the origin (libccd), smoothing triangle meshes by splitting each triangle in four and averaging with fixed weights (libigl), keeping alpha-tested foliage from thinning with distance by scaling each mip level's alpha to the top level's coverage (NVIDIA Texture Tools), scattering points evenly over a mesh by choosing triangles by area from a running total (three.js), and giving shadow and depth passes a second index buffer that merges vertices sharing a position (meshoptimizer). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
+  cards: [geometry.loop-subdivision, geometry.shadow-index-buffer, physics.minkowski-portal-refinement, procedural.mesh-surface-sampling, rendering.alpha-coverage-mipmaps]
+- date: 2026-12-15
+  kind: cards
   title: "Five new cards for SMAA anti-aliasing, convex decomposition, UV atlases, FLIP fluid and winding numbers"
   detail: "New cards cover smoothing jagged edges after rendering by finding edges, measuring each edge run and blending with one neighbour (SMAA), splitting a concave mesh into a handful of convex hulls for collision by voxelising, splitting and merging (V-HACD), growing, flattening and packing charts into a non-overlapping texture atlas for lightmaps (xatlas), simulating splashy liquid with particles that carry velocity and a grid that removes compression (Ten Minute Physics), and testing inside or outside on meshes with holes by summing signed angles (libigl). Each card cites the upstream code at a pinned commit and has its own diagram, demo and rendered visual."
   cards: [geometry.approximate-convex-decomposition, geometry.generalised-winding-numbers, physics.flip-fluid, rendering.smaa-morphological-antialiasing, tooling.uv-atlas-generation]

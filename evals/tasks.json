@@ -798,5 +798,25 @@
  {
   "query": "decide if a point is inside a broken mesh with gaps",
   "expect": "geometry.generalised-winding-numbers"
+ },
+ {
+  "query": "check if two convex shapes overlap with support functions using a portal in the Minkowski difference",
+  "expect": "physics.minkowski-portal-refinement"
+ },
+ {
+  "query": "smooth a low poly triangle mesh by splitting each triangle into four",
+  "expect": "geometry.loop-subdivision"
+ },
+ {
+  "query": "alpha tested leaves disappear in the distance because of mipmaps",
+  "expect": "rendering.alpha-coverage-mipmaps"
+ },
+ {
+  "query": "scatter random points evenly across the surface of a triangle mesh weighted by triangle area",
+  "expect": "procedural.mesh-surface-sampling"
+ },
+ {
+  "query": "separate index buffer for shadow map rendering that merges vertices with the same position",
+  "expect": "geometry.shadow-index-buffer"
  }
 ]

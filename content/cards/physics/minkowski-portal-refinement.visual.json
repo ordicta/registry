@@ -1,0 +1,33 @@
+{
+  "id": "physics.minkowski-portal-refinement",
+  "generator": "content/cards/physics/minkowski-portal-refinement.visual.ts",
+  "generator_sha256": "8ef405506bd3db1fc69b175696b04a364db3b38958af2bd964eee83f82126259",
+  "seed": 4,
+  "params": {
+    "a_sides": 6,
+    "b": "box 1.6 x 0.9",
+    "b_offset": "1.15, 0.55"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, a blue hexagon and a purple box that overlap at the hexagon's upper right, with a short orange arrow showing how far the box must move to separate. Right, their Minkowski difference drawn as a large grey convex outline with a white cross at the origin inside it, the inside point v0 joined to the origin by a dashed line, a faint orange segment for the first portal and a bright blue final portal on the boundary just beyond the origin, labelled with the depth, 0.58.",
+  "domain": "physics",
+  "hero": {
+    "file": "minkowski-portal-refinement.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 31272
+  },
+  "thumb": {
+    "file": "minkowski-portal-refinement.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 10808
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.2
+  }
+}

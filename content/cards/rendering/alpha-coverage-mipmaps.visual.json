@@ -1,0 +1,34 @@
+{
+  "id": "rendering.alpha-coverage-mipmaps",
+  "generator": "content/cards/rendering/alpha-coverage-mipmaps.visual.ts",
+  "generator_sha256": "a31b887f791552954a686ec5fe460aad508573d4035afdbb3e3c22fc5f447761",
+  "seed": 7,
+  "params": {
+    "size": 128,
+    "threshold": 0.5,
+    "search_steps": 10,
+    "scale_range": "0 to 4"
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two rows of five green leafy cut-outs on a dark background, each drawn at the size of its mip level and enlarged with square pixels. Top row, ordinary mipmaps: the leaves get thinner from left to right, the middle copy keeps only a few blocks and the last two are empty, with coverage falling from 14 percent to 0. Bottom row, coverage kept: the same levels stay filled with blocky leaves, labelled 15 percent, and 13 percent for the 2-pixel level.",
+  "domain": "rendering",
+  "hero": {
+    "file": "alpha-coverage-mipmaps.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 41128
+  },
+  "thumb": {
+    "file": "alpha-coverage-mipmaps.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 16686
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.3
+  }
+}
