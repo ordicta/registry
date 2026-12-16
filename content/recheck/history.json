@@ -13,5 +13,49 @@
    "vegetation.procedural-tree"
   ],
   "stale_cards": []
+ },
+ {
+  "date": "2026-12-16",
+  "kind": "recheck",
+  "refs": 3538,
+  "broken": [],
+  "moved": [
+   "ai.llm-agent-reflex-modes-and-actions",
+   "atmosphere.temporal-cloud-reprojection",
+   "atmosphere.volumetric-clouds",
+   "ecs.change-detection",
+   "engine.bump-arena-allocator",
+   "engine.floating-origin-rebasing",
+   "engine.hashed-string-ids",
+   "engine.hot-reload",
+   "engine.shareable-state-codes",
+   "engine.swiss-table-hash-map",
+   "geometry.cluster-lod-dag",
+   "geometry.ray-box-slab-test",
+   "lighting.restir",
+   "networking.bit-packing-serialization",
+   "networking.deterministic-lockstep",
+   "networking.token-routed-udp-relay",
+   "physics.banked-turn-flight-control",
+   "physics.fixed-step-flight-physics",
+   "physics.spatial-hash-grid",
+   "rendering.draw-call-sort-keys",
+   "rendering.froxel-volumetric-fog",
+   "rendering.multi-draw-batching",
+   "rendering.node-graph-material-compiler",
+   "rendering.octahedral-impostors",
+   "rendering.screen-space-god-rays",
+   "rendering.screen-space-reflections",
+   "rendering.sdf-text",
+   "terrain.cdlod-quadtree",
+   "ui.immediate-mode-ui",
+   "vegetation.grass-blade-fields",
+   "vegetation.procedural-tree"
+  ],
+  "stale_cards": [
+   "atmosphere.temporal-cloud-reprojection",
+   "engine.floating-origin-rebasing",
+   "rendering.screen-space-god-rays"
+  ]
  }
 ]

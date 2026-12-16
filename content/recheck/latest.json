@@ -1,104 +1,344 @@
 {
- "date": "2026-12-14",
- "refs": 1365,
- "repos": 102,
- "repos_moved_on": 9,
+ "date": "2026-12-16",
+ "refs": 3538,
+ "repos": 263,
+ "repos_moved_on": 49,
  "broken": [],
  "moved": [
   {
-   "card": "ai.behaviour-trees",
-   "repo": "BehaviorTree/BehaviorTree.CPP",
-   "path": "src/bt_factory.cpp",
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/action_manager.js",
    "lines": [
-    659,
-    709
+    85,
+    125
    ],
-   "pinned": "1cdc824e832d9499d34d46442c9207c026ac23e3",
-   "head": "4a4d1ca18c2fba690e950ec2ef0a883c49162346",
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
    "state": "changed"
   },
   {
-   "card": "ai.behaviour-trees",
-   "repo": "BehaviorTree/BehaviorTree.CPP",
-   "path": "src/bt_factory.cpp",
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/action_manager.js",
    "lines": [
-    739,
-    752
+    1,
+    59
    ],
-   "pinned": "1cdc824e832d9499d34d46442c9207c026ac23e3",
-   "head": "4a4d1ca18c2fba690e950ec2ef0a883c49162346",
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
    "state": "changed"
   },
   {
-   "card": "ai.behaviour-trees",
-   "repo": "BehaviorTree/BehaviorTree.CPP",
-   "path": "src/bt_factory.cpp",
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/action_manager.js",
    "lines": [
-    787,
-    836
+    126,
+    175
    ],
-   "pinned": "1cdc824e832d9499d34d46442c9207c026ac23e3",
-   "head": "4a4d1ca18c2fba690e950ec2ef0a883c49162346",
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
    "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/agent.js",
+   "lines": [
+    233,
+    244
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/agent.js",
+   "lines": [
+    362,
+    382
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/agent.js",
+   "lines": [
+    488,
+    528
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/agent.js",
+   "lines": [
+    254,
+    289
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/agent.js",
+   "lines": [
+    444,
+    453
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/agent.js",
+   "lines": [
+    299,
+    343
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/coder.js",
+   "lines": [
+    31,
+    85
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/coder.js",
+   "lines": [
+    159,
+    214
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/coder.js",
+   "lines": [
+    116,
+    156
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/coder.js",
+   "lines": [
+    87,
+    114
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/modes.js",
+   "lines": [
+    90,
+    139
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/modes.js",
+   "lines": [
+    306,
+    347
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/modes.js",
+   "lines": [
+    361,
+    379
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/modes.js",
+   "lines": [
+    399,
+    445
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/agent/modes.js",
+   "lines": [
+    24,
+    83
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "ai.llm-agent-reflex-modes-and-actions",
+   "repo": "mindcraft-bots/mindcraft",
+   "path": "src/models/prompter.js",
+   "lines": [
+    206,
+    262
+   ],
+   "pinned": "e1c1fc3ffa481506c2445fc639e16dba504b5920",
+   "head": "a678dd2a9a63a701b5b6de41af6f2fc021310947",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.temporal-cloud-reprojection",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/cloud-history.ts",
+   "lines": [
+    23,
+    42
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "atmosphere.temporal-cloud-reprojection",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/cloud-raymarch-pass.ts",
+   "lines": [
+    36,
+    54
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "atmosphere.temporal-cloud-reprojection",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/cloud-resolve-shader.ts",
+   "lines": [
+    166,
+    249
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "atmosphere.temporal-cloud-reprojection",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/cloud-resolve-shader.ts",
+   "lines": [
+    112,
+    150
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "atmosphere.temporal-cloud-reprojection",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/cloud-resolve-shader.ts",
+   "lines": [
+    29,
+    48
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "atmosphere.temporal-cloud-reprojection",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/cloud-resolve-shader.ts",
+   "lines": [
+    92,
+    96
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "atmosphere.temporal-cloud-reprojection",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/cloud-resolve-shader.ts",
+   "lines": [
+    59,
+    80
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "atmosphere.temporal-cloud-reprojection",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/cloud-sampling.ts",
+   "lines": [
+    103,
+    119
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
   },
   {
    "card": "atmosphere.volumetric-clouds",
    "repo": "corporateshark/lightweightvk_ai",
    "path": "samples/001_GrassField.cpp",
    "lines": [
-    1893,
-    1941
+    2852,
+    2885
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
-   "state": "changed"
-  },
-  {
-   "card": "atmosphere.volumetric-clouds",
-   "repo": "corporateshark/lightweightvk_ai",
-   "path": "samples/001_GrassField.cpp",
-   "lines": [
-    2476,
-    2494
-   ],
-   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
-   "state": "changed"
-  },
-  {
-   "card": "atmosphere.volumetric-clouds",
-   "repo": "corporateshark/lightweightvk_ai",
-   "path": "samples/001_GrassField.cpp",
-   "lines": [
-    2583,
-    2591
-   ],
-   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
-   "state": "changed"
-  },
-  {
-   "card": "atmosphere.volumetric-clouds",
-   "repo": "corporateshark/lightweightvk_ai",
-   "path": "samples/001_GrassField.cpp",
-   "lines": [
-    2640,
-    2645
-   ],
-   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
-   "state": "changed"
-  },
-  {
-   "card": "atmosphere.volumetric-clouds",
-   "repo": "corporateshark/lightweightvk_ai",
-   "path": "samples/001_GrassField.cpp",
-   "lines": [
-    2733,
-    2790
-   ],
-   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
@@ -110,7 +350,7 @@
     2800
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
@@ -118,11 +358,47 @@
    "repo": "corporateshark/lightweightvk_ai",
    "path": "samples/001_GrassField.cpp",
    "lines": [
-    2852,
-    2885
+    2640,
+    2645
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    2733,
+    2790
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    1893,
+    1941
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    2476,
+    2494
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
@@ -134,7 +410,7 @@
     7369
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
@@ -146,139 +422,979 @@
     8812
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
+   "card": "atmosphere.volumetric-clouds",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    2583,
+    2591
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "ecs.change-detection",
+   "repo": "bevyengine/bevy",
+   "path": "crates/bevy_ecs/src/change_detection/tick.rs",
+   "lines": [
+    53,
+    74
+   ],
+   "pinned": "4d5e1f4335f4fb457019688229cf229ba055eadf",
+   "head": "79896718fc4828751632b065e2c05da762d55c5a",
+   "state": "changed"
+  },
+  {
+   "card": "ecs.change-detection",
+   "repo": "bevyengine/bevy",
+   "path": "crates/bevy_ecs/src/change_detection/tick.rs",
+   "lines": [
+    294,
+    307
+   ],
+   "pinned": "4d5e1f4335f4fb457019688229cf229ba055eadf",
+   "head": "79896718fc4828751632b065e2c05da762d55c5a",
+   "state": "changed"
+  },
+  {
+   "card": "ecs.change-detection",
+   "repo": "bevyengine/bevy",
+   "path": "crates/bevy_ecs/src/change_detection/tick.rs",
+   "lines": [
+    77,
+    91
+   ],
+   "pinned": "4d5e1f4335f4fb457019688229cf229ba055eadf",
+   "head": "79896718fc4828751632b065e2c05da762d55c5a",
+   "state": "changed"
+  },
+  {
+   "card": "engine.bump-arena-allocator",
+   "repo": "fitzgen/bumpalo",
+   "path": "src/lib.rs",
+   "lines": [
+    1357,
+    1418
+   ],
+   "pinned": "0e6b2b525c00c2b3768eb2aa12bbfded9bb77ce2",
+   "head": "0d53af1430f6f0ccd2e9c04c9d8ca2aea5f4b951",
+   "state": "changed"
+  },
+  {
+   "card": "engine.bump-arena-allocator",
+   "repo": "fitzgen/bumpalo",
+   "path": "src/lib.rs",
+   "lines": [
+    1238,
+    1330
+   ],
+   "pinned": "0e6b2b525c00c2b3768eb2aa12bbfded9bb77ce2",
+   "head": "0d53af1430f6f0ccd2e9c04c9d8ca2aea5f4b951",
+   "state": "changed"
+  },
+  {
+   "card": "engine.bump-arena-allocator",
+   "repo": "fitzgen/bumpalo",
+   "path": "src/lib.rs",
+   "lines": [
+    502,
+    523
+   ],
+   "pinned": "0e6b2b525c00c2b3768eb2aa12bbfded9bb77ce2",
+   "head": "0d53af1430f6f0ccd2e9c04c9d8ca2aea5f4b951",
+   "state": "changed"
+  },
+  {
+   "card": "engine.bump-arena-allocator",
+   "repo": "fitzgen/bumpalo",
+   "path": "src/lib.rs",
+   "lines": [
+    809,
+    831
+   ],
+   "pinned": "0e6b2b525c00c2b3768eb2aa12bbfded9bb77ce2",
+   "head": "0d53af1430f6f0ccd2e9c04c9d8ca2aea5f4b951",
+   "state": "changed"
+  },
+  {
+   "card": "engine.floating-origin-rebasing",
+   "repo": "felixpy/tailfin",
+   "path": "src/app/create-flight.ts",
+   "lines": [
+    281,
+    288
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "engine.floating-origin-rebasing",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/cloud-history.ts",
+   "lines": [
+    54,
+    58
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "engine.floating-origin-rebasing",
+   "repo": "felixpy/tailfin",
+   "path": "src/atmosphere/flight-precipitation.ts",
+   "lines": [
+    35,
+    43
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "engine.floating-origin-rebasing",
+   "repo": "felixpy/tailfin",
+   "path": "src/simulation/fixed-wing.ts",
+   "lines": [
+    251,
+    261
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hashed-string-ids",
+   "repo": "skypjack/entt",
+   "path": "src/entt/config/config.h",
+   "lines": [
+    40,
+    43
+   ],
+   "pinned": "1dcd7aab6548786f7672ff578639188bd2f0d837",
+   "head": "ace774301958a876175cf65e6987f8c9a922788a",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    1266,
+    1285
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    2696,
+    2750
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    1567,
+    1601
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    2764,
+    2785
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    2556,
+    2603
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    2256,
+    2304
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    2605,
+    2640
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    2498,
+    2554
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    2411,
+    2429
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.hot-reload",
+   "repo": "FyroxEngine/Fyrox",
+   "path": "fyrox-impl/src/engine/mod.rs",
+   "lines": [
+    2642,
+    2694
+   ],
+   "pinned": "ab0bc08d4fbd22c6463242f66fc60c6b2481582c",
+   "head": "6121577a064428bea84429ffafc8e573d019445c",
+   "state": "changed"
+  },
+  {
+   "card": "engine.shareable-state-codes",
+   "repo": "felixpy/tailfin",
+   "path": "src/navigation/flight-code.ts",
+   "lines": [
+    73,
+    80
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "engine.shareable-state-codes",
+   "repo": "felixpy/tailfin",
+   "path": "src/navigation/flight-code.ts",
+   "lines": [
+    178,
+    207
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "engine.shareable-state-codes",
+   "repo": "felixpy/tailfin",
+   "path": "src/navigation/flight-code.ts",
+   "lines": [
+    33,
+    71
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "engine.shareable-state-codes",
+   "repo": "felixpy/tailfin",
+   "path": "src/navigation/flight-code.ts",
+   "lines": [
+    82,
+    87
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "engine.shareable-state-codes",
+   "repo": "felixpy/tailfin",
+   "path": "src/navigation/flight-code.ts",
+   "lines": [
+    19,
+    31
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "engine.shareable-state-codes",
+   "repo": "felixpy/tailfin",
+   "path": "tests/flyby.test.ts",
+   "lines": [
+    294,
+    300
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "engine.shareable-state-codes",
+   "repo": "felixpy/tailfin",
+   "path": "tests/flyby.test.ts",
+   "lines": [
+    112,
+    130
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "engine.swiss-table-hash-map",
+   "repo": "abseil/abseil-cpp",
+   "path": "absl/container/internal/raw_hash_set.h",
+   "lines": [
+    2162,
+    2202
+   ],
+   "pinned": "6dc8cb17acfd29f4e9af004f86121b000bf742ab",
+   "head": "f6fe6530cb2625bdad59f16a4902e5aa62445b84",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
    "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    904,
+    940
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    1064,
+    1090
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    1404,
+    1459
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    53,
+    76
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    1157,
+    1187
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    1560,
+    1596
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    1323,
+    1369
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    2258,
+    2308
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    2781,
+    2814
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    3810,
+    3833
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    6392,
+    6428
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    6432,
+    6446
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    1103,
+    1120
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.cluster-lod-dag",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/pipelines/MeshletDrawingPipeline.js",
+   "lines": [
+    1463,
+    1473
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "geometry.ray-box-slab-test",
+   "repo": "mrdoob/three.js",
+   "path": "src/objects/Mesh.js",
+   "lines": [
+    275,
+    290
+   ],
+   "pinned": "ede1556b8c9f2f5332fa8ccf9be2254db3b54d93",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.restir",
+   "repo": "bevyengine/bevy",
+   "path": "crates/bevy_solari/src/realtime/initial_path.wesl",
+   "lines": [
+    295,
+    336
+   ],
+   "pinned": "477989b499decacf02fc2ad42d44ac87582ff893",
+   "head": "79896718fc4828751632b065e2c05da762d55c5a",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.restir",
+   "repo": "bevyengine/bevy",
+   "path": "crates/bevy_solari/src/realtime/mod.rs",
+   "lines": [
+    244,
+    250
+   ],
+   "pinned": "477989b499decacf02fc2ad42d44ac87582ff893",
+   "head": "79896718fc4828751632b065e2c05da762d55c5a",
+   "state": "changed"
+  },
+  {
+   "card": "lighting.restir",
+   "repo": "bevyengine/bevy",
+   "path": "crates/bevy_solari/src/realtime/mod.rs",
+   "lines": [
+    120,
+    141
+   ],
+   "pinned": "477989b499decacf02fc2ad42d44ac87582ff893",
+   "head": "79896718fc4828751632b065e2c05da762d55c5a",
+   "state": "changed"
+  },
+  {
+   "card": "networking.bit-packing-serialization",
+   "repo": "mas-bandwidth/serialize",
+   "path": "serialize.h",
+   "lines": [
+    402,
+    422
+   ],
+   "pinned": "584fd93c109f2bbbc54ca5192b4580c237d8df15",
+   "head": "77a516fc70df9af0cc505174c7dcd596825399dd",
+   "state": "changed"
+  },
+  {
+   "card": "networking.bit-packing-serialization",
+   "repo": "mas-bandwidth/serialize",
+   "path": "serialize.h",
+   "lines": [
+    500,
+    511
+   ],
+   "pinned": "584fd93c109f2bbbc54ca5192b4580c237d8df15",
+   "head": "77a516fc70df9af0cc505174c7dcd596825399dd",
+   "state": "changed"
+  },
+  {
+   "card": "networking.bit-packing-serialization",
+   "repo": "mas-bandwidth/serialize",
+   "path": "serialize.h",
+   "lines": [
+    1654,
+    1766
+   ],
+   "pinned": "584fd93c109f2bbbc54ca5192b4580c237d8df15",
+   "head": "77a516fc70df9af0cc505174c7dcd596825399dd",
+   "state": "changed"
+  },
+  {
+   "card": "networking.bit-packing-serialization",
+   "repo": "mas-bandwidth/serialize",
+   "path": "serialize.h",
+   "lines": [
+    223,
+    230
+   ],
+   "pinned": "584fd93c109f2bbbc54ca5192b4580c237d8df15",
+   "head": "77a516fc70df9af0cc505174c7dcd596825399dd",
+   "state": "changed"
+  },
+  {
+   "card": "networking.bit-packing-serialization",
+   "repo": "mas-bandwidth/serialize",
+   "path": "serialize.h",
+   "lines": [
+    1296,
+    1320
+   ],
+   "pinned": "584fd93c109f2bbbc54ca5192b4580c237d8df15",
+   "head": "77a516fc70df9af0cc505174c7dcd596825399dd",
+   "state": "changed"
+  },
+  {
+   "card": "networking.bit-packing-serialization",
+   "repo": "mas-bandwidth/serialize",
+   "path": "serialize.h",
    "lines": [
     658,
-    706
+    685
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "584fd93c109f2bbbc54ca5192b4580c237d8df15",
+   "head": "77a516fc70df9af0cc505174c7dcd596825399dd",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "card": "networking.bit-packing-serialization",
+   "repo": "mas-bandwidth/serialize",
+   "path": "serialize.h",
    "lines": [
-    710,
-    742
+    1055,
+    1063
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "584fd93c109f2bbbc54ca5192b4580c237d8df15",
+   "head": "77a516fc70df9af0cc505174c7dcd596825399dd",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
-   "lines": [
-    852,
-    900
-   ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
-   "state": "changed"
-  },
-  {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "card": "networking.bit-packing-serialization",
+   "repo": "mas-bandwidth/serialize",
+   "path": "serialize.h",
    "lines": [
     902,
-    955
+    910
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "584fd93c109f2bbbc54ca5192b4580c237d8df15",
+   "head": "77a516fc70df9af0cc505174c7dcd596825399dd",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "card": "networking.bit-packing-serialization",
+   "repo": "mas-bandwidth/serialize",
+   "path": "serialize.h",
    "lines": [
-    967,
-    1003
+    1434,
+    1464
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "584fd93c109f2bbbc54ca5192b4580c237d8df15",
+   "head": "77a516fc70df9af0cc505174c7dcd596825399dd",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "card": "networking.deterministic-lockstep",
+   "repo": "openfrontio/OpenFrontIO",
+   "path": "src/client/ClientGameRunner.ts",
    "lines": [
-    1007,
-    1065
+    1313,
+    1338
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "c2452ed24238ede7525fd623bdb33a49562eefbd",
+   "head": "1d2cbbe123fb73b2908232c7a34cd30821eada8f",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "card": "networking.deterministic-lockstep",
+   "repo": "openfrontio/OpenFrontIO",
+   "path": "src/client/ClientGameRunner.ts",
    "lines": [
-    1067,
-    1104
+    1417,
+    1430
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "c2452ed24238ede7525fd623bdb33a49562eefbd",
+   "head": "1d2cbbe123fb73b2908232c7a34cd30821eada8f",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "card": "networking.deterministic-lockstep",
+   "repo": "openfrontio/OpenFrontIO",
+   "path": "src/server/GameServer.ts",
    "lines": [
-    1239,
-    1258
+    2857,
+    2876
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "c2452ed24238ede7525fd623bdb33a49562eefbd",
+   "head": "1d2cbbe123fb73b2908232c7a34cd30821eada8f",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "card": "networking.deterministic-lockstep",
+   "repo": "openfrontio/OpenFrontIO",
+   "path": "src/server/GameServer.ts",
    "lines": [
-    1274,
-    1313
+    2926,
+    2942
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "c2452ed24238ede7525fd623bdb33a49562eefbd",
+   "head": "1d2cbbe123fb73b2908232c7a34cd30821eada8f",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "card": "networking.deterministic-lockstep",
+   "repo": "openfrontio/OpenFrontIO",
+   "path": "src/server/GameServer.ts",
    "lines": [
-    1372,
-    1388
+    2816,
+    2855
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "c2452ed24238ede7525fd623bdb33a49562eefbd",
+   "head": "1d2cbbe123fb73b2908232c7a34cd30821eada8f",
    "state": "changed"
   },
   {
-   "card": "lighting.voxel-cone-tracing",
-   "repo": "mrdoob/three.js",
-   "path": "examples/jsm/lighting/vxgi/VXGIVolume.js",
+   "card": "networking.deterministic-lockstep",
+   "repo": "openfrontio/OpenFrontIO",
+   "path": "src/server/GameServer.ts",
    "lines": [
-    1396,
-    1440
+    1531,
+    1546
    ],
-   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
-   "head": "f5438f1ad4aa0ac8eb35f1358f0643dffa67faae",
+   "pinned": "c2452ed24238ede7525fd623bdb33a49562eefbd",
+   "head": "1d2cbbe123fb73b2908232c7a34cd30821eada8f",
+   "state": "changed"
+  },
+  {
+   "card": "networking.deterministic-lockstep",
+   "repo": "openfrontio/OpenFrontIO",
+   "path": "src/server/GameServer.ts",
+   "lines": [
+    1994,
+    2027
+   ],
+   "pinned": "c2452ed24238ede7525fd623bdb33a49562eefbd",
+   "head": "1d2cbbe123fb73b2908232c7a34cd30821eada8f",
+   "state": "changed"
+  },
+  {
+   "card": "networking.token-routed-udp-relay",
+   "repo": "EmbarkStudios/quilkin",
+   "path": "src/net/cluster.rs",
+   "lines": [
+    1032,
+    1076
+   ],
+   "pinned": "c21e795e0cfa3076cf604ad6ec5b5d31dd1e42c0",
+   "head": "7b219868edc5eadac8c1d46f4c352cb781beffe7",
+   "state": "changed"
+  },
+  {
+   "card": "networking.token-routed-udp-relay",
+   "repo": "EmbarkStudios/quilkin",
+   "path": "src/net/cluster.rs",
+   "lines": [
+    35,
+    89
+   ],
+   "pinned": "c21e795e0cfa3076cf604ad6ec5b5d31dd1e42c0",
+   "head": "7b219868edc5eadac8c1d46f4c352cb781beffe7",
+   "state": "changed"
+  },
+  {
+   "card": "networking.token-routed-udp-relay",
+   "repo": "EmbarkStudios/quilkin",
+   "path": "src/net/cluster.rs",
+   "lines": [
+    493,
+    516
+   ],
+   "pinned": "c21e795e0cfa3076cf604ad6ec5b5d31dd1e42c0",
+   "head": "7b219868edc5eadac8c1d46f4c352cb781beffe7",
+   "state": "changed"
+  },
+  {
+   "card": "networking.token-routed-udp-relay",
+   "repo": "EmbarkStudios/quilkin",
+   "path": "src/net/cluster.rs",
+   "lines": [
+    882,
+    901
+   ],
+   "pinned": "c21e795e0cfa3076cf604ad6ec5b5d31dd1e42c0",
+   "head": "7b219868edc5eadac8c1d46f4c352cb781beffe7",
+   "state": "changed"
+  },
+  {
+   "card": "networking.token-routed-udp-relay",
+   "repo": "EmbarkStudios/quilkin",
+   "path": "src/net/cluster.rs",
+   "lines": [
+    366,
+    399
+   ],
+   "pinned": "c21e795e0cfa3076cf604ad6ec5b5d31dd1e42c0",
+   "head": "7b219868edc5eadac8c1d46f4c352cb781beffe7",
+   "state": "changed"
+  },
+  {
+   "card": "networking.token-routed-udp-relay",
+   "repo": "EmbarkStudios/quilkin",
+   "path": "src/net/cluster.rs",
+   "lines": [
+    446,
+    455
+   ],
+   "pinned": "c21e795e0cfa3076cf604ad6ec5b5d31dd1e42c0",
+   "head": "7b219868edc5eadac8c1d46f4c352cb781beffe7",
+   "state": "changed"
+  },
+  {
+   "card": "networking.token-routed-udp-relay",
+   "repo": "EmbarkStudios/quilkin",
+   "path": "src/net/cluster.rs",
+   "lines": [
+    609,
+    649
+   ],
+   "pinned": "c21e795e0cfa3076cf604ad6ec5b5d31dd1e42c0",
+   "head": "7b219868edc5eadac8c1d46f4c352cb781beffe7",
+   "state": "changed"
+  },
+  {
+   "card": "networking.token-routed-udp-relay",
+   "repo": "EmbarkStudios/quilkin",
+   "path": "src/net/cluster.rs",
+   "lines": [
+    816,
+    845
+   ],
+   "pinned": "c21e795e0cfa3076cf604ad6ec5b5d31dd1e42c0",
+   "head": "7b219868edc5eadac8c1d46f4c352cb781beffe7",
+   "state": "changed"
+  },
+  {
+   "card": "physics.banked-turn-flight-control",
+   "repo": "felixpy/tailfin",
+   "path": "src/config/flight-profiles.ts",
+   "lines": [
+    69,
+    78
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "physics.banked-turn-flight-control",
+   "repo": "felixpy/tailfin",
+   "path": "src/simulation/lateral-control.ts",
+   "lines": [
+    52,
+    70
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "physics.banked-turn-flight-control",
+   "repo": "felixpy/tailfin",
+   "path": "src/simulation/lateral-control.ts",
+   "lines": [
+    72,
+    100
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "physics.banked-turn-flight-control",
+   "repo": "felixpy/tailfin",
+   "path": "src/simulation/lateral-control.ts",
+   "lines": [
+    101,
+    109
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "physics.banked-turn-flight-control",
+   "repo": "felixpy/tailfin",
+   "path": "src/simulation/lateral-control.ts",
+   "lines": [
+    20,
+    44
+   ],
+   "pinned": "522c6550e0181cd64bef41434d4a724f6037a105",
+   "head": "e2657eb5ff35d0496da327ee2622bd157b9dbe47",
+   "state": "changed"
+  },
+  {
+   "card": "physics.fixed-step-flight-physics",
+   "repo": "FableFlightTeam/FableFlight",
+   "path": "src/game/frame.rs",
+   "lines": [
+    362,
+    392
+   ],
+   "pinned": "9f4b559d958e424503527ac725749a83d8c00e62",
+   "head": "23dcfe3d658e1cb943e87df42d9a35ad1d65f6a4",
+   "state": "changed"
+  },
+  {
+   "card": "physics.fixed-step-flight-physics",
+   "repo": "FableFlightTeam/FableFlight",
+   "path": "src/game/frame.rs",
+   "lines": [
+    335,
+    348
+   ],
+   "pinned": "9f4b559d958e424503527ac725749a83d8c00e62",
+   "head": "23dcfe3d658e1cb943e87df42d9a35ad1d65f6a4",
+   "state": "changed"
+  },
+  {
+   "card": "physics.spatial-hash-grid",
+   "repo": "liabru/matter-js",
+   "path": "src/collision/Grid.js",
+   "lines": [
+    229,
+    251
+   ],
+   "pinned": "ff01209be07b74f89219efafc6eeb4dc55b607e9",
+   "head": "b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5",
    "state": "changed"
   },
   {
@@ -306,27 +1422,399 @@
    "state": "changed"
   },
   {
-   "card": "physics.spatial-hash-grid",
-   "repo": "liabru/matter-js",
-   "path": "src/collision/Grid.js",
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx_p.h",
    "lines": [
-    229,
-    251
+    5009,
+    5035
    ],
-   "pinned": "ff01209be07b74f89219efafc6eeb4dc55b607e9",
-   "head": "b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5",
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
    "state": "changed"
   },
   {
-   "card": "rendering.octahedral-impostors",
-   "repo": "corporateshark/lightweightvk_ai",
-   "path": "samples/001_GrassField.cpp",
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx_p.h",
    "lines": [
-    4465,
-    4481
+    1477,
+    1511
    ],
-   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx_p.h",
+   "lines": [
+    4688,
+    4708
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx_p.h",
+   "lines": [
+    1726,
+    1741
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx_p.h",
+   "lines": [
+    1617,
+    1667
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx_p.h",
+   "lines": [
+    1443,
+    1474
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx_p.h",
+   "lines": [
+    1669,
+    1724
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx.cpp",
+   "lines": [
+    1988,
+    2001
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx.cpp",
+   "lines": [
+    1785,
+    1824
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx.cpp",
+   "lines": [
+    1865,
+    1875
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx.cpp",
+   "lines": [
+    1664,
+    1711
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx.cpp",
+   "lines": [
+    1914,
+    1927
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.draw-call-sort-keys",
+   "repo": "bkaradzic/bgfx",
+   "path": "src/bgfx.cpp",
+   "lines": [
+    1732,
+    1739
+   ],
+   "pinned": "885f53c938896cda9623203a9c02569284453794",
+   "head": "0187103491781a1c240b4fab9aa00665cafac61e",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.froxel-volumetric-fog",
+   "repo": "godotengine/godot",
+   "path": "servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl",
+   "lines": [
+    318,
+    323
+   ],
+   "pinned": "2940f7956aa0a23e7486bacfb6182b2b65f6825a",
+   "head": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.froxel-volumetric-fog",
+   "repo": "godotengine/godot",
+   "path": "servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl",
+   "lines": [
+    328,
+    362
+   ],
+   "pinned": "2940f7956aa0a23e7486bacfb6182b2b65f6825a",
+   "head": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.froxel-volumetric-fog",
+   "repo": "godotengine/godot",
+   "path": "servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl",
+   "lines": [
+    261,
+    264
+   ],
+   "pinned": "2940f7956aa0a23e7486bacfb6182b2b65f6825a",
+   "head": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.froxel-volumetric-fog",
+   "repo": "godotengine/godot",
+   "path": "servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl",
+   "lines": [
+    802,
+    813
+   ],
+   "pinned": "2940f7956aa0a23e7486bacfb6182b2b65f6825a",
+   "head": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.froxel-volumetric-fog",
+   "repo": "godotengine/godot",
+   "path": "servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl",
+   "lines": [
+    833,
+    852
+   ],
+   "pinned": "2940f7956aa0a23e7486bacfb6182b2b65f6825a",
+   "head": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.froxel-volumetric-fog",
+   "repo": "godotengine/godot",
+   "path": "servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl",
+   "lines": [
+    432,
+    439
+   ],
+   "pinned": "2940f7956aa0a23e7486bacfb6182b2b65f6825a",
+   "head": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.froxel-volumetric-fog",
+   "repo": "godotengine/godot",
+   "path": "servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl",
+   "lines": [
+    224,
+    228
+   ],
+   "pinned": "2940f7956aa0a23e7486bacfb6182b2b65f6825a",
+   "head": "4e91a806c8bd3b28659ab27f64f79a7e8697b58c",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.multi-draw-batching",
+   "repo": "mrdoob/three.js",
+   "path": "src/objects/BatchedMesh.js",
+   "lines": [
+    1628,
+    1687
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.multi-draw-batching",
+   "repo": "mrdoob/three.js",
+   "path": "src/objects/BatchedMesh.js",
+   "lines": [
+    1689,
+    1740
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.multi-draw-batching",
+   "repo": "mrdoob/three.js",
+   "path": "src/objects/BatchedMesh.js",
+   "lines": [
+    1742,
+    1775
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.multi-draw-batching",
+   "repo": "mrdoob/three.js",
+   "path": "src/objects/BatchedMesh.js",
+   "lines": [
+    1780,
+    1839
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.node-graph-material-compiler",
+   "repo": "mrdoob/three.js",
+   "path": "src/nodes/core/NodeBuilder.js",
+   "lines": [
+    2322,
+    2358
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.node-graph-material-compiler",
+   "repo": "mrdoob/three.js",
+   "path": "src/nodes/core/NodeBuilder.js",
+   "lines": [
+    3190,
+    3222
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.node-graph-material-compiler",
+   "repo": "mrdoob/three.js",
+   "path": "src/nodes/core/NodeBuilder.js",
+   "lines": [
+    4089,
+    4132
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.node-graph-material-compiler",
+   "repo": "mrdoob/three.js",
+   "path": "src/nodes/core/NodeBuilder.js",
+   "lines": [
+    2916,
+    2970
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.node-graph-material-compiler",
+   "repo": "mrdoob/three.js",
+   "path": "src/nodes/core/NodeBuilder.js",
+   "lines": [
+    3128,
+    3179
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.node-graph-material-compiler",
+   "repo": "mrdoob/three.js",
+   "path": "src/nodes/core/NodeBuilder.js",
+   "lines": [
+    3956,
+    4012
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.node-graph-material-compiler",
+   "repo": "mrdoob/three.js",
+   "path": "src/nodes/core/NodeBuilder.js",
+   "lines": [
+    2489,
+    2515
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.node-graph-material-compiler",
+   "repo": "mrdoob/three.js",
+   "path": "src/renderers/webgpu/nodes/WGSLNodeBuilder.js",
+   "lines": [
+    2290,
+    2306
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.node-graph-material-compiler",
+   "repo": "mrdoob/three.js",
+   "path": "src/renderers/webgpu/nodes/WGSLNodeBuilder.js",
+   "lines": [
+    2570,
+    2598
+   ],
+   "pinned": "61de141e9c36721b1a339eb497f3b9f6a9d68bdb",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
    "state": "changed"
   },
   {
@@ -338,7 +1826,7 @@
     153
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
@@ -350,7 +1838,7 @@
     289
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
@@ -358,11 +1846,11 @@
    "repo": "corporateshark/lightweightvk_ai",
    "path": "samples/001_GrassField.cpp",
    "lines": [
-    4675,
-    4727
+    4465,
+    4481
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
@@ -374,7 +1862,19 @@
     4620
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    4675,
+    4727
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
@@ -386,7 +1886,7 @@
     8024
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
    "state": "changed"
   },
   {
@@ -398,7 +1898,31 @@
     8068
    ],
    "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
-   "head": "07b5d3c0d9074598ac764b941dfb5f868fc7d503",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "SamG-Coder/ProcThreeTree",
+   "path": "src/impostor.js",
+   "lines": [
+    12,
+    38
+   ],
+   "pinned": "b50623b6e55085abba9e2a9d97c7e3e65eb26c4c",
+   "head": "255c8568de9326f328588ce5be78ea827061c4a4",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.octahedral-impostors",
+   "repo": "SamG-Coder/ProcThreeTree",
+   "path": "src/impostor.js",
+   "lines": [
+    39,
+    64
+   ],
+   "pinned": "b50623b6e55085abba9e2a9d97c7e3e65eb26c4c",
+   "head": "255c8568de9326f328588ce5be78ea827061c4a4",
    "state": "changed"
   },
   {
@@ -410,7 +1934,511 @@
     184
    ],
    "pinned": "b50623b6e55085abba9e2a9d97c7e3e65eb26c4c",
-   "head": "33bc436d0e555c9f73a86585f663b07fb98b8978",
+   "head": "255c8568de9326f328588ce5be78ea827061c4a4",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.screen-space-god-rays",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/shaders/GodRaysShader.js",
+   "lines": [
+    119,
+    188
+   ],
+   "pinned": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "rendering.screen-space-god-rays",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/shaders/GodRaysShader.js",
+   "lines": [
+    241,
+    246
+   ],
+   "pinned": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "rendering.screen-space-god-rays",
+   "repo": "mrdoob/three.js",
+   "path": "examples/jsm/shaders/GodRaysShader.js",
+   "lines": [
+    7,
+    22
+   ],
+   "pinned": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "moved-or-deleted"
+  },
+  {
+   "card": "rendering.screen-space-god-rays",
+   "repo": "mrdoob/three.js",
+   "path": "examples/webgl_postprocessing_godrays.html",
+   "lines": [
+    268,
+    275
+   ],
+   "pinned": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.screen-space-god-rays",
+   "repo": "mrdoob/three.js",
+   "path": "examples/webgl_postprocessing_godrays.html",
+   "lines": [
+    233,
+    237
+   ],
+   "pinned": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.screen-space-god-rays",
+   "repo": "mrdoob/three.js",
+   "path": "examples/webgl_postprocessing_godrays.html",
+   "lines": [
+    318,
+    366
+   ],
+   "pinned": "beab9e845f9e5ae11d648f55b24a0e910b56a85a",
+   "head": "29ae03c773c8c39005aca64ab68302eb2bc0c141",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.screen-space-reflections",
+   "repo": "bevyengine/bevy",
+   "path": "crates/bevy_pbr/src/ssr.wesl",
+   "lines": [
+    149,
+    191
+   ],
+   "pinned": "477989b499decacf02fc2ad42d44ac87582ff893",
+   "head": "79896718fc4828751632b065e2c05da762d55c5a",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.sdf-text",
+   "repo": "Chlumsky/msdfgen",
+   "path": "core/edge-segments.cpp",
+   "lines": [
+    508,
+    527
+   ],
+   "pinned": "ec84cd53590bb114c5a7fa4fe7be5adafec6276a",
+   "head": "32bd963d1377f107805ca7ab2b729ca54e0285fb",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.sdf-text",
+   "repo": "Chlumsky/msdfgen",
+   "path": "core/edge-segments.cpp",
+   "lines": [
+    173,
+    185
+   ],
+   "pinned": "ec84cd53590bb114c5a7fa4fe7be5adafec6276a",
+   "head": "32bd963d1377f107805ca7ab2b729ca54e0285fb",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.sdf-text",
+   "repo": "Chlumsky/msdfgen",
+   "path": "core/render-sdf.cpp",
+   "lines": [
+    70,
+    92
+   ],
+   "pinned": "ec84cd53590bb114c5a7fa4fe7be5adafec6276a",
+   "head": "32bd963d1377f107805ca7ab2b729ca54e0285fb",
+   "state": "changed"
+  },
+  {
+   "card": "rendering.sdf-text",
+   "repo": "Chlumsky/msdfgen",
+   "path": "core/render-sdf.cpp",
+   "lines": [
+    122,
+    144
+   ],
+   "pinned": "ec84cd53590bb114c5a7fa4fe7be5adafec6276a",
+   "head": "32bd963d1377f107805ca7ab2b729ca54e0285fb",
+   "state": "changed"
+  },
+  {
+   "card": "terrain.cdlod-quadtree",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    1211,
+    1233
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "terrain.cdlod-quadtree",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    5391,
+    5403
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "terrain.cdlod-quadtree",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    5411,
+    5455
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "terrain.cdlod-quadtree",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    103,
+    107
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "terrain.cdlod-quadtree",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    827,
+    835
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "terrain.cdlod-quadtree",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    7589,
+    7589
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "terrain.cdlod-quadtree",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    8305,
+    8306
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "ui.immediate-mode-ui",
+   "repo": "ocornut/imgui",
+   "path": "backends/imgui_impl_vulkan.cpp",
+   "lines": [
+    30,
+    36
+   ],
+   "pinned": "f81df82ba56d69b58adf881525f1f0ca980c3677",
+   "head": "23d6ea12104aa5e08583ff18841b27f7a545a328",
+   "state": "changed"
+  },
+  {
+   "card": "ui.immediate-mode-ui",
+   "repo": "ocornut/imgui",
+   "path": "backends/imgui_impl_vulkan.cpp",
+   "lines": [
+    541,
+    548
+   ],
+   "pinned": "f81df82ba56d69b58adf881525f1f0ca980c3677",
+   "head": "23d6ea12104aa5e08583ff18841b27f7a545a328",
+   "state": "changed"
+  },
+  {
+   "card": "ui.immediate-mode-ui",
+   "repo": "ocornut/imgui",
+   "path": "backends/imgui_impl_vulkan.cpp",
+   "lines": [
+    1047,
+    1082
+   ],
+   "pinned": "f81df82ba56d69b58adf881525f1f0ca980c3677",
+   "head": "23d6ea12104aa5e08583ff18841b27f7a545a328",
+   "state": "changed"
+  },
+  {
+   "card": "ui.immediate-mode-ui",
+   "repo": "ocornut/imgui",
+   "path": "backends/imgui_impl_vulkan.cpp",
+   "lines": [
+    1205,
+    1229
+   ],
+   "pinned": "f81df82ba56d69b58adf881525f1f0ca980c3677",
+   "head": "23d6ea12104aa5e08583ff18841b27f7a545a328",
+   "state": "changed"
+  },
+  {
+   "card": "ui.immediate-mode-ui",
+   "repo": "ocornut/imgui",
+   "path": "backends/imgui_impl_vulkan.cpp",
+   "lines": [
+    99,
+    105
+   ],
+   "pinned": "f81df82ba56d69b58adf881525f1f0ca980c3677",
+   "head": "23d6ea12104aa5e08583ff18841b27f7a545a328",
+   "state": "changed"
+  },
+  {
+   "card": "ui.immediate-mode-ui",
+   "repo": "ocornut/imgui",
+   "path": "backends/imgui_impl_vulkan.cpp",
+   "lines": [
+    1415,
+    1425
+   ],
+   "pinned": "f81df82ba56d69b58adf881525f1f0ca980c3677",
+   "head": "23d6ea12104aa5e08583ff18841b27f7a545a328",
+   "state": "changed"
+  },
+  {
+   "card": "ui.immediate-mode-ui",
+   "repo": "ocornut/imgui",
+   "path": "backends/imgui_impl_vulkan.cpp",
+   "lines": [
+    1495,
+    1528
+   ],
+   "pinned": "f81df82ba56d69b58adf881525f1f0ca980c3677",
+   "head": "23d6ea12104aa5e08583ff18841b27f7a545a328",
+   "state": "changed"
+  },
+  {
+   "card": "ui.immediate-mode-ui",
+   "repo": "ocornut/imgui",
+   "path": "backends/imgui_impl_vulkan.cpp",
+   "lines": [
+    1546,
+    1563
+   ],
+   "pinned": "f81df82ba56d69b58adf881525f1f0ca980c3677",
+   "head": "23d6ea12104aa5e08583ff18841b27f7a545a328",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    3151,
+    3204
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    3243,
+    3299
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    3346,
+    3398
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    3464,
+    3514
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    7601,
+    7607
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "corporateshark/lightweightvk_ai",
+   "path": "samples/001_GrassField.cpp",
+   "lines": [
+    8436,
+    8457
+   ],
+   "pinned": "e077457f78351d70b6c51c20d8af9a565775c576",
+   "head": "952f518cc2138486b36155f128c88077a9f9b000",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    465,
+    492
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    411,
+    428
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    205,
+    222
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    620,
+    626
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    261,
+    275
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    60,
+    114
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    551,
+    590
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    673,
+    705
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    123,
+    164
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
+   "state": "changed"
+  },
+  {
+   "card": "vegetation.grass-blade-fields",
+   "repo": "maxliebscher/WeedsJS",
+   "path": "src/grass.js",
+   "lines": [
+    15,
+    58
+   ],
+   "pinned": "538864c34746df720b21ff773b566e55bbe3af21",
+   "head": "4e6fc33749e5a6da406ee3bfa9797bad91082bd3",
    "state": "changed"
   },
   {
@@ -422,7 +2450,7 @@
     172
    ],
    "pinned": "b50623b6e55085abba9e2a9d97c7e3e65eb26c4c",
-   "head": "33bc436d0e555c9f73a86585f663b07fb98b8978",
+   "head": "255c8568de9326f328588ce5be78ea827061c4a4",
    "state": "changed"
   },
   {
@@ -434,11 +2462,15 @@
     1332
    ],
    "pinned": "b50623b6e55085abba9e2a9d97c7e3e65eb26c4c",
-   "head": "33bc436d0e555c9f73a86585f663b07fb98b8978",
+   "head": "255c8568de9326f328588ce5be78ea827061c4a4",
    "state": "changed"
   }
  ],
- "stale_cards": [],
+ "stale_cards": [
+  "atmosphere.temporal-cloud-reprojection",
+  "engine.floating-origin-rebasing",
+  "rendering.screen-space-god-rays"
+ ],
  "meaning": {
   "broken": "the pinned lines no longer verify at the pinned commit (repo or file gone); the card needs fixing",
   "changed": "upstream edited the cited lines after the pinned commit; the card is still accurate for its commit but may be behind upstream",
