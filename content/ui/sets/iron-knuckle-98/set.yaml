@@ -1,0 +1,207 @@
+id: iron-knuckle-98
+title: Iron Knuckle '98
+archetype: Retro 3D arcade fighter
+tagline: Brushed cobalt-steel bevels, electric arcade gold timers, crimson draining life bars and crisp
+  frame-data training strips for 1v1 fighting play.
+style: retro-3d
+genres:
+  - fighting
+platforms:
+  - playstation
+  - pc
+  - handheld
+era: 2000s
+view: side-on
+palette:
+  bg: "#0F172A"
+  surface: "#24324A"
+  ink: "#F8FAFC"
+  accent: "#FACC15"
+  danger: "#EF4444"
+typography:
+  display: Heavy italic chamfered arcade display sans with subtle metallic bevel highlights
+  body: Bold condensed uppercase sans for fighter names, league tiers and lobby states
+  numeric: Oversized high-contrast tabular numerals for round timer, combo counters and frame advantage
+layout_notes:
+  - Anchor mirrored life bars, round orbs and the central countdown timer tightly along the top 14% edge so
+    jumping fighters never collide visually with HUD chrome.
+  - Use a delayed trailing crimson damage segment behind fast yellow health drains so players immediately
+    judge combo damage bursts.
+  - Keep frame-data and input-history strips cleanly toggleable and colour-coded (blue startup, red active,
+    green/red frame advantage) in training rooms.
+cards:
+  - ui.draining-health-bars
+  - ui.phase-banner-announcements
+  - ui.toast-notifications-stack
+  - ui.springy-window-motion
+  - ui.title-screen-and-menu-flow
+  - ui.bevelled-windows-and-pointer-cursor
+  - ui.accessibility-tree-updates
+concepts:
+  - look.silhouette
+  - look.motion-trails
+  - motion.turn-response
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-21
+  generator: Ordicta Visual Pipeline (Nano Banana)
+  notes: Original clean-room retro-3D arcade fighting game UI concept created for the Ordicta Subsystem Registry.
+strip:
+  file: strip.a83e56e47263.160.webp
+  width: 1420
+  height: 160
+  sha256: a83e56e47263b11022a5b6250e0508f6206e11db5f02cd3c0b2cbb6b603f10ce
+  storage: assets
+screens:
+  - id: character-select
+    label: Arcade Fighter Select
+    type: character-select
+    summary: Classic fighting roster screen centring a 4x3 twelve-fighter portrait grid between flanking 1P and 2P
+      retro-3D character stances, fighting-style tags and a bottom stage selector.
+    elements:
+      - Bold electric-gold "SELECT YOUR FIGHTER" banner crowning the central 4x3 character grid
+      - Flanking 1P ("RENZO — KICKBOXING BRAWLER") and 2P ("VERA — ACROBATIC STRIKER") dynamic 3D stances with
+        distinct player colour frames
+      - High-contrast 1P and 2P cursor badges preventing overlap confusion when both players hover the same
+        cell
+      - 'Compact bottom stage preview bar displaying current arena ("STAGE: SKYLINE ROOFTOP") and Random toggle'
+    ux_notes:
+      - Differentiate 1P and 2P cursors by corner tab position as well as colour so mirror picks remain
+        readable immediately.
+      - Load fighter stances asynchronously on hover without stalling cursor movement across the grid.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.springy-window-motion
+      - ui.bevelled-windows-and-pointer-cursor
+    image:
+      file: character-select.efa15d24ed8b.1920.webp
+      file_960: character-select.efa15d24ed8b.960.webp
+      file_480: character-select.efa15d24ed8b.480.webp
+      width: 1920
+      height: 1080
+      sha256: efa15d24ed8b50d3f1ff2092986899ab48e2ab6754c9fba54d10efc4d0b18b95
+      alt: Iron Knuckle 98 fighter select screen with a 4x3 portrait grid flanked by 1P Renzo and 2P Vera and a
+        bottom stage selector bar.
+      storage: assets
+  - id: battle-hud
+    label: Sunset Rooftop Battle HUD
+    type: hud
+    summary: Classic 1v1 side-on fighting HUD combining mirrored yellow-over-crimson draining health bars, central
+      round timer and win orbs, combo counter callout and dual bottom super gauges.
+    elements:
+      - Mirrored skewed health bars draining inward toward the central "84" round timer with trailing crimson
+        damage catch-up
+      - Crisp round-win pips nested directly under each fighter's nameplate for instant match-point clarity
+      - Punchy left-side "6 HIT COMBO!" callout popping cleanly in the upper-left negative space
+      - Bottom-corner dual-segmented electric-blue "MAX SUPER" resource gauges anchored away from low kicks
+    ux_notes:
+      - Drain health inward toward the timer so both players read critical low health in the exact centre of
+        the top bar without scanning wide corners.
+      - Give combo callouts a crisp spring scale-in and fast fade after hitstun ends so text never lingers
+        over neutral footsies.
+    cards:
+      - ui.draining-health-bars
+      - ui.phase-banner-announcements
+      - ui.springy-window-motion
+    image:
+      file: battle-hud.34cc787215ad.1920.webp
+      file_960: battle-hud.34cc787215ad.960.webp
+      file_480: battle-hud.34cc787215ad.480.webp
+      width: 1920
+      height: 1080
+      sha256: 34cc787215ad53be6904f55f6e0164b94ff9c156c617e8c2a557925a9aa3240f
+      alt: Iron Knuckle 98 1v1 rooftop battle HUD with mirrored draining health bars, 84 round timer, 6 Hit Combo
+        callout and bottom Max Super gauges.
+      storage: assets
+  - id: lobby
+    label: Online Arcade Cabinet Lobby
+    type: lobby
+    summary: Eight-station online fighter room listing player ranks, portraits, colour-coded ping bars and match
+      queue states beside a Match Rules card and bold gold Ready button.
+    elements:
+      - Eight numbered station rows displaying fighter portrait, player handle, league emblem, signal ping
+        bars and queue state badge
+      - Clear status distinction between "MATCH IN PROGRESS", "NEXT UP" and "SPECTATING"
+      - Right-side compact Match Rules summary ("FIRST TO 3 · 99s · RANDOM STAGE") locked against accidental
+        mid-queue edits
+      - High-contrast electric-gold "READY" call-to-action anchored bottom-right
+    ux_notes:
+      - Pair numeric ping (ms) or clear bar counts with rollback/connection indicators before match lock-in so
+        players spot unstable links early.
+      - Keep queue order visually obvious so waiting players know exactly how many sets remain before their
+        turn.
+    cards:
+      - ui.toast-notifications-stack
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.title-screen-and-menu-flow
+    image:
+      file: lobby.cfa12124bce3.1920.webp
+      file_960: lobby.cfa12124bce3.960.webp
+      file_480: lobby.cfa12124bce3.480.webp
+      width: 1920
+      height: 1080
+      sha256: cfa12124bce3b2d1f65eca7fb39a1315b8a5b304128219d2757e7ce3b28066f1
+      alt: Iron Knuckle 98 online arcade lobby listing eight player stations with rank badges, ping bars, match
+        rules panel and Ready button.
+      storage: assets
+  - id: records
+    label: Arcade Ranked Records & Ladder
+    type: records
+    summary: Striped metallic ranked leaderboard pairing Global/Friends/Character filter tabs and an eight-row
+      ladder table with a right-hand player summary and win-rate donut chart.
+    elements:
+      - Top three-tab filter bar switching between GLOBAL, FRIENDS and CHARACTER ladders cleanly
+      - Striped metallic leaderboard table showing Rank, Player, Main Fighter icon, League Tier, Win Rate and
+        active Streak
+      - Right-hand personal profile card featuring a clear "68% WIN" (476W / 224L) donut visualization and
+        top-ranked main fighter
+      - Tabular right-aligned numeric columns ensuring percentages and streaks scan vertically without drift
+    ux_notes:
+      - Always pin the player's own rank row or summary card alongside global top ranks so the screen feels
+        personally actionable immediately.
+      - Allow jumping directly from any leaderboard row into that player's recent public replay list.
+    cards:
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.accessibility-tree-updates
+    image:
+      file: records.df2a809bf736.1920.webp
+      file_960: records.df2a809bf736.960.webp
+      file_480: records.df2a809bf736.480.webp
+      width: 1920
+      height: 1080
+      sha256: df2a809bf736673c6efda10441b52d329b6ad74de3f65896245327e5df278eb2
+      alt: Iron Knuckle 98 ranked records screen with Global, Friends and Character tabs, eight-row metallic
+        leaderboard and 68% win-rate summary card.
+      storage: assets
+  - id: tutorial
+    label: Combo Trial & Frame Data Dojo
+    type: tutorial
+    summary: Geometric grid training dojo overlaying a left vertical input history rail, a top-right four-step
+      Combo Trial checklist and a bottom colour-coded startup/active/advantage frame bar.
+    elements:
+      - Left vertical scrolling input-history column pairing crisp directional arrows with button icons for
+        execution diagnosis
+      - Top-right "COMBO TRIAL 04" checklist lighting up each completed link in real time with checkmarks
+      - Bottom horizontal frame-data strip breaking every move into Startup (6F), Active (3F) and Hit
+        Advantage (+4 ON HIT)
+      - Neutral high-contrast geometric dojo grid making spacing distances and hitboxes effortless to judge
+    ux_notes:
+      - Highlight each combo step immediately as it connects and reset cleanly on drop so learners isolate
+        which link timed out.
+      - Colour-code frame bars AND print signed integers (+4 / -2) so frame advantage reads unambiguously at a
+        glance.
+    cards:
+      - ui.draining-health-bars
+      - ui.toast-notifications-stack
+      - ui.accessibility-tree-updates
+    image:
+      file: tutorial.ea7929a36607.1920.webp
+      file_960: tutorial.ea7929a36607.960.webp
+      file_480: tutorial.ea7929a36607.480.webp
+      width: 1920
+      height: 1080
+      sha256: ea7929a36607ec5b73b787a061cceec4300381c24ada9ac6749fc385133a86d6
+      alt: Iron Knuckle 98 combo trial training screen with left input history strip, top-right Combo Trial 04
+        checklist and bottom frame-advantage bar.
+      storage: assets

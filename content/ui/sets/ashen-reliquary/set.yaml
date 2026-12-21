@@ -1,0 +1,206 @@
+id: ashen-reliquary
+title: Ashen Reliquary
+archetype: Dark gothic action RPG
+tagline: Weathered iron hairline frames, obsidian ledger panels, bone-ivory classical serif and oxidized gold
+  accents for moody dark-fantasy menus.
+style: dark-gritty
+genres:
+  - rpg
+  - action-adventure
+platforms:
+  - pc
+  - playstation
+  - xbox
+era: 2020s
+view: third-person
+palette:
+  bg: "#0C0B0E"
+  surface: "#18161C"
+  ink: "#E7E0D2"
+  accent: "#C59A5B"
+  danger: "#A63434"
+typography:
+  display: Classical engraved serif in wide-tracked uppercase for headings and chapter banners
+  body: Clean understated humanist serif/sans in bone-ivory over deep ash panels
+  numeric: Crisp tabular numerals for playtime, levels, optical focal length and exposure offsets
+layout_notes:
+  - Use restrained negative space and 1px weathered-iron hairline frames so atmospheric lighting and character
+    silhouettes remain dominant.
+  - Pair oxidized-gold active borders with subtle inner glow so focused slots read immediately in low-key
+    scenes without breaking mood.
+  - Require explicit confirmation holds or secondary dialogs before destructive save-slot deletion while
+    keeping navigation silent and weighty.
+cards:
+  - ui.title-screen-and-menu-flow
+  - ui.bevelled-windows-and-pointer-cursor
+  - ui.nine-slice-scaling
+  - ui.keyword-tooltips-in-rich-text
+  - ui.phase-banner-announcements
+  - ui.springy-window-motion
+  - ui.accessibility-tree-updates
+concepts:
+  - look.surface-finish
+  - look.depth
+  - look.silhouette
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-21
+  generator: Ordicta Visual Pipeline (Nano Banana)
+  notes: Original clean-room dark-gritty gothic action-RPG UI concept created for the Ordicta Subsystem Registry.
+strip:
+  file: strip.0e6fc5eb940f.160.webp
+  width: 1420
+  height: 160
+  sha256: 0e6fc5eb940fb384d46f928aeab7d78cb8b96f604acbe8b59fe9edd27a78e172
+  storage: assets
+screens:
+  - id: save-load
+    label: Sanctuary Save & Load Ledger
+    type: save-load
+    summary: Centred obsidian save-slot ledger floating over a dark gothic sanctuary, presenting three distinct
+      character slots with location thumbnails, levels, playtimes and Load/Copy/Delete prompts.
+    elements:
+      - Three vertically stacked save rows pairing atmospheric location thumbnails with character name, level,
+        zone and playtime
+      - Oxidized-gold hairline highlight clearly separating the active slot ("VESPER — LVL 64") from inactive
+        and empty rows
+      - Cleanly differentiated empty-slot placeholder communicating available capacity without clutter
+      - Bottom controller/keyboard action bar separating LOAD and COPY from destructive DELETE
+    ux_notes:
+      - Show zone name, thumbnail and cumulative playtime together so players never overwrite or delete the
+        wrong campaign.
+      - Require a hold-to-confirm or confirmation modal on DELETE and never default focus to the destructive
+        option.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.nine-slice-scaling
+    image:
+      file: save-load.870cddf22bc8.1920.webp
+      file_960: save-load.870cddf22bc8.960.webp
+      file_480: save-load.870cddf22bc8.480.webp
+      width: 1920
+      height: 1080
+      sha256: 870cddf22bc8ccb95623a7fe4a5cc031f225835d832aca56adb4d2a81ba4178b
+      alt: Ashen Reliquary save and load ledger over a dark sanctuary displaying three save slots with thumbnails,
+        levels, playtimes and Load/Copy/Delete prompts.
+      storage: assets
+  - id: loading
+    label: Relic & Lore Loading Screen
+    type: loading
+    summary: Moody still-life loading transition combining a weathered lantern-and-key relic vignette, a brief
+      italicized lore sentence and a delicate etched-gold progress sigil at bottom-right.
+    elements:
+      - Atmospheric low-key relic still life anchoring the left-centre composition
+      - Short italicized lore passage set at high contrast with generous line spacing on the right
+      - Rotating etched-gold sigil and thin progress bar ("LOADING... 68%") docked cleanly in the lower-right
+        safe zone
+      - Dark matte perimeter framing so transitions from gameplay to loading avoid harsh brightness flashes
+    ux_notes:
+      - Keep loading tips or lore passages under 25 words so players actually finish reading before fast SSD
+        loads complete.
+      - Respect reduced-motion preferences by slowing or pausing the rotating sigil while keeping the numeric
+        percentage active.
+    cards:
+      - ui.phase-banner-announcements
+      - ui.accessibility-tree-updates
+    image:
+      file: loading.52b5b4b48f6b.1920.webp
+      file_960: loading.52b5b4b48f6b.960.webp
+      file_480: loading.52b5b4b48f6b.480.webp
+      width: 1920
+      height: 1080
+      sha256: 52b5b4b48f6bbb294596c53efeb10450fb5899000bf08d10bc7b74c436c74392
+      alt: Ashen Reliquary gothic loading screen featuring a silver lantern and iron key still life, brief lore text
+        and etched-gold 68% loading indicator.
+      storage: assets
+  - id: customize
+    label: Character & Armour Forge
+    type: customize
+    summary: Split-screen armour appearance forge pairing a left obsidian customization panel (Helm, Cloak, Dye,
+      Crest, Scars, finish sliders) with a rotatable blackened-steel knight on a stone plinth.
+    elements:
+      - Left structured obsidian control rail separating appearance categories (HELM, CLOAK, DYE, CREST, SCARS)
+      - Compact colour dye swatches and continuous material-wear sliders with live numeric feedback
+      - Right unobstructed 3D plinth viewport showing dramatic rim lighting on armour bevels and fabric drape
+      - Footer prompt bar listing Confirm, Rotate character and Back controls cleanly
+    ux_notes:
+      - Update lighting and armour materials immediately as swatches or wear sliders move, without closing the
+        panel or adding modal lag.
+      - Support free 360-degree camera orbit and zoom toggles directly on the right stick or drag canvas so
+        details stay inspectable.
+    cards:
+      - ui.nine-slice-scaling
+      - ui.springy-window-motion
+      - ui.bevelled-windows-and-pointer-cursor
+    image:
+      file: customize.dea947d426c6.1920.webp
+      file_960: customize.dea947d426c6.960.webp
+      file_480: customize.dea947d426c6.480.webp
+      width: 1920
+      height: 1080
+      sha256: dea947d426c6a230d26b3adaad7c50c4d107574cd33d968b6a395712fcc5f1aa
+      alt: Ashen Reliquary armour customization forge with left Helm/Cloak/Dye/Crest/Scars controls and dye swatches
+        beside a knight on a basalt plinth.
+      storage: assets
+  - id: party
+    label: Oathbound Companions Roster
+    type: party
+    summary: Moody party roster combining four gothic portrait cards and vow crests on the left with a right-hand
+      companion dossier detailing role, equipped relics, oath bonuses and Summon toggle.
+    elements:
+      - Left four-card companion selector strip (SERA, MORDEN, LYRA, THANE) displaying bust portraits and oath
+        crests
+      - Clear active highlight linking the selected portrait to the right-side dossier panel
+      - Right dossier organizing companion role, Oath Bonus description and equipped relic icons cleanly
+      - Dedicated "SUMMON TO OATH" toggle button anchored at the bottom of the dossier
+    ux_notes:
+      - Indicate active party membership directly on the portrait strip (crest glow or oath pip) so roster
+        state is visible without selecting each companion.
+      - Keep relic tooltips inline-expandable via keyword focus so players inspect passive synergies in place.
+    cards:
+      - ui.keyword-tooltips-in-rich-text
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.nine-slice-scaling
+    image:
+      file: party.5d82c82874dd.1920.webp
+      file_960: party.5d82c82874dd.960.webp
+      file_480: party.5d82c82874dd.480.webp
+      width: 1920
+      height: 1080
+      sha256: 5d82c82874ddfe4cb5e3c0e163a11db7e83d152adb77f2e67f281b3abadf2bf3
+      alt: Ashen Reliquary party roster with four gothic companion portraits on the left and Sera's oath bonus,
+        equipped relics and Summon toggle on the right.
+      storage: assets
+  - id: photo-mode
+    label: Cliffside Photo Mode Overlay
+    type: photo-mode
+    summary: Minimalist dark-fantasy camera overlay layering subtle rule-of-thirds guides, a bottom-left
+      translucent lens/post-processing slider card and a bottom-right Capture/Hide UI bar over a cathedral
+      ruin.
+    elements:
+      - Ultra-thin rule-of-thirds composition grid calibrated at low opacity so it aids framing without
+        obscuring dark tones
+      - Bottom-left compact translucent optics drawer (LENS FOV 45MM, DEPTH OF FIELD 65%, EXPOSURE +0.0,
+        VIGNETTE 40%, GRAIN 25%)
+      - Bottom-right action strip separating CAPTURE, HIDE UI and RESET cleanly
+      - High-contrast numeric values aligned right on every slider for repeatable shot setups
+    ux_notes:
+      - Keep the entire upper and centre viewport unobstructed and provide a single-button Hide UI toggle for
+        clean captures.
+      - Snap Exposure and similar bipolar sliders gently at 0.0 so players can return to neutral without
+        fiddling.
+    cards:
+      - ui.springy-window-motion
+      - ui.accessibility-tree-updates
+    image:
+      file: photo-mode.34e8ea84b30f.1920.webp
+      file_960: photo-mode.34e8ea84b30f.960.webp
+      file_480: photo-mode.34e8ea84b30f.480.webp
+      width: 1920
+      height: 1080
+      sha256: 34e8ea84b30f7bf6a67b651b8f9954b3f987d07ca63aecfc03d2d2eb461dd841
+      alt: Ashen Reliquary photo mode overlay with rule-of-thirds guides, bottom-left lens and exposure sliders, and
+        bottom-right Capture, Hide UI and Reset controls.
+      storage: assets

@@ -45,9 +45,9 @@ function cloneUiRoot(mutate: (dir: string) => void) {
 test("all clean-room UI reference sets validate with matching SHA-256 media files", () => {
   assert.ok(tax, "taxonomy loaded");
   assert.deepEqual(all.errors, []);
-  assert.ok(views.length >= 4, "expected at least 4 original UI sets");
+  assert.ok(views.length >= 9, "expected at least 9 original UI sets, got " + views.length);
   const totalScreens = views.reduce((n, s) => n + s.screens.length, 0);
-  assert.ok(totalScreens >= 20, "expected at least 20 screens, got " + totalScreens);
+  assert.ok(totalScreens >= 45, "expected at least 45 screens, got " + totalScreens);
   for (const s of views) {
     assert.equal(s.licence, "CC-BY-4.0");
     assert.ok(s.cards.length > 0, s.id + " links to subsystem cards");
@@ -108,8 +108,10 @@ test("negative controls: validator rejects broken refs, hash tampering, missing 
 });
 
 test("search and filters are deterministic, accept keys or labels, and return did_you_mean on typos", () => {
+  const expectedHuds = views.flatMap((s) => s.screens).filter((sc) => sc.type === "hud").length;
   const huds = searchUiScreens(views, tax, { type: "hud" });
-  assert.equal(huds.total, 4);
+  assert.ok(expectedHuds >= 4);
+  assert.equal(huds.total, expectedHuds);
   assert.ok(huds.items.every((s) => s.type === "hud"));
 
   // Label matching + multi-value comma filters
@@ -148,6 +150,12 @@ test("summary, Markdown, agent prompt, catalogue and R2 URL rewriting work clean
   const sum = uiTypesSummary(views, tax);
   assert.equal(sum.sets, views.length);
   assert.equal(sum.screens, views.reduce((n, s) => n + s.screens.length, 0));
+  assert.ok(sum.categories.every((c) => c.screens >= 1), "every category covered");
+  assert.ok(sum.categories.flatMap((c) => c.types).every((t) => t.screens >= 1), "all 29 screen types covered");
+  assert.ok(sum.genres.every((g) => g.sets >= 1), "all genres covered");
+  assert.ok(sum.platforms.every((p) => p.sets >= 1), "all platforms covered");
+  assert.ok(sum.eras.every((e) => e.sets >= 1), "all eras covered");
+  assert.ok(sum.views.every((v) => v.sets >= 1), "all views covered");
 
   const set = views.find((s) => s.id === "cinderkeep-tactics")!;
   const screen = set.screens.find((s) => s.id === "battle-hud")!;

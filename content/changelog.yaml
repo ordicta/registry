@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-21
   kind: feature
+  title: "Four new Game UI sets reaching 100% screen-type coverage (9 sets, 45 screens)"
+  detail: "Added Ashen Reliquary (dark-gritty action RPG: save-load, loading, customize, party, photo-mode), Iron Knuckle '98 (retro-3D fighter: character-select, hud, lobby, records, tutorial), Voxel Harbour Works (voxel port sim: editor, briefing, progression, hud, results) and Monolith Vector (1980s Swiss minimalist puzzle: title, gameplay, mode-select, settings, records). All 29 screen types, 8 categories, 10 genres, 7 platforms, 5 eras and 5 views now have original 1920x1080 WebP references."
+  cards: [ui.draining-health-bars, ui.phase-banner-announcements, ui.title-screen-and-menu-flow, ui.immediate-mode-ui, ui.flexbox-layout-for-3d-interfaces, ui.accessibility-tree-updates, ui.springy-window-motion, ui.toast-notifications-stack]
+- date: 2026-12-21
+  kind: feature
   title: "New Game UI set: Inkwell Almanac (hand-drawn 2D botanical puzzle)"
   detail: "Added Inkwell Almanac, a 5-screen clean-room hand-drawn 2D top-down puzzle UI set covering main-menu, gameplay, quests, codex and pause screens with warm vellum and sage-verdigris tokens, UI anatomy notes and links to ui.* subsystem cards."
   cards: [ui.title-screen-and-menu-flow, ui.springy-window-motion, ui.bevelled-windows-and-pointer-cursor, ui.nine-slice-scaling, ui.keyword-tooltips-in-rich-text, ui.toast-notifications-stack, ui.typewriter-dialogue-box, ui.accessibility-tree-updates]

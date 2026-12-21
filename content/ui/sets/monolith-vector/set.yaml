@@ -1,0 +1,202 @@
+id: monolith-vector
+title: Monolith Vector
+archetype: Minimalist Swiss-grid vector puzzle
+tagline: Matte ink-black canvases, 1px warm-chalk vector rules, international signal-orange accents and strict
+  tabular instrumentation for logic puzzles.
+style: minimalist
+genres:
+  - puzzle-casual
+  - strategy
+platforms:
+  - pc
+  - mobile
+era: 1980s
+view: top-down
+palette:
+  bg: "#0C0D10"
+  surface: "#16181E"
+  ink: "#F2EFE9"
+  accent: "#FF4D2E"
+  danger: "#FFB020"
+typography:
+  display: Razor-sharp geometric grotesk uppercase with wide Swiss-grid tracking
+  body: Clean neutral grotesk sans aligned to strict baseline rules
+  numeric: Tabular monospace numerals for sector codes, par step counts and distribution histograms
+layout_notes:
+  - Enforce a strict 8px baseline and 1px warm-chalk hairline grid across every menu, tile matrix and
+    histogram so hierarchy comes from alignment and spacing rather than decorative chrome.
+  - Reserve international signal-orange (#FF4D2E) strictly for one primary focal element per screen (active
+    beam, focused tile or player histogram bar), and offer full colour-blind palette presets in Settings.
+  - Pair every node rotation and signal pulse with clean synthesized click/sine feedback while keeping visual
+    animations instantly skippable under Reduced Motion.
+cards:
+  - ui.title-screen-and-menu-flow
+  - ui.accessibility-tree-updates
+  - ui.immediate-mode-ui
+  - ui.springy-window-motion
+  - ui.toast-notifications-stack
+concepts:
+  - look.silhouette
+  - look.jagged-edges
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-21
+  generator: Ordicta Visual Pipeline (Nano Banana)
+  notes: Original clean-room minimalist neo-vector logic puzzle UI concept created for the Ordicta Subsystem
+    Registry.
+strip:
+  file: strip.adb5f7c37cdd.160.webp
+  width: 1420
+  height: 160
+  sha256: adb5f7c37cdd56a1c157bbff5a1aa4732750893342c211ba9be459c8a1cfbe7f
+  storage: assets
+screens:
+  - id: title-screen
+    label: Vector Monolith Title Screen
+    type: title
+    summary: Matte ink-black opening screen pairing a left-aligned Swiss typographic wordmark, revision tag and
+      minimalist menu rail with a chalk-white isometric wireframe monolith on the right.
+    elements:
+      - Left-aligned uppercase geometric wordmark ("MONOLITH VECTOR") paired with an understated "1984 /
+        REV.04" coordinate stamp
+      - Four-row vertical menu ("CONTINUE — 04.07", "SECTORS", "RECORDS", "SETTINGS") marked by a crisp
+        signal-orange focus bar
+      - Right-side isometric vector wireframe monolith suspended over a faint dot coordinate grid
+      - High negative-space composition ensuring effortless readability across ultrawide monitors and handheld
+        screens
+    ux_notes:
+      - Display the exact saved sector code directly inside the Continue label ("CONTINUE — 04.07") so
+        returning players know where they resume immediately.
+      - Keep the background monolith subtle and low-frequency so menu legibility never competes with motion.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.accessibility-tree-updates
+    image:
+      file: title-screen.c57520a33a7b.1920.webp
+      file_960: title-screen.c57520a33a7b.960.webp
+      file_480: title-screen.c57520a33a7b.480.webp
+      width: 1920
+      height: 1080
+      sha256: c57520a33a7bdc727dcce970c3ed739087aef74125b71e5e75ca8d0dbb09b2fa
+      alt: Monolith Vector matte-black title screen with left-aligned minimalist typography, orange active bar and
+        isometric vector monolith wireframe.
+      storage: assets
+  - id: gameplay
+    label: Signal-Routing Puzzle Board
+    type: gameplay
+    summary: Top-down vector logic board routing luminous chalk-white beams through numbered hexagonal relay nodes
+      from an orange emitter to receiver, framed by a razor-clean corner HUD.
+    elements:
+      - Top-left micro sector identifier ("SECTOR 04-B") and top-right step-versus-par telemetry ("STEPS 08 /
+        PAR 10")
+      - Crisp hexagonal relay nodes ("01"–"04") with unmistakable signal-orange emitter and receiver terminals
+      - Luminous chalk-white laser paths clearly visualizing signal continuity on every move
+      - Minimal bottom action strip ("UNDO", "RESET", "SIMULATE") keeping core puzzle controls one tap or
+        keypress away
+    ux_notes:
+      - Show live beam propagation immediately as relays rotate while keeping SIMULATE available for
+        multi-tick timing puzzles.
+      - Separate UNDO (single step back) from RESET (full board) visually and spatially so players never wipe
+        a near-solution by mistake.
+    cards:
+      - ui.immediate-mode-ui
+      - ui.springy-window-motion
+      - ui.toast-notifications-stack
+    image:
+      file: gameplay.ce5c523d3f3a.1920.webp
+      file_960: gameplay.ce5c523d3f3a.960.webp
+      file_480: gameplay.ce5c523d3f3a.480.webp
+      width: 1920
+      height: 1080
+      sha256: ce5c523d3f3a632d391195ba3547838a4fffced7bebd8e1337a4263942cc3cbb
+      alt: Monolith Vector top-down signal-routing gameplay board with hexagonal numbered relay nodes, laser paths,
+        Steps/Par counter and Undo/Reset/Simulate bar.
+      storage: assets
+  - id: mode-select
+    label: Swiss-Grid Sector Matrix
+    type: mode-select
+    summary: Clean 4x3 numbered sector matrix ("SECTORS 01 — 12") pairing geometric par-completion diamonds on
+      each tile with a right-hand schematic preview and Enter Sector briefing rail.
+    elements:
+      - Balanced 4x3 grid of numbered square sector cards displaying completion and par diamond pips
+      - Signal-orange 1px focus border isolating the selected tile ("07 — SPLIT PHASE")
+      - Right-hand minimalist briefing rail showing a miniature vector board schematic and optimal par target
+        ("PAR 12 // OPTIMAL")
+      - High-contrast "ENTER SECTOR" action block anchored along the bottom of the briefing rail
+    ux_notes:
+      - Distinguish solved vs solved-under-par puzzles with hollow versus filled geometric diamonds so mastery
+        reads cleanly in monochrome.
+      - Keep keyboard arrows, mouse click and touch taps aligned identically to the 4x3 grid coordinates.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.immediate-mode-ui
+    image:
+      file: mode-select.dc0eabbb3d46.1920.webp
+      file_960: mode-select.dc0eabbb3d46.960.webp
+      file_480: mode-select.dc0eabbb3d46.480.webp
+      width: 1920
+      height: 1080
+      sha256: dc0eabbb3d46f0c62c0d6f40dd1c5371084dcb435061bd2211fddd32aa30b433
+      alt: Monolith Vector sector select matrix showing 12 numbered tiles with par diamond pips, orange highlight on
+        07 Split Phase and right preview rail.
+      storage: assets
+  - id: settings
+    label: Minimalist Accessibility & Grid Settings
+    type: settings
+    summary: Two-column hairline settings layout pairing left geometric toggles and segmented sliders (High
+      Contrast, Reduced Motion, Grid Labels, Audio, Haptics) with a live colour-blind palette switcher on the
+      right.
+    elements:
+      - Left structured column of crisp hairline rows for High Contrast, Reduced Motion, Grid Labels, Sound FX
+        and Haptics
+      - Geometric square toggle indicators and discrete segmented volume bars aligned strictly to column rules
+      - Right live palette switcher offering Signal Orange, Amber, Ice Blue and Monochrome presets with
+        immediate swatch preview
+      - Clean separation of accessibility toggles at top priority rather than buried inside a sub-menu
+    ux_notes:
+      - Apply palette swaps and Reduced Motion immediately on selection so players judge contrast right on the
+        settings screen.
+      - Mirror every geometric toggle and segmented level cleanly to platform screen-reader roles and values.
+    cards:
+      - ui.accessibility-tree-updates
+      - ui.immediate-mode-ui
+    image:
+      file: settings.2736de04be22.1920.webp
+      file_960: settings.2736de04be22.960.webp
+      file_480: settings.2736de04be22.480.webp
+      width: 1920
+      height: 1080
+      sha256: 2736de04be22b2621c51f96949f9aba2c1ffcb3e542bbb3b5662c4927c6f53e2
+      alt: Monolith Vector minimalist settings screen with High Contrast, Reduced Motion and Grid Labels toggles
+        beside four colour-blind palette presets.
+      storage: assets
+  - id: records
+    label: Par & Global Solution Histogram
+    type: records
+    summary: Post-puzzle completion analysis ("SECTOR 04-B // COMPLETE") contrasting player metrics ("08 STEPS ·
+      PAR 10 · OPTIMAL") with a Swiss-style vertical histogram highlighting the player's bar in orange.
+    elements:
+      - Clean top completion header ("SECTOR 04-B // COMPLETE") setting calm editorial pacing after solving
+      - Left tabular metrics block highlighting Steps (08), Par (10) and Optimal efficiency status
+      - Right Swiss-style vertical bar histogram plotting global chalk-white step distributions with the
+        player's result isolated in signal-orange
+      - Bottom-aligned "NEXT SECTOR" primary action paired with "OPTIMIZE" for immediate re-entry
+    ux_notes:
+      - Offering an "OPTIMIZE" button directly beside the histogram turns performance data into an immediate
+        intrinsic replay loop.
+      - Label the player's bar explicitly with an arrow/marker in addition to colour so histograms remain
+        legible in monochrome mode.
+    cards:
+      - ui.accessibility-tree-updates
+      - ui.springy-window-motion
+    image:
+      file: records.8c5fe7c56753.1920.webp
+      file_960: records.8c5fe7c56753.960.webp
+      file_480: records.8c5fe7c56753.480.webp
+      width: 1920
+      height: 1080
+      sha256: 8c5fe7c5675311e2a882012d61cc9909e038e9345ea3e4aa323c1cc4f93fc095
+      alt: Monolith Vector completion histogram comparing 08 Steps against Par 10 and global chalk-white
+        distribution bars with Next Sector and Optimize buttons.
+      storage: assets

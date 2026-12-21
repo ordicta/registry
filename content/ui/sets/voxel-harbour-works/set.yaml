@@ -1,0 +1,206 @@
+id: voxel-harbour-works
+title: Voxel Harbour Works
+archetype: Isometric voxel port-building simulation
+tagline: Sunlit miniature voxel dioramas, deep harbour-navy toolbars, timber-cream dossiers, buoy-teal
+  progress tracks and crane-amber build badges.
+style: voxel
+genres:
+  - simulation
+  - sandbox-party
+platforms:
+  - pc
+  - nintendo
+  - vr
+era: 2020s
+view: isometric
+palette:
+  bg: "#122333"
+  surface: "#F7F1E3"
+  ink: "#102130"
+  accent: "#14B8A6"
+  danger: "#F59E0B"
+typography:
+  display: Playful bold geometric rounded sans with crisp harbour-navy contrast
+  body: Clean humanist sans-serif at generous spacing on timber-cream cards
+  numeric: Heavy tabular numerals for timber/steel stock, layer elevation, XP progress and credits
+layout_notes:
+  - Keep builder palettes, layer sliders and simulation speed bars tucked along screen edges so the central
+    isometric voxel diorama stays wide open for drag placement.
+  - Pair colour-coded hazard and resource badges with unmistakable silhouette icons so dense harbour docks
+    remain scannable on both desktop and VR tabletop views.
+  - Give voxel snapping, blueprint rotation and ship arrival toasts crisp tactile wood-block and harbour-bell
+    audio feedback.
+cards:
+  - ui.immediate-mode-ui
+  - ui.flexbox-layout-for-3d-interfaces
+  - ui.toast-notifications-stack
+  - ui.phase-banner-announcements
+  - ui.nine-slice-scaling
+  - ui.springy-window-motion
+  - ui.keyword-tooltips-in-rich-text
+concepts:
+  - look.depth
+  - look.silhouette
+  - look.toy-like
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-21
+  generator: Ordicta Visual Pipeline (Nano Banana)
+  notes: Original clean-room voxel port-builder simulation UI concept created for the Ordicta Subsystem Registry.
+strip:
+  file: strip.5e28e912172c.160.webp
+  width: 1420
+  height: 160
+  sha256: 5e28e912172c7e5a7e9ef0336861f700aafa9bf34f28cadbcbf43ca0c01a3f42
+  storage: assets
+screens:
+  - id: editor
+    label: Isometric Voxel Port Editor
+    type: editor
+    summary: Sunlit voxel harbour editor pairing a left vertical block palette (Dock, Crane, Warehouse, Water,
+      Road), a bottom blueprint transform toolbar and a right Layer Height & Sun Lighting inspector.
+    elements:
+      - Left vertical voxel brush palette grouping core harbour building blocks with crisp isometric icon
+        previews
+      - Bottom floating blueprint toolbar bundling Rotate, Mirror and Undo controls with clean shortcut badges
+      - Right-side compact inspector exposing Layer Height (Y 4/12) and Sun Lighting angle controls cleanly
+      - Unobstructed sunlit voxel construction grid at centre with crisp active placement highlight
+    ux_notes:
+      - Expose layer-slice stepping directly on scroll/shoulder controls alongside the numeric Y indicator so
+        multi-story cranes build effortlessly.
+      - Keep non-destructive Undo one click/keypress away and show the current placement footprint before
+        commit.
+    cards:
+      - ui.immediate-mode-ui
+      - ui.flexbox-layout-for-3d-interfaces
+      - ui.springy-window-motion
+    image:
+      file: editor.7b095d7470f4.1920.webp
+      file_960: editor.7b095d7470f4.960.webp
+      file_480: editor.7b095d7470f4.480.webp
+      width: 1920
+      height: 1080
+      sha256: 7b095d7470f48f90636d001ac4499927e525bdbfa651f419c76bbf7f06d65c69
+      alt: Voxel Harbour Works level editor with left voxel block palette, bottom rotate/mirror/undo bar and right
+        Layer Height and Sun Lighting panel.
+      storage: assets
+  - id: briefing
+    label: Shipping Contract Briefing
+    type: briefing
+    summary: Timber-cream mission dossier ("CONTRACT
+    elements:
+      - 'Clean numbered contract header establishing mission context immediately ("CONTRACT #14: NORTH PIER
+        EXPRESS")'
+      - Icon-backed cargo manifest strip summarizing required shipments (40 TIMBER, 25 STEEL, 18 CRATES)
+      - High-visibility amber hazard pills highlighting environmental rules ("HIGH TIDE", "GUSTY")
+      - Budget target indicator ("1,200 CR") anchored beside the primary buoy-teal "START SHIFT" button
+    ux_notes:
+      - Put environmental rules and constraints right next to cargo targets so players plan pier placement
+        before the clock starts.
+      - Let players inspect hazard pills with inline tooltips explaining exact gameplay effects (e.g., crane
+        sway or tide window).
+    cards:
+      - ui.keyword-tooltips-in-rich-text
+      - ui.nine-slice-scaling
+      - ui.phase-banner-announcements
+    image:
+      file: briefing.cd25a6aea468.1920.webp
+      file_960: briefing.cd25a6aea468.960.webp
+      file_480: briefing.cd25a6aea468.480.webp
+      width: 1920
+      height: 1080
+      sha256: cd25a6aea46898550fd07329a860b2d4b66e4fa118a7491aa1a5262c8b872fd8
+      alt: Voxel Harbour Works contract briefing showing Contract 14 North Pier Express cargo manifest, High Tide
+        and Gusty pills, budget and Start Shift button.
+      storage: assets
+  - id: progression
+    label: Harbour Mastery & Tech Milestones
+    type: progression
+    summary: Blueprint-navy milestone tree connecting five Port Rank tiers from Jetty to Mega Port along glowing
+      teal tracks, paired with voxel unlock icons and a top-right XP mastery bar.
+    elements:
+      - 'Five clear horizontal/tiered milestones tracing progression from "RANK 1: JETTY" through "RANK 5:
+        MEGA PORT"'
+      - Glowing buoy-teal connectors distinguishing completed unlocks from upcoming locked blueprints
+      - Top-right mastery bar displaying exact XP progress ("RANK 3 · 1,850 / 2,400 XP")
+      - Crisp miniature voxel icons previewing each newly unlocked crane, ferry or warehouse tier
+    ux_notes:
+      - Show both current rank progress and the next major landmark unlock on the same viewport so progression
+        feels tangible.
+      - Differentiate unlocked, active-next and locked milestone nodes via border fill, icon contrast and line
+        dashes.
+    cards:
+      - ui.springy-window-motion
+      - ui.keyword-tooltips-in-rich-text
+      - ui.nine-slice-scaling
+    image:
+      file: progression.384e22830324.1920.webp
+      file_960: progression.384e22830324.960.webp
+      file_480: progression.384e22830324.480.webp
+      width: 1920
+      height: 1080
+      sha256: 384e22830324c876579ac4e5fbb214196ed57ac9e53378550df4bce98f05a4df
+      alt: Voxel Harbour Works progression tree spanning Rank 1 Jetty to Rank 5 Mega Port with teal milestone tracks
+        and top-right XP bar.
+      storage: assets
+  - id: operations-hud
+    label: Live Port Operations HUD
+    type: hud
+    summary: Bustling sunlit harbour operations interface pairing a top resource and speed-control bar, a
+      top-right ferry arrival toast and a bottom chunky voxel build-category dock.
+    elements:
+      - Top unified navy ticker displaying live Timber, Steel, Cargo and Credit counts beside Pause/1X/2X/3X
+        simulation speed controls
+      - Top-right compact arrival toast ("CARGO FERRY DOCKING AT PIER 2") sliding cleanly out of the active
+        water lane
+      - Bottom centred voxel category dock offering quick switching between piers, cranes, logistics and
+        utility tools
+      - Clear silhouette separation between floating HUD clusters and sunlit animated tugboats below
+    ux_notes:
+      - Keep simulation pause and 1X/2X/3X speed buttons immediately adjacent to resource counters so players
+        react to ship arrivals in one glance.
+      - Clickable arrival toasts should smoothly pan the camera straight to the named pier.
+    cards:
+      - ui.toast-notifications-stack
+      - ui.flexbox-layout-for-3d-interfaces
+      - ui.immediate-mode-ui
+    image:
+      file: operations-hud.54ab60e2c950.1920.webp
+      file_960: operations-hud.54ab60e2c950.960.webp
+      file_480: operations-hud.54ab60e2c950.480.webp
+      width: 1920
+      height: 1080
+      sha256: 54ab60e2c950cb49fe62b334e530d1cd272a2be06b0c12aead5e960312d03a44
+      alt: Voxel Harbour Works live HUD with top resource and speed bar, top-right cargo ferry docking toast and
+        bottom voxel build dock.
+      storage: assets
+  - id: results
+    label: Daily Shipping Manifest Summary
+    type: results
+    summary: Golden-hour shift completion summary overlaying a crisp "SHIFT COMPLETE" banner, bold gold Grade S
+      seal, itemized cargo delivery table, "+2,480 CR" net ledger and Next Contract / Free Build buttons.
+    elements:
+      - Celebratory "SHIFT COMPLETE" header paired with an unmistakable gold "GRADE S" performance seal
+      - Clean itemized delivery ledger showing completed cargo rows and bonus payouts
+      - Bold right-aligned net profit total ("+2,480 CR") separating earnings from breakdown rows
+      - Bottom-right action pair prioritising "NEXT CONTRACT" alongside "FREE BUILD" sandbox continuation
+    ux_notes:
+      - Let players click "FREE BUILD" directly from a completed contract so satisfying port layouts can be
+        expanded without restarting.
+      - Stagger the itemized profit roll-up swiftly (< 800 ms total) with instant skip on click so repeat runs
+        stay snappy.
+    cards:
+      - ui.phase-banner-announcements
+      - ui.toast-notifications-stack
+      - ui.springy-window-motion
+    image:
+      file: results.9f858662a575.1920.webp
+      file_960: results.9f858662a575.960.webp
+      file_480: results.9f858662a575.480.webp
+      width: 1920
+      height: 1080
+      sha256: 9f858662a575690e1e7cd1390cc33857c6ae107e5a33e5e51fa28f6a98942dd1
+      alt: Voxel Harbour Works shift results card showing Shift Complete banner, Grade S stamp, itemized cargo
+        profit ledger and Next Contract button.
+      storage: assets

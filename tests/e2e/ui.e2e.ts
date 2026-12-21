@@ -20,16 +20,18 @@ const cli = (args: string[]) => {
 
 test("UI HTTP API: types, search, sets, single set/screen, Markdown, catalogue, typos and media serving", async () => {
   const health = (await j("/v1/health")).body;
-  assert.ok(health.ui_sets >= 4, "health reports ui_sets");
-  assert.ok(health.ui_screens >= 20, "health reports ui_screens");
+  assert.ok(health.ui_sets >= 9, "health reports ui_sets");
+  assert.ok(health.ui_screens >= 45, "health reports ui_screens");
 
   const types = (await j("/v1/ui/types")).body;
   assert.equal(types.sets, health.ui_sets);
   assert.equal(types.screens, health.ui_screens);
   assert.ok(types.categories.some((c: any) => c.category === "play" && c.screens >= 4));
 
+  const expectedHuds = types.categories.flatMap((c: any) => c.types).find((t: any) => t.type === "hud")?.screens;
   const huds = (await j("/v1/ui/search?type=hud")).body;
-  assert.equal(huds.total, 4);
+  assert.ok(expectedHuds >= 4);
+  assert.equal(huds.total, expectedHuds);
   assert.ok(huds.items.every((x: any) => x.type === "hud" && x.image.url.startsWith("http")));
 
   const typo = (await j("/v1/ui/search?type=inventry")).body;
@@ -37,8 +39,8 @@ test("UI HTTP API: types, search, sets, single set/screen, Markdown, catalogue, 
   assert.ok(typo.not_understood?.[0]?.did_you_mean.includes("inventory"));
 
   const sets = (await j("/v1/ui/sets?style=pixel-art")).body;
-  assert.equal(sets.total, 1);
-  assert.equal(sets.items[0].id, "bramble-lantern");
+  assert.ok(sets.total >= 1);
+  assert.ok(sets.items.some((s: any) => s.id === "bramble-lantern"));
 
   const oneSet = (await j("/v1/ui/sets/cinderkeep-tactics")).body;
   assert.equal(oneSet.screens.length, 5);
@@ -129,6 +131,8 @@ const chromeCandidates = [
 const exe = chromeCandidates[0];
 
 test("UI web gallery, detail stage, saved library, board pin and card cross-links on desktop and mobile", { skip: !exe && "no Chrome found" }, async () => {
+  const types = (await j("/v1/ui/types")).body;
+  const pixelArtScreens = (await j("/v1/ui/search?style=pixel-art&limit=200")).body.items.length;
   const { chromium } = await import("playwright-core");
   const browser = await chromium.launch({ executablePath: exe, args: ["--no-sandbox"] });
   try {
@@ -141,16 +145,16 @@ test("UI web gallery, detail stage, saved library, board pin and card cross-link
       await p.evaluate(() => localStorage.clear());
       await p.reload({ waitUntil: "networkidle" });
 
-      assert.equal(await p.locator(".ui-card").count(), 20);
+      assert.equal(await p.locator(".ui-card").count(), Math.min(types.screens, 200));
       await p.click('[data-mode="sets"]');
       await p.waitForTimeout(250);
-      assert.equal(await p.locator(".ui-card").count(), 4);
+      assert.equal(await p.locator(".ui-card").count(), Math.min(types.sets, 200));
 
       await p.click('[data-mode="screens"]');
       await p.waitForTimeout(250);
       await p.selectOption('select[data-f="style"]', "pixel-art");
       await p.waitForTimeout(250);
-      assert.equal(await p.locator(".ui-card").count(), 5);
+      assert.equal(await p.locator(".ui-card").count(), pixelArtScreens);
 
       await p.click(".ui-save-btn >> nth=0");
       await p.click('[data-show="saved"]');
