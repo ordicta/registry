@@ -145,21 +145,19 @@ test("UI web gallery, detail stage, saved library, board pin and card cross-link
       await p.evaluate(() => localStorage.clear());
       await p.reload({ waitUntil: "networkidle" });
 
-      assert.equal(await p.locator(".ui-card").count(), Math.min(types.screens, 200));
+      const waitCount = (n: number) => p.waitForFunction((expected) => document.querySelectorAll(".ui-card").length === expected, n, { timeout: 10_000 });
+      await waitCount(Math.min(types.screens, 200));
       await p.click('[data-mode="sets"]');
-      await p.waitForTimeout(250);
-      assert.equal(await p.locator(".ui-card").count(), Math.min(types.sets, 200));
+      await waitCount(Math.min(types.sets, 200));
 
       await p.click('[data-mode="screens"]');
-      await p.waitForTimeout(250);
+      await waitCount(Math.min(types.screens, 200));
       await p.selectOption('select[data-f="style"]', "pixel-art");
-      await p.waitForTimeout(250);
-      assert.equal(await p.locator(".ui-card").count(), pixelArtScreens);
+      await waitCount(pixelArtScreens);
 
       await p.click(".ui-save-btn >> nth=0");
       await p.click('[data-show="saved"]');
-      await p.waitForTimeout(250);
-      assert.equal(await p.locator(".ui-card").count(), 1);
+      await waitCount(1);
 
       await p.goto(BASE + "/ui/cinderkeep-tactics/battle-hud", { waitUntil: "networkidle" });
       assert.match(await p.textContent("h1") ?? "", /Cinderkeep Tactics: Isometric Battle HUD/);
