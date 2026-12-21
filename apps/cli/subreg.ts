@@ -37,6 +37,7 @@ const COMMANDS = {
   diagnose: { args: "<description> [--image shot.png] [--region x,y,w,h] [--frames a.png,b.png,...] [--concept id] [--expected text] [--text]", does: "Measure a screenshot region and frame strip locally (PNG) and get a diagnosis packet for your agent" },
   "asset-check": { args: "[--model file.glb|file.gltf] [--report validator-report.json] [--req requirements.json]", does: "Check a 3D asset before import against your project's requirements; reads the files locally and sends only the fields the check needs" },
   budget: { args: "[group] [--fps 60] [--share 10]  |  measure <group> [--json]  |  evaluate --file measurement.json [--fps 60] [--share 10]", does: "Choose the affordable technique: list jobs, judge the registry machine's timings against a frame budget, time the methods on this machine, or judge your own timings" },
+  ui: { args: "types | search [query] [--type t] [--category c] [--style s] [--genre g] [--platform p] [--era e] [--view v] [--card id] [--limit n] [--offset n] | sets [query] [--sort mode] | set <slug> [--markdown] [--prompt] [--target text] | screen <set> <screen> [--prompt] [--target text] | catalogue", does: "Browse and search the clean-room Game UI Reference Library (1920x1080 reference screens, palettes, anatomy and linked ui.* cards)" },
   flag: { args: "<id> <reason>", does: "Flag a stale card (report scope)" },
   propose: { args: "<file.md>", does: "Submit a card draft (propose scope)" },
   "help-json": { args: "", does: "Print every command as JSON" },
@@ -163,6 +164,37 @@ switch (cmd) {
       process.stderr.write("timing " + g!.methods.length * g!.tier.values.length + " cells, keep the machine idle...\n"); out(await b.measureGroup(g!, env, { warmup: 2, samples: 7, minMs: 200 })); break; }
     if (pos[1] === "evaluate") { const file = opt("file"); if (!file) fail("usage", "budget evaluate --file measurement.json"); let m: any; try { m = JSON.parse(await fs.readFile(file!, "utf8")); } catch (e) { fail("usage", "cannot read " + file + ": " + (e as Error).message); } out(await call("/v1/budget/evaluate", { method: "POST", body: JSON.stringify({ group: m.group, fps: num("fps", 60), share: num("share", 10), measurement: m }) })); break; }
     out(pos[1] ? await call("/v1/budget/" + encodeURIComponent(pos[1]) + "?fps=" + num("fps", 60) + "&share=" + num("share", 10)) : await call("/v1/budget")); break; }
+  case "ui": {
+    const sub = pos[1];
+    const qs = () => {
+      const u = new URLSearchParams();
+      if (pos[2]) u.set("q", pos.slice(2).join(" "));
+      for (const k of ["type", "category", "style", "genre", "platform", "era", "view", "card", "sort", "limit", "offset"]) if (opt(k)) u.set(k, opt(k)!);
+      return u.toString() ? "?" + u : "";
+    };
+    if (!sub || sub === "types") { out(await call("/v1/ui/types")); break; }
+    if (sub === "search") { out(await call("/v1/ui/search" + qs())); break; }
+    if (sub === "sets") { out(await call("/v1/ui/sets" + qs())); break; }
+    if (sub === "set") {
+      if (!pos[2]) fail("usage", "ui set <slug>");
+      if (argv.includes("--markdown")) {
+        const r = await fetch(BASE + "/v1/ui/sets/" + encodeURIComponent(pos[2]) + "?format=markdown", { headers: { ...ACCESS, ...(TOKEN ? { authorization: "Bearer " + TOKEN } : {}) } });
+        if (!r.ok) fail(r.status === 404 ? "not_found" : "network", "API answered " + r.status);
+        out(await r.text()); break;
+      }
+      const u = opt("target") ? "?target=" + encodeURIComponent(opt("target")!) : "";
+      const res = await call("/v1/ui/sets/" + encodeURIComponent(pos[2]) + u);
+      out(argv.includes("--prompt") ? res.prompt : res); break;
+    }
+    if (sub === "screen") {
+      if (!pos[2] || !pos[3]) fail("usage", "ui screen <set-slug> <screen-slug>");
+      const u = opt("target") ? "?target=" + encodeURIComponent(opt("target")!) : "";
+      const res = await call("/v1/ui/sets/" + encodeURIComponent(pos[2]) + "/" + encodeURIComponent(pos[3]) + u);
+      out(argv.includes("--prompt") ? res.prompt : res); break;
+    }
+    if (sub === "catalogue") { out(await call("/v1/ui/catalogue.json")); break; }
+    fail("usage", "ui subcommand must be types, search, sets, set, screen or catalogue"); break;
+  }
   case "flag": if (!pos[1] || !pos[2]) fail("usage", "flag <id> <reason>"); out(await call("/v1/cards/" + pos[1] + "/flags", { method: "POST", body: JSON.stringify({ reason: pos.slice(2).join(" ") }) })); break;
   case "propose": { if (!pos[1]) fail("usage", "propose <file.md>"); const fs = await import("node:fs/promises"); out(await call("/v1/proposals", { method: "POST", body: JSON.stringify({ markdown: await fs.readFile(pos[1], "utf8") }) })); break; }
   case "help-json": out({ name: "subreg", version: VERSION, base_url_env: "SUBREG_URL", token_env: "SUBREG_TOKEN", access_env: ["CF_ACCESS_CLIENT_ID", "CF_ACCESS_CLIENT_SECRET"], exit_codes: EXIT, commands: Object.entries(COMMANDS).map(([name, c]) => ({ name, ...c })) }); break;

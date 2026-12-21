@@ -6,6 +6,7 @@ The registry's own written and generated content is copyright 2026 Ordicta and l
 This covers:
 
 - card text (`content/cards/**/*.md`), diagrams (`*.svg`) and technique visuals (rendered stills and the `*.visual.ts` scenes that make them),
+- Game UI reference sets (`content/ui/**`, including original reference screens, strips, taxonomy and UI anatomy notes),
 - goals, packs, vocabulary and the changelog (`content/goals`, `content/packs`, `content/vocabulary`, `content/changelog.yaml`),
 - the About and Terms pages.
 

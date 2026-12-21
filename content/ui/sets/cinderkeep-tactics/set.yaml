@@ -1,0 +1,210 @@
+id: cinderkeep-tactics
+title: Cinderkeep Tactics
+archetype: Tactical grid fantasy RPG
+tagline: Burnished bronze bevelled frames, obsidian panels, warm parchment cartography and ember-gold focus
+  cues for turn-based combat.
+style: fantasy
+genres:
+  - strategy
+  - rpg
+platforms:
+  - pc
+  - nintendo
+era: 2020s
+view: isometric
+palette:
+  bg: "#141118"
+  surface: "#221D26"
+  ink: "#F4E9D4"
+  accent: "#E8A849"
+  danger: "#D94B4B"
+typography:
+  display: Chiselled medieval-modern serif in small caps for titles, headers and chapter banners
+  body: Warm humanist sans-serif at high contrast over dark obsidian panels
+  numeric: Crisp tabular sans numerals for HP, hit chance, damage previews and gold totals
+layout_notes:
+  - Keep HUD chrome docked to screen corners so the isometric battle grid stays unobstructed in the central
+    65% playfield.
+  - Pair colour state (blue move range, crimson threat range, gold active turn) with border shape and icon
+    cues for colour-blind readability.
+  - Reserve subtle brass hover ticks and weighted parchment-open SFX for menu transitions so focus changes
+    feel physical on controller and mouse.
+cards:
+  - ui.combat-forecast-window
+  - ui.turn-order-bar
+  - ui.bevelled-windows-and-pointer-cursor
+  - ui.nine-slice-scaling
+  - ui.minimap
+  - ui.typewriter-dialogue-box
+  - ui.talking-portraits-lip-sync
+  - ui.world-space-unit-hud
+  - ui.phase-banner-announcements
+  - ui.keyword-tooltips-in-rich-text
+  - ui.title-screen-and-menu-flow
+concepts:
+  - look.silhouette
+  - look.depth
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-21
+  generator: Ordicta Visual Pipeline (Nano Banana)
+  notes: Original clean-room dark-fantasy tactical RPG UI concept created for the Ordicta Subsystem Registry.
+strip:
+  file: strip.6b4daa107b7e.160.webp
+  width: 1420
+  height: 160
+  sha256: 6b4daa107b7e887548a7dae7fd9bd227561b658c3375b9a4383fe1403400ba3a
+  storage: assets
+screens:
+  - id: title-screen
+    label: Citadel Title Screen
+    type: title
+    summary: Full-bleed dusk castle key art with drifting embers framing a left-aligned brass crest logo, vertical
+      menu stack and bottom controller glyph bar.
+    elements:
+      - Burnished-gold emblem wordmark anchored over low-contrast dusk sky
+      - Five-item vertical menu stack with diamond focus marker and active row glow
+      - Bottom-edge input legend mapping confirm and cancel actions cleanly
+      - Subtle vignette gradient under menu text to protect legibility against animated embers
+    ux_notes:
+      - Keep Continue at the top when a save exists and give the focused row both luminance and border-shape
+        contrast.
+      - Delay idle camera pan until input settles so button labels never drift behind the player's cursor.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.springy-window-motion
+    image:
+      file: title-screen.7e579824ebb3.1920.webp
+      file_960: title-screen.7e579824ebb3.960.webp
+      file_480: title-screen.7e579824ebb3.480.webp
+      width: 1920
+      height: 1080
+      sha256: 7e579824ebb3b58bd87e042b12c931b27c1fcfa0256d3484fa0af92caf586551
+      alt: Cinderkeep Tactics title screen showing a dusk fortress citadel, gold crest logo and vertical
+        dark-obsidian menu.
+      storage: assets
+  - id: battle-hud
+    label: Isometric Battle HUD
+    type: hud
+    summary: Tactical courtyard encounter combining top-centre turn-order portraits, top-left hero vitals,
+      circular parchment minimap and bottom-right combat forecast.
+    elements:
+      - Top-centre turn-order portrait strip highlighting the active actor with an ember-gold halo
+      - Top-left selected unit card showing portrait, level ring, HP/MP drain bars and compact stat icons
+      - Bottom-left circular parchment minimap framed in brass with allied blue and enemy crimson dots
+      - Bottom-right attacker-versus-defender forecast card displaying hit percentage, expected damage and
+        crit chance
+      - World-space compact health bars and isometric movement/threat grid overlays on units
+    ux_notes:
+      - Show the combat forecast only while hovering a valid target so the bottom-right corner stays clear
+        during movement.
+      - Mirror the active unit's selection ring on both the grid tile and the turn-order ribbon so players
+        link board position to timeline order immediately.
+    cards:
+      - ui.combat-forecast-window
+      - ui.turn-order-bar
+      - ui.draining-health-bars
+      - ui.minimap
+      - ui.world-space-unit-hud
+    image:
+      file: battle-hud.f13e95043c8b.1920.webp
+      file_960: battle-hud.f13e95043c8b.960.webp
+      file_480: battle-hud.f13e95043c8b.480.webp
+      width: 1920
+      height: 1080
+      sha256: f13e95043c8b2ef739e5f055a8ff216bb8f7e39d5fc110c8a564c46fcd538339
+      alt: Cinderkeep Tactics battle HUD with isometric courtyard grid, top turn-order ribbon, hero HP/MP card,
+        circular minimap and combat forecast window.
+      storage: assets
+  - id: party-inventory
+    label: Armoury & Party Inventory
+    type: inventory
+    summary: Three-column gear screen pairing equipped character slots on the left, rarity-bordered item grid in
+      the centre and stat-delta inspection card on the right.
+    elements:
+      - Left character portrait column with slotted weapon, armour and accessory sockets
+      - Central grid of square equipment icons framed by rarity borders and an ember-gold focus frame
+      - Right inspector pane comparing hovered item against equipped gear with green and crimson stat deltas
+      - Top-right gold counter pill aligned with the screen header strip
+    ux_notes:
+      - Keep stat deltas colour-coded AND prefixed with explicit plus/minus signs so upgrade direction is
+        readable in greyscale.
+      - Support bumper/shoulder switching between party members without resetting the active inventory
+        category filter.
+    cards:
+      - ui.nine-slice-scaling
+      - ui.keyword-tooltips-in-rich-text
+      - ui.bevelled-windows-and-pointer-cursor
+    image:
+      file: party-inventory.83b2c3b95521.1920.webp
+      file_960: party-inventory.83b2c3b95521.960.webp
+      file_480: party-inventory.83b2c3b95521.480.webp
+      width: 1920
+      height: 1080
+      sha256: 83b2c3b95521bb1d1775a55eeeb21a51248e06c98a44e8e2e67c0c306b410cef
+      alt: Cinderkeep Tactics inventory screen with character equipment slots, central icon grid, gold counter and
+        stat-delta item inspector.
+      storage: assets
+  - id: campaign-map
+    label: Ashen Causeway Campaign Map
+    type: map
+    summary: Illustrated parchment-and-ink strategic overworld map showing stronghold nodes, dotted march roads,
+      chapter banner and right-hand mission deployment dossier.
+    elements:
+      - Top-left chapter title ribbon anchored over parchment margin space
+      - Illustrated ink-and-parchment topography with glowing allied and enemy fortress nodes linked by dotted
+        routes
+      - Ornate brass compass rose anchoring geographic orientation in the lower corner
+      - Right-side obsidian deployment dossier listing mission objective, recommended strength and primary
+        Deploy button
+    ux_notes:
+      - Distinguish cleared, contested and locked map nodes with both silhouette icons and line styles (solid
+        vs dashed paths).
+      - Snap controller focus along connected road edges rather than raw screen-space distance so traversing
+        valleys feels natural.
+    cards:
+      - ui.minimap
+      - ui.phase-banner-announcements
+      - ui.nine-slice-scaling
+    image:
+      file: campaign-map.75ec84fe4243.1920.webp
+      file_960: campaign-map.75ec84fe4243.960.webp
+      file_480: campaign-map.75ec84fe4243.480.webp
+      width: 1920
+      height: 1080
+      sha256: 75ec84fe4243b0038ed86de5a67d6c7b19a6b4d3d16de943d44083c3dc7ceaf6
+      alt: Cinderkeep Tactics campaign map on illustrated parchment with fortress nodes, march routes, chapter
+        banner and mission deployment card.
+      storage: assets
+  - id: camp-dialogue
+    label: Campfire Officer Dialogue
+    type: dialogue
+    summary: Dusk camp conversation overlay with a framed bust portrait, speaker nameplate, wide readable obsidian
+      text box and three stacked dialogue choice buttons.
+    elements:
+      - Framed character bust portrait anchored to the left edge of the dialogue container
+      - Raised brass-bordered nameplate badge identifying the active speaker
+      - Wide obsidian text panel capped to comfortable 60-character reading measure
+      - Three vertically stacked choice buttons docked on the right with clear focus state
+    ux_notes:
+      - Reveal text with typewriter pacing that lets one confirm press finish the line and a second press
+        advance, preventing accidental skips.
+      - Keep dialogue choices right-aligned next to the primary text box so eye travel between prompt and
+        answer stays short.
+    cards:
+      - ui.typewriter-dialogue-box
+      - ui.talking-portraits-lip-sync
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.world-space-speech-bubbles
+    image:
+      file: camp-dialogue.c3bc7e4a7e57.1920.webp
+      file_960: camp-dialogue.c3bc7e4a7e57.960.webp
+      file_480: camp-dialogue.c3bc7e4a7e57.480.webp
+      width: 1920
+      height: 1080
+      sha256: c3bc7e4a7e5794c2aca685baaab767742515059e246e15aae3eb0a2300b06e51
+      alt: Cinderkeep Tactics camp dialogue screen with character bust portrait, nameplate, bevelled dialogue box
+        and three branching response buttons.
+      storage: assets

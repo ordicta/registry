@@ -1,0 +1,199 @@
+id: solar-drift-circuit
+title: Solar Drift Circuit
+archetype: Sunlit coastal arcade racer
+tagline: Glossy chamfered dark-slate acrylic HUD pills, electric cyan and solar-tangerine boost telemetry
+  built for bright daylight readability.
+style: stylized-3d
+genres:
+  - racing-sports
+platforms:
+  - playstation
+  - nintendo
+  - pc
+era: 2020s
+view: third-person
+palette:
+  bg: "#101824"
+  surface: "#1B283A"
+  ink: "#F8FAFC"
+  accent: "#22D3EE"
+  danger: "#FF7A2F"
+typography:
+  display: Bold forward-italic geometric sans-serif conveying forward momentum
+  body: Clean wide-tracked uppercase sans for buttons, track names and pills
+  numeric: Heavy tabular italic numerals for speed, lap splits and race positions
+layout_notes:
+  - Back every HUD cluster with a dark frosted-slate scrim (75%+ opacity) so white numerals stay legible
+    against sunlit sky, sea foam and bright road glare.
+  - Use consistent 12-degree forward skew across pills, headers and selection cards to unify HUD motion with
+    drift speed.
+  - Animate panel entrances and stat delta bars with crisp critically-damped springs (< 180 ms) paired with
+    upbeat click/whoosh audio cues.
+cards:
+  - ui.title-screen-and-menu-flow
+  - ui.minimap
+  - ui.draining-health-bars
+  - ui.springy-window-motion
+  - ui.flexbox-layout-for-3d-interfaces
+  - ui.phase-banner-announcements
+  - ui.toast-notifications-stack
+concepts:
+  - look.surface-finish
+  - motion.camera-lag
+  - motion.turn-response
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-21
+  generator: Ordicta Visual Pipeline (Nano Banana)
+  notes: Original clean-room stylized 3D arcade racing UI concept created for the Ordicta Subsystem Registry.
+strip:
+  file: strip.4bec1191845b.160.webp
+  width: 1420
+  height: 160
+  sha256: 4bec1191845ba3224a6a36e5a13145d6979a02c5f7879100566c99a4220ddb82
+  storage: assets
+screens:
+  - id: title-screen
+    label: Coastal Drift Title Screen
+    type: title
+    summary: Sunlit Mediterranean cliffside drift scene paired with an angled tangerine-and-white logo, skewed
+      left-rail menu pills and bottom gamepad prompts.
+    elements:
+      - Bold multi-tone italic emblem anchored above the left menu stack
+      - Five skewed translucent menu pills with high-visibility orange focus edge
+      - Dynamic sunlit 3D showcase car framed in the right two-thirds of the viewport
+      - Bottom controller glyph bar clarifying confirm and back bindings
+    ux_notes:
+      - Keep the main mode pills anchored on the quiet left third so the car's silhouette stays unobstructed.
+      - Give the active pill a bold accent outline and slight rightward nudge for unmistakable focus in
+        peripheral vision.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.springy-window-motion
+    image:
+      file: title-screen.99c131c8dfbc.1920.webp
+      file_960: title-screen.99c131c8dfbc.960.webp
+      file_480: title-screen.99c131c8dfbc.480.webp
+      width: 1920
+      height: 1080
+      sha256: 99c131c8dfbcebbc3ca6fc67034c147491e38820078624b1c2377fe86035f8d1
+      alt: Solar Drift Circuit title screen featuring a sunlit coastal drift car, angled logo and skewed dark-slate
+        menu pills.
+      storage: assets
+  - id: race-hud
+    label: Harbour Hairpin Race HUD
+    type: hud
+    summary: High-speed chase-cam racing HUD combining oversized race position, lap timer, crisp white track
+      silhouette minimap, drift bonus callout and curved nitro tachometer.
+    elements:
+      - Top-left position badge ("2ND / 12") docked beside lap counter and live millisecond lap timer
+      - Upper-centre transient drift score callout ("+1,250 PTS DRIFT x2.5") kept well above the horizon focal
+        point
+      - Top-right crisp white course silhouette minimap with highlighted player dot and rival markers
+      - Bottom-right curved RPM tachometer ("218 KM/H") paired with a cyan nitro boost gauge
+    ux_notes:
+      - Use fixed-width tabular numerals for lap timers and speed readouts so digits never jitter horizontally
+        at 60+ fps.
+      - Fade transient drift callouts smoothly upward rather than snapping so players keep eyes on the apex.
+    cards:
+      - ui.minimap
+      - ui.draining-health-bars
+      - ui.toast-notifications-stack
+    image:
+      file: race-hud.feb6d69f5342.1920.webp
+      file_960: race-hud.feb6d69f5342.960.webp
+      file_480: race-hud.feb6d69f5342.480.webp
+      width: 1920
+      height: 1080
+      sha256: feb6d69f53423ff0070a7e674b75871439a493c62c236b3d5a34f78d9b6c72d6
+      alt: Solar Drift Circuit race HUD with 2nd place badge, lap timer, drift bonus callout, white course minimap
+        and curved 218 KM/H nitro speedometer.
+      storage: assets
+  - id: garage-tuning
+    label: Coastal Pit Bay Garage
+    type: garage
+    summary: Open-air coastal turntable bay framing a customizable arcade car with left part-category tabs,
+      top-right stat delta bars and a bottom horizontal part carousel.
+    elements:
+      - Top-left breadcrumb header badge ("GARAGE // TUNING") paired with the game crest
+      - Left vertical part category rail (CHASSIS, TIRES, BOOST, LIVERY) with glowing orange active frame
+      - Top-right performance card showing SPEED, DRIFT, ACCEL and BOOST bars with positive green/orange delta
+        segments
+      - Bottom scrollable part carousel marking SELECTED and EQUIPPED states distinctly, plus LB/RB category
+        footer prompts
+    ux_notes:
+      - Preview stat deltas live on hover before purchase/equip so players compare builds without nested
+        sub-dialogs.
+      - Separate "Selected" (cursor focus) from "Equipped" (current car state) using distinct pill labels and
+        border intensity.
+    cards:
+      - ui.springy-window-motion
+      - ui.flexbox-layout-for-3d-interfaces
+      - ui.draining-health-bars
+    image:
+      file: garage-tuning.98a69d881c3e.1920.webp
+      file_960: garage-tuning.98a69d881c3e.960.webp
+      file_480: garage-tuning.98a69d881c3e.480.webp
+      width: 1920
+      height: 1080
+      sha256: 98a69d881c3ee85d1537e69e7d8dcdd6da3feb69c2357c7bf81fd150441e868b
+      alt: Solar Drift Circuit garage tuning screen with car on a coastal turntable, left category tabs, top-right
+        stat delta bars and bottom part selector strip.
+      storage: assets
+  - id: cup-select
+    label: Solar Cup Mode Select
+    type: mode-select
+    summary: Grand Prix cup screen showcasing a 3D trophy centrepiece, class selector pills, four coastal track
+      postcard previews and a bold Race call-to-action.
+    elements:
+      - Central 3D trophy showcase anchoring the cup identity
+      - Top-right speed class selector pills (150CC, 200CC, MIRROR)
+      - Four-card horizontal track strip displaying thumbnail art, course names and difficulty stars
+      - High-contrast solar-tangerine primary Race button anchored bottom-right
+    ux_notes:
+      - Keep track cards scannable in a single horizontal row so players see the whole four-race cup
+        progression at once.
+      - Place class/difficulty toggles persistently in the upper corner rather than hiding them behind a
+        separate modal.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.springy-window-motion
+    image:
+      file: cup-select.74a11636b140.1920.webp
+      file_960: cup-select.74a11636b140.960.webp
+      file_480: cup-select.74a11636b140.480.webp
+      width: 1920
+      height: 1080
+      sha256: 74a11636b140872a295d9b67df1b6957ce196b98bdc7d8ddef754d7b5abc252b
+      alt: Solar Drift Circuit cup selection screen with 3D Solar Cup trophy, class pills, four track postcards and
+        primary Race button.
+      storage: assets
+  - id: podium-results
+    label: Finish Line Podium Results
+    type: results
+    summary: Sunset race-finish leaderboard combining a bold placement banner, 1st-to-6th split-time standings, XP
+      progression bar and Next Race action strip.
+    elements:
+      - Top celebratory "1ST PLACE" banner anchored over blurred sunset finish backdrop
+      - Translucent six-row standings table with rank badge, racer name, total time delta and cup points
+      - Bottom-left driver level and XP fill bar ("LEVEL 14 / +450 XP")
+      - Bottom-right action strip prioritising NEXT RACE over REPLAY and EXIT
+    ux_notes:
+      - Highlight the player's own row with an accent fill and left bar so they locate their split immediately.
+      - Default focus to NEXT RACE after a brief celebration beat (~600 ms) to prevent accidental skip while
+        keeping rematch fast.
+    cards:
+      - ui.phase-banner-announcements
+      - ui.toast-notifications-stack
+      - ui.draining-health-bars
+    image:
+      file: podium-results.bd0ff4f702fa.1920.webp
+      file_960: podium-results.bd0ff4f702fa.960.webp
+      file_480: podium-results.bd0ff4f702fa.480.webp
+      width: 1920
+      height: 1080
+      sha256: bd0ff4f702fa0f801483e2fba23b5b6a03e916665c54302ad3930ee9a0b45544
+      alt: Solar Drift Circuit results screen showing 1st Place banner, six-racer leaderboard with split times, XP
+        bar and Next Race buttons.
+      storage: assets

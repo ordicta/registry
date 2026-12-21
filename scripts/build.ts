@@ -1,7 +1,9 @@
 // Builds derived artefacts from git content: build/index.json, build/seed.sql (D1), build/export.json (shipped as a static asset).
 // Deterministic: same content gives byte-identical output.
+import { readdir } from "node:fs/promises";
 import { mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import { loadVisual, visualPaths, LIVE_BUDGET_MS } from "../packages/core/src/visuals.ts";
+import { uiSetView, uiSetJsonSchema } from "../packages/core/src/ui.ts";
 import { createHash } from "node:crypto";
 import { validateAll } from "../packages/checker/src/check.ts";
 import { cardJsonSchema, packJsonSchema } from "../packages/core/src/schema.ts";
@@ -13,7 +15,7 @@ import { summariseColdTests } from "../packages/core/src/coldtest.ts";
 import { cover, DOMAIN_COLORS } from "../packages/diagrams/src/cover.ts";
 import { skillView } from "../packages/core/src/skills-view.ts";
 
-const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts, tests, coldTests, engines } = await validateAll();
+const { cards, packs, goals, errors, shaders, skills, rejectedSkills, concepts, tests, coldTests, engines, uiTaxonomy, uiSets } = await validateAll();
 const changelog = buildChangelog(cards);
 if (errors.length) { for (const e of errors) console.error(e.code, e.file, e.field ?? "", e.message); process.exit(1); }
 // Run every agent-runnable test spec with its reference runner. A failing case, or a broken case that passes, stops the build.
@@ -31,7 +33,11 @@ const shaderLinks = (id: string) => shaders.filter((s) => s.related.includes(id)
 const skillsFor = (id: string) => skills.filter((s) => s.cards.includes(id));
 const goalsFor = (id: string) => goals.filter((g) => g.cards.includes(id)).map((g) => ({ id: g.id, title: g.title }));
 const conceptsFor = (id: string) => concepts.filter((k) => k.cards.includes(id)).map((k) => ({ id: k.id, label: k.label }));
-const extra = (c: any) => { const impl = implementationsOf(c); return { cold_tests: summariseColdTests(c.id, coldTests), concepts: conceptsFor(c.id), tests: testsFor(c.id), shaders: shaderLinks(c.id), agent_skills: skillsFor(c.id), goals: goalsFor(c.id), compare: impl.length >= 2 ? { count: impl.length, url: "/v1/cards/" + c.id + "/compare", page: "/compare/" + c.id } : null, prompts: { modes: ["research", "implement", "improve", "verify"], url: "/v1/cards/" + c.id + "/prompts" }, render_pending: !!c.render_pending }; };
+const cardTitleOf = (id: string) => cards.find((c) => c.id === id)?.title;
+const conceptLabelOf = (id: string) => concepts.find((c) => c.id === id)?.label;
+const uiViews = uiTaxonomy ? uiSets.map((s) => uiSetView(s.record, uiTaxonomy, cardTitleOf, conceptLabelOf)) : [];
+const uiScreensFor = (id: string) => uiViews.flatMap((set) => set.screens.filter((sc) => sc.cards.some((c) => c.id === id) || set.cards.some((c) => c.id === id)).map((sc) => ({ set: set.id, set_title: set.title, id: sc.id, label: sc.label, type: sc.type, type_label: sc.type_label, thumb: sc.image.url_480, page: sc.links.page })));
+const extra = (c: any) => { const impl = implementationsOf(c); return { cold_tests: summariseColdTests(c.id, coldTests), concepts: conceptsFor(c.id), tests: testsFor(c.id), shaders: shaderLinks(c.id), agent_skills: skillsFor(c.id), ui_screens: uiScreensFor(c.id), goals: goalsFor(c.id), compare: impl.length >= 2 ? { count: impl.length, url: "/v1/cards/" + c.id + "/compare", page: "/compare/" + c.id } : null, prompts: { modes: ["research", "implement", "improve", "verify"], url: "/v1/cards/" + c.id + "/prompts" }, render_pending: !!c.render_pending }; };
 const shaderJson = (s: any) => { const { sources, glsl_es, slug, ...m } = s; return { ...m, languages: ["slang", "wgsl", "hlsl", "msl", "glsl"], links: { page: "/shaders/" + slug, source: Object.fromEntries(["slang", "wgsl", "hlsl", "msl", "glsl"].map((l) => [l, "/v1/shaders/" + s.id + "/source/" + l])) }, related_cards: s.related, agent_skills: skills.filter((k) => k.shaders.includes(s.id)).map((k) => ({ id: k.id, name: k.name, url: k.source.url })) }; };
 const index = cards.map(({ file, diagramSvg, ...c }) => ({ ...c, ...visual({ ...c, diagramSvg, file }), ...extra(c), path: file }));
 const sql: string[] = [
@@ -44,6 +50,10 @@ const sql: string[] = [
   "DROP TABLE IF EXISTS shaders_fts;", "DROP TABLE IF EXISTS shaders;",
   "CREATE TABLE shaders (id TEXT PRIMARY KEY, title TEXT NOT NULL, summary TEXT NOT NULL, techniques TEXT NOT NULL, json TEXT NOT NULL, slang TEXT NOT NULL, wgsl TEXT NOT NULL, hlsl TEXT NOT NULL, msl TEXT NOT NULL, glsl TEXT NOT NULL, glsl_es TEXT NOT NULL);",
   "CREATE VIRTUAL TABLE shaders_fts USING fts5(id UNINDEXED, title, summary, techniques, note, tokenize = 'porter unicode61');",
+  "DROP TABLE IF EXISTS ui_screens_fts;", "DROP TABLE IF EXISTS ui_screens;", "DROP TABLE IF EXISTS ui_sets;",
+  "CREATE TABLE ui_sets (id TEXT PRIMARY KEY, title TEXT NOT NULL, archetype TEXT NOT NULL, style TEXT NOT NULL, era TEXT NOT NULL, view TEXT NOT NULL, screen_count INTEGER NOT NULL, has_video INTEGER NOT NULL DEFAULT 0, json TEXT NOT NULL);",
+  "CREATE TABLE ui_screens (set_id TEXT NOT NULL, screen_id TEXT NOT NULL, label TEXT NOT NULL, type TEXT NOT NULL, category TEXT NOT NULL, style TEXT NOT NULL, era TEXT NOT NULL, view TEXT NOT NULL, json TEXT NOT NULL, PRIMARY KEY (set_id, screen_id));",
+  "CREATE VIRTUAL TABLE ui_screens_fts USING fts5(set_id UNINDEXED, screen_id UNINDEXED, label, set_title, archetype, summary, elements, cards, tokenize = 'porter unicode61');",
   "CREATE TABLE IF NOT EXISTS tokens (hash TEXT PRIMARY KEY, owner TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'agent', scopes TEXT NOT NULL, daily_quota INTEGER NOT NULL DEFAULT 1000, expires_at TEXT, created_at TEXT NOT NULL);",
   "CREATE TABLE IF NOT EXISTS votes (card_id TEXT NOT NULL, owner TEXT NOT NULL, voter_kind TEXT NOT NULL, direction INTEGER NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY (card_id, owner, voter_kind));",
   "CREATE TABLE IF NOT EXISTS outcomes (id INTEGER PRIMARY KEY AUTOINCREMENT, card_id TEXT NOT NULL, owner TEXT NOT NULL, result TEXT NOT NULL, notes TEXT, environment TEXT, created_at TEXT NOT NULL);",
@@ -80,14 +90,30 @@ for (const s of shaders) {
 for (const g of goals) sql.push("INSERT INTO goals VALUES (" + [g.id, g.title, JSON.stringify(g)].map(q).join(", ") + ");");
 for (const e of changelog) sql.push("INSERT INTO changelog VALUES (" + [e.id, e.date, e.kind, JSON.stringify(e)].map(q).join(", ") + ");");
 for (const p of packs) sql.push("INSERT INTO packs VALUES (" + [p.id, p.title, JSON.stringify(p)].map(q).join(", ") + ");");
+for (const u of uiViews) {
+  sql.push("INSERT INTO ui_sets VALUES (" + [u.id, u.title, u.archetype, u.style, u.era, u.view].map(q).join(", ") + ", " + u.screens.length + ", " + (u.video ? 1 : 0) + ", " + q(JSON.stringify(u)) + ");");
+  for (const sc of u.screens) {
+    sql.push("INSERT INTO ui_screens VALUES (" + [u.id, sc.id, sc.label, sc.type, sc.category, u.style, u.era, u.view, JSON.stringify(sc)].map(q).join(", ") + ");");
+    sql.push("INSERT INTO ui_screens_fts (set_id, screen_id, label, set_title, archetype, summary, elements, cards) VALUES (" + [u.id, sc.id, sc.label, u.title, u.archetype, sc.summary, sc.elements.join(" "), sc.cards.map((c) => c.id + " " + c.title).join(" ")].map(q).join(", ") + ");");
+  }
+}
 await mkdir("build", { recursive: true });
 await rm("apps/web/public/visuals", { recursive: true, force: true }); await mkdir("apps/web/public/visuals", { recursive: true });
 for (const c of cards) { const p = visualPaths(c.file); if (!loadVisual(c.file)) continue; await copyFile(p.hero, "apps/web/public/visuals/" + c.id + ".webp"); await copyFile(p.thumb, "apps/web/public/visuals/" + c.id + ".thumb.webp"); }
+await rm("apps/web/public/ui-media", { recursive: true, force: true }); await mkdir("apps/web/public/ui-media", { recursive: true });
+for (const s of uiSets) {
+  const destDir = "apps/web/public/ui-media/" + s.record.id;
+  await mkdir(destDir, { recursive: true });
+  for (const f of (await readdir(s.mediaDir).catch(() => [] as string[])).sort()) {
+    if (/\.(webp|mp4|avif)$/.test(f)) await copyFile(s.mediaDir + "/" + f, destDir + "/" + f);
+  }
+}
 const seed = sql.join("\n") + "\n";
 await writeFile("build/seed.sql", seed);
-await writeFile("build/index.json", JSON.stringify({ cards: index, packs, goals, changelog }, null, 1));
-await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, goals, changelog, shaders: shaders.map(shaderJson), skills: skills.map((k) => skillView(k, (id) => cards.find((c) => c.id === id)?.title)), rejected_skills: rejectedSkills, vocabulary: concepts.map(conceptView), tests: testRuns.map(({ spec, run }) => ({ ...spec, result: run })) }));
+await writeFile("build/index.json", JSON.stringify({ cards: index, packs, goals, changelog, ui_sets: uiViews }, null, 1));
+await writeFile("build/export.json", JSON.stringify({ format: "subsystem-registry.export.v1", cards: index, packs, goals, changelog, shaders: shaders.map(shaderJson), skills: skills.map((k) => skillView(k, (id) => cards.find((c) => c.id === id)?.title)), rejected_skills: rejectedSkills, vocabulary: concepts.map(conceptView), tests: testRuns.map(({ spec, run }) => ({ ...spec, result: run })), ui_taxonomy: uiTaxonomy, ui_sets: uiViews }));
 await mkdir("apps/api/src/generated", { recursive: true });
+await writeFile("apps/api/src/generated/ui.ts", "export const UI_TAXONOMY = " + JSON.stringify(uiTaxonomy) + ";\nexport const uiSetSchema = " + JSON.stringify(uiSetJsonSchema()) + ";\n");
 // Agent skills ship inside the Worker: the list is small and only changes with a commit.
 const titleOf = (id: string) => cards.find((c) => c.id === id)?.title;
 const skillViews = skills.map((k) => skillView(k, titleOf));
@@ -102,4 +128,5 @@ await writeFile("apps/api/src/generated/buildinfo.ts", "export const BUILD = " +
 await mkdir("schemas", { recursive: true });
 await writeFile("schemas/card.v1.json", JSON.stringify(cardJsonSchema(), null, 2) + "\n");
 await writeFile("schemas/pack.v1.json", JSON.stringify(packJsonSchema(), null, 2) + "\n");
-console.log("built", cards.length, "cards,", packs.length, "packs,", goals.length, "goals,", changelog.length, "changelog entries,", cards.filter((c) => implementationsOf(c).length >= 2).length, "compare entries,", testRuns.length, "test specs passed, seed sha256", createHash("sha256").update(seed).digest("hex").slice(0, 16));
+await writeFile("schemas/ui-set.v1.json", JSON.stringify(uiSetJsonSchema(), null, 2) + "\n");
+console.log("built", cards.length, "cards,", packs.length, "packs,", goals.length, "goals,", changelog.length, "changelog entries,", uiViews.length, "ui sets (" + uiViews.reduce((n, u) => n + u.screens.length, 0) + " screens),", cards.filter((c) => implementationsOf(c).length >= 2).length, "compare entries,", testRuns.length, "test specs passed, seed sha256", createHash("sha256").update(seed).digest("hex").slice(0, 16));

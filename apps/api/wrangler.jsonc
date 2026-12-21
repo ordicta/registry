@@ -10,6 +10,8 @@
   "routes": [{ "pattern": "registry.ordicta.com", "custom_domain": true }],
   "assets": { "directory": "../web/dist", "binding": "ASSETS", "run_worker_first": true, "not_found_handling": "single-page-application" },
   "d1_databases": [{ "binding": "DB", "database_name": "registry", "database_id": "dc4ee449-7e4e-4fdf-b6f4-ae5d1a8b215f" }],
+  // Optional R2 media bucket for scaling the Game UI Reference Library beyond static Workers Assets:
+  // "r2_buckets": [{ "binding": "UI_MEDIA", "bucket_name": "ordicta-registry-ui-media" }],
   "durable_objects": { "bindings": [{ "name": "LIMITER", "class_name": "RateLimiter" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RateLimiter"] }],
   "vars": { "PUBLIC_BASE": "https://registry.ordicta.com", "READ_LIMIT_PER_MIN": "300" }

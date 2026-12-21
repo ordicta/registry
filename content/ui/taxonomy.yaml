@@ -1,0 +1,104 @@
+# Clean-room taxonomy for the Ordicta Game UI Reference Library.
+# Every set and screen in content/ui/sets/ is validated against these keys during build and CI.
+version: 1
+categories:
+  - key: start
+    label: Start
+    types:
+      - { key: title, label: Title screen }
+      - { key: main-menu, label: Main menu }
+      - { key: save-load, label: Save and load }
+      - { key: loading, label: Loading }
+  - key: play
+    label: In play
+    types:
+      - { key: hud, label: HUD }
+      - { key: gameplay, label: Gameplay }
+      - { key: dialogue, label: Dialogue }
+      - { key: pause, label: Pause }
+  - key: setup
+    label: Setup
+    types:
+      - { key: mode-select, label: Mode and level select }
+      - { key: character-select, label: Character and team select }
+      - { key: lobby, label: Lobby }
+      - { key: briefing, label: Briefing and rules }
+  - key: gear
+    label: Gear
+    types:
+      - { key: inventory, label: Inventory }
+      - { key: loadout, label: Loadout }
+      - { key: garage, label: Garage and hangar }
+      - { key: shop, label: Shop and crafting }
+      - { key: customize, label: Customization }
+  - key: growth
+    label: Growth
+    types:
+      - { key: skills, label: Skills and abilities }
+      - { key: party, label: Party and roster }
+      - { key: progression, label: Progression }
+  - key: world
+    label: World
+    types:
+      - { key: map, label: Maps }
+      - { key: quests, label: Quests and objectives }
+      - { key: codex, label: Journal and codex }
+  - key: outcome
+    label: Outcome
+    types:
+      - { key: results, label: Results }
+      - { key: records, label: Leaderboards and records }
+      - { key: photo-mode, label: Replay and photo }
+  - key: system
+    label: System
+    types:
+      - { key: settings, label: Settings }
+      - { key: tutorial, label: Tutorial and training }
+      - { key: editor, label: Editors and management }
+
+styles:
+  stylized-3d: Stylized 3D
+  realistic: Realistic
+  fantasy: Fantasy
+  retro-3d: Retro 3D
+  pixel-art: Pixel art
+  dark-gritty: Dark and gritty
+  hand-drawn-2d: Hand-drawn 2D
+  sci-fi: Sci-fi
+  minimalist: Minimalist
+  voxel: Voxel
+
+genres:
+  action-adventure: Action adventure
+  shooter-survival: Shooter and survival
+  rpg: RPG
+  racing-sports: Racing and sports
+  platformer: Platformer
+  puzzle-casual: Puzzle and casual
+  strategy: Strategy
+  sandbox-party: Party and sandbox
+  simulation: Simulation
+  fighting: Fighting
+
+platforms:
+  pc: PC
+  playstation: PlayStation
+  xbox: Xbox
+  nintendo: Nintendo
+  handheld: Handheld
+  vr: VR
+  mobile: Mobile
+
+eras:
+  - "1980s"
+  - "1990s"
+  - "2000s"
+  - "2010s"
+  - "2020s"
+
+views:
+  first-person: First person
+  third-person: Third person
+  top-down: Top down
+  side-on: Side on
+  isometric: Isometric

@@ -33,7 +33,7 @@ Put several cards in a basket to get an order of work, fit checks (alternatives 
 ## Repository layout
 
 - `content/cards/<domain>/<slug>.md`: the cards (Markdown with YAML front matter), with their diagrams and visual generators.
-- `content/packs`, `content/goals`, `content/shaders`, `content/skills`, `content/vocabulary`, `content/changelog.yaml`: groups of cards, goals, shaders, vetted third-party agent skills, shared vocabulary and curated change notes.
+- `content/packs`, `content/goals`, `content/shaders`, `content/ui`, `content/skills`, `content/vocabulary`, `content/changelog.yaml`: groups of cards, goals, shaders, original Game UI reference sets, vetted third-party agent skills, shared vocabulary and curated change notes.
 - `content/sources`: the public sources each batch of cards was written from.
 - `packages/core`: card schema (Zod, exported as JSON Schema in `schemas/`), parsing, validation.
 - `packages/checker`: the pinned-citation checker, link checker, freshness check and `pin` helper.
@@ -104,3 +104,7 @@ Some techniques and extra implementations were found by browsing [Blueprintbin](
 ## Agent skills
 
 Vetted third-party skills for game development are in `content/skills/skills.yaml`. Each is linked and pinned to the commit we read, never copied here. They have their own section at `/skills` (filter by engine, search, one page per skill with its safety review and pinned install), appear on related cards under "Agent skills" and in card JSON (`agent_skills`), and are served at `GET /v1/skills?q=&engine=&card=&format=` and `GET /v1/skills/{owner}/{name}` (`?format=markdown` for text), over MCP as `search_skills` and `get_skill`, and in llms.txt. Skills we turned down are listed with the reason. See [docs/skills.md](docs/skills.md) for the review rules.
+
+## Game UI Reference Library
+
+Original clean-room game UI reference sets live in `content/ui/sets/<slug>/set.yaml` against the taxonomy in `content/ui/taxonomy.yaml`. Each set bundles cohesive `1920×1080` WebP screens (plus `960`, `480` and filmstrip variants with SHA-256 verification), hex colour tokens, typography notes, UI anatomy breakdowns, and verified links to `ui.*` subsystem cards. Browse at `/ui`, query `GET /v1/ui/types`, `/v1/ui/search`, `/v1/ui/sets`, `/v1/ui/sets/{set}`, `/v1/ui/sets/{set}/{screen}` and `/v1/ui/catalogue.json`, use MCP tools `list_ui_types`, `search_ui_screens`, `search_ui_sets`, `get_ui_set` and `get_ui_screen`, or run `subreg ui`. Media serves from Cloudflare R2 (`UI_MEDIA`) when bound, falling back to static Workers Assets. See [docs/ui-library.md](docs/ui-library.md).

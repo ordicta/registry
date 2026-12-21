@@ -8,3 +8,4 @@ apps/web/dist/
 screens/
 apps/api/src/generated/
 apps/web/public/visuals/
+apps/web/public/ui-media/

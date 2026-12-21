@@ -4,6 +4,8 @@ import { BUILD } from "./generated/buildinfo.ts";
 import { parse as parseYaml } from "yaml";
 import { CardFrontMatter, SECTIONS, DOMAINS } from "../../../packages/core/src/schema.ts";
 import { cardSchema, packSchema } from "./generated/schemas.ts";
+import { uiSetSchema } from "./generated/ui.ts";
+import { uiTypes, searchUiScreensApi, searchUiSetsApi, getUiSet, getUiSetMarkdown, getUiScreen, getUiCatalogue, serveUiMedia, loadAllUiSets } from "./ui.ts";
 import { openapi } from "./openapi.ts";
 import { handleMcp, TOOLS } from "./mcp.ts";
 import { starterKit } from "../../../packages/core/src/start.ts";
@@ -15,7 +17,7 @@ import { listSkills, getSkill, getSkillMarkdown, skillCount, allSkills } from ".
 import { registerBasketRoutes } from "./basket.ts";
 export { RateLimiter } from "./limiter.ts";
 
-export interface Env { DB: D1Database; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
+export interface Env { DB: D1Database; LIMITER: DurableObjectNamespace; ASSETS: Fetcher; UI_MEDIA?: R2Bucket; UI_MEDIA_BASE?: string; ADMIN_TOKEN?: string; PUBLIC_BASE: string; READ_LIMIT_PER_MIN: string; }
 type C = Context<{ Bindings: Env; Variables: { auth: Auth | null } }>;
 export interface Auth { owner: string; kind: string; scopes: string[]; hash: string; daily_quota: number; }
 export const SCOPES = ["read", "vote", "report", "propose"] as const;
@@ -275,6 +277,17 @@ app.get("/v1/shaders/:id", async (c) => c.json(await getShader(c.env, c.req.para
 app.get("/v1/shaders/:id/source/:lang", async (c) => c.body(await getShaderSource(c.env, c.req.param("id"), c.req.param("lang")), 200, { "content-type": "text/plain; charset=utf-8", "x-untrusted-content": "true", "cache-control": "public, max-age=300" }));
 app.get("/v1/skills", (c) => c.json(listSkills(c.req.query())));
 app.get("/v1/skills/:id{.+}", (c) => { const id = c.req.param("id"); if (c.req.query("format") === "markdown") return c.body(getSkillMarkdown(id, c.env.PUBLIC_BASE), 200, { "content-type": "text/markdown; charset=utf-8", "x-untrusted-content": "true" }); return c.json(getSkill(id)); });
+app.get("/v1/ui/types", async (c) => c.json(await uiTypes(c.env)));
+app.get("/v1/ui/search", async (c) => c.json(await searchUiScreensApi(c.env, c.req.query())));
+app.get("/v1/ui/sets", async (c) => c.json(await searchUiSetsApi(c.env, c.req.query())));
+app.get("/v1/ui/sets/:set", async (c) => {
+  const id = c.req.param("set");
+  if (c.req.query("format") === "markdown") return c.body(await getUiSetMarkdown(c.env, id), 200, { "content-type": "text/markdown; charset=utf-8", "x-untrusted-content": "true" });
+  return c.json(await getUiSet(c.env, id, c.req.query("target") ?? ""));
+});
+app.get("/v1/ui/sets/:set/:screen", async (c) => c.json(await getUiScreen(c.env, c.req.param("set"), c.req.param("screen"), c.req.query("target") ?? "")));
+app.get("/v1/ui/catalogue.json", async (c) => c.json(await getUiCatalogue(c.env, BUILD.built)));
+app.get("/ui-media/:set/:file", async (c) => serveUiMedia(c.env, c.req.raw, c.req.param("set"), c.req.param("file")));
 app.get("/v1/domains", async (c) => c.json({ items: (await c.env.DB.prepare("SELECT domain, COUNT(*) AS cards FROM cards GROUP BY domain ORDER BY domain").all()).results }));
 app.get("/v1/packs", async (c) => c.json({ items: await listPacks(c.env) }));
 app.get("/v1/packs/:id", async (c) => { const { pack, cards } = await getPack(c.env, c.req.param("id")); return c.json({ ...pack, card_summaries: cards.map((x: any) => ({ id: x.id, title: x.title, summary: x.summary })) }); });
@@ -298,11 +311,12 @@ app.post("/v1/admin/tokens", async (c) => {
 app.get("/v1/export", async (c) => { const r = await c.env.ASSETS.fetch(new URL("/export.json", c.req.url)); if (!r.ok || !(r.headers.get("content-type") ?? "").includes("json")) throw err(404, "E_NO_SNAPSHOT", "no snapshot in this build"); return new Response(r.body, { headers: { "content-type": "application/json" } }); });
 app.get("/v1/health", async (c) => {
   const n = async (t: string) => (await c.env.DB.prepare("SELECT COUNT(*) AS n FROM " + t).first<{ n: number }>())?.n ?? 0;
-  return c.json({ ok: true, commit: BUILD.commit, built: BUILD.built, cards: await n("cards"), shaders: await n("shaders"), skills: skillCount(), packs: await n("packs"), goals: await n("goals"), changelog: await n("changelog"), compare: (await listComparable(c.env)).items.length });
+  return c.json({ ok: true, commit: BUILD.commit, built: BUILD.built, cards: await n("cards"), shaders: await n("shaders"), skills: skillCount(), ui_sets: await n("ui_sets"), ui_screens: await n("ui_screens"), packs: await n("packs"), goals: await n("goals"), changelog: await n("changelog"), compare: (await listComparable(c.env)).items.length });
 });
 app.get("/openapi.json", (c) => c.json(openapi(c.env.PUBLIC_BASE)));
 app.get("/schemas/card.v1.json", (c) => c.json(cardSchema));
 app.get("/schemas/pack.v1.json", (c) => c.json(packSchema));
+app.get("/schemas/ui-set.v1.json", (c) => c.json(uiSetSchema));
 app.get("/.well-known/mcp.json", (c) => c.json({ name: "subsystem-registry", description: "Search and read engineering cards on game and engine subsystems.", transport: "streamable-http", url: c.env.PUBLIC_BASE + "/mcp", auth: { type: "bearer", optional_for: ["read"] } }));
 app.get("/llms.txt", async (c) => {
   const cards = (await c.env.DB.prepare("SELECT id, title, summary, domain FROM cards ORDER BY domain, id").all<any>()).results;
@@ -311,16 +325,28 @@ app.get("/llms.txt", async (c) => {
   const sh = (await c.env.DB.prepare("SELECT id, title, summary FROM shaders ORDER BY id").all<any>()).results;
   lines.push("- Goals (what you want to build, mapped to cards and packs): " + c.env.PUBLIC_BASE + "/v1/goals", "- Side-by-side compare of implementations: " + c.env.PUBLIC_BASE + "/v1/cards/{id}/compare (list: /v1/compare)", "- Ready-made agent prompts per card: " + c.env.PUBLIC_BASE + "/v1/cards/{id}/prompts?mode=research|implement|improve|verify&target=...", "- Changelog: " + c.env.PUBLIC_BASE + "/v1/changelog and Atom at /changelog.xml");
   lines.push("- Shaders: " + c.env.PUBLIC_BASE + "/v1/shaders (each in Slang, WGSL, HLSL, MSL and GLSL at /v1/shaders/{id}/source/{language})");
-  lines.push("- Agent skills for game development, each read in full and pinned to a commit: " + c.env.PUBLIC_BASE + "/v1/skills (filter with engine, card or q; one skill at /v1/skills/{id}, add ?format=markdown for text). Skills we turned down, with reasons, are in the same response under rejected.", "");
+  lines.push("- Agent skills for game development, each read in full and pinned to a commit: " + c.env.PUBLIC_BASE + "/v1/skills (filter with engine, card or q; one skill at /v1/skills/{id}, add ?format=markdown for text). Skills we turned down, with reasons, are in the same response under rejected.");
+  lines.push("- Game UI Reference Library (original cohesive UI sets with 1920x1080 WebP screens, colour palettes, typography, UI anatomy and links to ui.* subsystem cards): " + c.env.PUBLIC_BASE + "/v1/ui/types, /v1/ui/search, /v1/ui/sets, /v1/ui/catalogue.json; MCP tools list_ui_types, search_ui_screens, search_ui_sets, get_ui_set, get_ui_screen.", "");
   const pk = (await c.env.DB.prepare("SELECT id, title FROM packs ORDER BY id").all<any>()).results;
+  const uiSets = await loadAllUiSets(c.env);
   lines.push("## Baskets, cold tests and setup prompts", "", "- Basket: several cards together, with an order of work, fit checks and one merged brief: " + c.env.PUBLIC_BASE + "/v1/basket?cards={id},{id}&format=text. A zip of the cited code with licence files and attribution: " + c.env.PUBLIC_BASE + "/v1/basket/zip?cards={id},{id}", "- Cold-test records (an agent with no hints adds a technique to a game it has never seen; failed attempts stay on record with their fixes): " + c.env.PUBLIC_BASE + "/v1/cold-tests", "- Cards can say what an integration must leave alone (leave_alone in the card JSON). Briefs, baskets and setup prompts include it.", "", "## Pack setup prompts", "", ...pk.map((p: any) => "- [" + p.title + "](" + c.env.PUBLIC_BASE + "/v1/packs/" + p.id + "/setup-prompt?format=text): ready-to-copy prompt that sets this pack up in an existing project"), "");
   let d = ""; for (const r of cards) { if (r.domain !== d) { d = r.domain; lines.push("## " + d, ""); } lines.push("- [" + r.title + "](" + c.env.PUBLIC_BASE + "/cards/" + r.id + ".md): " + r.summary); }
   lines.push("", "## shaders", ""); for (const s of sh) lines.push("- [" + s.title + "](" + c.env.PUBLIC_BASE + "/v1/shaders/" + s.id + "): " + s.summary);
+  lines.push("", "## game ui reference library", ""); for (const u of uiSets) lines.push("- [" + u.title + "](" + c.env.PUBLIC_BASE + "/v1/ui/sets/" + u.id + "?format=markdown): " + u.archetype + " (" + u.style_label + ", " + u.screens.length + " screens) — " + u.tagline);
   lines.push("", "## agent skills", ""); for (const k of allSkills()) lines.push("- [" + k.name + "](" + c.env.PUBLIC_BASE + "/v1/skills/" + k.id + "?format=markdown): " + k.summary + " Engines: " + k.engines.join(", ") + ". Pinned " + k.source.commit.slice(0, 12) + ".");
   return c.text(lines.join("\n") + "\n");
 });
 app.get("/llms-full.txt", async (c) => c.text((await c.env.DB.prepare("SELECT markdown FROM cards ORDER BY domain, id").all<any>()).results.map((r: any) => r.markdown).join("\n\n---\n\n")));
-app.get("/sitemap.xml", async (c) => { const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results; return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/skills", "/changelog", "/vocabulary", "/start", "/project", "/handoff", "/board", "/looks", "/slice", "/agents", "/gaps", "/rankings", "/budget", "/asset-check", "/diagnose", "/translate", "/level-plan", "/captures", "/pipeline", "/gdd"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") + ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") + allSkills().map((k) => "<url><loc>" + c.env.PUBLIC_BASE + "/skills/" + k.id + "</loc></url>").join("") + "</urlset>", 200, { "content-type": "application/xml" }); });
+app.get("/sitemap.xml", async (c) => {
+  const ids = (await c.env.DB.prepare("SELECT id FROM cards ORDER BY id").all<any>()).results;
+  const uiSets = await loadAllUiSets(c.env);
+  return c.body('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+    ["", "/about", "/terms", "/packs", "/goals", "/compare", "/shaders", "/ui", "/skills", "/changelog", "/vocabulary", "/start", "/project", "/handoff", "/board", "/looks", "/slice", "/agents", "/gaps", "/rankings", "/budget", "/asset-check", "/diagnose", "/translate", "/level-plan", "/captures", "/pipeline", "/gdd"].map((s) => "<url><loc>" + c.env.PUBLIC_BASE + s + "</loc></url>").join("") +
+    ids.map((r: any) => "<url><loc>" + c.env.PUBLIC_BASE + "/cards/" + r.id + "</loc></url>").join("") +
+    uiSets.flatMap((u) => ["<url><loc>" + c.env.PUBLIC_BASE + "/ui/" + u.id + "</loc></url>", ...u.screens.map((sc) => "<url><loc>" + c.env.PUBLIC_BASE + "/ui/" + u.id + "/" + sc.id + "</loc></url>")]).join("") +
+    allSkills().map((k) => "<url><loc>" + c.env.PUBLIC_BASE + "/skills/" + k.id + "</loc></url>").join("") +
+    "</urlset>", 200, { "content-type": "application/xml" });
+});
 app.post("/mcp", async (c) => handleMcp(c.env, c.get("auth"), c.req.raw));
 app.get("/mcp", (c) => c.json({ error: { code: "E_METHOD", message: "use POST with JSON-RPC" } }, 405));
 app.get("/v1/goals", async (c) => c.json(await listGoals(c.env)));
@@ -341,8 +367,8 @@ app.get("/assets/*", async (c) => {
 app.get("*", async (c) => c.env.ASSETS.fetch(c.req.raw));
 
 // Headers added to every response. The site and API are read-only for anonymous visitors; writes need a bearer token (not a cookie), so open CORS is safe.
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
-const CORS_PATH = /^\/(v1\/|mcp$|cards\/.+\.(md|json)$|llms|openapi\.json$|schemas\/|\.well-known\/|diagrams\/|covers\/|sitemap\.xml$|changelog\.xml$)/;
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+const CORS_PATH = /^\/(v1\/|mcp$|cards\/.+\.(md|json)$|llms|openapi\.json$|schemas\/|\.well-known\/|diagrams\/|covers\/|ui-media\/|sitemap\.xml$|changelog\.xml$)/;
 const MAX_BODY = 100_000;
 export function withHeaders(req: Request, res: Response) {
   const h = new Headers(res.headers); const p = new URL(req.url).pathname;

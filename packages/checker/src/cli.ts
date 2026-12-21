@@ -13,9 +13,10 @@ const local = val("--local-repos");
 const fetcher = local ? localGitFetcher(JSON.parse(local)) : githubFetcher;
 const json = flag("--json");
 const report: any = { root };
-const { cards, packs, goals, errors, shaders, skills, rejectedSkills } = await validateAll(root);
+const { cards, packs, goals, errors, shaders, skills, rejectedSkills, uiSets } = await validateAll(root);
 report.shaders = { count: shaders.length, compiled: Object.fromEntries(["slang", "wgsl", "hlsl", "msl", "glsl"].map((l) => [l, shaders.filter((s: any) => /^(compiled|validated)/.test(String(s.compile[l]))).length])) };
 report.skills = { count: skills.length, cards: new Set(skills.flatMap((s: any) => s.cards)).size, rejected: rejectedSkills.length };
+report.ui = { sets: uiSets.length, screens: uiSets.reduce((n: number, s: any) => n + s.record.screens.length, 0) };
 report.cards = cards.length; report.packs = packs.length; report.errors = errors;
 report.goals = goals.length; report.implementations = cards.reduce((n: number, c: any) => n + (c.implementations?.length ?? 0), 0); report.compare = cards.filter((c: any) => implementationsOf(c).length >= 2).length;
 report.visuals = { pending: cards.filter((c: any) => c.render_pending).map((c: any) => c.id), technique: cards.filter((c: any) => loadVisual(c.file)).length, diagrams: cards.filter((c: any) => c.diagram).length, demos: cards.filter((c: any) => c.demo).map((c: any) => c.id), animated: cards.filter((c: any) => c.demo?.animated).map((c: any) => c.id) };
@@ -34,6 +35,7 @@ else {
   console.log("diagrams: " + report.visuals.diagrams + "/" + report.cards + ", demos: " + report.visuals.demos.length + ", animated: " + report.visuals.animated.length);
   for (const id of report.visuals.animated) console.log("ANIMATED " + id);
   console.log("shaders: " + report.shaders.count + ", agent skills: " + report.skills.count + " (on " + report.skills.cards + " cards), rejected skills: " + report.skills.rejected);
+  console.log("ui reference sets: " + report.ui.sets + " (" + report.ui.screens + " screens)");
   for (const e of errors) console.log("ERROR " + e.code + " " + e.file + (e.field ? " [" + e.field + "]" : "") + ": " + e.message);
   if (report.citations) { console.log("citations checked: " + report.citations.checked + ", failed: " + report.citations.failed.length); for (const f of report.citations.failed) console.log("FAIL " + f.code + " " + f.card + " " + f.repo + "/" + f.path + "#L" + f.lines.join("-L") + ": " + f.message); }
   if (report.links) { console.log("doc links checked: " + report.links.checked + ", broken: " + report.links.bad.length); for (const b of report.links.bad) console.log("BROKEN " + b.status + " " + b.url); }

@@ -1,0 +1,206 @@
+id: bramble-lantern
+title: Bramble Lantern
+archetype: 16-bit pixel-art twilight platformer
+tagline: Crisp integer-aligned pixel art, mossy 9-slice stone frames, twilight indigo backdrops and warm
+  lantern-amber focus highlights.
+style: pixel-art
+genres:
+  - platformer
+  - action-adventure
+platforms:
+  - pc
+  - handheld
+  - nintendo
+era: 1990s
+view: side-on
+palette:
+  bg: "#0F1722"
+  surface: "#18292F"
+  ink: "#F4F0E2"
+  accent: "#FFB84D"
+  danger: "#E04F5F"
+typography:
+  display: Ornate pixel-serif title lettering with warm gold bevel shading
+  body: Crisp integer-scaled bitmap pixel font with 1px dark drop shadow
+  numeric: Compact fixed-width pixel numerals for coin counts, spark costs and health
+layout_notes:
+  - Lock every UI border, icon and glyph to integer pixel multiples (9-slice stone frames) so no sub-pixel
+    shimmer appears on 1080p or handheld screens.
+  - Keep HUD chrome tiny and tucked into the upper corners so platforming sightlines ahead and below the
+    player stay open.
+  - Pair warm lantern-amber active cursors with a subtle bobbing pointer animation so selected slots read
+    effortlessly on D-pad and keyboard.
+cards:
+  - ui.nine-slice-scaling
+  - ui.bevelled-windows-and-pointer-cursor
+  - ui.title-screen-and-menu-flow
+  - ui.draining-health-bars
+  - ui.world-space-unit-hud
+  - ui.keyword-tooltips-in-rich-text
+  - ui.springy-window-motion
+  - ui.talking-portraits-lip-sync
+  - ui.typewriter-dialogue-box
+concepts:
+  - look.silhouette
+  - motion.jump-timing
+  - look.jagged-edges
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-21
+  generator: Ordicta Visual Pipeline (Nano Banana)
+  notes: Original clean-room 16-bit pixel-art platformer UI concept created for the Ordicta Subsystem Registry.
+strip:
+  file: strip.a08d6f2d2b82.160.webp
+  width: 1420
+  height: 160
+  sha256: a08d6f2d2b82f3ea9221322c1796284352c93198d011b9bc26486d0c0d9d85c2
+  storage: assets
+screens:
+  - id: title-screen
+    label: Forest Shrine Title Screen
+    type: title
+    summary: Moonlit pixel-art mossy shrine archway with hanging lanterns, fireflies, centred golden pixel crest
+      and a stone-framed four-item start menu.
+    elements:
+      - Centred golden pixel-art logo suspended beneath the mossy shrine archway
+      - Compact 9-slice stone menu box holding PLAY, CONTINUE, OPTIONS and CREDITS
+      - Glowing hanging-lantern pointer cursor indicating the active menu choice
+      - Layered twilight forest parallax framing dark negative space behind typography
+    ux_notes:
+      - Keep the menu compact and centred so both handheld and living-room screens read every option without
+        squinting.
+      - Snap cursor movement cleanly between rows with a crisp pixel chime on each step.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.nine-slice-scaling
+      - ui.bevelled-windows-and-pointer-cursor
+    image:
+      file: title-screen.1a1b1395d7f0.1920.webp
+      file_960: title-screen.1a1b1395d7f0.960.webp
+      file_480: title-screen.1a1b1395d7f0.480.webp
+      width: 1920
+      height: 1080
+      sha256: 1a1b1395d7f02689207388422d90577c2b03693655405777886f7722105f57eb
+      alt: Bramble Lantern pixel-art title screen with twilight forest shrine, golden logo and stone-framed start
+        menu with lantern cursor.
+      storage: assets
+  - id: forest-hud
+    label: Thornwood Cavern Gameplay HUD
+    type: hud
+    summary: Side-scrolling pixel-art platforming HUD pairing a compact top-left stone plate (hearts, lantern oil
+      bar, coins), top-right area badge and floating enemy health bar.
+    elements:
+      - Top-left riveted stone HUD plate grouping discrete heart pips, amber lantern oil bar and coin counter
+        ("142")
+      - Top-right minimalist zone nameplate ("THORNWOOD") framed in matching stone trim
+      - Floating pixel health bar hovering directly above the wisp enemy in world space
+      - High-contrast warm lantern illumination isolating the player silhouette against dark indigo roots
+    ux_notes:
+      - Use discrete heart pips (including clear half-heart states) for small integer health pools so players
+        count remaining hits at a glance.
+      - Hide enemy floating health bars until the enemy takes damage or enters active engagement to avoid
+        clutter.
+    cards:
+      - ui.draining-health-bars
+      - ui.world-space-unit-hud
+      - ui.nine-slice-scaling
+    image:
+      file: forest-hud.1910f892b8ac.1920.webp
+      file_960: forest-hud.1910f892b8ac.960.webp
+      file_480: forest-hud.1910f892b8ac.480.webp
+      width: 1920
+      height: 1080
+      sha256: 1910f892b8acc82d6bdd0d667c4ad993de040fab5d433fcf9c4bbfcfa67fba14
+      alt: Bramble Lantern side-scrolling gameplay HUD with stone heart/lantern/coin cluster, Thornwood zone badge
+        and floating wisp health bar.
+      storage: assets
+  - id: relic-satchel
+    label: Relic Satchel Inventory
+    type: inventory
+    summary: Mossy 9-slice stone pause overlay with four top tabs, a 4x4 pixel relic grid on the left and an Ember
+      Charm detail card with equip bar on the right.
+    elements:
+      - Top four-tab navigation header (RELICS, MAP, SKILLS, JOURNAL) with raised active tab frame
+      - Left 4x4 grid of distinct pixel-art charms, keys and potions with an illuminated gold selection cursor
+      - Right detail panel showing enlarged relic sprite, title ("EMBER CHARM") and concise effect text
+      - Dedicated equip-slot bar anchored along the bottom of the inspector pane
+    ux_notes:
+      - Give every inventory icon a distinct silhouette and dominant hue so similar charms remain
+        distinguishable on small handheld displays.
+      - Bind shoulder buttons to top-level tabs while keeping D-pad/arrows strictly inside the active grid.
+    cards:
+      - ui.nine-slice-scaling
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.keyword-tooltips-in-rich-text
+    image:
+      file: relic-satchel.ee3e6e29f05b.1920.webp
+      file_960: relic-satchel.ee3e6e29f05b.960.webp
+      file_480: relic-satchel.ee3e6e29f05b.480.webp
+      width: 1920
+      height: 1080
+      sha256: ee3e6e29f05b6fad37b4ee9fe12d46c6b4a1ec9e88664c566a78017a42923220
+      alt: Bramble Lantern relic satchel inventory with top tabs, 4x4 pixel-art charm grid, gold cursor and Ember
+        Charm inspector panel.
+      storage: assets
+  - id: skill-constellation
+    label: Lantern Constellation Skill Tree
+    type: skills
+    summary: Midnight-indigo star-chart skill tree connecting unlocked amber, available cyan and locked dim rune
+      nodes beside a stone ability inspector showing cost and unlock action.
+    elements:
+      - Deep starlit constellation canvas encoding progression state via three distinct node colours and glow
+        intensities
+      - Connecting constellation lines clearly tracing prerequisites from root to branch abilities
+      - Right-hand stone inspector displaying selected skill ("LANTERN DASH"), spark cost ("3 SPARKS") and
+        Unlock prompt
+      - Clean separation between node exploration area and commitment button
+    ux_notes:
+      - Use a hold-to-unlock interaction (or brief confirm step) on irreversible skill spends so players never
+        mis-spend scarce points.
+      - Differentiate unlocked, purchasable and locked nodes by border pattern and inner glyph brightness, not
+        colour alone.
+    cards:
+      - ui.keyword-tooltips-in-rich-text
+      - ui.springy-window-motion
+      - ui.nine-slice-scaling
+    image:
+      file: skill-constellation.656f45800f78.1920.webp
+      file_960: skill-constellation.656f45800f78.960.webp
+      file_480: skill-constellation.656f45800f78.480.webp
+      width: 1920
+      height: 1080
+      sha256: 656f45800f785f17612363be4c575395a2965cb596643a0f69a04968f9205a54
+      alt: Bramble Lantern star-chart skill tree showing amber unlocked and cyan available constellation rune nodes
+        beside the Lantern Dash unlock inspector.
+      storage: assets
+  - id: merchant-shop
+    label: Woodland Caravan Merchant Shop
+    type: shop
+    summary: Warm lantern-lit pixel merchant stall pairing an expressive owl shopkeeper above with a stone-framed
+      four-item price list, dialogue box and coin pouch below.
+    elements:
+      - Upper illustrated caravan counter giving the shopkeeper strong environmental character
+      - Top-right stone coin pouch badge ("280G") showing spendable currency at all times
+      - Lower-left four-row item list pairing pixel sprites, item names and right-aligned gold prices
+      - Lower-right shopkeeper bust portrait and typewriter dialogue reaction updating as items are browsed
+    ux_notes:
+      - Update the merchant's dialogue line and portrait expression when hovering different wares to combine
+        item explanation with personality.
+      - Dim unaffordable prices with a clear lock/insufficient cue while still allowing players to read the
+        item description.
+    cards:
+      - ui.talking-portraits-lip-sync
+      - ui.typewriter-dialogue-box
+      - ui.nine-slice-scaling
+      - ui.bevelled-windows-and-pointer-cursor
+    image:
+      file: merchant-shop.625424e55b54.1920.webp
+      file_960: merchant-shop.625424e55b54.960.webp
+      file_480: merchant-shop.625424e55b54.480.webp
+      width: 1920
+      height: 1080
+      sha256: 625424e55b54d0d28380e91507106ced19ecd9dad52a7c1fd8449ed852ea0772
+      alt: Bramble Lantern woodland merchant shop with pixel owl shopkeeper, 280G coin pouch, four-item price list
+        and portrait dialogue box.
+      storage: assets

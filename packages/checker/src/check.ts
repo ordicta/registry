@@ -1,5 +1,6 @@
 import { loadShaders } from "../../core/src/shaders.ts";
 import { loadSkills } from "../../core/src/skills.ts";
+import { loadUiLibrary } from "../../core/src/ui.ts";
 import { checkVisuals } from "../../core/src/visuals.ts";
 import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { parse as parseYaml } from "yaml";
@@ -64,7 +65,8 @@ export async function validateAll(root = "content") {
   const t = loadTests(ids, root + "/tests");
   const ct = loadColdTests(ids, root + "/coldtests");
   const en = loadEngines(ids, root + "/engines");
-  return { cards, packs: p.packs, goals: g.goals, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, concepts: v.concepts, tests: t.tests, coldTests: ct.records, engines: en.engines, errors: [...errors, ...ct.errors, ...en.errors, ...p.errors, ...g.errors, ...sh.errors, ...sk.errors, ...v.errors, ...gle, ...ple, ...t.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
+  const ui = loadUiLibrary(ids, new Set(v.concepts.map((c) => c.id)), root + "/ui");
+  return { cards, packs: p.packs, goals: g.goals, shaders: sh.shaders, skills: sk.skills, rejectedSkills: sk.rejected, concepts: v.concepts, tests: t.tests, coldTests: ct.records, engines: en.engines, uiTaxonomy: ui.taxonomy, uiSets: ui.sets, errors: [...errors, ...ct.errors, ...en.errors, ...p.errors, ...g.errors, ...sh.errors, ...sk.errors, ...v.errors, ...gle, ...ple, ...t.errors, ...ui.errors, ...(hasVisuals(root + "/cards") ? checkVisuals(cards) : [])] as CardError[] };
 }
 
 function loadJson(file: string): { data?: any; missing?: boolean; error?: string } {

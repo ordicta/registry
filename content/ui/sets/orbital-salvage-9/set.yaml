@@ -1,0 +1,200 @@
+id: orbital-salvage-9
+title: Orbital Salvage 9
+archetype: Hard sci-fi zero-G salvage survival
+tagline: Industrial carbon-slate panels, 1px chamfered telemetry brackets, phosphor amber alerts and signal
+  cyan optics for first-person EVA operations.
+style: sci-fi
+genres:
+  - shooter-survival
+  - simulation
+platforms:
+  - pc
+  - xbox
+era: 2020s
+view: first-person
+palette:
+  bg: "#0B0F14"
+  surface: "#131A22"
+  ink: "#E6EEF6"
+  accent: "#38BDF8"
+  danger: "#F5A623"
+typography:
+  display: Technical uppercase geometric sans with wide letter-spacing and slash separators
+  body: Neutral high-legibility grotesk sans at crisp contrast
+  numeric: Strict tabular monospace numerals for headings, O2 percentages, mass budgets and timestamps
+layout_notes:
+  - Keep first-person visor telemetry strictly inside the outer 12% perimeter so the central aim reticle and
+    debris sightlines remain completely clear.
+  - Reserve phosphor amber (#F5A623) for active focus, hazard warnings and irreversible actions, and signal
+    cyan (#38BDF8) for nominal telemetry and spatial overlays.
+  - Support full keyboard, mouse and screen-reader/accessibility scaling across every settings and loadout
+    panel without overlapping clipped labels.
+cards:
+  - ui.title-screen-and-menu-flow
+  - ui.draining-health-bars
+  - ui.toast-notifications-stack
+  - ui.minimap
+  - ui.immediate-mode-ui
+  - ui.accessibility-tree-updates
+  - ui.flexbox-layout-for-3d-interfaces
+  - ui.keyword-tooltips-in-rich-text
+concepts:
+  - look.depth
+  - look.silhouette
+  - look.jagged-edges
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-21
+  generator: Ordicta Visual Pipeline (Nano Banana)
+  notes: Original clean-room hard sci-fi EVA salvage UI concept created for the Ordicta Subsystem Registry.
+strip:
+  file: strip.34b7edb45f67.160.webp
+  width: 1420
+  height: 160
+  sha256: 34b7edb45f6762fbcf298b6634f6c1babe2c65daaa5bd322982f44d105e619e0
+  storage: assets
+screens:
+  - id: title-screen
+    label: Orbital Derelict Title Screen
+    type: title
+    summary: Atmospheric derelict freighter above a ringed planet framing a left-aligned technical wordmark,
+      sector coordinates and amber-bracketed minimalist menu.
+    elements:
+      - Clean uppercase technical wordmark paired with subtle orbital coordinate telemetry
+      - Left-aligned five-item menu stack using an amber focus bracket on the active row
+      - Uncluttered 3D space backdrop placing the derelict silhouette along the right diagonal
+      - Minimal footer version and build stamp kept below visual priority
+    ux_notes:
+      - Keep menu rows aligned to a strict left vertical rail so eye movement is purely vertical.
+      - Use subtle relay-click audio cues on focus change to match the hard-industrial EVA aesthetic.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.accessibility-tree-updates
+    image:
+      file: title-screen.70cf4fcb3c80.1920.webp
+      file_960: title-screen.70cf4fcb3c80.960.webp
+      file_480: title-screen.70cf4fcb3c80.480.webp
+      width: 1920
+      height: 1080
+      sha256: 70cf4fcb3c804d468adfdaa5cbb310cf2b9b982f01e011c8ed30af7f33c73e26
+      alt: Orbital Salvage 9 title screen with a derelict orbital freighter above a planet and a left-aligned
+        minimalist technical menu.
+      storage: assets
+  - id: visor-hud
+    label: EVA Helmet Visor HUD
+    type: hud
+    summary: First-person breached-corridor EVA visor featuring top bearing compass, amber depressurization toast,
+      bottom-left O2/hull gauges and bottom-right cutter/tether telemetry.
+    elements:
+      - Subtle curved helmet visor framing reinforcing diegetic first-person presence
+      - Top-centre degree compass bar with diamond salvage and hazard waypoint icons
+      - Top-right high-priority amber alert toast ("AIRLOCK DEPRESSURIZED") with warning glyph
+      - Bottom-left O2 (74%) and Hull (91%) bars pairing colour fill with explicit numeric readouts
+      - Bottom-right segmented cutter charge bar (86%) and numeric tether tension readout (14.2 N)
+    ux_notes:
+      - Stack status toasts cleanly in one dedicated corner with clear severity icons and auto-expiry for
+        non-critical notices.
+      - Always pair bar fills with exact percentage numbers so low-vision or colour-blind players read
+        thresholds accurately.
+    cards:
+      - ui.draining-health-bars
+      - ui.toast-notifications-stack
+      - ui.minimap
+      - ui.flexbox-layout-for-3d-interfaces
+    image:
+      file: visor-hud.97b032d10826.1920.webp
+      file_960: visor-hud.97b032d10826.960.webp
+      file_480: visor-hud.97b032d10826.480.webp
+      width: 1920
+      height: 1080
+      sha256: 97b032d10826e43331852debe8e641443765f694f6aa486bb8bfd1693369717c
+      alt: Orbital Salvage 9 first-person EVA visor HUD inside a breached ship corridor with compass bar, amber
+        airlock toast, O2/hull gauges and cutter telemetry.
+      storage: assets
+  - id: loadout-bay
+    label: EVA Rig Loadout Bay
+    type: loadout
+    summary: Industrial locker interface centred on a cyan holographic EVA suit blueprint flanked by left
+      equipment slots and right mass/power budget telemetry.
+    elements:
+      - Central cyan wireframe EVA suit schematic with highlighted attachment callouts
+      - Left vertical equipment slot stack (CUTTER, GRAPPLE, THRUSTER, SUIT MOD, SCANNER)
+      - Right technical spec sheet displaying mass budget (14.2 / 20.0 KG) and power budget (68 / 100 W) bars
+      - Bottom-right amber Deploy button separating launch confirmation from slot browsing
+    ux_notes:
+      - Show total mass and power budget continuously while hovering alternate tools so over-budget loadouts
+        are caught immediately.
+      - Keep equipment slots reachable with simple up/down navigation and swap variants via left/right or a
+        quick drawer.
+    cards:
+      - ui.immediate-mode-ui
+      - ui.keyword-tooltips-in-rich-text
+      - ui.flexbox-layout-for-3d-interfaces
+    image:
+      file: loadout-bay.61eff254d29c.1920.webp
+      file_960: loadout-bay.61eff254d29c.960.webp
+      file_480: loadout-bay.61eff254d29c.480.webp
+      width: 1920
+      height: 1080
+      sha256: 61eff254d29c7cb5426e2a60be7459a8f09f39c9da994693092725dbca0da093
+      alt: Orbital Salvage 9 loadout screen with cyan holographic EVA suit schematic, left equipment slots, right
+        mass/power spec sheet and Deploy button.
+      storage: assets
+  - id: sector-scanner
+    label: Orbital Sector Debris Scanner
+    type: map
+    summary: 3D cyan wireframe orbital hull map highlighting pulsing amber salvage beacons, red radiation rings,
+      left layer toggles and a right target telemetry dossier.
+    elements:
+      - 3D cyan wireframe derelict hull schematic with depth-cued grid coordinates
+      - Pulsing amber salvage beacon nodes and crimson radiation hazard rings
+      - Left-rail layer filter toggles isolating salvage, hazards, beacons and docking ports
+      - Right-side target telemetry card showing distance, estimated salvage value and Set Waypoint button
+    ux_notes:
+      - Allow players to toggle map layers independently so dense multi-deck wreckage remains readable.
+      - Clearly mark the active waypoint in both the 3D scanner and the first-person visor compass using the
+        identical icon shape.
+    cards:
+      - ui.minimap
+      - ui.flexbox-layout-for-3d-interfaces
+    image:
+      file: sector-scanner.8ed63e3b01a1.1920.webp
+      file_960: sector-scanner.8ed63e3b01a1.960.webp
+      file_480: sector-scanner.8ed63e3b01a1.480.webp
+      width: 1920
+      height: 1080
+      sha256: 8ed63e3b01a186a075043e57c72e6d3563815c12e93df80a0e44664a2d33e412
+      alt: Orbital Salvage 9 sector scanner showing a 3D cyan wireframe derelict hull, amber salvage beacons,
+        crimson hazard rings and target telemetry dossier.
+      storage: assets
+  - id: system-settings
+    label: Display & Accessibility Settings
+    type: settings
+    summary: High-contrast tabbed settings screen pairing left-hand sliders and segmented toggles with a
+      right-hand live optics diagram, plain explanation and keybind preview.
+    elements:
+      - Top four-tab bar (DISPLAY, CONTROLS, AUDIO, ACCESSIBILITY) plus header telemetry metadata
+      - Left panel with graduated sliders (FIELD OF VIEW 95°, HUD SCALE 100%), segmented option pills
+        (SUBTITLE SIZE, COLOURBLIND MODE) and boolean switches
+      - Right contextual inspector illustrating the focused setting with plain text and a live 95-degree visor
+        optics diagram
+      - Lower-right compact keybind preview strip and bottom RESET DEFAULTS / APPLY footer
+    ux_notes:
+      - Always show a concrete preview or plain-language consequence for the currently focused setting so
+        players never guess what a toggle changes.
+      - Expose HUD scale, subtitle size and colour-blind presets on the top-level settings flow and mirror
+        every control in the accessibility tree.
+    cards:
+      - ui.accessibility-tree-updates
+      - ui.immediate-mode-ui
+    image:
+      file: system-settings.340d721e648c.1920.webp
+      file_960: system-settings.340d721e648c.960.webp
+      file_480: system-settings.340d721e648c.480.webp
+      width: 1920
+      height: 1080
+      sha256: 340d721e648c211e8cef8dfa5cff3f0b4f92a24d80a4fa11b1a6d5c2ce202010
+      alt: Orbital Salvage 9 tabbed settings screen showing Field of View and HUD Scale sliders, colour-blind mode
+        toggles, live visor optics diagram and keybind preview.
+      storage: assets
