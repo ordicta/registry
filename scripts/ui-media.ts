@@ -1,11 +1,12 @@
 // Media pipeline for the Ordicta Game UI Reference Library.
 //
 // Commands:
-//   node scripts/ui-media.ts ingest <set-slug> <raw-dir> [--storage assets|r2]
-//     Converts raw PNG/JPG/WebP source images in <raw-dir>/<screen-id>.{png,jpg,jpeg,webp}
-//     into content-hashed 1920x1080, 960x540, and 480x270 WebP files plus a per-set horizontal
-//     strip (284x160 per screen), writes them to content/ui/sets/<set-slug>/media/, removes stale
-//     hashed outputs, and updates content/ui/sets/<set-slug>/set.yaml with exact filenames & SHA-256.
+//   node scripts/ui-media.ts ingest <set-slug> [<raw-dir>] [--file <screen-id>=<path>]... [--storage assets|r2]
+//     Converts raw PNG/JPG/WebP source images (from <raw-dir>/<screen-id>.{png,jpg,jpeg,webp}
+//     and/or explicit --file <screen-id>=<path> flags) into content-hashed 1920x1080, 960x540,
+//     and 480x270 WebP files plus a per-set horizontal strip (284x160 per screen), writes them
+//     to content/ui/sets/<set-slug>/media/, removes stale hashed outputs, and updates
+//     content/ui/sets/<set-slug>/set.yaml with exact filenames & SHA-256.
 //
 //   node scripts/ui-media.ts sync-r2 [--bucket <name>] [--set <slug>] [--dry-run]
 //     Uploads media files from content/ui/sets/*/media/ to Cloudflare R2 under <set>/<file>
@@ -20,6 +21,11 @@ import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 const args = process.argv.slice(2);
 const cmd = args[0];
 const opt = (name: string) => { const i = args.indexOf("--" + name); return i > 0 ? args[i + 1] : undefined; };
+const optAll = (name: string) => {
+  const out: string[] = [];
+  for (let i = 0; i < args.length - 1; i++) if (args[i] === "--" + name) out.push(args[i + 1]);
+  return out;
+};
 const has = (name: string) => args.includes("--" + name);
 
 const sha256 = (buf: Buffer) => createHash("sha256").update(buf).digest("hex");
@@ -66,12 +72,18 @@ function buildStrip(thumbs: string[], out: string, tileW = 284, tileH = 160) {
   return { width: tileW * thumbs.length, height: tileH };
 }
 
-function ingest(setSlug: string, rawDir: string) {
+function ingest(setSlug: string, rawDir?: string) {
   const setFile = path.join("content/ui/sets", setSlug, "set.yaml");
   if (!existsSync(setFile)) { console.error("Missing set file:", setFile); process.exit(2); }
   const mediaDir = path.join("content/ui/sets", setSlug, "media");
   mkdirSync(mediaDir, { recursive: true });
   const storage = (opt("storage") === "r2" ? "r2" : "assets") as "assets" | "r2";
+  const fileMap = new Map<string, string>();
+  for (const pair of optAll("file")) {
+    const eq = pair.indexOf("=");
+    if (eq <= 0 || eq === pair.length - 1) { console.error("Invalid --file mapping (expected <screen-id>=<path>):", pair); process.exit(2); }
+    fileMap.set(pair.slice(0, eq), pair.slice(eq + 1));
+  }
   const doc = parseYaml(readFileSync(setFile, "utf8")) as any;
   const tmp = path.join(tmpdir(), "subreg-ui-media-" + Date.now());
   mkdirSync(tmp, { recursive: true });
@@ -80,8 +92,9 @@ function ingest(setSlug: string, rawDir: string) {
 
   try {
     for (const sc of doc.screens ?? []) {
-      const raw = findRawImage(rawDir, sc.id);
-      if (!raw) { console.error(`Missing raw source for screen "${sc.id}" in ${rawDir}`); process.exit(2); }
+      const mapped = fileMap.get(sc.id);
+      const raw = mapped && existsSync(mapped) ? mapped : (rawDir ? findRawImage(rawDir, sc.id) : null);
+      if (!raw) { console.error(`Missing raw source for screen "${sc.id}"${rawDir ? " in " + rawDir : " (pass --file " + sc.id + "=<path>)"}`); process.exit(2); }
       const t1920 = path.join(tmp, sc.id + ".1920.webp");
       const t960 = path.join(tmp, sc.id + ".960.webp");
       const t480 = path.join(tmp, sc.id + ".480.webp");
@@ -165,9 +178,10 @@ function syncR2() {
   console.log(`${dryRun ? "Would upload" : "Uploaded"} ${uploaded} media objects to bucket "${bucket}".`);
 }
 
-if (cmd === "ingest" && args[1] && args[2]) ingest(args[1], args[2]);
+const rawDirArg = args[2] && !args[2].startsWith("--") ? args[2] : undefined;
+if (cmd === "ingest" && args[1] && (rawDirArg || optAll("file").length > 0)) ingest(args[1], rawDirArg);
 else if (cmd === "sync-r2") syncR2();
 else {
-  console.error("Usage:\n  node scripts/ui-media.ts ingest <set-slug> <raw-dir> [--storage assets|r2]\n  node scripts/ui-media.ts sync-r2 [--bucket name] [--set slug] [--dry-run]");
+  console.error("Usage:\n  node scripts/ui-media.ts ingest <set-slug> [<raw-dir>] [--file <screen-id>=<path>]... [--storage assets|r2]\n  node scripts/ui-media.ts sync-r2 [--bucket name] [--set slug] [--dry-run]");
   process.exit(2);
 }
