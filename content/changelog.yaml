@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-21
   kind: feature
+  title: "New Game UI set: Inkwell Almanac (hand-drawn 2D botanical puzzle)"
+  detail: "Added Inkwell Almanac, a 5-screen clean-room hand-drawn 2D top-down puzzle UI set covering main-menu, gameplay, quests, codex and pause screens with warm vellum and sage-verdigris tokens, UI anatomy notes and links to ui.* subsystem cards."
+  cards: [ui.title-screen-and-menu-flow, ui.springy-window-motion, ui.bevelled-windows-and-pointer-cursor, ui.nine-slice-scaling, ui.keyword-tooltips-in-rich-text, ui.toast-notifications-stack, ui.typewriter-dialogue-box, ui.accessibility-tree-updates]
+- date: 2026-12-21
+  kind: feature
   title: "Game UI Reference Library: original 1920x1080 UI sets, design tokens, anatomy and MCP/API/CLI access"
   detail: "Added a clean-room Game UI Reference Library at /ui with four original cohesive game sets (Cinderkeep Tactics, Solar Drift Circuit, Orbital Salvage 9 and Bramble Lantern; 20 screens at 1920x1080 WebP with 960/480 thumbnails and set strips), colour palette tokens, typography guidance, UI anatomy breakdowns and verified links to ui.* subsystem cards. Includes /v1/ui/* REST endpoints with typo suggestions, five MCP tools and ui-set:// resources, subreg ui CLI commands, local saved library, Design Board pinning, Use in my game brief prefill, and an R2-ready media pipeline (scripts/ui-media.ts)."
   cards: [ui.combat-forecast-window, ui.turn-order-bar, ui.draining-health-bars, ui.minimap, ui.nine-slice-scaling, ui.title-screen-and-menu-flow, ui.typewriter-dialogue-box, ui.accessibility-tree-updates]

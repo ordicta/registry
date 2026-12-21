@@ -1,0 +1,213 @@
+id: inkwell-almanac
+title: Inkwell Almanac
+archetype: Hand-drawn botanical puzzle garden
+tagline: Hand-inked fountain linework, warm botanical vellum cards, sage-verdigris focus bookmarks and
+  terracotta wax-seal counters for top-down puzzle play.
+style: hand-drawn-2d
+genres:
+  - puzzle-casual
+  - sandbox-party
+platforms:
+  - pc
+  - nintendo
+  - mobile
+era: 2010s
+view: top-down
+palette:
+  bg: "#1F241E"
+  surface: "#F4ECD8"
+  ink: "#26211B"
+  accent: "#4E8C6E"
+  danger: "#C65341"
+typography:
+  display: Warm literary ink serif with fine botanical flourishes for titles and headers
+  body: Crisp editorial serif and humanist sans at strong ink contrast on warm vellum
+  numeric: Clean tabular lining numerals for move budgets, discovery counts and checklist progress
+layout_notes:
+  - Keep warm vellum cards framed with subtle stitched borders and soft drop shadows so paper panels separate
+    cleanly from detailed watercolour gardens.
+  - Pair colour states (sage active bookmark, terracotta wax seal alert/reward) with clear shape icons so
+    every status reads in greyscale and on small tablet or handheld screens.
+  - Use tactile paper-turn, nib-scratch and gentle ceramic-tap audio cues on button hover and card selection
+    to reinforce the illustrated almanac theme.
+cards:
+  - ui.title-screen-and-menu-flow
+  - ui.springy-window-motion
+  - ui.bevelled-windows-and-pointer-cursor
+  - ui.nine-slice-scaling
+  - ui.keyword-tooltips-in-rich-text
+  - ui.toast-notifications-stack
+  - ui.typewriter-dialogue-box
+  - ui.accessibility-tree-updates
+concepts:
+  - look.silhouette
+  - look.washed-out-colour
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-21
+  generator: Ordicta Visual Pipeline (Nano Banana)
+  notes: Original clean-room hand-drawn 2D botanical puzzle UI concept created for the Ordicta Subsystem Registry.
+strip:
+  file: strip.2cb36f51f602.160.webp
+  width: 1420
+  height: 160
+  sha256: 2cb36f51f602e4a6dbbb7bd93336978512903880d701e4810a4590cec5d22d63
+  storage: assets
+screens:
+  - id: main-menu
+    label: Greenhouse Conservatory Main Menu
+    type: main-menu
+    summary: Sunlit illustrated botanical conservatory framed by pressed sprigs, anchoring a stitched-vellum
+      vertical menu card with a sage-green focus bookmark on the left.
+    elements:
+      - Stitched-vellum menu card anchored on the left third so the sunlit conservatory art breathes on the
+        right
+      - Ornate ink serif wordmark ("INKWELL ALMANAC") crowned with hand-drawn leaf trim
+      - Five stacked mode buttons led by "CONTINUE GARDEN" highlighted with a sage-verdigris bookmark ribbon
+      - Subtle paper-grain background and crisp ink dividers keeping every entry legible at desktop and mobile
+        widths
+    ux_notes:
+      - Keep Continue at the top whenever an active puzzle exists and preserve the bookmark ribbon silhouette
+        as both focus and active indicator.
+      - Ensure hit areas span the full width of the vellum card so touch, mouse and gamepad navigation all
+        feel effortless.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.springy-window-motion
+    image:
+      file: main-menu.93c843c5f68e.1920.webp
+      file_960: main-menu.93c843c5f68e.960.webp
+      file_480: main-menu.93c843c5f68e.480.webp
+      width: 1920
+      height: 1080
+      sha256: 93c843c5f68ed66a2ece70294dc3910b35fd8cdda4adbe8f722bf0ecf454fbc7
+      alt: Inkwell Almanac main menu with a sunlit illustrated greenhouse and a left stitched-vellum card listing
+        Continue Garden and four menu options.
+      storage: assets
+  - id: gameplay
+    label: Glasswood Terra Puzzle Gameplay
+    type: gameplay
+    summary: Top-down hand-drawn watercolour garden puzzle combining terraced stone channels, a bottom four-card
+      seed tray, top-left wax-seal move counter and top-right Undo/Hint buttons.
+    elements:
+      - Top-left terracotta wax-seal move badge ("12 MOVES") docked beside the garden chapter ribbon
+        ("GLASSWOOD TERRA")
+      - Top-right circular inked utility buttons for single-step Undo and contextual Hint without crowding the
+        playfield
+      - Bottom wooden-and-vellum tray displaying four illustrated seed and watering tool cards with crisp
+        quantity pips
+      - Clean central top-down stone planter grid with unmistakable contrast between dry soil, flowing water
+        and blooming herbs
+    ux_notes:
+      - Make Undo instant and zero-penalty on both click and single key/button press so puzzle experimentation
+        stays relaxed.
+      - Keep the bottom tool tray compact and centred so players can drag or tap tiles across the full garden
+        without accidental HUD hits.
+    cards:
+      - ui.nine-slice-scaling
+      - ui.springy-window-motion
+      - ui.toast-notifications-stack
+    image:
+      file: gameplay.d24af5c452c6.1920.webp
+      file_960: gameplay.d24af5c452c6.960.webp
+      file_480: gameplay.d24af5c452c6.480.webp
+      width: 1920
+      height: 1080
+      sha256: d24af5c452c64c4a0b3c59b5ee2a9e014ae62544f31cb0c2baaf7746d33b4bea
+      alt: Inkwell Almanac top-down botanical puzzle gameplay showing terraced garden planters, 12 Moves wax seal,
+        Undo/Hint buttons and bottom seed card tray.
+      storage: assets
+  - id: quests
+    label: Field Notebook Quest Ledger
+    type: quests
+    summary: Open botanist notebook spread pairing tabbed active/seasonal/completed request lists on the left page
+      with a detailed specimen sketch, three-step checklist and reward wax seal on the right.
+    elements:
+      - Ribbon-tabbed top ledger switcher separating ACTIVE, SEASONAL and COMPLETED requests cleanly
+      - Left-page quest list pairing concise titles with terracotta wax checkboxes for instant completion
+        scanning
+      - Right-page focused request ("BLOOM THE SUNFERN") showing a watercolour botanical study and three
+        explicit checklist steps
+      - Prominent terracotta reward seal anchored below the checklist summarizing unlockables
+    ux_notes:
+      - Limit visible checklist goals per quest to 3–4 short lines so players grasp the whole objective
+        without scrolling inside the book page.
+      - Animate page flips quickly (< 220 ms) or cross-fade cleanly under reduced-motion settings.
+    cards:
+      - ui.keyword-tooltips-in-rich-text
+      - ui.nine-slice-scaling
+      - ui.typewriter-dialogue-box
+    image:
+      file: quests.efb2fe51031e.1920.webp
+      file_960: quests.efb2fe51031e.960.webp
+      file_480: quests.efb2fe51031e.480.webp
+      width: 1920
+      height: 1080
+      sha256: efb2fe51031eb7c0125bc4162bbd76c5bca3c4c2673962404bada7d2babeacd0
+      alt: Inkwell Almanac open field notebook quest screen with Active, Seasonal and Completed tabs on the left and
+        Bloom the Sunfern checklist on the right.
+      storage: assets
+  - id: codex
+    label: Botanical Field Codex
+    type: codex
+    summary: Illustrated two-page specimen compendium matching a 3x4 discovered-versus-silhouette card grid on the
+      left with a full-plate botanical entry, habitat tags and discovery stamp on the right.
+    elements:
+      - Left 3x4 grid distinguishing discovered flora (full watercolour + crisp ink label) from undiscovered
+        entries (faint pencil silhouettes)
+      - Sage-verdigris double border marking the currently inspected specimen card
+      - Right full botanical plate ("MOONPETAL FERN") with hand-inked cross-section details and clear specimen
+        title
+      - Structured habitat and growth-trait tags above an embossed "DISCOVERED" wax stamp
+    ux_notes:
+      - Preserve undiscovered silhouettes in the grid so players immediately sense collection scope and visual
+        hints for missing species.
+      - Support inline keyword tooltips on growth traits (e.g. shade-loving, water-linked) so codex entries
+        teach puzzle mechanics directly.
+    cards:
+      - ui.keyword-tooltips-in-rich-text
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.accessibility-tree-updates
+    image:
+      file: codex.e0c32163649e.1920.webp
+      file_960: codex.e0c32163649e.960.webp
+      file_480: codex.e0c32163649e.480.webp
+      width: 1920
+      height: 1080
+      sha256: e0c32163649e603f1f2165a023327295b5a432ed1f8f55862457b89415632edd
+      alt: Inkwell Almanac botanical field codex showing a 3x4 specimen card grid on the left and a detailed
+        Moonpetal Fern plate with traits on the right.
+      storage: assets
+  - id: pause
+    label: Vellum Pause & Audio Overlay
+    type: pause
+    summary: Calm translucent pause card floating over a softly blurred garden playfield, stacking five crisp ink
+      buttons above inline Music and Ambience sliders.
+    elements:
+      - Softly dimmed and blurred gameplay backdrop keeping spatial context while focusing attention on the
+        pause modal
+      - Centred stitched-vellum modal titled "PAUSED" with sage-highlighted "RESUME" primary button
+      - Clear separation between safe actions (RESUME, FIELD CODEX, SETTINGS) and state-resetting actions
+        (RESTART PUZZLE, MAIN MENU)
+      - Compact inline MUSIC and AMBIENCE watercolour volume sliders tucked cleanly at the bottom of the card
+    ux_notes:
+      - Putting quick Music and Ambience sliders directly on the pause card saves players a deep settings trip
+        during cozy play sessions.
+      - Require a lightweight inline confirm for Restart Puzzle or Main Menu if unsaved moves would be lost,
+        and bind Escape/Start to Resume.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.springy-window-motion
+      - ui.accessibility-tree-updates
+    image:
+      file: pause.4c0f277516b0.1920.webp
+      file_960: pause.4c0f277516b0.960.webp
+      file_480: pause.4c0f277516b0.480.webp
+      width: 1920
+      height: 1080
+      sha256: 4c0f277516b000a6bb5e203bbecb7857b7b4acab1442dec0b63f6232abbeebd7
+      alt: Inkwell Almanac pause menu showing a centred vellum card with Resume, Restart Puzzle, Field Codex,
+        Settings, Main Menu and Music/Ambience sliders.
+      storage: assets
