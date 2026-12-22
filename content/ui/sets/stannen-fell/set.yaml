@@ -1,0 +1,213 @@
+id: stannen-fell
+title: Stannen Fell
+archetype: Realistic mountain rescue simulation
+tagline: Photographic northern hills, slate-black panels edged like reflective tape, one hi-vis yellow for the
+  current choice and a full paper contour map for planning a search.
+style: realistic
+genres:
+  - simulation
+  - action-adventure
+platforms:
+  - pc
+  - playstation
+  - xbox
+era: 2020s
+view: first-person
+palette:
+  bg: "#12191C"
+  surface: "#1D272B"
+  ink: "#EDF0EA"
+  accent: "#DDE84E"
+  danger: "#E4573D"
+typography:
+  display: DIN Condensed Bold in capitals, like stencilled kit labels, for screen titles and names
+  body: Avenir Next Medium at 18px or larger for sentences, labels and button prompts
+  numeric: DIN Alternate Bold tabular figures for times, percentages, hours and paces
+layout_notes:
+  - Keep hi-vis yellow for the current choice, finished-skill ticks and the main action, so the eye lands on
+    the next step first even over a busy photograph.
+  - Edge the panel that matters most with a thin strip of silver weave between two yellow lines, taken from
+    the reflective tape on rescue clothing. Secondary panels have a plain hairline.
+  - Leave the photograph clear where the player needs to look, such as faces on the team screen and the cairn
+    in the lesson, and put panels over ground, sky or wall.
+  - Carry the same facts across screens. The callout number, times, party names and the walk to the gully
+    agree on the board, the team screen and the map.
+cards:
+  - ui.minimap
+  - ui.keyword-tooltips-in-rich-text
+  - ui.title-screen-and-menu-flow
+  - ui.accessibility-tree-updates
+  - ui.nine-slice-scaling
+  - ui.world-space-unit-hud
+  - ui.toast-notifications-stack
+concepts:
+  - look.depth
+  - look.distant-detail
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-22
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The hills, people and rescue team are
+    invented. The contour map is drawn in code from a made-up height field.
+screens:
+  - id: map
+    label: Search Plan on the Paper Map
+    type: map
+    summary: A folded walking map lies on the base table with five lettered search areas drawn over its contours.
+      The panel beside it ranks the areas by how likely the missing walker is to be there and sends a party to
+      the chosen one.
+    elements:
+      - Contour map with 10 m lines, heavier lines every 50 m, crags, a tarn, becks, walls, paths, a kilometre
+        grid and a scale bar
+      - Five lettered search areas, tinted red by likelihood, with the chosen area B filled in hi-vis yellow
+      - Red ring markers with dark labels for where the walker was last seen and where the car was found
+      - Blue track showing where the dog team has already walked inside area A
+      - Ranked list with a bar and percentage for each area, plus the share left for outside the search area
+      - Party summary with travel time, search time, the chance of spotting the walker and the resulting
+        chance of a find
+    ux_notes:
+      - Use the same letter on the map and in the list, so the link between them does not rely on colour.
+      - Show how the last figure is reached. A 24% chance of being there times a 70% chance of being spotted
+        gives 17%.
+      - Let a player pick an area from either the map or the list, and move the highlight in both.
+    cards:
+      - ui.minimap
+      - procedural.marching-squares
+      - ui.keyword-tooltips-in-rich-text
+    image:
+      file: map.dca22977257f.1920.webp
+      file_960: map.dca22977257f.960.webp
+      file_480: map.dca22977257f.480.webp
+      width: 1920
+      height: 1080
+      sha256: dca22977257ffb8adeee4bfac2ed856dc9f57fa73ed152034188d57ea9363020
+      alt: Stannen Fell search plan with a paper contour map, five lettered search areas, area B highlighted in
+        yellow, and a panel ranking each area by percentage above a Send rope party button.
+      storage: assets
+  - id: party
+    label: Who Goes Out Team Screen
+    type: party
+    summary: Five rescuers stand in a row in the rain, each with a card at their feet giving role, energy, best
+      skill and the party they are assigned to. The chosen person's card is taller and has a party switcher.
+    elements:
+      - Full-width team photograph that doubles as the roster, with every face left clear
+      - One card per person, centred under them, with name, role, energy bar and a four-step skill rating
+      - Assignment strip along the bottom of every card with an icon and party name
+      - Raised card for Kit Ames with a yellow outline and arrows either side of the party name
+      - Counter panel at the top right showing how many places are filled in each party
+    ux_notes:
+      - Keep assignments visible on all five cards so the player can compare without opening each person.
+      - Raise the chosen card as well as colouring it, so the choice still shows without colour.
+      - Update the place counters as soon as a party changes, before the player confirms.
+    cards:
+      - ui.world-space-unit-hud
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: party.f13ea1c82c0c.1920.webp
+      file_960: party.f13ea1c82c0c.960.webp
+      file_480: party.f13ea1c82c0c.480.webp
+      width: 1920
+      height: 1080
+      sha256: f13ea1c82c0c42d82bb17637cb1d088257bbcd8aeac34ab9acc2f754cd04d10d
+      alt: Stannen Fell team screen with five rescuers in red jackets on a misty hillside, a card under each showing
+        role, energy, skill and party, and Kit Ames selected in yellow.
+      storage: assets
+  - id: skills
+    label: Training Lines
+    type: skills
+    summary: Four lines of training run across a dark stone kit room wall, joined by coloured climbing rope as far
+      as the character has trained. A side panel explains the chosen skill, what it changes and what it costs.
+    elements:
+      - Four rows for navigation, ropework, casualty care and search, each with four steps and a trained count
+      - Woven rope joining trained steps up to the next one available, then a thin dotted line to locked steps
+      - "Distinct tile states: pale with a tick for trained, dark with a solid edge for available, dashed with
+        a padlock for locked, yellow with a ring for chosen"
+      - Side panel comparing old and new values for three effects, with the old value struck through
+      - Hours left at the top of the panel and hours remaining after training just above the button
+    ux_notes:
+      - Say what a skill does in units the player meets on the hill, such as degrees of drift and walking
+        speed.
+      - Show the balance after spending before the player commits.
+      - Give each tile state its own shape or symbol as well as a colour.
+    cards:
+      - ui.keyword-tooltips-in-rich-text
+      - ui.accessibility-tree-updates
+      - ui.nine-slice-scaling
+    image:
+      file: skills.7d6977275584.1920.webp
+      file_960: skills.7d6977275584.960.webp
+      file_480: skills.7d6977275584.480.webp
+      width: 1920
+      height: 1080
+      sha256: 7d6977275584fbe64db528eec13828a13c7e3e997f80b89c0ec7861fec3d8884
+      alt: Stannen Fell training screen with four rows of skill tiles joined by coloured rope on a stone wall, and a
+        side panel for Night navigation with a Train for 6 hours button.
+      storage: assets
+  - id: quests
+    label: Callout Board
+    type: quests
+    summary: Open jobs are listed on the left over a valley road at dusk. The chosen callout fills the right side
+      with a photograph of the gully, five steps, a description of the missing walker and who is already out.
+    elements:
+      - Four open jobs, each with an icon, place and deadline, and a red Now tag on the urgent one
+      - Large callout panel headed by a photograph that fades into the text area
+      - Five steps with two ticked off and the current step in a yellow band
+      - Short description of the missing walker and a list of who is where
+      - Rewards in trust and training hours beside the button that opens the search plan
+    ux_notes:
+      - Give each job a deadline in plain words, so urgency can be judged without opening it.
+      - Dim finished steps but keep them on screen, because their times and places are clues.
+      - Send the main button straight to the map, where the current step is carried out.
+    cards:
+      - ui.toast-notifications-stack
+      - ui.title-screen-and-menu-flow
+      - ui.keyword-tooltips-in-rich-text
+    image:
+      file: quests.ed666f83b6c2.1920.webp
+      file_960: quests.ed666f83b6c2.960.webp
+      file_480: quests.ed666f83b6c2.480.webp
+      width: 1920
+      height: 1080
+      sha256: ed666f83b6c226dc33dc6453ebce822acea539e6b7459d19c0a38d1f2a7633e8
+      alt: Stannen Fell callout board with four jobs listed on the left and an Overdue walker panel on the right
+        showing a gully photograph, five steps and an Open search plan button.
+      storage: assets
+  - id: tutorial
+    label: Walk on a Bearing Lesson
+    type: tutorial
+    summary: A first-person lesson on a misty plateau. The player follows a compass bearing to a cairn while a
+      step list, a heading strip, a baseplate compass and a pace counter each show one part of the skill.
+    elements:
+      - Four numbered steps with two ticked off and the current one in a yellow band
+      - Heading strip across the top with a red line for the way the player faces and a yellow marker for the
+        bearing to follow
+      - Yellow corner brackets around the cairn with a label giving its distance
+      - Baseplate compass with the dial turned to 312 degrees, a red needle and a red gate
+      - Counter with distance walked, distance to go and double paces taken
+    ux_notes:
+      - Teach with the real tool. The compass dial, needle and heading strip all agree with where the player
+        is looking.
+      - Keep one step active at a time and leave earlier ones visible for players who get lost.
+      - Let the player repeat the lesson from a single key at any point.
+    cards:
+      - rendering.exponential-height-fog
+      - ui.world-space-unit-hud
+      - ui.minimap
+    image:
+      file: tutorial.4187d88307a6.1920.webp
+      file_960: tutorial.4187d88307a6.960.webp
+      file_480: tutorial.4187d88307a6.480.webp
+      width: 1920
+      height: 1080
+      sha256: 4187d88307a683eb3369c6e6dd2e803b2a27887f3832ba7e46ef489ed2c4f8a5
+      alt: Stannen Fell first-person lesson on a misty plateau with a cairn in yellow brackets, a step list on the
+        left, a heading strip at the top and a baseplate compass at the lower right.
+      storage: assets
+strip:
+  file: strip.dd3e2aea291d.160.webp
+  width: 1420
+  height: 160
+  sha256: dd3e2aea291d70287ace0a78dcb0d0f166df90583e187310f763bf90275df9f2
+  storage: assets
