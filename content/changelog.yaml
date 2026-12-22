@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "Engine notes for four more cards: interior mapping, AgX, foliage mipmaps and box-projected probes"
+  detail: "Four cards now say how to reach their technique in three.js r187 and Godot 4.8, with links to the exact lines read. The notes include limits that are easy to miss: the interior mapping in three.js belongs to its skyscraper generator, the two engines use different AgX curves, Godot keeps leaves from thinning with distance only after you turn on an import setting, and the three.js box correction handles one box lined up with the world axes."
+  cards: [rendering.interior-mapping, rendering.agx-tone-mapping, rendering.alpha-coverage-mipmaps, lighting.box-projected-reflection-probes]
+- date: 2026-12-22
+  kind: feature
   title: "Three new vocabulary concepts: sliding feet, texture repetition and surface flicker"
   detail: "Describing feet that skate over the ground, a ground texture that repeats in a grid, or walls and decals that flicker through each other now leads to an explanation, the settings to change with their units, a check that separates the likely causes, and the related cards."
   cards: [animation.root-motion-extraction, animation.blend-space-2d, animation.weighted-clip-crossfade, animation.two-bone-ik, animation.motion-matching, rendering.hex-tiling, procedural.herringbone-wang-tiles, procedural.fractal-noise, rendering.triplanar-mapping, rendering.reversed-z-depth, geometry.projected-mesh-decals]

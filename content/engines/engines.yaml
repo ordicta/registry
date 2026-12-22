@@ -429,3 +429,73 @@ mappings:
         - { symbol: ArrayMesh.shadow_mesh, file: doc/classes/ArrayMesh.xml, match: '<member name="shadow_mesh"' }
         - { symbol: ResourceImporterScene create_shadow_meshes, file: doc/classes/ResourceImporterScene.xml, match: '<member name="meshes/create_shadow_meshes"' }
         - { symbol: ImporterMesh.create_shadow_mesh, file: scene/resources/3d/importer_mesh.cpp, match: "void ImporterMesh::create_shadow_mesh() {" }
+  - card: rendering.interior-mapping
+    three:
+      support: partial
+      use: "createSkyscraperMaterial() in the SkyscraperGenerator add-on puts interior-mapped rooms behind its windows, from code with no room pictures. Its interiors option takes true, 'average' (a flat colour per room, for distant towers) or false."
+      notes: "The room shader is private to that file and reads a room centre and size baked into the generated towers, so it does not fit your own walls as it stands. For those, build the card's version as a node material."
+      refs:
+        - { symbol: createSkyscraperMaterial, file: examples/jsm/generators/city/SkyscraperGenerator.js, match: "function createSkyscraperMaterial( buildingBase" }
+        - { symbol: room shader, file: examples/jsm/generators/city/SkyscraperGenerator.js, match: "const interior = /*@__PURE__*/ Fn( () => {" }
+        - { symbol: nearest wall, file: examples/jsm/generators/city/SkyscraperGenerator.js, match: "const t = tFar.x.min( tFar.y ).min( tFar.z );" }
+        - { symbol: baked room centre, file: examples/jsm/generators/city/SkyscraperGenerator.js, match: "geometry.setAttribute( 'roomCenter'" }
+    godot:
+      support: none
+      use: "No interior mapping at 4.8. Write the card's room lookup as a spatial shader. The nearest built-in, heightmap_deep_parallax on BaseMaterial3D, steps through a height map, which suits shallow relief and not a box-shaped room."
+      refs:
+        - { symbol: BaseMaterial3D.heightmap_deep_parallax, file: doc/classes/BaseMaterial3D.xml, match: '<member name="heightmap_deep_parallax"' }
+  - card: rendering.agx-tone-mapping
+    three:
+      support: built-in
+      use: "Set renderer.toneMapping = THREE.AgXToneMapping and adjust renderer.toneMappingExposure. With EffectComposer, OutputPass applies the same curve at the end of the chain."
+      notes: "This is the code the card describes. The contrast curve and brightness range are fixed, and the optional AgX look step is left out, so exposure is the only control."
+      refs:
+        - { symbol: AgXToneMapping constant, file: src/constants.js, match: "export const AgXToneMapping = 6;" }
+        - { symbol: AgXToneMapping shader, file: src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js, match: "vec3 AgXToneMapping( vec3 color ) {" }
+        - { symbol: agxToneMapping node, file: src/nodes/display/ToneMappingFunctions.js, match: "export const agxToneMapping = /*@__PURE__*/ Fn(" }
+        - { symbol: OutputPass, file: examples/jsm/postprocessing/OutputPass.js, match: "this._toneMapping === AgXToneMapping" }
+    godot:
+      support: built-in
+      use: "Environment.tonemap_mode = TONE_MAPPER_AGX, with tonemap_exposure, tonemap_agx_white (default 16.29) and tonemap_agx_contrast (default 1.25)."
+      notes: "Godot uses its own matrices and an adjustable curve in place of the card's fixed polynomial, so do not expect the same pixels as three.js. On the Mobile renderer without HDR 2D the white value is always 2.0."
+      refs:
+        - { symbol: Environment.TONE_MAPPER_AGX, file: doc/classes/Environment.xml, match: '<constant name="TONE_MAPPER_AGX"' }
+        - { symbol: Environment.tonemap_agx_white, file: doc/classes/Environment.xml, match: '<member name="tonemap_agx_white"' }
+        - { symbol: Environment.tonemap_agx_contrast, file: doc/classes/Environment.xml, match: '<member name="tonemap_agx_contrast"' }
+        - { symbol: tonemap_agx shader, file: drivers/gles3/shaders/tonemap_inc.glsl, match: "vec3 tonemap_agx(vec3 color) {" }
+  - card: rendering.alpha-coverage-mipmaps
+    three:
+      support: none
+      use: "Automatic mipmaps come from the graphics driver, with no coverage step. Make the scaled levels yourself as on the card, put the whole chain in texture.mipmaps with the full-size image first, and set generateMipmaps to false."
+      notes: "Material.alphaToCoverage is a different thing despite the name: it softens cut-out edges using MSAA samples and does not correct the mipmaps."
+      refs:
+        - { symbol: Texture.mipmaps, file: src/textures/Texture.js, match: "this.mipmaps = [];" }
+        - { symbol: Texture.generateMipmaps, file: src/textures/Texture.js, match: "this.generateMipmaps = true;" }
+        - { symbol: WebGLTextures generateMipmap, file: src/renderers/webgl/WebGLTextures.js, match: "_gl.generateMipmap( target );" }
+    godot:
+      support: built-in
+      use: "In the texture's import settings turn on mipmaps/generate and mipmaps/preserve_alpha_test_coverage, both off by default. In code, call Image.generate_mipmaps(false, true, threshold)."
+      notes: "It uses the card's method: a 4 by 4 grid of samples per square and up to ten search steps. The import threshold (default 0.5) is separate from the material's alpha_scissor_threshold, so keep the two in step."
+      refs:
+        - { symbol: ResourceImporterTexture preserve_alpha_test_coverage, file: doc/classes/ResourceImporterTexture.xml, match: '<member name="mipmaps/preserve_alpha_test_coverage"' }
+        - { symbol: ResourceImporterTexture alpha_test_threshold, file: doc/classes/ResourceImporterTexture.xml, match: '<member name="mipmaps/alpha_test_threshold"' }
+        - { symbol: Image.generate_mipmaps, file: doc/classes/Image.xml, match: '<method name="generate_mipmaps">' }
+        - { symbol: Image scale search, file: core/io/image.cpp, match: "void Image::_scale_alpha_to_coverage(" }
+  - card: lighting.box-projected-reflection-probes
+    three:
+      support: partial
+      use: "getParallaxCorrectNormal(reflectVector, boxSize, boxCentre) from three/tsl does the box correction. Pass its result to pmremTexture() and assign that to a node material's envNode."
+      notes: "It covers the lookup only: one box lined up with the world axes, with the cube map captured at the box centre. Choosing between probes, fading at the edges, rotated boxes and a capture offset are left to you."
+      refs:
+        - { symbol: getParallaxCorrectNormal, file: src/nodes/functions/material/getParallaxCorrectNormal.js, match: "const getParallaxCorrectNormal = /*@__PURE__*/ Fn(" }
+        - { symbol: nearest face, file: src/nodes/functions/material/getParallaxCorrectNormal.js, match: "const correction = min( distances.x, distances.y, distances.z ).toConst();" }
+        - { symbol: NodeMaterial.envNode, file: src/materials/nodes/NodeMaterial.js, match: "this.envNode = null;" }
+    godot:
+      support: built-in
+      use: "Add a ReflectionProbe, fit its size to the room and turn on box_projection, which is off by default. blend_distance sets the fade at the edges and origin_offset moves the capture point. Rotate the node for rooms that are not lined up with the world axes."
+      notes: "This is the code the card describes. For an indoor probe, also turn on interior so the sky does not add to the reflection."
+      refs:
+        - { symbol: ReflectionProbe.box_projection, file: doc/classes/ReflectionProbe.xml, match: '<member name="box_projection"' }
+        - { symbol: ReflectionProbe.blend_distance, file: doc/classes/ReflectionProbe.xml, match: '<member name="blend_distance"' }
+        - { symbol: ReflectionProbe.origin_offset, file: doc/classes/ReflectionProbe.xml, match: '<member name="origin_offset"' }
+        - { symbol: box projection shader, file: servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl, match: "if (reflections.data[ref_index].box_project) { //box project" }

@@ -46,7 +46,21 @@
     "examples/jsm/math/MeshSurfaceSampler.js::setWeightAttribute( name ) {": 79,
     "examples/jsm/math/MeshSurfaceSampler.js::setRandomGenerator( randomFunction ) {": 162,
     "examples/jsm/geometries/ConvexGeometry.js::class ConvexGeometry extends BufferGeometry {": 21,
-    "src/renderers/webgl/WebGLShadowMap.js::const geometry = objects.update( object );": 532
+    "src/renderers/webgl/WebGLShadowMap.js::const geometry = objects.update( object );": 532,
+    "examples/jsm/generators/city/SkyscraperGenerator.js::function createSkyscraperMaterial( buildingBase": 1604,
+    "examples/jsm/generators/city/SkyscraperGenerator.js::const interior = /*@__PURE__*/ Fn( () => {": 1117,
+    "examples/jsm/generators/city/SkyscraperGenerator.js::const t = tFar.x.min( tFar.y ).min( tFar.z );": 1143,
+    "examples/jsm/generators/city/SkyscraperGenerator.js::geometry.setAttribute( 'roomCenter'": 175,
+    "src/constants.js::export const AgXToneMapping = 6;": 473,
+    "src/renderers/shaders/ShaderChunk/tonemapping_pars_fragment.glsl.js::vec3 AgXToneMapping( vec3 color ) {": 113,
+    "src/nodes/display/ToneMappingFunctions.js::export const agxToneMapping = /*@__PURE__*/ Fn(": 138,
+    "examples/jsm/postprocessing/OutputPass.js::this._toneMapping === AgXToneMapping": 110,
+    "src/textures/Texture.js::this.mipmaps = [];": 100,
+    "src/textures/Texture.js::this.generateMipmaps = true;": 257,
+    "src/renderers/webgl/WebGLTextures.js::_gl.generateMipmap( target );": 119,
+    "src/nodes/functions/material/getParallaxCorrectNormal.js::const getParallaxCorrectNormal = /*@__PURE__*/ Fn(": 21,
+    "src/nodes/functions/material/getParallaxCorrectNormal.js::const correction = min( distances.x, distances.y, distances.z ).toConst();": 31,
+    "src/materials/nodes/NodeMaterial.js::this.envNode = null;": 118
    }
   },
   "godot": {
@@ -108,7 +122,19 @@
     "modules/vhacd/register_types.cpp::params.m_concavity = p_settings->get_max_concavity();": 39,
     "doc/classes/ArrayMesh.xml::<member name=\"shadow_mesh\"": 224,
     "doc/classes/ResourceImporterScene.xml::<member name=\"meshes/create_shadow_meshes\"": 60,
-    "scene/resources/3d/importer_mesh.cpp::void ImporterMesh::create_shadow_mesh() {": 955
+    "scene/resources/3d/importer_mesh.cpp::void ImporterMesh::create_shadow_mesh() {": 955,
+    "doc/classes/Environment.xml::<constant name=\"TONE_MAPPER_AGX\"": 444,
+    "doc/classes/Environment.xml::<member name=\"tonemap_agx_white\"": 322,
+    "doc/classes/Environment.xml::<member name=\"tonemap_agx_contrast\"": 319,
+    "drivers/gles3/shaders/tonemap_inc.glsl::vec3 tonemap_agx(vec3 color) {": 119,
+    "doc/classes/ResourceImporterTexture.xml::<member name=\"mipmaps/preserve_alpha_test_coverage\"": 87,
+    "doc/classes/ResourceImporterTexture.xml::<member name=\"mipmaps/alpha_test_threshold\"": 74,
+    "doc/classes/Image.xml::<method name=\"generate_mipmaps\">": 217,
+    "core/io/image.cpp::void Image::_scale_alpha_to_coverage(": 2226,
+    "doc/classes/ReflectionProbe.xml::<member name=\"box_projection\"": 29,
+    "doc/classes/ReflectionProbe.xml::<member name=\"blend_distance\"": 26,
+    "doc/classes/ReflectionProbe.xml::<member name=\"origin_offset\"": 54,
+    "servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl::if (reflections.data[ref_index].box_project) { //box project": 1341
    }
   }
  }
