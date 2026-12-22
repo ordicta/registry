@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
+  kind: cards
+  title: "New card: interior mapping (rooms behind flat windows)"
+  detail: "How a pixel shader shows a furnished room behind every window of a flat building wall: continue the view ray to the nearest wall of a virtual box, then look up a wall texture or a single room picture. Written from Unity, three.js and Godot shaders, with worked test vectors, the pitfalls at room corners, and an animated picture comparing it with fixed images."
+  cards: [rendering.interior-mapping]
+- date: 2026-12-22
   kind: feature
   title: "New Game UI set: Slow Boat to Tethys (ferries among Saturn's moons)"
   detail: "Added Slow Boat to Tethys, a 5-screen original strategy concept about running four small ferries between the moons of Saturn, covering quests, editor, party, codex and settings screens. It has airbrushed scenes in the manner of 1980s paperback covers, panels of moulded plastic and dark glass, a timetable drawn as distance against time, a pattern for each boat that works without colour, times worked out from the real orbits of the moons, and links to related cards."

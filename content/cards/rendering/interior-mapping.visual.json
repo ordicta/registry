@@ -1,0 +1,33 @@
+{
+  "id": "rendering.interior-mapping",
+  "generator": "content/cards/rendering/interior-mapping.visual.ts",
+  "generator_sha256": "8389cc922be79a0aae8f4e59da1cc0b7991e32e3a22249b3483172971c256f9c",
+  "seed": 21,
+  "params": {
+    "windows": 36,
+    "roomDepth": 1.15,
+    "wallsTestedPerPixel": 3
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.25,
+  "alt": "A brick building at dusk seen at a slant, with rows of lit square windows and a glowing vertical divider. Left of the divider each window shows the same straight-on picture of its room, so the rooms look like posters stuck to the wall. Right of it interior mapping is on: the far side wall, floor and ceiling of each room come into view and the back wall slides aside, although the whole building is one flat plane.",
+  "domain": "rendering",
+  "hero": {
+    "file": "interior-mapping.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 129282
+  },
+  "thumb": {
+    "file": "interior-mapping.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 42270
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 6.8
+  }
+}
