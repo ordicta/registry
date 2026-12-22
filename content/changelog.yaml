@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "New goal: Make a turn-based tactics game"
+  detail: "Fourteen cards about squad battles on a grid are now gathered under one goal. It starts with movement range, stopping tiles and height, then covers what the player needs to see before committing (enemy danger area, combat forecast, taking back a move, turn order), and ends with unit tactics, two ways to stage an attack, fog of war, timed effects and level-ups. Before this, twelve of the fourteen were in no goal or pack."
+  cards: [gameplay.grid-movement-and-attack-range, gameplay.height-aware-tactics-movement, gameplay.isometric-height-and-jump, gameplay.enemy-threat-range-overlay, ui.combat-forecast-window, gameplay.single-step-undo, ui.turn-order-bar, ui.phase-banner-announcements, ai.conditional-tactic-rules, gameplay.on-map-attack-exchange, gameplay.side-view-clash-cut-in, gameplay.fog-of-war-explored-tiles, gameplay.effects-and-attributes, gameplay.level-up-stat-growth]
+- date: 2026-12-22
+  kind: feature
   title: "New Game UI set: The Dry Shift (co-op survival in a salt mine)"
   detail: "Added The Dry Shift, a 5-screen original first-person concept in which water is both ammunition and drink, covering lobby, loading, briefing, shop and skills screens. It has realistic mine scenes, steel panels with embossed label tape, a player tally with its own outline for each miner, a loading bar drawn as the mine shaft, a skill board made of pipes and valves, water figures that agree across screens, and links to related cards."
   cards: [ui.title-screen-and-menu-flow, ui.nine-slice-scaling, ui.accessibility-tree-updates, ui.flexbox-layout-for-3d-interfaces, ui.minimap, ui.keyword-tooltips-in-rich-text, ui.draining-health-bars, ui.springy-window-motion, ui.toast-notifications-stack]

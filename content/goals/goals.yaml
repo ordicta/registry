@@ -84,6 +84,11 @@
   summary: "Fair turn order across speeds, field of view and generated dungeons."
   cards: [gameplay.energy-turn-system, ai.shadowcasting-fov, procedural.cellular-automata-caves, ai.jump-point-search, gameplay.single-step-undo, gameplay.effects-and-attributes]
   packs: [turn-based-roguelike]
+- id: tactics-battles
+  title: "Make a turn-based tactics game"
+  summary: "Squads on a grid: show where a unit can move and strike, which tiles are in danger, how an attack will turn out and who acts next, then play the fight and grow the survivors."
+  cards: [gameplay.grid-movement-and-attack-range, gameplay.height-aware-tactics-movement, gameplay.isometric-height-and-jump, gameplay.enemy-threat-range-overlay, ui.combat-forecast-window, gameplay.single-step-undo, ui.turn-order-bar, ui.phase-banner-announcements, ai.conditional-tactic-rules, gameplay.on-map-attack-exchange, gameplay.side-view-clash-cut-in, gameplay.fog-of-war-explored-tiles, gameplay.effects-and-attributes, gameplay.level-up-stat-growth]
+  packs: []
 - id: engine-foundations
   title: "Lay down the core of an engine"
   summary: "A stable update loop, data layout for entities, threads and memory."
