@@ -89,6 +89,11 @@
   summary: "Squads on a grid: show where a unit can move and strike, which tiles are in danger, how an attack will turn out and who acts next, then play the fight and grow the survivors."
   cards: [gameplay.grid-movement-and-attack-range, gameplay.height-aware-tactics-movement, gameplay.isometric-height-and-jump, gameplay.enemy-threat-range-overlay, ui.combat-forecast-window, gameplay.single-step-undo, ui.turn-order-bar, ui.phase-banner-announcements, ai.conditional-tactic-rules, gameplay.on-map-attack-exchange, gameplay.side-view-clash-cut-in, gameplay.fog-of-war-explored-tiles, gameplay.effects-and-attributes, gameplay.level-up-stat-growth]
   packs: []
+- id: deck-building-run
+  title: "Make a deck-building roguelite"
+  summary: "Card battles strung into a run that is different every time: draw and spend cards against enemies that show their next move, pick a reward, choose a route, then carry unlocks into the next attempt."
+  cards: [procedural.pcg-random, gameplay.deck-building-card-battle, ui.keyword-tooltips-in-rich-text, animation.easing-functions, gameplay.floating-damage-numbers, ui.draining-health-bars, gameplay.upgrade-draft, procedural.branching-run-map, gameplay.shop-and-stacked-bag, tooling.save-slots-with-thumbnails, gameplay.meta-progression-unlock-tree, tooling.headless-balance-bots]
+  packs: []
 - id: engine-foundations
   title: "Lay down the core of an engine"
   summary: "A stable update loop, data layout for entities, threads and memory."

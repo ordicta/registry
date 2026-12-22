@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "New goal: Make a deck-building roguelite"
+  detail: "Twelve cards for a card battler played in runs are now gathered under one goal. It starts with a seeded random generator, so a run can be repeated, and the battle itself. Next come the parts that make a fight readable: keyword tooltips, card motion, damage numbers and health bars. Then the run around it: rewards, a branching map, a shop, saving and unlocks between runs. It ends with scripted players that test the balance. Before this, eleven of the twelve were in no goal."
+  cards: [procedural.pcg-random, gameplay.deck-building-card-battle, ui.keyword-tooltips-in-rich-text, animation.easing-functions, gameplay.floating-damage-numbers, ui.draining-health-bars, gameplay.upgrade-draft, procedural.branching-run-map, gameplay.shop-and-stacked-bag, tooling.save-slots-with-thumbnails, gameplay.meta-progression-unlock-tree, tooling.headless-balance-bots]
+- date: 2026-12-22
+  kind: feature
   title: "New vetted skill: Phaser 4 tile maps, from the Phaser team"
   detail: "The skills list now has the official Phaser tilemaps skill, pinned to a reviewed commit. It covers loading maps from the Tiled editor, building them in code, solid tiles, changing tiles during play, object layers and the GPU layer, with the traps that catch people out. The entry records which claims were compared with the engine source, and it is linked from three cards. The official PixiJS skill was also checked and not listed, because it tells the agent to run the newest release of a setup tool without a fixed version."
   cards: [rendering.cached-tile-layer-redraw, procedural.rule-based-autotiling, camera.platformer-camera]
