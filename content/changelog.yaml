@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
+  kind: cards
+  title: "New card: void-and-cluster blue noise textures"
+  detail: "How to build the small tileable noise texture that makes dithering and sampling grain look even: score crowding with a blur, move dots from clusters to gaps, then rank every pixel in three passes. Written from a JavaScript and a Python implementation, with worked test vectors, including a start that reproduces the Bayer matrix exactly, and an animated picture comparing it with white noise and Bayer dithering."
+  cards: [procedural.void-and-cluster-blue-noise]
+- date: 2026-12-22
   kind: feature
   title: "New pack: Melee combat that feels good"
   detail: "Seven cards about close combat that no pack grouped before now have an order of work and a setup prompt: sword swings, attack warnings, hit-stop and shake, health bars, hit sparks, damage numbers and defeat effects. The order puts one shared hit event and one owner of the freeze before the effects that depend on them. All seven cards gain leave-alone lines, written after reading the source code they cite. The hit-stop card also has a correction: a heavy hit shakes at 2 pixels with the default settings, not 4."

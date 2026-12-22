@@ -1,0 +1,33 @@
+{
+  "id": "procedural.void-and-cluster-blue-noise",
+  "generator": "content/cards/procedural/void-and-cluster-blue-noise.visual.ts",
+  "generator_sha256": "283b140ecd47b495db300b53e008280dfdcc935ae090498b1ade5087d99d2c79",
+  "seed": 7,
+  "params": {
+    "tile": 64,
+    "sigma": 1.5,
+    "seedFraction": 0.1
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 10,
+  "stillAt": 0.12,
+  "alt": "Three panels show the same lit ball on a table drawn with only two colours, dark violet and pale lilac, using a different threshold tile in each. With white noise the shading is blotchy and gritty. With an 8 by 8 Bayer matrix it is clean but covered in a cross-hatch grid. With the void-and-cluster tile the dots are evenly spread with no grid. Below each ball is the spectrum of its tile: an even speckle, a few isolated bright points, and a speckle with a round dark hole in the middle.",
+  "domain": "procedural",
+  "hero": {
+    "file": "void-and-cluster-blue-noise.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 347924
+  },
+  "thumb": {
+    "file": "void-and-cluster-blue-noise.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 79370
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 8.8
+  }
+}
