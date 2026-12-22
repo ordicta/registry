@@ -1,0 +1,205 @@
+id: ninepenny-flyers
+title: The Ninepenny Flyers
+archetype: Hand-printed pigeon racing and loft keeping
+tagline: Screenprinted hill-town scenes, cream paper panels topped with red and white loft boards, and mustard
+  for the current choice.
+style: hand-drawn-2d
+genres:
+  - racing-sports
+  - simulation
+platforms:
+  - pc
+era: 2010s
+view: side-on
+palette:
+  bg: "#1E2D42"
+  surface: "#F3E6CB"
+  ink: "#1B2636"
+  accent: "#E3A32F"
+  danger: "#AE3622"
+typography:
+  display: Superclarendon Black and Bold, a wide slab serif like painted club signs, for titles, names and buttons
+  body: Gill Sans SemiBold at 20px or larger for sentences, labels and notes
+  numeric: Rockwell Bold for distances, times, speeds, points and prices
+layout_notes:
+  - Limit the interface to the inks in the artwork, so panels look printed on the same sheet as the scene.
+  - Top the main panel on each working screen with a strip of red and white boards, taken from the painted
+    front of a loft. Supporting panels go without it.
+  - Use mustard only for the current choice, the next race and the main button.
+  - Keep birds, distances, points and places the same on every screen. Marjorie's win appears in the result,
+    her page, the route and the club table.
+cards:
+  - ui.title-screen-and-menu-flow
+  - ui.nine-slice-scaling
+  - ui.keyword-tooltips-in-rich-text
+  - ui.accessibility-tree-updates
+  - ui.minimap
+  - ui.world-space-unit-hud
+  - ui.immediate-mode-ui
+  - ui.springy-window-motion
+  - ui.phase-banner-announcements
+concepts:
+  - look.silhouette
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-22
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The town, birds, club and race points are
+    invented. Ranking by speed over measured distance follows real pigeon racing.
+screens:
+  - id: main-menu
+    label: Poster Main Menu
+    type: main-menu
+    summary: The title and five menu choices sit on the left of a printed-poster view of a red pigeon loft on an
+      allotment, with the town below and a flock overhead.
+    elements:
+      - Two-line title in navy and brick red over calm sky
+      - Paper menu panel with five choices
+      - Mustard band with a dark outline on the chosen row, with the next race named beside it
+      - Page count beside the bird book, so progress shows before it is opened
+      - Key prompts on a dark strip in the lower left corner
+    ux_notes:
+      - Say what continuing leads to, so a returning player knows where they left off.
+      - Put the choices on a solid panel, because the rooftops behind are too busy to read over.
+      - Keep the flock and the loft clear of the interface, since they tell the player what the game is about.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: main-menu.c1237c80396f.1920.webp
+      file_960: main-menu.c1237c80396f.960.webp
+      file_480: main-menu.c1237c80396f.480.webp
+      width: 1920
+      height: 1080
+      sha256: c1237c80396f3802e779447322bd9ce91914a43165adca2117c5ab10f279f413
+      alt: The Ninepenny Flyers main menu with a large red and navy title, a paper menu panel with Carry on
+        highlighted, and a red pigeon loft on a hillside above brick terraces.
+      storage: assets
+  - id: season
+    label: Season Route
+    type: progression
+    summary: Seven race points are pinned along one landscape, from the home loft on the left to an island on the
+      right. Bars below use the same distance scale to show how far each bird has flown and which can enter
+      the next race.
+    elements:
+      - Signposts for seven races, placed by their distance from home
+      - The loft's best finishing place on each of the three races already flown
+      - Large panel for the next race with wind, flying time and how many birds are able to go
+      - Bar for each bird showing its furthest flight, with a hatched part for the extra 60 miles it can
+        stretch
+      - Mustard line dropping from the next race through all six bars
+      - Miles short beside the two birds that cannot reach it
+      - Small card with the loft's place and points in the club table
+    ux_notes:
+      - Line the bars up with the route, so readiness is a matter of whether a bar crosses the line.
+      - Give the shortfall in miles instead of only greying a bird out, so the player knows what to train.
+      - Show solid and hatched lengths as different patterns as well as different tones.
+    cards:
+      - ui.minimap
+      - ui.keyword-tooltips-in-rich-text
+      - ui.world-space-unit-hud
+    image:
+      file: season.5e1333a2530e.1920.webp
+      file_960: season.5e1333a2530e.960.webp
+      file_480: season.5e1333a2530e.480.webp
+      width: 1920
+      height: 1080
+      sha256: 5e1333a2530e080784a671584c7f3725487167d803208567ed2617d6802b7f87
+      alt: The Ninepenny Flyers season screen with seven race signs along a coastal landscape, a panel for the
+        Dunmere race, and six bars below showing how far each bird has flown.
+      storage: assets
+  - id: bird-book
+    label: Bird Book
+    type: codex
+    summary: A grid of birds on the left opens a full page on the right. The page for Marjorie has a labelled
+      portrait, four ratings, her family and every race she has flown.
+    elements:
+      - Six bird cards with portrait, name and colouring, plus two empty pages that say how to fill them
+      - Large portrait with leader lines to the features that identify the bird
+      - Four ratings drawn as ten feather-shaped marks, each with its number
+      - Father, mother and brother shown as small portraits
+      - Race log with distance, speed and finishing place
+    ux_notes:
+      - Teach a real rule through the family panel. The colours of a red hen's chicks tell sons from daughters.
+      - Print the number beside every row of marks so nobody has to count them.
+      - Tell the player how to fill an empty page instead of showing a question mark.
+    cards:
+      - ui.keyword-tooltips-in-rich-text
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: bird-book.0eb4ec3343e0.1920.webp
+      file_960: bird-book.0eb4ec3343e0.960.webp
+      file_480: bird-book.0eb4ec3343e0.480.webp
+      width: 1920
+      height: 1080
+      sha256: 0eb4ec3343e079ba301803894e3000c4d304e1da8fca7c45341e4a5fadc1840d
+      alt: The Ninepenny Flyers bird book with six pigeon cards on the left and a page for Marjorie, a blue bar hen,
+        showing a labelled portrait, ratings, family and three races.
+      storage: assets
+  - id: loft
+    label: Arrange the Loft
+    type: editor
+    summary: A cutaway loft of twelve boxes is the board. Percival is held over a new box while the panel on the
+      right adds up how well he would rest there, and fittings to buy are listed on the left.
+    elements:
+      - Twelve boxes under a tin roof holding birds, perches, food, water and the trap door
+      - Lifted bird with a shadow over a mustard target box, and a dashed outline where he came from
+      - Draughty tag and moving-air lines beside the trap door
+      - Rest total before and after the move, with each reason on its own line
+      - Price list of five fittings with the purse at the top and a tip on the one that solves a problem
+    ux_notes:
+      - Show the result of a move before it is made, with the reasons that lead to the total.
+      - Draw the cause on the board. The air lines explain the Draughty tag without a help page.
+      - Keep the old place marked while something is being moved, so cancelling feels safe.
+    cards:
+      - ui.immediate-mode-ui
+      - ui.springy-window-motion
+      - ui.keyword-tooltips-in-rich-text
+    image:
+      file: loft.4081b4d0fe8d.1920.webp
+      file_960: loft.4081b4d0fe8d.960.webp
+      file_480: loft.4081b4d0fe8d.480.webp
+      width: 1920
+      height: 1080
+      sha256: 4081b4d0fe8d0276a622a91ff112b2c30af7779cfeb01ffc34bd99f1be1f12a6
+      alt: The Ninepenny Flyers loft editor with a cutaway wooden loft of twelve boxes, a pied pigeon held over a
+        mustard box, fittings on the left and a rest total rising from 4 to 6 on the right.
+      storage: assets
+  - id: results
+    label: Race Result
+    type: results
+    summary: Marjorie lands on the board as the result comes in. The table ranks birds by speed over their own
+      distance home, then shows what the win did to the club standings.
+    elements:
+      - Six rows with bird, loft, distance, clock time and speed
+      - Mustard band on the winner and a grey-teal band on the player's other placed bird
+      - Short note explaining why the bird that clocked in first came second
+      - Top three of the club table with points gained and places climbed
+      - Main button that goes back to the loft
+    ux_notes:
+      - Explain a surprising result in the same place it appears.
+      - Show every figure the ranking depends on, so a player can check it.
+      - Mark the player's own birds with an edge strip as well as a tint.
+    cards:
+      - ui.phase-banner-announcements
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: results.da365f707d0c.1920.webp
+      file_960: results.da365f707d0c.960.webp
+      file_480: results.da365f707d0c.480.webp
+      width: 1920
+      height: 1080
+      sha256: da365f707d0c497fa7ce4479258505182f0b641b755ab703b0ee8efb1380b12a
+      alt: The Ninepenny Flyers race result with a blue pigeon landing on a loft board and a table of six birds
+        ranked by yards a minute, Marjorie first in a mustard band.
+      storage: assets
+strip:
+  file: strip.802e449f559a.160.webp
+  width: 1420
+  height: 160
+  sha256: 802e449f559a19d0d41c9e46970a6d2970e5bc4a0839715a3a71386ae9c6c972
+  storage: assets

@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "New Game UI set: The Ninepenny Flyers (hand-printed pigeon racing)"
+  detail: "Added The Ninepenny Flyers, a 5-screen original side-on concept about racing pigeons and keeping a loft, covering main menu, progression, codex, editor and results screens. It has screenprint-style scenes, six bird portraits drawn to their real colour names, a season route whose bars share the map's distance scale, race speeds worked out from distance and clock time, and links to related cards."
+  cards: [ui.title-screen-and-menu-flow, ui.nine-slice-scaling, ui.keyword-tooltips-in-rich-text, ui.accessibility-tree-updates, ui.minimap, ui.world-space-unit-hud, ui.immediate-mode-ui, ui.springy-window-motion, ui.phase-banner-announcements]
+- date: 2026-12-22
+  kind: feature
   title: "Three new vocabulary concepts: weak hits, broken shadows and colour banding"
   detail: "Plain-language requests such as \"my hits feel weak\", \"the shadow is detached from the feet\" and \"the sky has bands of colour\" now lead to a named concept. Each one lists the controls to change with their units, signs that something is wrong, one check that separates the likely causes, and the cards that cover it. The weak hits concept also records that no card covers directional hit reactions and knockback yet."
   cards: [gameplay.hit-stop-and-screen-shake, rendering.hit-sparks-and-spell-bursts, camera.impulse-camera-shake, rendering.shadow-bias-normal-offset, rendering.screen-space-contact-shadows, rendering.output-dithering, engine.half-float-packing]
