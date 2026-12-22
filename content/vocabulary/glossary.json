@@ -123,7 +123,8 @@
     "screen-shake",
     "hit-stop",
     "feedback",
-    "squash-and-stretch"
+    "squash-and-stretch",
+    "weak-hits"
    ],
    "cards": [
     "gameplay.hit-stop-and-screen-shake",
@@ -672,7 +673,8 @@
     "invincibility-frames",
     "knockback",
     "cover",
-    "cooldown"
+    "cooldown",
+    "weak-hits"
    ],
    "cards": [
     "gameplay.sword-swing-arc-combos"
@@ -979,11 +981,29 @@
     "screen-shake",
     "combat-design",
     "invincibility-frames",
-    "knockback"
+    "knockback",
+    "weak-hits"
    ],
    "cards": [
     "gameplay.hit-stop-and-screen-shake"
    ]
+  },
+  {
+   "id": "weak-hits",
+   "term": "Hits without impact",
+   "category": "design",
+   "definition": "Attacks that connect but do not feel as if they landed, because little or nothing freezes, flashes, moves or sounds at the moment of contact.",
+   "related": [
+    "hit-stop",
+    "juice",
+    "knockback",
+    "combat-design"
+   ],
+   "cards": [
+    "gameplay.hit-stop-and-screen-shake",
+    "rendering.hit-sparks-and-spell-bursts"
+   ],
+   "concept": "feel.weak-hits"
   },
   {
    "id": "screen-shake",
@@ -1018,7 +1038,8 @@
    "definition": "Pushing a character away when they are hit, which gives impacts weight and can change positioning.",
    "related": [
     "hit-stop",
-    "combat-design"
+    "combat-design",
+    "weak-hits"
    ],
    "cards": []
   },
@@ -3112,7 +3133,8 @@
     "cascaded-shadow-maps",
     "shadow-acne",
     "peter-panning",
-    "soft-shadows"
+    "soft-shadows",
+    "shadow-errors"
    ],
    "cards": [
     "rendering.cascaded-shadow-maps",
@@ -3139,7 +3161,8 @@
    "related": [
     "shadow-mapping",
     "peter-panning",
-    "soft-shadows"
+    "soft-shadows",
+    "shadow-errors"
    ],
    "cards": [
     "rendering.shadow-bias-normal-offset"
@@ -3152,11 +3175,29 @@
    "definition": "Shadows detached from their objects, usually caused by too much shadow bias.",
    "related": [
     "shadow-acne",
-    "shadow-mapping"
+    "shadow-mapping",
+    "shadow-errors"
    ],
    "cards": [
     "rendering.shadow-bias-normal-offset"
    ]
+  },
+  {
+   "id": "shadow-errors",
+   "term": "Striped or detached shadows",
+   "category": "rendering",
+   "definition": "The two opposite faults of shadow maps: stripes on lit surfaces when the bias is too small, and shadows that come away from their objects when it is too large.",
+   "related": [
+    "shadow-acne",
+    "peter-panning",
+    "shadow-mapping",
+    "contact-shadows"
+   ],
+   "cards": [
+    "rendering.shadow-bias-normal-offset",
+    "rendering.screen-space-contact-shadows"
+   ],
+   "concept": "look.shadow-errors"
   },
   {
    "id": "soft-shadows",
@@ -3180,7 +3221,8 @@
    "definition": "Short shadows where objects touch, which anchor them to the ground.",
    "related": [
     "ambient-occlusion",
-    "soft-shadows"
+    "soft-shadows",
+    "shadow-errors"
    ],
    "cards": [
     "rendering.screen-space-contact-shadows"
@@ -3509,7 +3551,8 @@
    ],
    "cards": [
     "rendering.output-dithering"
-   ]
+   ],
+   "concept": "look.colour-banding"
   },
   {
    "id": "depth-of-field",

@@ -401,3 +401,61 @@ concepts:
     cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, geometry.cluster-lod-dag, rendering.octahedral-impostors]
     competing: If far objects also pop in, the level-of-detail setup is the cause; see Detail and cost at a distance.
     check: Capture a frame looking at the horizon and note objects drawn, draw calls and triangles. Cull first if many objects are hidden, batch if draw calls dominate, simplify if triangles dominate.
+
+  - id: feel.weak-hits
+    label: Hits without impact
+    kind: feel
+    meaning: Attacks that connect and do damage but do not feel as if they landed. The game registers the hit, yet nothing pauses, flashes, recoils or sounds in answer at the moment of contact.
+    phrases: ["my hits feel weak", "attacks have no weight behind them", "it feels like punching air", "combat has no punch", "the sword goes through enemies like butter", "landing a blow is not satisfying"]
+    terms: { strong: [impact, impactful, punchy, hitstop, weightless, unsatisfying, satisfying, juice, juicy], weak: [hit, hits, attack, attacks, punch, weak, weight, combat, melee, blow, strike, sword, enemy, damage, soft] }
+    not: ["my shots do not register online", "the soundtrack should change in combat"]
+    opposites: ["heavy, crunchy blows", "noisy, shaking and tiring to watch"]
+    controls:
+      - { name: hit-stop length, unit: "frames at 60 Hz", range: "about 3 light, 6 heavy, 12 finishing blow", effect: "A brief freeze at contact makes the blow read as heavy; too long makes a chain of hits stall." }
+      - { name: shake amplitude, unit: "pixels, or metres of camera movement", effect: "Jolts the view with the blow. Tie it to hit strength so heavy blows stand out from light ones." }
+      - { name: hit flash, unit: frames, range: "about 1 to 2", effect: "Turns the struck target white for a moment, which shows exactly what was hit." }
+      - { name: spark count and size, unit: "particles and pixels", effect: "Marks the contact point and the direction of the blow." }
+    constraints: ["Report each hit once. If contact is reported on every overlapping frame, the freeze keeps restarting and the game stutters.", "Offer a reduced-motion setting that turns shake off and shortens flashes."]
+    examples: ["A heavy hit that freezes the action for 6 frames, flashes the target and shakes the play field by 4 pixels.", "A light hit with a 3 frame freeze and a 1 pixel shake, so the heavy one still feels bigger."]
+    failure_signs: ["With the sound off and damage numbers hidden, you cannot tell a hit from a miss.", "Light and heavy attacks give the same response."]
+    cards: [gameplay.hit-stop-and-screen-shake, rendering.hit-sparks-and-spell-bursts, camera.impulse-camera-shake, gameplay.sword-swing-arc-combos, audio.procedural-sfx-synthesis]
+    competing: The swing itself may be at fault. With no wind-up or follow-through, or a hit that registers before the weapon visibly arrives, extra effects at contact will not add weight.
+    check: Record one hit and step through it frame by frame. If contact and damage fall on different frames, fix the attack timing first; if they line up, add hit-stop alone, then flash, then shake, and keep only what makes a difference.
+    gap: There is no card yet on directional hit reactions and knockback for the struck character.
+
+  - id: look.shadow-errors
+    label: Striped or detached shadows
+    kind: look
+    meaning: Shadows from a shadow map that are drawn in the wrong place. Stripes or speckles on lit surfaces are called shadow acne; a gap between an object and its own shadow is called peter-panning. Curing one by raising the bias often causes the other.
+    phrases: ["there are stripes all over the lit walls", "shadows do not touch the feet", "the shadow is detached from the character", "dark speckles on surfaces facing the sun", "shadow acne on the floor", "light leaks under the wall"]
+    terms: { strong: [shadow, shadows, acne, stripes, striped, bias, peter, panning], weak: [detached, gap, speckles, lines, feet, floor, lit, sun, light, leak, leaks, touch, disconnected, offset] }
+    opposites: ["clean lit surfaces with shadows that meet their objects"]
+    controls:
+      - { name: normal bias, unit: "texels, or world units in some engines", range: "start near 1 texel", effect: "Shifts the lookup sideways off the surface. Holds up across light angles, but thins shadow edges." }
+      - { name: depth bias, unit: "world units or depth-buffer units", effect: "Shifts the lookup towards the light. Too little leaves stripes; too much detaches the shadow." }
+      - { name: shadow texel size, unit: "metres per texel", effect: "Smaller texels need less bias. Shrink the area the map covers or raise its resolution." }
+    constraints: ["Tune normal bias first and add only as much depth bias as the remaining stripes need.", "Re-check after changing shadow resolution, cascade ranges or the light's angle; the bias that works depends on all three."]
+    examples: ["A low evening sun that stripes flat ground until a normal bias of about one texel is added.", "A short screen-space contact shadow that restores the dark line under a foot after bias has removed it."]
+    failure_signs: ["Stripes that change spacing or crawl as the light turns.", "A thin lit gap at the base of every wall and character."]
+    cards: [rendering.shadow-bias-normal-offset, rendering.cascaded-shadow-maps, rendering.screen-space-contact-shadows, rendering.percentage-closer-soft-shadows, rendering.variance-shadow-maps]
+    competing: If objects seem to float with shadows switched off as well, the model may really sit above the ground, or contact darkening is missing; see Sense of depth.
+    check: Set both biases to zero. If stripes appear and the gap closes, bias is the control to tune; if the gap stays at zero bias, check the object's height above the ground and whether its mesh casts a shadow at all.
+
+  - id: look.colour-banding
+    label: Colour banding
+    kind: look
+    meaning: Visible steps in what should be a smooth change of colour, most often in skies, fog, soft glows and dark scenes. It happens when a slow gradient is rounded to too few levels.
+    phrases: ["the sky has bands of colour", "gradients show visible steps", "rings around soft lights in the dark", "the fog looks like it has layers", "the sunset is striped instead of smooth"]
+    terms: { strong: [banding, bands, banded, gradient, gradients, dither, dithering, posterised, posterized], weak: [sky, steps, rings, layers, smooth, colour, color, fog, sunset, dark, glow, visible] }
+    not: ["the sky is too bright", "there are stripes all over the lit walls"]
+    opposites: ["smooth, even gradients", "grainy and noisy"]
+    controls:
+      - { name: dither amplitude, unit: "output levels", range: "about 1 level either way", effect: "Fine noise added just before rounding breaks the steps into an even grain. Too much looks like film grain." }
+      - { name: intermediate buffer precision, unit: "bits per channel", range: "16-bit float until the last pass", effect: "Keeps the gradient smooth until the final conversion." }
+      - { name: output depth, unit: "bits per channel", range: "8 or 10", effect: "More levels make each step smaller, but do not remove banding completely." }
+    constraints: ["Add the dither after tone mapping, grading and the display conversion, and scale it to the output depth.", "Judge banding on the game's own output; video and image compression add bands of their own."]
+    examples: ["A dusk sky with triangular noise of one 8-bit level added in the last pass.", "Fog rendered to a 16-bit float buffer instead of an 8-bit one."]
+    failure_signs: ["Wide flat areas of one colour with a clear edge between them.", "Steps in dark scenes that become obvious when the screenshot is brightened."]
+    cards: [rendering.output-dithering, engine.half-float-packing, rendering.exponential-height-fog, rendering.lut-colour-grading]
+    competing: The bands may be deliberate, as in toon shading, or already baked into a compressed sky texture, which dithering the output cannot repair.
+    check: Draw a plain dark-to-light ramp computed in the final pass. If it bands, dither the output; if it is smooth while the sky still bands, look for an 8-bit buffer, lookup table or compressed texture earlier in the frame.
