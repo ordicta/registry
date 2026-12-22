@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "New Game UI set: The Bells of Hollinmere (diving in a drowned village)"
+  detail: "Added The Bells of Hollinmere, a 5-screen original third-person concept about raising eight church bells from a village under a reservoir, covering dialogue, map, loadout, pause and save-load screens. It has stylised 3D scenes, panels built like enamel signs, a side-view chart whose gauge board and place depths share one scale, air times worked out from depth and cylinder size, and links to related cards."
+  cards: [ui.typewriter-dialogue-box, ui.keyword-tooltips-in-rich-text, ui.talking-portraits-lip-sync, ui.minimap, ui.world-space-unit-hud, ui.nine-slice-scaling, ui.title-screen-and-menu-flow, ui.draining-health-bars, water.caustics-and-depth-fog, rendering.screen-space-god-rays]
+- date: 2026-12-22
+  kind: feature
   title: "Engine notes for four more cards: SMAA, surface sampling, convex decomposition and shadow meshes"
   detail: "Four cards now say how to reach their technique in three.js r187 and Godot 4.8, with links to the exact lines read. The notes include limits that are easy to miss: the three.js SMAA has no diagonal or corner handling, Godot's Populate Surface works only in the editor, Godot's convex decomposition makes a single hull until you raise max_convex_hulls, and its importer makes no shadow mesh for models with bones or blend shapes."
   cards: [rendering.smaa-morphological-antialiasing, procedural.mesh-surface-sampling, geometry.approximate-convex-decomposition, geometry.shadow-index-buffer]

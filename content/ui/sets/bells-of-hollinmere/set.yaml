@@ -1,0 +1,210 @@
+id: bells-of-hollinmere
+title: The Bells of Hollinmere
+archetype: Diving adventure in a village under a reservoir
+tagline: White enamel plates with rolled navy rims and brass screws, coral for the current choice, and clear
+  teal lake water behind.
+style: stylized-3d
+genres:
+  - action-adventure
+  - platformer
+platforms:
+  - nintendo
+  - handheld
+era: 2010s
+view: third-person
+palette:
+  bg: "#0C3A47"
+  surface: "#F2F6F2"
+  ink: "#16294A"
+  accent: "#FF8163"
+  danger: "#A8123E"
+typography:
+  display: Futura Bold for titles, menu choices and main buttons, like lettering on an old enamel sign
+  body: Avenir Next SemiBold and Bold at 21px or larger for speech, labels and notes
+  numeric: Arial Rounded MT Bold for depths, minutes, weights, bell numbers and button prompts
+layout_notes:
+  - "Build every panel like an enamel sign: white face, thick navy rim, soft gloss at the top and a brass
+    screw in each corner of the larger ones."
+  - Keep coral for the current choice, the next bell and what a choice would change. Brass yellow means a bell
+    is already raised.
+  - Reuse the row of eight bells on four screens. Each bell is drawn a little larger than the one before, as
+    in a real ring.
+  - "Work out every air figure from one rule: 16 litres a minute at the surface, more with depth, and 50 bar
+    held back."
+  - Size text for a small handheld screen, with nothing below 20px at 1920 by 1080.
+cards:
+  - ui.typewriter-dialogue-box
+  - ui.keyword-tooltips-in-rich-text
+  - ui.talking-portraits-lip-sync
+  - ui.minimap
+  - ui.world-space-unit-hud
+  - ui.nine-slice-scaling
+  - ui.flexbox-layout-for-3d-interfaces
+  - ui.title-screen-and-menu-flow
+  - ui.draining-health-bars
+  - ui.accessibility-tree-updates
+  - water.caustics-and-depth-fog
+  - rendering.screen-space-god-rays
+concepts:
+  - look.real-water
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-22
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The village, people and bells are invented.
+    The air figures use the standard rule that pressure rises by about one bar every ten metres.
+screens:
+  - id: dialogue
+    label: Talk on the Boat
+    type: dialogue
+    summary: Rowan and Abel Tarn talk on a workboat above the drowned village. Abel's line fills a wide plate
+      along the bottom, and three replies sit in the gap between them.
+    elements:
+      - Large two-line speech plate with brass screws in its corners
+      - Name tag placed under the person who is speaking
+      - Bell name marked in the sentence as something worth asking about
+      - Three replies, one with a rope icon because it uses an item Rowan has found
+      - Row of eight bells showing three raised and the next one in coral
+    ux_notes:
+      - Put replies between the two faces, so the eyes stay on the conversation.
+      - Give a reply that depends on a found item its own icon, so exploring visibly pays off.
+      - Mark only the words that lead somewhere, and mark them with more than colour.
+    cards:
+      - ui.typewriter-dialogue-box
+      - ui.keyword-tooltips-in-rich-text
+      - ui.talking-portraits-lip-sync
+    image:
+      file: dialogue.4569e6cbccf8.1920.webp
+      file_960: dialogue.4569e6cbccf8.960.webp
+      file_480: dialogue.4569e6cbccf8.480.webp
+      width: 1920
+      height: 1080
+      sha256: 4569e6cbccf850ff50abcba702e969b1bdc4e0c25810781bdba28aef3cf03b72
+      alt: The Bells of Hollinmere dialogue screen with a young diver in a red suit and an old man in a flat cap on
+        a boat, three replies between them and a speech plate below.
+      storage: assets
+  - id: chart
+    label: Depth Chart
+    type: map
+    summary: The lake is cut open from the side, so the map measures depth. A gauge board on the left lines up
+      with five places, from the farm at 9 metres to the church at 24.
+    elements:
+      - Reservoir gauge board marked in metres, with faint lines across the water every five
+      - Five place tags with bell numbers, depth and minutes of air
+      - Rope from the boat to the bridge, and a dotted coral line for the next stretch
+      - Plate for the chosen place with its story and the dive button
+      - Bell row with three of eight raised
+    ux_notes:
+      - Choose the map's angle to suit the main risk. A side view shows depth, which decides how long a dive
+        can last.
+      - Turn depth into minutes of air on every tag, so nobody has to work it out.
+      - Use the same scale for the gauge, the lines and the places, so the picture can be trusted.
+    cards:
+      - ui.minimap
+      - ui.world-space-unit-hud
+      - water.caustics-and-depth-fog
+    image:
+      file: chart.5a7005facc10.1920.webp
+      file_960: chart.5a7005facc10.960.webp
+      file_480: chart.5a7005facc10.480.webp
+      width: 1920
+      height: 1080
+      sha256: 5a7005facc10e6dd0ce340b9c1c079f0d90f801a0ca29efc3ac5eb0139c76d2d
+      alt: The Bells of Hollinmere depth chart, a side view of a lake with a farm, orchard, bridge, cottages and
+        church on its sloping bed, a depth gauge on the left and Mill Row selected.
+      storage: assets
+  - id: dive-kit
+    label: Dive Kit
+    type: loadout
+    summary: Rowan stands in the boat shed between a list of kit and a comparison of three air cylinders. Each
+      cylinder is shown as minutes at the depth of the next dive, with its cost in weight below.
+    elements:
+      - Five kit rows with an icon, a short note and a weight on each
+      - Three cylinders with bars that share one scale of minutes
+      - Outline on the choice being considered and a Fitted label on the current one
+      - Eighteen weight blocks, with the three extra kilograms in coral
+      - Sentence saying what to leave behind at the weight limit
+    ux_notes:
+      - Compare equipment in the unit the player cares about. Minutes at 18 metres mean more than litres.
+      - Show the gain and the cost together, before the choice is made.
+      - Separate fitted from selected with a word and an outline.
+    cards:
+      - ui.nine-slice-scaling
+      - ui.flexbox-layout-for-3d-interfaces
+      - ui.accessibility-tree-updates
+    image:
+      file: dive-kit.2d1bcac4a0de.1920.webp
+      file_960: dive-kit.2d1bcac4a0de.960.webp
+      file_480: dive-kit.2d1bcac4a0de.480.webp
+      width: 1920
+      height: 1080
+      sha256: 2d1bcac4a0dea508986ab47f3c4a55e8b87b03467f811f4bc5867ef4735663bd
+      alt: The Bells of Hollinmere dive kit screen with a diver in a red suit standing between a list of five items
+        and a panel comparing 5, 8 and 10 litre air cylinders.
+      storage: assets
+  - id: pause
+    label: Paused Underwater
+    type: pause
+    summary: The dive stops in front of the church. The menu is on the left, and two plates beside it show the air
+      supply and the current task while the diver and the street stay in view.
+    elements:
+      - Five menu choices with the button prompt on the chosen one
+      - Pressure gauge with a striped reserve below 50 bar
+      - Minutes left at this depth beside minutes already spent
+      - Task list with two steps ticked and the current one outlined
+      - Time since the last save, next to the choice that surfaces and saves
+    ux_notes:
+      - "Use the pause to answer what a player returning after a break needs: how much air, and what was I
+        doing."
+      - Give the danger range a pattern as well as a colour.
+      - Say when the game last saved before anyone thinks of quitting.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.draining-health-bars
+      - rendering.screen-space-god-rays
+    image:
+      file: pause.0c193ae1b6b9.1920.webp
+      file_960: pause.0c193ae1b6b9.960.webp
+      file_480: pause.0c193ae1b6b9.480.webp
+      width: 1920
+      height: 1080
+      sha256: 0c193ae1b6b994c4c7f59105d44ba6e9ff7afdfe8eb880de56fe4de322127e08
+      alt: The Bells of Hollinmere pause screen with a menu, an air gauge reading 128 bar and a task list, beside a
+        diver swimming along a drowned street towards a church.
+      storage: assets
+  - id: dive-logs
+    label: Dive Logs
+    type: save-load
+    summary: Saves are kept as dive logs named after the people who share the game. The latest is a large plate
+      with a picture of where it stopped, and the others are smaller plates beside it.
+    elements:
+      - Large plate for the latest log with picture, place, time played and date
+      - Main button inside that plate
+      - Two smaller logs with the same details in the same order
+      - Bell row on every log, so progress reads at a glance
+      - Dashed empty plate for starting a new log
+    ux_notes:
+      - Make the most recent save the largest thing on the screen, since it is nearly always the one wanted.
+      - Show progress with the same bells used everywhere else instead of a percentage.
+      - Name saves after people when a household shares one device.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: dive-logs.b36fb21523cf.1920.webp
+      file_960: dive-logs.b36fb21523cf.960.webp
+      file_480: dive-logs.b36fb21523cf.480.webp
+      width: 1920
+      height: 1080
+      sha256: b36fb21523cfc3cd36d8889bff17b8f26a12d633c3de71358456f1e891aebc46
+      alt: The Bells of Hollinmere save screen on a pale blue locker lid, with a large log for Rowan at Mill Row,
+        smaller logs for Ines and Dad, and a dashed plate for a new log.
+      storage: assets
+strip:
+  file: strip.11465f6e6784.160.webp
+  width: 1420
+  height: 160
+  sha256: 11465f6e67843327b270168da9767865d94110e17a09f67f8663d6ad5c2677ce
+  storage: assets
