@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "New vetted skill: Phaser 4 tile maps, from the Phaser team"
+  detail: "The skills list now has the official Phaser tilemaps skill, pinned to a reviewed commit. It covers loading maps from the Tiled editor, building them in code, solid tiles, changing tiles during play, object layers and the GPU layer, with the traps that catch people out. The entry records which claims were compared with the engine source, and it is linked from three cards. The official PixiJS skill was also checked and not listed, because it tells the agent to run the newest release of a setup tool without a fixed version."
+  cards: [rendering.cached-tile-layer-redraw, procedural.rule-based-autotiling, camera.platformer-camera]
+- date: 2026-12-22
+  kind: feature
   title: "Engine notes for four more cards: interior mapping, AgX, foliage mipmaps and box-projected probes"
   detail: "Four cards now say how to reach their technique in three.js r187 and Godot 4.8, with links to the exact lines read. The notes include limits that are easy to miss: the interior mapping in three.js belongs to its skyscraper generator, the two engines use different AgX curves, Godot keeps leaves from thinning with distance only after you turn on an import setting, and the three.js box correction handles one box lined up with the world axes."
   cards: [rendering.interior-mapping, rendering.agx-tone-mapping, rendering.alpha-coverage-mipmaps, lighting.box-projected-reflection-probes]

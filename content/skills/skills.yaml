@@ -685,6 +685,38 @@ skills:
     - rendering.tilt-shift-miniature-blur
     - rendering.screen-space-distortion-regions
     - rendering.lut-colour-grading
+  - id: phaserjs/tilemaps
+    name: Phaser 4 tilemaps (official)
+    summary: "The Phaser team's own guide to tile maps in Phaser 4: loading Tiled maps, building maps in code, changing tiles while the game runs, tile collision, object layers and the faster GPU layer."
+    description: "Covers the whole path from a map file to a playable level. It shows how to load a map from the Tiled editor or build one from an array, how to mark tiles as solid, how to dig out or place tiles during play, and how to turn Tiled objects into pickups and spawn points. It also explains isometric, hexagonal and staggered maps, and when to use the GPU layer. Its most useful part is the list of traps: tile numbers in Tiled are not the numbers used in code, a placed tile keeps the old tile's properties, overlap checks also report empty tiles, and changes to a GPU layer stay hidden until its data is rebuilt. It is written for Phaser 4.3.0."
+    kind: third-party
+    format: skill
+    engines:
+    - phaser
+    source:
+      repo: phaserjs/phaser
+      commit: f23171b8caf432b53c2600fe4bfdb40a608ea08e
+      path: skills/tilemaps
+      url: https://github.com/phaserjs/phaser/tree/f23171b8caf432b53c2600fe4bfdb40a608ea08e/skills/tilemaps
+    licence: MIT
+    maintainer: Phaser Studio (phaserjs)
+    stars: 41128
+    last_push: '2026-12-10'
+    reviewed: '2026-12-22'
+    safety: "Full read of the skill folder (one SKILL.md) at the pinned commit, plus a pattern scan of the whole Phaser repository, which is the game engine itself and was not read line by line. The skill is Markdown only: no scripts, no network calls, no credential access, no instructions that override the user and no destructive commands. In the rest of the repository the scan found process launches only in the engine's own build and benchmark scripts, which the skill does not use. The README and source comments advertise an npx command that fetches the latest skills; use the pinned copy below to get exactly what we reviewed. We compared these claims with the engine source at the same commit, and they matched: what reading, placing and removing a tile return and leave behind, which tiles collide after being placed, overlap checks including empty tiles, the default culling margin and when culling is skipped, unsupported compressed layers and external tilesets, and shape queries on each map type. We did not run the examples. It links to sibling skills in the same folder of the repository, which this entry does not cover. Listed on the cached tile layer card because its GPU layer is another way to avoid drawing tiles one by one; it does not redraw into a cached texture. Listed on the autotiling card because it shows how to write chosen tiles into a map; it has no neighbour rules. Listed on the platformer camera card because its first example follows the player and keeps the camera inside the map; it covers no other follow mode."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .claude/skills && cp -r /tmp/phaser/skills/tilemaps .claude/skills/
+    - label: Cursor or Codex (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .agents/skills && cp -r /tmp/phaser/skills/tilemaps .agents/skills/
+    cards:
+    - rendering.cached-tile-layer-redraw
+    - procedural.rule-based-autotiling
+    - camera.platformer-camera
 rejected:
   - name: "openai/skills playwright (curated)"
     url: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright
@@ -730,3 +762,7 @@ rejected:
     url: https://github.com/chrisgliddon/bevy-skills/tree/475ed421de043b0a8c1d248243f1e937962dfd02
     reason: Clean on a pattern scan, but at about 40 stars it is below our popularity bar. Bevy is covered by the bevy-ecs skill in the awesome-gamedev-agent-skills pack.
     reviewed: '2026-12-15'
+  - name: pixijs/pixijs (official PixiJS skill)
+    url: https://github.com/pixijs/pixijs/tree/faa85b9db4656c4cfcca7ad21a2d0049b18ff85b/skills/pixijs
+    reason: Official, popular, MIT and Markdown only, but its page on starting a project tells the agent to run "npm create pixi.js@latest", which downloads and runs whichever release is newest at that moment. That is code chosen at run time, so it fails our rule even though the publisher is reputable. We stopped there, after a pattern scan of the skill folder, and did not finish reading its 63 files.
+    reviewed: '2026-12-22'
