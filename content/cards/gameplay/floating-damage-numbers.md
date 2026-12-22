@@ -70,7 +70,11 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: game-dna-2026-12-14
-updated: 2026-12-14
+updated: 2026-12-22
+leave_alone:
+  - "Damage and health. Merging repeat hits changes only the number on screen."
+  - "Unit positions and interface rectangles, which are read to choose a clear spot and never moved."
+  - "The game clock. Numbers age only by the time passed to their update."
 ---
 
 ## Inputs and assumptions

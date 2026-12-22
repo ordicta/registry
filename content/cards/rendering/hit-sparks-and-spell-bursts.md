@@ -55,7 +55,11 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-22
+leave_alone:
+  - "Damage and hit detection. An effect starts from a contact point the game already has."
+  - "Unit and interface rectangles, which are read to keep sparks away from neighbours and the HUD."
+  - "The game's shared random generator. Each effect has its own seeded one."
 ---
 
 ## Inputs and assumptions

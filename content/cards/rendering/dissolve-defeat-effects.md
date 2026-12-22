@@ -62,7 +62,11 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-22
+leave_alone:
+  - "The original sprite. The effect works on a copy taken when the unit is defeated."
+  - "The game's list of units. The game removes the unit itself; the effect only reports when it has finished."
+  - "The interface and anything outside the play field, which the effect does not draw over."
 ---
 
 ## Inputs and assumptions

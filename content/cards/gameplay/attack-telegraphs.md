@@ -100,7 +100,11 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: game-dna-2026-12-14
-updated: 2026-12-14
+updated: 2026-12-22
+leave_alone:
+  - "Health and damage values. The module reports which target was hit, once per attack, and the game decides what that costs."
+  - "Boss and target positions, which it only reads when it builds and resolves a shape."
+  - "The minimum warning time, which a faster phase cannot shorten."
 ---
 
 ## Inputs and assumptions

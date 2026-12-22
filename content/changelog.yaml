@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "New pack: Melee combat that feels good"
+  detail: "Seven cards about close combat that no pack grouped before now have an order of work and a setup prompt: sword swings, attack warnings, hit-stop and shake, health bars, hit sparks, damage numbers and defeat effects. The order puts one shared hit event and one owner of the freeze before the effects that depend on them. All seven cards gain leave-alone lines, written after reading the source code they cite. The hit-stop card also has a correction: a heavy hit shakes at 2 pixels with the default settings, not 4."
+  cards: [gameplay.sword-swing-arc-combos, gameplay.attack-telegraphs, gameplay.hit-stop-and-screen-shake, ui.draining-health-bars, rendering.hit-sparks-and-spell-bursts, gameplay.floating-damage-numbers, rendering.dissolve-defeat-effects]
+- date: 2026-12-22
+  kind: feature
   title: "New goal: Make a deck-building roguelite"
   detail: "Twelve cards for a card battler played in runs are now gathered under one goal. It starts with a seeded random generator, so a run can be repeated, and the battle itself. Next come the parts that make a fight readable: keyword tooltips, card motion, damage numbers and health bars. Then the run around it: rewards, a branching map, a shop, saving and unlocks between runs. It ends with scripted players that test the balance. Before this, eleven of the twelve were in no goal."
   cards: [procedural.pcg-random, gameplay.deck-building-card-battle, ui.keyword-tooltips-in-rich-text, animation.easing-functions, gameplay.floating-damage-numbers, ui.draining-health-bars, gameplay.upgrade-draft, procedural.branching-run-map, gameplay.shop-and-stacked-bag, tooling.save-slots-with-thumbnails, gameplay.meta-progression-unlock-tree, tooling.headless-balance-bots]

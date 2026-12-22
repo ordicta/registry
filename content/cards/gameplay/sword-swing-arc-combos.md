@@ -55,7 +55,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-22
+leave_alone:
+  - "The player's walking code. The module moves the player only for knockback and reports when walking is allowed."
+  - "The game's wall test. Knockback asks it whether a position is blocked and never moves a body into a blocked one."
 ---
 
 ## Inputs and assumptions

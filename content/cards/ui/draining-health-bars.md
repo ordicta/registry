@@ -70,7 +70,10 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: game-dna-2026-12-14
-updated: 2026-12-14
+updated: 2026-12-22
+leave_alone:
+  - "The unit's real health. The bar is told the value and never writes it back."
+  - "The game clock. Every timer moves only by the time passed to its update, so a paused game holds the bar still."
 ---
 
 ## Inputs and assumptions

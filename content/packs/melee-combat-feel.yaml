@@ -1,0 +1,12 @@
+id: melee-combat-feel
+title: Melee combat that feels good
+summary: Sword swings that connect when the blade arrives, enemy attacks that warn first, and the pause, sparks, numbers, health bars and defeat effects that make each blow read clearly.
+cards: [gameplay.sword-swing-arc-combos, gameplay.attack-telegraphs, gameplay.hit-stop-and-screen-shake, ui.draining-health-bars, rendering.hit-sparks-and-spell-bursts, gameplay.floating-damage-numbers, rendering.dissolve-defeat-effects]
+order_of_work:
+  - Build the swing and its hit test first, and send every accepted hit through one place in the code, once per enemy per swing. Everything later listens to that event.
+  - Give enemies attacks that fill a danger area before they land, and send their hits through the same place, so both sides share one set of rules.
+  - Put the hit-stop gate at the very start of the fixed step and make it the only thing that freezes the world. The sword, spark and number code can each ask for a pause, so route or switch off those requests before tuning any lengths.
+  - Add health bars next. They need only the current and maximum health, and their rectangles are among the areas the later effects have to avoid.
+  - Draw sparks at the contact point the hit test reports. Hold their timers while the world is frozen; only the shake and flash keep moving.
+  - Add damage numbers once bars and sprites have settled sizes, because each number searches for a spot clear of both. Keep a defeated unit's position available so the last number has somewhere to appear.
+  - Finish with the defeat effect. Take the sprite copy before the unit is removed, and start a new fight or level only after the effect reports that it is done.

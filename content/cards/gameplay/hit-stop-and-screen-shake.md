@@ -91,7 +91,11 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: game-dna-2026-12-14
-updated: 2026-12-14
+updated: 2026-12-22
+leave_alone:
+  - "Damage, health and hit detection. The module hears about a blow only after the game has accepted it."
+  - "The HUD, which is drawn after the shaken view is closed and so stays still."
+  - "World state during a freeze. Movement, input and random numbers wait until the step gate opens again."
 ---
 
 ## Inputs and assumptions
@@ -132,7 +136,7 @@ The gate and shake are a handful of arithmetic operations per frame. The sprite 
 
 ## Test vectors
 
-Worked from the cited module on 14 Dec 2026 with the defaults (stop 6 frames, shake 4 px). A heavy hit freezes 6 frames and shakes at 4 px for 10 frames. A finishing blow freezes 12 frames, shakes at 4 px for 18 frames and flashes the sprite for 2 frames; a light hit freezes 3 frames and shakes at 1 px for 6 frames. A heavy hit arriving with 4 freeze frames left leaves 6; a light hit arriving then leaves 6 as well. Shake offsets for a 4 px shake to the right begin +4, +3 on the next frame, then flip to the left side every two frames, shrinking to 1 before ending.
+Worked from the cited module on 14 Dec 2026 with the defaults (stop 6 frames, shake 4 px). A heavy hit freezes 6 frames and shakes at 2 px for 10 frames. A finishing blow freezes 12 frames, shakes at 4 px for 18 frames and flashes the sprite for 2 frames; a light hit freezes 3 frames and shakes at 1 px for 6 frames. A heavy hit arriving with 4 freeze frames left leaves 6; a light hit arriving then leaves 6 as well. Shake offsets for a 4 px shake to the right begin +4, +3 on the next frame, then flip to the left side every two frames, shrinking to 1 before ending.
 
 ## Alternatives
 
