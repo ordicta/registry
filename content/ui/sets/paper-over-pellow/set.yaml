@@ -1,0 +1,204 @@
+id: paper-over-pellow
+title: Paper Over Pellow
+archetype: Rooftop kite-fighting duel game
+tagline: Low-poly plaster rooftops, folded-corner paper slabs with hard bevels, and magenta for the choice in
+  hand, in a duel fought with kite string.
+style: retro-3d
+genres:
+  - fighting
+  - sandbox-party
+platforms:
+  - xbox
+  - handheld
+era: 1990s
+view: isometric
+palette:
+  bg: "#2A1B4D"
+  surface: "#FFF0CC"
+  ink: "#2A1B4D"
+  accent: "#D01F6E"
+  danger: "#B8321A"
+typography:
+  display: Futura Condensed ExtraBold for titles, names, buttons and values
+  body: Futura Medium at 21px or larger for labels, steps and hints
+  numeric: Futura Condensed ExtraBold for scores, weights, seconds and metres
+layout_notes:
+  - "Build every panel as a slab with one folded corner and flat bevels: light on top, dark below. Use no
+    gradients and no blurred shadows."
+  - Give the art square pixels and dithered colour, and keep text and icons sharp on top so they stay readable.
+  - Magenta marks the player's choice and the main button. Teal is the second player or a gain. Butter yellow
+    marks where the cursor is or what to look at now.
+  - Tie each flyer to one kite pattern, so a kite can be recognised by shape when colour is lost.
+  - Make every flyer's three ratings add up to 18, and let parts move points around without adding any.
+cards:
+  - ui.title-screen-and-menu-flow
+  - ui.bevelled-windows-and-pointer-cursor
+  - ui.nine-slice-scaling
+  - ui.accessibility-tree-updates
+  - ui.keyword-tooltips-in-rich-text
+  - ui.draining-health-bars
+  - ui.springy-window-motion
+  - ui.world-space-speech-bubbles
+  - ui.world-space-unit-hud
+concepts:
+  - look.silhouette
+  - look.jagged-edges
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-22
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The town and flyers are invented. Kite shapes
+    and the pull and release cuts follow real fighter kites.
+strip:
+  file: strip.ad6237906b0b.160.webp
+  width: 1420
+  height: 160
+  sha256: ad6237906b0b99fc037bc9b9d316a2bed5b6c1e01ecaae4b34486dce71fa54b5
+  storage: assets
+screens:
+  - id: select
+    label: Pick Your Flyer
+    type: character-select
+    summary: Five flyers stand on one rooftop, each holding a kite line and with a rating card below. Player one
+      has locked in Ines, while player two is still deciding on Bram with twelve seconds left.
+    elements:
+      - Five characters lined up with five cards of the same width
+      - A different kite pattern above each flyer, joined to a hand or reel by its line
+      - Three ratings per card, shown as a number and a ten-part bar
+      - Raised magenta and teal cards for the two players' choices
+      - Yellow tags reading P1 with a tick and P2 with a countdown
+    ux_notes:
+      - Show the kite here, because the kite is what players will follow during the fight.
+      - Mark each player with a tag and a raised card as well as a colour.
+      - Give every flyer the same total and say so, which tells new players there is no wrong choice.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: select.ddbefde454a9.1920.webp
+      file_960: select.ddbefde454a9.960.webp
+      file_480: select.ddbefde454a9.480.webp
+      width: 1920
+      height: 1080
+      sha256: ddbefde454a9f4e2c16d8a657eab6405a60fc45be0589ac9d786f711334bf0af
+      alt: Paper Over Pellow character select with five low-poly people on a rooftop, a paper kite above each, and
+        cards giving Pull cut, Release cut and Turn ratings.
+      storage: assets
+  - id: garage
+    label: Kite Loft
+    type: garage
+    summary: A cutaway loft sits beside the parts of Ines's kite. She is trying a lighter bow, and the panel on
+      the right shows what it adds, what it takes away and the new weight before she fits it.
+    elements:
+      - List of five parts with the fitted choice and its weight or length
+      - Three bows drawn with different curves and thicknesses
+      - Labels for fitted, trying and locked, each with its own icon
+      - Rating bars with a plus for the gained point and a dashed outline for the lost one
+      - Kite weight before and after, equal to the bow, spine and sheet added together
+    ux_notes:
+      - Show the change before the player commits, with both the old and the new number.
+      - Draw the parts so their shape explains the effect. A thin bow bends further.
+      - Say what unlocks a locked part instead of only showing a padlock.
+    cards:
+      - ui.nine-slice-scaling
+      - ui.keyword-tooltips-in-rich-text
+      - ui.draining-health-bars
+    image:
+      file: garage.263511371d18.1920.webp
+      file_960: garage.263511371d18.960.webp
+      file_480: garage.263511371d18.480.webp
+      width: 1920
+      height: 1080
+      sha256: 263511371d184d9fbc66c85318d62c072a3e8c77314994e0d2488a87a33f62fd
+      alt: Paper Over Pellow kite loft with an isometric attic workshop on the left, a parts list, three bamboo bows
+        and rating bars that change from 5 to 4 and 7 to 8.
+      storage: assets
+  - id: customize
+    label: Cut and Paste
+    type: customize
+    summary: A large kite lies on the workbench between a pattern panel and a paper panel. The wing pieces are
+      selected, so they have a dashed outline on the kite and a magenta row in the list.
+    elements:
+      - Six kite patterns shown as small finished kites
+      - Large kite with spine, bow and bridle visible
+      - Dashed outline around the piece being coloured
+      - Four paper rows and eight named colours
+      - Small preview of the kite in the sky next to a rival's
+    ux_notes:
+      - Outline the selected piece on the kite itself, so the list and the object agree.
+      - Preview at playing distance. A pattern that looks good up close can vanish in the sky.
+      - Name every colour, and mark the current one with a tick on a yellow tile.
+    cards:
+      - ui.bevelled-windows-and-pointer-cursor
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: customize.3ed6ec198460.1920.webp
+      file_960: customize.3ed6ec198460.960.webp
+      file_480: customize.3ed6ec198460.480.webp
+      width: 1920
+      height: 1080
+      sha256: 3ed6ec198460302a4d123e106ad746d0be3cb4f3dc8b75d99ac55bfd2e967d84
+      alt: Paper Over Pellow kite editor with a magenta, white and teal kite on a wooden bench, six patterns on the
+        left, and paper rows with eight colour swatches on the right.
+      storage: assets
+  - id: replay
+    label: The Last Cut
+    type: photo-mode
+    summary: The replay is stopped at 17 seconds, when Ines's line cuts through Bram's. The timeline marks the
+      four moments that decided the round, and the camera list is set to the crossing.
+    elements:
+      - Timeline of 24 seconds with four named markers
+      - Playhead resting on the marker for the cut
+      - Burst around the point where the lines crossed
+      - Name tags above the two small flyers
+      - Four camera choices and photo frame corners
+    ux_notes:
+      - Put named events on the timeline so players can jump to the moment they want.
+      - Offer single-frame steps, since a cut happens too quickly for a scrub bar alone.
+      - Keep panels near the edges and let one button hide them before a photo.
+    cards:
+      - ui.world-space-unit-hud
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: replay.d3e3fe596fa7.1920.webp
+      file_960: replay.d3e3fe596fa7.960.webp
+      file_480: replay.d3e3fe596fa7.480.webp
+      width: 1920
+      height: 1080
+      sha256: d3e3fe596fa743c6dd958bbc28af3ae3d174f9f31b26f9485541c79b580a9e42
+      alt: Paper Over Pellow replay over an isometric hill town, with a green kite falling, a magenta kite flying, a
+        burst where the lines met and a 24 second timeline.
+      storage: assets
+  - id: lesson
+    label: Let It Run
+    type: tutorial
+    summary: Hesper teaches Ines the release cut on her own roof. Three steps, a two-part diagram and a line meter
+      all describe the same action while the kites show it happening.
+    elements:
+      - Three steps marked done, current and next
+      - Diagram comparing a pull cut with a release cut
+      - Meter with one block for each of the 20 metres needed
+      - White diamond where the two lines cross, matching the diagram
+      - Speech bubble pointing at the teacher
+    ux_notes:
+      - Name the button inside the step, at the moment it is needed.
+      - Use one symbol for the crossing in the scene, the diagram and the replay.
+      - Let the teacher explain why it works, and leave the counting to the meter.
+    cards:
+      - ui.world-space-speech-bubbles
+      - ui.springy-window-motion
+      - ui.keyword-tooltips-in-rich-text
+    image:
+      file: lesson.e7111e7f0147.1920.webp
+      file_960: lesson.e7111e7f0147.960.webp
+      file_480: lesson.e7111e7f0147.480.webp
+      width: 1920
+      height: 1080
+      sha256: e7111e7f0147919d998550f2e30aa12f077ae6cc41f97a432fa1ceb7a1775960
+      alt: Paper Over Pellow tutorial with a girl and an older woman flying kites from a coral rooftop, a three step
+        list, a cut diagram and a meter reading 14 of 20 m.
+      storage: assets
