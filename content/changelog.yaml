@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "New Game UI set: The Dry Shift (co-op survival in a salt mine)"
+  detail: "Added The Dry Shift, a 5-screen original first-person concept in which water is both ammunition and drink, covering lobby, loading, briefing, shop and skills screens. It has realistic mine scenes, steel panels with embossed label tape, a player tally with its own outline for each miner, a loading bar drawn as the mine shaft, a skill board made of pipes and valves, water figures that agree across screens, and links to related cards."
+  cards: [ui.title-screen-and-menu-flow, ui.nine-slice-scaling, ui.accessibility-tree-updates, ui.flexbox-layout-for-3d-interfaces, ui.minimap, ui.keyword-tooltips-in-rich-text, ui.draining-health-bars, ui.springy-window-motion, ui.toast-notifications-stack]
+- date: 2026-12-22
+  kind: feature
   title: "New vetted skill: Phaser 4 filters and post-processing, from the Phaser team"
   detail: "The skills list now has its first entry dedicated to Phaser: the official filters-and-postfx skill, pinned to a reviewed commit. It covers glow, blur, bloom, colour grading, displacement and screen wipes on sprites and cameras, and why a glow is cut off until you turn padding on. The entry records what was read, what the repository scan found and which claims were compared with the engine source. It is linked from four rendering cards."
   cards: [rendering.mip-chain-bloom, rendering.tilt-shift-miniature-blur, rendering.screen-space-distortion-regions, rendering.lut-colour-grading]

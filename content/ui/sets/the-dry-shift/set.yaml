@@ -1,0 +1,205 @@
+id: the-dry-shift
+title: The Dry Shift
+archetype: Co-op survival shooter in a salt mine
+tagline: Blackened steel plates, embossed label tape and brass tallies, with one pale blue kept for water,
+  which is both ammunition and drink.
+style: dark-gritty
+genres:
+  - shooter-survival
+  - action-adventure
+platforms:
+  - pc
+  - xbox
+era: 2000s
+view: first-person
+palette:
+  bg: "#120E0D"
+  surface: "#231D1B"
+  ink: "#F3E7DA"
+  accent: "#86D6DF"
+  danger: "#F26B3F"
+typography:
+  display: DIN Alternate Bold for titles, names and buttons, and widely spaced capitals on label tape
+  body: PT Sans at 21px or larger for notes, tips and descriptions
+  numeric: DIN Alternate Bold for litres, depths, prices and the numbers punched into brass tallies
+layout_notes:
+  - Build panels from blackened steel with a rivet in each corner. Paper is used only for the mine plan and
+    price tags.
+  - Keep pale blue for water, for things that are ready and for the main button. Brass means money, points and
+    identity.
+  - "Work out every water figure from one rule: one litre gives two bursts."
+  - Give each player a tally with its own outline and number, and reuse it in the lobby, on the loading screen
+    and on the skill screen.
+  - Put the main action at the bottom right on every screen that has one.
+cards:
+  - ui.title-screen-and-menu-flow
+  - ui.nine-slice-scaling
+  - ui.accessibility-tree-updates
+  - ui.flexbox-layout-for-3d-interfaces
+  - ui.minimap
+  - ui.keyword-tooltips-in-rich-text
+  - ui.draining-health-bars
+  - ui.springy-window-motion
+  - ui.toast-notifications-stack
+concepts:
+  - look.silhouette
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-22
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The mine, people and creatures are invented.
+    The numbered tallies follow the real custom of giving each miner a brass check.
+screens:
+  - id: lobby
+    label: The Cage
+    type: lobby
+    summary: Four miners wait in the pit cage before the drop. Each stands above a plate with a brass tally, their
+      water tank and whether they are ready, and the crew's shared 54 litres is added up below.
+    elements:
+      - Four characters shown from the knees up, each lined up with their own plate
+      - "Brass tally in a different outline for each player: round, eight-sided, square and triangular"
+      - Three ready states told apart by a tick, a solid tag and a dashed tag
+      - Shared water total with the number of bursts it gives
+      - Join code on a strip of embossed label tape
+    ux_notes:
+      - Give each player a shape as well as a number, then reuse it on later screens so nobody relies on
+        colour.
+      - Say what a waiting player is doing. Picking kit is easier to wait for than a blank Not ready.
+      - Add up the shared resource in the lobby, while there is still time to change kit.
+    cards:
+      - ui.accessibility-tree-updates
+      - ui.nine-slice-scaling
+      - ui.flexbox-layout-for-3d-interfaces
+    image:
+      file: lobby.eadc0ed36615.1920.webp
+      file_960: lobby.eadc0ed36615.960.webp
+      file_480: lobby.eadc0ed36615.480.webp
+      width: 1920
+      height: 1080
+      sha256: eadc0ed36615db52958306947dc5836fdb9a80f7edcd96aee23117d6c2684284
+      alt: The Dry Shift lobby with four miners in helmets and water tanks standing in a steel cage, a name plate
+        and brass tally under each, two marked Ready, and a Ready up button.
+      storage: assets
+  - id: loading
+    label: Going Down
+    type: loading
+    summary: The loading bar is the mine shaft. A cage drops past clay, marl and salt towards the pit bottom at
+      412 metres, and its depth matches how far the slowest player has loaded.
+    elements:
+      - Shaft section with five rock layers and a depth scale in metres
+      - Cage marker joined to a large depth figure
+      - Tip plate with a picture of the enemy and one piece of advice
+      - Four tallies, three in brass with ticks and one grey with 65%
+      - Line of text naming who the crew is waiting for
+    ux_notes:
+      - Tie the progress bar to something in the story, but keep a plain number beside it.
+      - In a shared load, show each player and move the bar with the slowest, so it never sits at full.
+      - Give one tip that will help in the next ten minutes, with a picture of what it is about.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - ui.draining-health-bars
+      - ui.accessibility-tree-updates
+    image:
+      file: loading.0fc51cf77417.1920.webp
+      file_960: loading.0fc51cf77417.960.webp
+      file_480: loading.0fc51cf77417.480.webp
+      width: 1920
+      height: 1080
+      sha256: 0fc51cf77417223335ddb5e3b5574f42e20b5970ab0d8dc356b4fe56b8ef8d36
+      alt: The Dry Shift loading screen looking down a brick and salt shaft, with a rock layer gauge on the left
+        reading 268 m down, an enemy tip and four player tallies.
+      storage: assets
+  - id: briefing
+    label: The Mine Plan
+    type: briefing
+    summary: A paper plan of the salt workings is taped to an office table. A numbered route runs between the
+      pillars to a pump, and the steel plate beside it lists the same three steps and splits the crew's water.
+    elements:
+      - Plan of square salt pillars drawn to a scale bar
+      - Dashed route whose three numbers match the steps in the panel
+      - Standpipe and enemy markers with different symbols, explained below the plan
+      - Flooded area shaded and labelled
+      - Water bar of 54 parts, with the 8 litres for drinking striped
+    ux_notes:
+      - Use the same numbers on the map and in the list, so players can talk about step 2 and mean one place.
+      - Mark refills on the plan. Where to get more matters as much as how much is carried.
+      - Take out what the crew will drink before showing how many bursts are left.
+    cards:
+      - ui.minimap
+      - ui.keyword-tooltips-in-rich-text
+    image:
+      file: briefing.4feb73ff3bfc.1920.webp
+      file_960: briefing.4feb73ff3bfc.960.webp
+      file_480: briefing.4feb73ff3bfc.480.webp
+      width: 1920
+      height: 1080
+      sha256: 4feb73ff3bfce5e04f23ad33a6a9e642af5bed65e9b8e8bc67b1d5dec33ed1d0
+      alt: The Dry Shift briefing screen with a paper mine plan of pink salt pillars, a dashed route to Pump 3, and
+        a steel panel listing three steps and 54 litres of crew water.
+      storage: assets
+  - id: shop
+    label: Stores Hatch
+    type: shop
+    summary: Mrs Ockley sells kit across a steel counter. Six items sit in a grid with price tags, and a plate
+      below compares the chosen tank with the one Nell carries now.
+    elements:
+      - Six item pictures photographed on the same steel surface
+      - Paper price tags with a pay chit symbol
+      - A 5 short label on the lamp Nell cannot afford and a Packed label on the mask she owns
+      - Two water bars on one scale, with the extra six litres striped
+      - Crew total before and after, and the chits left over beside the buy button
+    ux_notes:
+      - Compare the new item with the one in use, in litres and in bursts.
+      - State how much money is missing instead of only fading the item.
+      - Show the cost in weight beside the gain, so the bigger tank is a real choice.
+    cards:
+      - ui.nine-slice-scaling
+      - ui.keyword-tooltips-in-rich-text
+      - ui.toast-notifications-stack
+    image:
+      file: shop.5587c7210ebd.1920.webp
+      file_960: shop.5587c7210ebd.960.webp
+      file_480: shop.5587c7210ebd.480.webp
+      width: 1920
+      height: 1080
+      sha256: 5587c7210ebd513abc22c567cc21715a1667fe495a09be46724f9de9f8273892
+      alt: The Dry Shift shop with an elderly storekeeper in round glasses behind a counter, six items with price
+        tags, and a comparison of 12 and 18 litre water tanks.
+      storage: assets
+  - id: skills
+    label: Valve Board
+    type: skills
+    summary: Skills are valves on three water pipes. Opening one lets the water run on to the next, so the filled
+      pipe shows what is owned and where each line can go.
+    elements:
+      - Three pipes for nozzle, tank and lamp, fed by one riser
+      - Handwheels with a tick when open, a plus when available and a plain hub when out of reach
+      - Cost in shifts worked under every closed valve
+      - White ring around the chosen valve
+      - Plate comparing a normal burst with the Hammer burst
+    ux_notes:
+      - Let the picture explain the rule. Water stopping at a closed valve shows why the next one is locked.
+      - Use hub symbols as well as colour for open, available and out of reach.
+      - Show the drawback of an upgrade in the same table as the benefit.
+      - Ask for a hold to spend points, and offer an undo.
+    cards:
+      - ui.keyword-tooltips-in-rich-text
+      - ui.springy-window-motion
+      - ui.accessibility-tree-updates
+    image:
+      file: skills.222ce6efa1ca.1920.webp
+      file_960: skills.222ce6efa1ca.960.webp
+      file_480: skills.222ce6efa1ca.480.webp
+      width: 1920
+      height: 1080
+      sha256: 222ce6efa1ca675c6c555399523473f91e4582d5958c5fb4ba795addccbcf2c7
+      alt: The Dry Shift skill screen with twelve valve wheels on three pipes, blue water filling the opened ones,
+        and a panel describing the Hammer burst.
+      storage: assets
+strip:
+  file: strip.cd3e5e304e64.160.webp
+  width: 1420
+  height: 160
+  sha256: cd3e5e304e6485359f2381f9cce8ebab1915603c3e2cf4b3104294b78cc72362
+  storage: assets
