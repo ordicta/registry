@@ -2647,7 +2647,8 @@
     "normal-mapping",
     "decal",
     "triplanar-mapping",
-    "sampler"
+    "sampler",
+    "texture-repetition"
    ],
    "cards": [
     "rendering.bc1-block-compression"
@@ -2677,7 +2678,8 @@
     "vertex",
     "triplanar-mapping",
     "uv-animation",
-    "texture-painting"
+    "texture-painting",
+    "texture-repetition"
    ],
    "cards": []
   },
@@ -3267,8 +3269,26 @@
     "depth-testing"
    ],
    "cards": [
-    "rendering.reversed-z-depth"
-   ]
+    "rendering.reversed-z-depth",
+    "geometry.projected-mesh-decals"
+   ],
+   "concept": "look.surface-flicker"
+  },
+  {
+   "id": "texture-repetition",
+   "term": "Texture repetition",
+   "category": "rendering",
+   "definition": "A repeating texture whose copies can be picked out, so a large surface reads as a grid of identical squares. Random offsets, rotation or a larger second pattern hide it.",
+   "related": [
+    "triplanar-mapping",
+    "texture",
+    "uv-mapping"
+   ],
+   "cards": [
+    "rendering.hex-tiling",
+    "rendering.triplanar-mapping"
+   ],
+   "concept": "look.texture-repetition"
   },
   {
    "id": "reversed-z",
@@ -4066,7 +4086,8 @@
    "definition": "Projecting textures from three directions and blending them, so terrain and rocks need no UV unwrapping.",
    "related": [
     "uv-mapping",
-    "texture"
+    "texture",
+    "texture-repetition"
    ],
    "cards": [
     "rendering.triplanar-mapping"
@@ -4991,7 +5012,8 @@
    "category": "animation",
    "definition": "A blend tree laid out over one or two parameters, such as speed and direction.",
    "related": [
-    "blend-tree"
+    "blend-tree",
+    "foot-sliding"
    ],
    "cards": [
     "animation.blend-space-2d"
@@ -5051,7 +5073,8 @@
    "definition": "Choosing the next animation frames by searching a motion database for the pose and trajectory that best match the current state and desired movement.",
    "related": [
     "skeletal-animation",
-    "root-motion"
+    "root-motion",
+    "foot-sliding"
    ],
    "cards": [
     "animation.motion-matching"
@@ -5064,7 +5087,8 @@
    "definition": "Movement stored in the animation itself, applied to the character so feet do not slide.",
    "related": [
     "motion-matching",
-    "character-controller"
+    "character-controller",
+    "foot-sliding"
    ],
    "cards": [
     "animation.root-motion-extraction"
@@ -5142,11 +5166,30 @@
    "definition": "Adjusting feet to sit on uneven ground using inverse kinematics.",
    "related": [
     "inverse-kinematics",
-    "procedural-animation"
+    "procedural-animation",
+    "foot-sliding"
    ],
    "cards": [
     "animation.procedural-leg-stepping"
    ]
+  },
+  {
+   "id": "foot-sliding",
+   "term": "Foot sliding",
+   "category": "animation",
+   "definition": "Feet that skate over the ground while they should be planted, because the character moves at a different speed from the one its clip was made for, or because blended steps do not line up. Also called foot skating.",
+   "related": [
+    "foot-ik",
+    "root-motion",
+    "blend-space",
+    "motion-matching"
+   ],
+   "cards": [
+    "animation.root-motion-extraction",
+    "animation.blend-space-2d",
+    "animation.two-bone-ik"
+   ],
+   "concept": "motion.foot-sliding"
   },
   {
    "id": "look-at",

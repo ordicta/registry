@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
+  kind: feature
+  title: "Three new vocabulary concepts: sliding feet, texture repetition and surface flicker"
+  detail: "Describing feet that skate over the ground, a ground texture that repeats in a grid, or walls and decals that flicker through each other now leads to an explanation, the settings to change with their units, a check that separates the likely causes, and the related cards."
+  cards: [animation.root-motion-extraction, animation.blend-space-2d, animation.weighted-clip-crossfade, animation.two-bone-ik, animation.motion-matching, rendering.hex-tiling, procedural.herringbone-wang-tiles, procedural.fractal-noise, rendering.triplanar-mapping, rendering.reversed-z-depth, geometry.projected-mesh-decals]
+- date: 2026-12-22
   kind: cards
   title: "New card: interior mapping (rooms behind flat windows)"
   detail: "How a pixel shader shows a furnished room behind every window of a flat building wall: continue the view ray to the nearest wall of a virtual box, then look up a wall texture or a single room picture. Written from Unity, three.js and Godot shaders, with worked test vectors, the pitfalls at room corners, and an animated picture comparing it with fixed images."

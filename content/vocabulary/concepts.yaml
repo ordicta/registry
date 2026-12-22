@@ -459,3 +459,63 @@ concepts:
     cards: [rendering.output-dithering, engine.half-float-packing, rendering.exponential-height-fog, rendering.lut-colour-grading]
     competing: The bands may be deliberate, as in toon shading, or already baked into a compressed sky texture, which dithering the output cannot repair.
     check: Draw a plain dark-to-light ramp computed in the final pass. If it bands, dither the output; if it is smooth while the sky still bands, look for an 8-bit buffer, lookup table or compressed texture earlier in the frame.
+
+  - id: motion.foot-sliding
+    label: Sliding feet
+    kind: motion
+    meaning: Feet that skate across the ground while they should be planted. The body moves at one speed and the walk or run clip was made for another, or a blend mixes steps that do not line up. Animators call it foot skating.
+    phrases: ["the feet slide along the ground when she walks", "characters look like they are ice skating", "the walk animation does not match the movement speed", "legs move too fast for how far he travels", "the character moonwalks", "feet drift while standing on the spot"]
+    terms: { strong: [feet, foot, footstep, footsteps, skating, skate, moonwalk, moonwalks, moonwalking, stride, legs], weak: [slide, slides, sliding, slip, drift, planted, ground, floor, walk, walking, run, running, animation, clip, speed, match] }
+    not: ["the character slides past the ledge when I let go of the stick", "shadows do not touch the feet"]
+    opposites: ["planted, grounded steps", "sluggish movement locked to the clip"]
+    controls:
+      - { name: clip travel speed, unit: "metres per second", effect: "The ground speed the clip was made for: distance covered in one loop divided by the loop's length. Measure it for every walk and run clip." }
+      - { name: playback rate, unit: "ratio", range: "stay close to 1", effect: "Movement speed divided by clip travel speed. Hides a small mismatch; a large one needs a different clip." }
+      - { name: blend position, unit: "metres per second, forward and sideways", effect: "Picks the mix of idle, walk, run and strafe clips for the current speed and direction." }
+      - { name: foot lock strength, unit: "0 to 1", effect: "Holds a planted foot in place with inverse kinematics. Fade it in and out, or the foot pops when it is released." }
+    constraints: ["Fix the speed mismatch before adding foot locking; locking a badly matched clip stretches the leg and then snaps it.", "Line up clips so the same foot lands at the same point of the loop before blending them.", "Drive the animation from the speed the character really moved, not from the stick, so it stops walking when a wall stops it."]
+    examples: ["A clip that covers 1.5 metres in a 1 second loop suits 1.5 metres per second. At 3 metres per second it would have to play at double speed, so switch to a jog.", "A long lunge attack that moves the character by the clip's own root motion instead of a set speed."]
+    failure_signs: ["A planted foot moves against a mark on the floor.", "Steps look right at full speed but slide while starting, stopping or strafing.", "The legs keep walking while the character is pressed against a wall."]
+    cards: [animation.root-motion-extraction, animation.blend-space-2d, animation.weighted-clip-crossfade, animation.two-bone-ik, animation.motion-matching]
+    competing: If the whole character carries on after the stick is released, movement friction is the cause rather than the animation; see Turn and stop response.
+    check: Walk in a straight line at constant speed over a floor with a one metre grid. If a planted foot drifts, compare movement speed with clip travel speed; if it holds there and only slides while speed or direction changes, look at the blend.
+
+  - id: look.texture-repetition
+    label: Visible texture repetition
+    kind: look
+    meaning: A repeating texture whose copies can be picked out, so grass, sand or brick reads as a grid of identical squares. It is most obvious on large open surfaces seen from above or far away.
+    phrases: ["the ground texture repeats in a grid", "you can see the tiling on the grass", "the same rock pattern over and over", "the terrain looks like wallpaper", "the floor is obviously copy and pasted squares"]
+    terms: { strong: [tiling, tiled, repeats, repeat, repeating, repetition, repetitive, wallpaper], weak: [texture, textures, pattern, grid, grass, ground, terrain, sand, brick, copy, squares, same, floor] }
+    not: ["the explosion sound is repetitive", "enemies repeat the same attack pattern"]
+    opposites: ["varied, natural ground", "noisy ground with no readable material"]
+    controls:
+      - { name: texture repeat size, unit: "metres per repeat", effect: "Larger repeats show fewer copies but blur up close." }
+      - { name: large-scale variation, unit: "strength, 0 to 1", effect: "Multiplies the colour by a second pattern many metres across, so neighbouring copies differ in brightness and tint. Cheap." }
+      - { name: hex-tile rotation, unit: "0 to 1", range: "0 for brick and wood grain; higher for grass, gravel and sand", effect: "Turns each random patch of the texture. Direction-free materials hide the grid best with it on." }
+      - { name: detail fade distance, unit: metres, effect: "Where the close-up texture gives way to a larger, calmer one." }
+    constraints: ["Take one-off features such as a bright pebble or a dark crack out of the texture first; the eye uses them to find the grid.", "Use the same offsets and weights for colour, normal and roughness, or lighting and colour stop agreeing.", "Blending several copies costs extra texture samples for every map; measure it on the weakest target device."]
+    examples: ["A gravel plain that samples three randomly shifted and turned copies per pixel.", "A meadow with a soft 40 metre light and dark pattern over a 2 metre grass texture."]
+    failure_signs: ["The same mark appears at even spacing across the surface.", "A grid shows up when the camera rises, though the ground looks fine at eye level."]
+    cards: [rendering.hex-tiling, procedural.herringbone-wang-tiles, procedural.fractal-noise, rendering.triplanar-mapping]
+    competing: Thin lines at even spacing are a different fault. They are seams, from a texture whose edges do not match or from wrong mip levels at the borders, and variation will not hide them.
+    check: Look straight down at the surface from high up. If identical marks line up in rows, the texture is repeating; if only thin lines show, check the texture's edges and mip levels.
+
+  - id: look.surface-flicker
+    label: Surfaces flickering through each other
+    kind: look
+    meaning: Two surfaces at almost the same depth take turns winning the depth test, so patches of one flash through the other as the camera moves. The usual name is z-fighting.
+    phrases: ["two walls flicker where they overlap", "the poster flashes through the wall", "z-fighting on the road markings", "distant buildings flicker in patches", "torn zigzag patches where surfaces meet", "the decal fights with the floor"]
+    terms: { strong: [zfighting, fighting, fights, coplanar, overlap, overlaps, overlapping, zigzag], weak: [z, depth, flicker, flickers, flickering, flash, flashes, patches, surface, surfaces, wall, walls, decal, poster, road, through, distant] }
+    not: ["thin wires crawl", "fences flicker when I move", "enemies overlap when fighting in a crowd"]
+    opposites: ["stable surfaces with a clear order", "decals that visibly hover above the wall"]
+    controls:
+      - { name: gap between surfaces, unit: metres, effect: "Real distance between the two. Enough of it cures the fault, but too much shows from the side." }
+      - { name: near plane distance, unit: metres, range: "as far out as the closest view allows", effect: "With an ordinary depth buffer, moving it from 0.1 to 1 makes distant depth steps about ten times finer." }
+      - { name: depth buffer type, unit: "format and direction", range: "32-bit float, reversed, where supported", effect: "Spreads precision far better over distance. Reversing an integer buffer gains nothing." }
+      - { name: polygon offset, unit: "slope factor and depth units", effect: "Nudges one surface towards the camera in depth only. Suits decals; too much lets them show through nearer objects." }
+    constraints: ["Two faces in exactly the same place have no correct order, so more depth precision cannot help; delete one, separate them or offset one.", "After changing depth direction, update every shader that reads depth."]
+    examples: ["A bullet mark drawn with a small negative polygon offset and depth writes off.", "With a 24-bit integer buffer and the near plane at 0.1 metres, one depth step at 1000 metres is about 0.6 metres; with the near plane at 1 metre it is about 0.06."]
+    failure_signs: ["Ragged patches that change shape with the smallest camera move.", "Flicker that only starts beyond a certain distance."]
+    cards: [rendering.reversed-z-depth, geometry.projected-mesh-decals]
+    competing: Thin details that shimmer with nothing behind them are aliasing, not depth; see Jagged or shimmering edges.
+    check: Hide one of the two surfaces. If the flicker stops, it is depth. Then move the near plane out tenfold; if distant flicker clears, precision was the cause, and if it stays, the surfaces share the same place.
