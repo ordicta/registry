@@ -366,3 +366,66 @@ mappings:
       notes: "The docs say weights are ignored while jumping is on."
       refs:
         - { symbol: AStarGrid2D.jumping_enabled, file: doc/classes/AStarGrid2D.xml, match: '<member name="jumping_enabled"' }
+  - card: rendering.smaa-morphological-antialiasing
+    three:
+      support: add-on
+      use: "SMAAPass with EffectComposer (WebGL), or smaa() from SMAANode with the WebGPU renderer. Place either one before the conversion to sRGB."
+      notes: "Fixed at the medium preset: colour edges, threshold 0.1, 8 search steps. The diagonal and corner handling on the card is not in either version, and the card's reference expects gamma-encoded colour for edge detection where these take linear."
+      refs:
+        - { symbol: SMAAPass, file: examples/jsm/postprocessing/SMAAPass.js, match: "class SMAAPass extends Pass {" }
+        - { symbol: SMAAEdgesShader threshold, file: examples/jsm/shaders/SMAAShader.js, match: "'SMAA_THRESHOLD': '0.1'" }
+        - { symbol: SMAAWeightsShader search steps, file: examples/jsm/shaders/SMAAShader.js, match: "'SMAA_MAX_SEARCH_STEPS': '8'," }
+        - { symbol: SMAANode, file: examples/jsm/tsl/display/SMAANode.js, match: "class SMAANode extends Node {" }
+    godot:
+      support: built-in
+      use: "Viewport.screen_space_aa = SCREEN_SPACE_AA_SMAA, or the project setting rendering/anti_aliasing/quality/screen_space_aa. Forward+ and Mobile only, not Compatibility."
+      notes: "The edge threshold is the project setting smaa_edge_detection_threshold (0.05 by default). It is read once at start-up and cannot be changed while the game runs."
+      refs:
+        - { symbol: Viewport.SCREEN_SPACE_AA_SMAA, file: doc/classes/Viewport.xml, match: '<constant name="SCREEN_SPACE_AA_SMAA"' }
+        - { symbol: ProjectSettings screen_space_aa, file: doc/classes/ProjectSettings.xml, match: '<member name="rendering/anti_aliasing/quality/screen_space_aa"' }
+        - { symbol: ProjectSettings smaa_edge_detection_threshold, file: doc/classes/ProjectSettings.xml, match: '<member name="rendering/anti_aliasing/quality/smaa_edge_detection_threshold"' }
+  - card: procedural.mesh-surface-sampling
+    three:
+      support: add-on
+      use: "MeshSurfaceSampler: optionally setWeightAttribute() for a painted weight, call build() once, then sample() for each point. setRandomGenerator() takes a seeded random function for repeatable results."
+      notes: "This is the code the card describes. Only the x value of a weight attribute is read."
+      refs:
+        - { symbol: MeshSurfaceSampler, file: examples/jsm/math/MeshSurfaceSampler.js, match: "class MeshSurfaceSampler {" }
+        - { symbol: MeshSurfaceSampler.setWeightAttribute, file: examples/jsm/math/MeshSurfaceSampler.js, match: "setWeightAttribute( name ) {" }
+        - { symbol: MeshSurfaceSampler.setRandomGenerator, file: examples/jsm/math/MeshSurfaceSampler.js, match: "setRandomGenerator( randomFunction ) {" }
+    godot:
+      support: partial
+      use: "In the editor, select a MultiMeshInstance3D and use Populate Surface. It picks triangles from a running total of area, then a random point inside each, and stores the instances in the MultiMesh."
+      notes: "This is an editor tool, not a class a running game can call, and it has no painted weight. For sampling during play, build the table from the card over Mesh.get_faces()."
+      refs:
+        - { symbol: MultiMeshEditor Populate Surface, file: editor/scene/3d/multimesh_editor_plugin.cpp, match: 'add_item(TTRC("Populate Surface"));' }
+        - { symbol: MultiMeshEditor area table, file: editor/scene/3d/multimesh_editor_plugin.cpp, match: "triangle_area_map[area_accum] = i;" }
+  - card: geometry.approximate-convex-decomposition
+    three:
+      support: none
+      use: "No convex decomposition at r187. ConvexGeometry builds one hull around a set of points, which fills in hollows; split the mesh offline as on the card and load the hulls."
+      refs:
+        - { symbol: ConvexGeometry, file: examples/jsm/geometries/ConvexGeometry.js, match: "class ConvexGeometry extends BufferGeometry {" }
+    godot:
+      support: built-in
+      use: "MeshInstance3D.create_multiple_convex_collisions(settings) adds a StaticBody3D with one convex shape per part. Pass a MeshConvexDecompositionSettings and raise max_convex_hulls: its default is 1, which gives a single hull."
+      notes: "Godot bundles an older V-HACD than the version 4 on the card, so the settings differ: max_concavity (default 1.0, the top of its range) takes the place of the volume error percentage."
+      refs:
+        - { symbol: MeshInstance3D.create_multiple_convex_collisions, file: doc/classes/MeshInstance3D.xml, match: '<method name="create_multiple_convex_collisions">' }
+        - { symbol: MeshConvexDecompositionSettings.max_convex_hulls, file: doc/classes/MeshConvexDecompositionSettings.xml, match: '<member name="max_convex_hulls"' }
+        - { symbol: MeshConvexDecompositionSettings.max_concavity, file: doc/classes/MeshConvexDecompositionSettings.xml, match: '<member name="max_concavity"' }
+        - { symbol: V-HACD call, file: modules/vhacd/register_types.cpp, match: "params.m_concavity = p_settings->get_max_concavity();" }
+  - card: geometry.shadow-index-buffer
+    three:
+      support: none
+      use: "The WebGL shadow pass draws each object's own geometry with its normal index, so split vertices are processed again. There is no slot for a second index; it would take a change to the shadow pass."
+      refs:
+        - { symbol: WebGLShadowMap geometry, file: src/renderers/webgl/WebGLShadowMap.js, match: "const geometry = objects.update( object );" }
+    godot:
+      support: built-in
+      use: "Imported scenes get welded shadow meshes by default (meshes/create_shadow_meshes). For a mesh built in code, assign a welded, position-only copy to ArrayMesh.shadow_mesh. Godot uses it for shadows and the depth prepass."
+      notes: "It is a separate mesh with its own smaller vertex list, not a second index over the same vertices. The importer skips meshes with bones or blend shapes."
+      refs:
+        - { symbol: ArrayMesh.shadow_mesh, file: doc/classes/ArrayMesh.xml, match: '<member name="shadow_mesh"' }
+        - { symbol: ResourceImporterScene create_shadow_meshes, file: doc/classes/ResourceImporterScene.xml, match: '<member name="meshes/create_shadow_meshes"' }
+        - { symbol: ImporterMesh.create_shadow_mesh, file: scene/resources/3d/importer_mesh.cpp, match: "void ImporterMesh::create_shadow_mesh() {" }

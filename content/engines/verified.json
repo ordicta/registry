@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-15",
+ "checked_at": "2026-12-22",
  "engines": {
   "three": {
    "commit": "7e89746a687bb88271253698fa108b1dd59825d0",
@@ -37,7 +37,16 @@
     "src/materials/Material.js::this.alphaHash = false;": 135,
     "src/renderers/shaders/ShaderChunk/lights_physical_fragment.glsl.js::material.roughness += geometryRoughness;": 13,
     "src/renderers/WebGLRenderer.js::reversedDepthBuffer = false,": 84,
-    "examples/jsm/controls/OrbitControls.js::this.enableDamping = false;": 209
+    "examples/jsm/controls/OrbitControls.js::this.enableDamping = false;": 209,
+    "examples/jsm/postprocessing/SMAAPass.js::class SMAAPass extends Pass {": 25,
+    "examples/jsm/shaders/SMAAShader.js::'SMAA_THRESHOLD': '0.1'": 28,
+    "examples/jsm/shaders/SMAAShader.js::'SMAA_MAX_SEARCH_STEPS': '8',": 141,
+    "examples/jsm/tsl/display/SMAANode.js::class SMAANode extends Node {": 20,
+    "examples/jsm/math/MeshSurfaceSampler.js::class MeshSurfaceSampler {": 46,
+    "examples/jsm/math/MeshSurfaceSampler.js::setWeightAttribute( name ) {": 79,
+    "examples/jsm/math/MeshSurfaceSampler.js::setRandomGenerator( randomFunction ) {": 162,
+    "examples/jsm/geometries/ConvexGeometry.js::class ConvexGeometry extends BufferGeometry {": 21,
+    "src/renderers/webgl/WebGLShadowMap.js::const geometry = objects.update( object );": 532
    }
   },
   "godot": {
@@ -87,7 +96,19 @@
     "doc/classes/NavigationRegion3D.xml::<method name=\"bake_navigation_mesh\">": 19,
     "doc/classes/GPUParticles3D.xml::<member name=\"process_material\"": 147,
     "doc/classes/GPUParticles3D.xml::<member name=\"amount\"": 78,
-    "doc/classes/AStarGrid2D.xml::<member name=\"jumping_enabled\"": 191
+    "doc/classes/AStarGrid2D.xml::<member name=\"jumping_enabled\"": 191,
+    "doc/classes/Viewport.xml::<constant name=\"SCREEN_SPACE_AA_SMAA\"": 624,
+    "doc/classes/ProjectSettings.xml::<member name=\"rendering/anti_aliasing/quality/screen_space_aa\"": 2903,
+    "doc/classes/ProjectSettings.xml::<member name=\"rendering/anti_aliasing/quality/smaa_edge_detection_threshold\"": 2909,
+    "editor/scene/3d/multimesh_editor_plugin.cpp::add_item(TTRC(\"Populate Surface\"));": 281,
+    "editor/scene/3d/multimesh_editor_plugin.cpp::triangle_area_map[area_accum] = i;": 155,
+    "doc/classes/MeshInstance3D.xml::<method name=\"create_multiple_convex_collisions\">": 48,
+    "doc/classes/MeshConvexDecompositionSettings.xml::<member name=\"max_convex_hulls\"": 21,
+    "doc/classes/MeshConvexDecompositionSettings.xml::<member name=\"max_concavity\"": 18,
+    "modules/vhacd/register_types.cpp::params.m_concavity = p_settings->get_max_concavity();": 39,
+    "doc/classes/ArrayMesh.xml::<member name=\"shadow_mesh\"": 224,
+    "doc/classes/ResourceImporterScene.xml::<member name=\"meshes/create_shadow_meshes\"": 60,
+    "scene/resources/3d/importer_mesh.cpp::void ImporterMesh::create_shadow_mesh() {": 955
    }
   }
  }
