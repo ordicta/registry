@@ -652,6 +652,39 @@ skills:
     - rendering.pbr-brdf
     - geometry.vertex-tangent-generation
     - procedural.scatter-modifier-stack
+  - id: phaserjs/filters-and-postfx
+    name: Phaser 4 filters-and-postfx (official)
+    summary: "The Phaser team's own guide to filters in Phaser 4: glow, blur, shadow, bloom, colour grading, pixelation, displacement and screen wipes on sprites and cameras, and why effects get cut off at a sprite's edge."
+    description: "Phaser 4 replaced the preFX and postFX of version 3 with filters, so code written from memory of version 3 fails. This skill covers when to filter an object in its own space and when to filter in screen space, how to give a glow or blur room to spread, which objects fall back to a screen-sized texture, and what each built-in filter takes. It has short recipes for bloom, colour grading, a wipe between scenes, a blurred game behind a pause menu and rippling water. Filters need WebGL, and the skill shows how to guard for the Canvas fallback. It is written for Phaser 4.3.0."
+    kind: third-party
+    format: skill
+    engines:
+    - phaser
+    source:
+      repo: phaserjs/phaser
+      commit: f23171b8caf432b53c2600fe4bfdb40a608ea08e
+      path: skills/filters-and-postfx
+      url: https://github.com/phaserjs/phaser/tree/f23171b8caf432b53c2600fe4bfdb40a608ea08e/skills/filters-and-postfx
+    licence: MIT
+    maintainer: Phaser Studio (phaserjs)
+    stars: 41127
+    last_push: '2026-12-10'
+    reviewed: '2026-12-22'
+    safety: "Full read of the skill folder (one SKILL.md) at the pinned commit, plus a pattern scan of the whole Phaser repository, which is the game engine itself and was not read line by line. The skill is Markdown only: no scripts, no network calls, no credential access, no instructions that override the user and no destructive commands. In the rest of the repository the scan found process launches only in the engine's own build and benchmark scripts, which the skill does not use. The README, source comments and Phaser's console banner advertise an npx command that fetches the latest skills; use the pinned copy below to get exactly what we reviewed. We compared the filter method names, several default values, the padding behaviour, the WebGL guard and the bloom helper with the engine source at the same commit, and they matched. We did not run the examples. It links to sibling skills in the same folder of the repository, which this entry does not cover. Listed on the bloom card because it builds bloom from a threshold and a blur; it does not use a mip chain. Listed on the tilt-shift card for the built-in tilt-shift filter, on the screen-space distortion card for the displacement filter and frame capture, and on the lookup-table grading card because its colour matrix is the simpler built-in route to a grade; it does not cover 3D lookup tables."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .claude/skills && cp -r /tmp/phaser/skills/filters-and-postfx .claude/skills/
+    - label: Cursor or Codex (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .agents/skills && cp -r /tmp/phaser/skills/filters-and-postfx .agents/skills/
+    cards:
+    - rendering.mip-chain-bloom
+    - rendering.tilt-shift-miniature-blur
+    - rendering.screen-space-distortion-regions
+    - rendering.lut-colour-grading
 rejected:
   - name: "openai/skills playwright (curated)"
     url: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright
