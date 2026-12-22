@@ -54,7 +54,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-22
+leave_alone:
+  - "The beat judge's windows and ratings. Grading reads each rating and only splits the outer part of good into barely."
+  - "The judge's combo and claimed beats, which stay with the judge."
 ---
 
 ## Inputs and assumptions

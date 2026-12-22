@@ -1,0 +1,11 @@
+id: rhythm-game
+title: Rhythm game core
+summary: Music on a steady clock, presses judged against the beat, call-and-response cues, grades and characters that move in time.
+cards: [audio.lookahead-scheduling, audio.chip-music-tracker-synthesis, gameplay.rhythm-beat-judging, gameplay.call-and-response-rhythm-cues, gameplay.rhythm-grade-and-barely-tier, animation.beat-synced-character-motion]
+order_of_work:
+  - Schedule sound ahead of time on the audio clock, so a slow frame cannot move a note. Every later step reads this one clock.
+  - Play a looping song that can report its beats. The chip music card makes one from pattern data; a recorded track needs its tempo and first-beat time supplied instead.
+  - Judge presses by when the input happened, less audio delay and the player's own offset, and add the calibration screen now because every later timing test depends on it.
+  - Add call-and-response cues that read the judge's clock, delay and offset instead of keeping their own.
+  - Grade the finished song from the judge's ratings, with a barely tier inside the good window and a result for each section.
+  - Make characters bob, accent and stumble last. They only read the beat and the ratings, so they can be tuned without changing the timing.

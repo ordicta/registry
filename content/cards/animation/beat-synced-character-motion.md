@@ -55,7 +55,11 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-22
+leave_alone:
+  - "Positions, collision shapes and game state. The pose is applied only when a character or prop is drawn."
+  - "Input handling and the game's random numbers, which the motion never uses."
+  - "The beat clock and the hit ratings, which are read as given."
 ---
 
 ## Inputs and assumptions

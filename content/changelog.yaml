@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "New pack: Rhythm game core"
+  detail: "Six cards about playing in time with music now have a pack with an order of work and a setup prompt: scheduling on the audio clock, chip music, judging presses against the beat, call-and-response cues, grading and characters that move on the beat. The order puts one shared clock and player calibration before anything that depends on them. Five of the cards also gain leave-alone lines, written after reading the source code they cite."
+  cards: [audio.lookahead-scheduling, audio.chip-music-tracker-synthesis, gameplay.rhythm-beat-judging, gameplay.call-and-response-rhythm-cues, gameplay.rhythm-grade-and-barely-tier, animation.beat-synced-character-motion]
+- date: 2026-12-22
+  kind: feature
   title: "New Game UI set: Paper Over Pellow (rooftop kite fighting)"
   detail: "Added Paper Over Pellow, a 5-screen original concept in the look of 1990s console 3D, about cutting a rival's kite string from the rooftops. It covers character select, garage, customize, photo mode and tutorial screens. It has low-poly town scenes with dithered colour, panels cut like folded paper, six kite patterns that can be told apart without colour, part weights and ratings that add up across screens, and links to related cards."
   cards: [ui.title-screen-and-menu-flow, ui.bevelled-windows-and-pointer-cursor, ui.nine-slice-scaling, ui.accessibility-tree-updates, ui.keyword-tooltips-in-rich-text, ui.draining-health-bars, ui.springy-window-motion, ui.world-space-speech-bubbles, ui.world-space-unit-hud]

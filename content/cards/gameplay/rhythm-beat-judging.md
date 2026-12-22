@@ -63,7 +63,11 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-22
+leave_alone:
+  - "What a rating does in the game, such as damage, a parry or a combo bonus. The judge only reports perfect, good or miss."
+  - "The song's own tempo and schedule. When a music module is supplied, its beats are read as given."
+  - "The player's calibration offset, which changes only when the player keeps a new measurement or the game sets it."
 ---
 
 ## Inputs and assumptions

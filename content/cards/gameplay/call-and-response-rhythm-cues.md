@@ -70,7 +70,11 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-22
+leave_alone:
+  - "The game's damage and other rules. A cue says when a press is due and how it was rated, and the game decides the result."
+  - "Presses made when no answer is due. They stay free for the game's own actions."
+  - "The shared beat clock, output latency and calibration offset, which are read from the beat judge when there is one."
 ---
 
 ## Inputs and assumptions

@@ -55,7 +55,11 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-22
+leave_alone:
+  - "The game's state and its random numbers. The synthesiser plays song data and reports a clock; it does not change play."
+  - "The game's input handling. The player only listens for the first press or tap, which a browser needs before sound can start."
+  - "The song data, which is read as given. A bad token is reported rather than quietly rewritten."
 ---
 
 ## Inputs and assumptions
