@@ -519,3 +519,62 @@ concepts:
     cards: [rendering.reversed-z-depth, geometry.projected-mesh-decals]
     competing: Thin details that shimmer with nothing behind them are aliasing, not depth; see Jagged or shimmering edges.
     check: Hide one of the two surfaces. If the flicker stops, it is depth. Then move the near plane out tenfold; if distant flicker clears, precision was the cause, and if it stays, the surfaces share the same place.
+
+  - id: behaviour.unstable-stacks
+    label: Wobbling or collapsing stacks
+    kind: behaviour
+    meaning: Piles of physics objects that shiver, creep sideways or fall over with nothing touching them. Each contact is solved only approximately every step, and in a tall or heavy pile the small errors add up faster than the solver removes them.
+    phrases: ["stacked boxes jitter and slide apart", "my crate stack wobbles and falls over by itself", "piles of objects never settle", "the tower of blocks collapses on its own", "barrels keep twitching when they should be resting", "the heavy crate squashes the ones underneath"]
+    terms: { strong: [stack, stacks, stacked, stacking, pile, piles, piled, topple, topples, settle], weak: [box, boxes, crate, crates, barrel, barrels, block, blocks, tower, wobble, wobbles, wobbly, jitter, jittery, twitch, shiver, collapse, collapses, falls, resting, rest, physics, heavy, objects] }
+    not: ["stack items in the inventory", "damage buffs stack too high", "the enemies pile up in the doorway"]
+    opposites: ["piles that settle and stay still", "piles frozen so firmly that a hit does not move them"]
+    controls:
+      - { name: warm starting, unit: "on or off", range: "on", effect: "Starts each solve from the last step's contact forces, so a resting pile keeps the support it had already worked out." }
+      - { name: substeps, unit: "per physics step", effect: "Solves the contacts more often with a shorter step each time. Stiffer piles, for more processor time." }
+      - { name: mass ratio, unit: "heaviest to lightest touching body", range: "up to about 10 to 1", effect: "Contacts between very unequal masses settle slowly. A heavy object on light ones is the worst case." }
+      - { name: sleep threshold, unit: "metres per second", range: "0.05 is the Box2D default", effect: "Slower bodies are allowed to rest. Too high freezes objects that are still sliding slowly; too low and a pile never rests." }
+    constraints: ["Get the pile steady with sleeping turned off, then turn it back on. Sleep hides a shaking pile but it shakes again when woken.", "Step physics by a fixed amount of time; a step that changes length with the frame rate makes the same pile behave differently from one moment to the next.", "Put touching bodies to sleep and wake them as a group, never one at a time."]
+    examples: ["A heavy safe on cardboard boxes, with the safe's physics mass brought down to ten times a box while its look and sound still say heavy.", "A wall of crates that goes to sleep half a second after it settles and wakes together when a ball hits it."]
+    failure_signs: ["Objects at rest show small speeds that never reach zero.", "The bottom of the pile overlaps the floor or the object above it.", "A pile of three stands but a pile of ten does not."]
+    cards: [physics.contact-solver, physics.island-sleeping, tooling.fixed-timestep, physics.speculative-contacts, physics.semi-implicit-euler]
+    competing: The collision shapes may be at fault. If they overlap where the pile is first placed, or are larger than the visible model, the solver pushes the objects apart however well it is tuned.
+    check: Draw the collision shapes and drop a single box. If it shakes alone, look at its shape or the time step. If one is steady, give every box the same mass and add them one by one; a pile that now stands points to mass ratio, and one that still fails points to warm starting or too few substeps.
+
+  - id: motion.far-from-origin-jitter
+    label: Shaking far from the world's centre
+    kind: motion
+    meaning: Models, animation and the camera shake or move in small jumps once the player is a long way from the point where all coordinates are zero. Ordinary 32-bit numbers have wider gaps between them as they grow, so positions snap to the nearest one available.
+    phrases: ["everything shakes far from the origin", "models jitter when I walk far from the start", "the character's hands tremble at the edge of the map", "vertices wobble thousands of metres out", "the cockpit vibrates after flying for a long time", "animation breaks at large coordinates"]
+    terms: { strong: [origin, coordinates, coordinate, precision, vertices, kilometres, kilometers, float, floats], weak: [shake, shakes, shaking, jitter, jitters, vibrate, vibrates, tremble, trembles, wobble, far, away, distance, large, huge, map, world, edge, metres, meters, miles, flying, planet, start] }
+    not: ["the camera shakes when I land a heavy blow", "distant buildings flicker in patches", "loot drops far away from the enemy"]
+    opposites: ["movement that is as steady at the map's edge as at its centre"]
+    controls:
+      - { name: distance from the origin, unit: metres, effect: "Sets the smallest step a 32-bit position can take: about 0.06 mm at 1 km, 1 mm at 10 km and 8 mm at 100 km." }
+      - { name: origin shift distance, unit: metres, range: "well inside the distance where shaking shows", effect: "How far the player may stray before the whole world is moved back around them. Shorter means finer positions and more frequent shifts." }
+      - { name: position storage, unit: "bits per number", range: "32 or 64", effect: "World positions kept in 64 bits stay exact over far greater distances. Graphics cards still mostly work in 32, so subtract the camera position before sending them." }
+    constraints: ["Shift everything in the same frame, before the simulation step: actors, terrain, camera, particles and any saved history. One missed system shows as a pop or a ghost.", "Subtract the camera position while the numbers are still 64-bit. Doing it after rounding to 32 bits keeps the error."]
+    examples: ["A flight game that moves its origin to the aircraft whenever it strays more than 30 km, where a 32-bit step is about 2 mm.", "A world a few hundred metres across, which needs none of this."]
+    failure_signs: ["The shaking grows with distance and vanishes back at the start.", "Close-up objects such as hands, weapons and cockpit panels show it first.", "Slow movement turns into small jumps along one axis only."]
+    cards: [engine.floating-origin-rebasing, terrain.map-tile-streaming, tooling.fixed-timestep]
+    competing: Jitter that is just as strong at the centre of the map is a timing fault; see Stutter. Distant surfaces that flash through each other are short of depth precision instead; see Surfaces flickering through each other.
+    check: Copy the same small scene to 0, 10 km and 100 km from the origin and view each from the same relative camera position. If the shaking grows with distance, it is number precision; if all three look alike, look at timing or the animation itself.
+
+  - id: feel.unfair-attacks
+    label: Enemy attacks that feel unfair
+    kind: feel
+    meaning: The player takes damage without a fair chance to see it coming or get out of the way. The warning is too short, hidden or unlike the attack that follows, or the area that hurts does not match what is drawn.
+    phrases: ["enemy attacks feel unfair", "I can't tell when the enemy is about to hit me", "there is no warning before the boss strikes", "I got hit even though I dodged", "I dodged but still took damage", "attacks come from off screen", "the boss attack is impossible to dodge", "enemies hit me from off screen", "cheap deaths I could not avoid"]
+    terms: { strong: [unfair, dodge, dodged, dodging, telegraph, telegraphs, telegraphed, warning, unavoidable, windup], weak: [enemy, enemies, boss, attack, attacks, hit, hits, strike, strikes, cheap, avoid, react, reaction, impossible, offscreen, screen, death, deaths, damage, time] }
+    not: ["my hits on the enemy feel weak", "enemies cannot see me", "matchmaking is unfair"]
+    opposites: ["attacks the player can learn, read and avoid", "attacks so slow and obvious that they are no threat"]
+    controls:
+      - { name: warning time, unit: milliseconds, range: "a floor of about 600 for area attacks", effect: "Time between the first clear sign and the damage. Keep a minimum that faster phases and higher difficulties cannot shorten." }
+      - { name: tracking cut-off, unit: "milliseconds before the hit", effect: "When the attack stops turning to follow the player. If it tracks right up to the hit, moving early achieves nothing." }
+      - { name: damage area against drawn area, unit: "metres or pixels of difference", range: "equal, or slightly smaller", effect: "An area that hurts beyond its drawing produces hits that look like misses." }
+      - { name: attacks at once, unit: "attackers", effect: "How many enemies may strike together. Overlapping warnings can leave no safe place to stand." }
+    constraints: ["Apply damage when the warning ends, never when it appears or partway through.", "Give each attack its own sign and use it every time, so the player can learn it.", "Let one attack hurt the same target only once, even if its shapes overlap.", "Give attackers outside the view a sound or an edge marker, or make them wait."]
+    examples: ["A slam that fills a circle on the ground for 1 second and hurts only when the circle is full.", "A boss whose last phase doubles its speed: a 1000 ms warning would drop to 500 ms, but the 600 ms floor holds."]
+    failure_signs: ["Players cannot say what hit them.", "Players who move as soon as they see the sign are still hit.", "Watching a replay, the character stands outside the drawn area when the damage lands."]
+    cards: [gameplay.attack-telegraphs, networking.lag-compensation, ai.finite-state-machine, gameplay.bullet-pattern-emitter]
+    competing: The player's own controls may be too slow. If a dodge starts late, or is ignored while another move finishes, a generous warning still feels unfair.
+    check: Record a hit that felt unfair and step through it frame by frame. Count the time from the first sign to the damage, then from the button press to the first movement, and draw the damage area. Short warning, late dodge and mismatched area each show up as a different one of the three.

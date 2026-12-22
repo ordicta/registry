@@ -321,7 +321,8 @@
    ],
    "cards": [
     "gameplay.attack-telegraphs"
-   ]
+   ],
+   "concept": "feel.unfair-attacks"
   },
   {
    "id": "feedback",
@@ -4734,7 +4735,8 @@
    "related": [
     "screen-space",
     "local-space",
-    "floating-origin"
+    "floating-origin",
+    "floating-point-precision"
    ],
    "cards": [
     "engine.floating-origin-rebasing"
@@ -5609,7 +5611,8 @@
     "constraint-solver",
     "narrow-phase",
     "friction",
-    "restitution"
+    "restitution",
+    "stacking-stability"
    ],
    "cards": [
     "physics.contact-solver"
@@ -5625,11 +5628,29 @@
     "joint",
     "xpbd",
     "physics-engine",
-    "island"
+    "island",
+    "stacking-stability"
    ],
    "cards": [
     "physics.contact-solver"
    ]
+  },
+  {
+   "id": "stacking-stability",
+   "term": "Stacking stability",
+   "category": "physics",
+   "definition": "How well a physics engine keeps piles of objects standing still instead of shaking, creeping or falling over. It depends on the solver, the time step and how unequal the masses are.",
+   "related": [
+    "constraint-solver",
+    "contact",
+    "sleeping",
+    "fixed-timestep"
+   ],
+   "cards": [
+    "physics.contact-solver",
+    "physics.island-sleeping"
+   ],
+   "concept": "behaviour.unstable-stacks"
   },
   {
    "id": "joint",
@@ -5716,7 +5737,8 @@
     "integration",
     "tick-rate",
     "game-loop-timing",
-    "tunnelling"
+    "tunnelling",
+    "stacking-stability"
    ],
    "cards": [
     "tooling.fixed-timestep"
@@ -5785,7 +5807,8 @@
    "definition": "Stopping simulation of resting bodies until something disturbs them, saving CPU time.",
    "related": [
     "physics-engine",
-    "island"
+    "island",
+    "stacking-stability"
    ],
    "cards": [
     "physics.island-sleeping"
@@ -7451,11 +7474,26 @@
    "category": "engine",
    "definition": "Shifting the world so the player stays near the origin, avoiding precision problems far from it.",
    "related": [
-    "world-space"
+    "world-space",
+    "floating-point-precision"
    ],
    "cards": [
     "engine.floating-origin-rebasing"
    ]
+  },
+  {
+   "id": "floating-point-precision",
+   "term": "Floating-point precision",
+   "category": "engine",
+   "definition": "How finely a computer number can place something. The gaps between 32-bit values widen as the values grow, so positions far from the world's centre snap and shake.",
+   "related": [
+    "floating-origin",
+    "world-space"
+   ],
+   "cards": [
+    "engine.floating-origin-rebasing"
+   ],
+   "concept": "motion.far-from-origin-jitter"
   },
   {
    "id": "frame-budgeted-work",

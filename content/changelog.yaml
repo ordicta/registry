@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
+  kind: feature
+  title: "Three new vocabulary concepts: collapsing stacks, shaking far from the centre and unfair attacks"
+  detail: "Describing piles of crates that will not stay still, models that tremble a long way from the middle of the map, or enemy attacks the player cannot see coming now leads to an explanation, the settings to change with their units, a check that separates the likely causes, and the related cards."
+  cards: [physics.contact-solver, physics.island-sleeping, tooling.fixed-timestep, physics.speculative-contacts, physics.semi-implicit-euler, engine.floating-origin-rebasing, terrain.map-tile-streaming, gameplay.attack-telegraphs, networking.lag-compensation, ai.finite-state-machine, gameplay.bullet-pattern-emitter]
+- date: 2026-12-22
   kind: cards
   title: "New card: void-and-cluster blue noise textures"
   detail: "How to build the small tileable noise texture that makes dithering and sampling grain look even: score crowding with a blur, move dots from clusters to gaps, then rank every pixel in three passes. Written from a JavaScript and a Python implementation, with worked test vectors, including a start that reproduces the Bayer matrix exactly, and an animated picture comparing it with white noise and Bayer dithering."
