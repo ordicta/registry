@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-22
   kind: feature
+  title: "New Game UI set: Slow Boat to Tethys (ferries among Saturn's moons)"
+  detail: "Added Slow Boat to Tethys, a 5-screen original strategy concept about running four small ferries between the moons of Saturn, covering quests, editor, party, codex and settings screens. It has airbrushed scenes in the manner of 1980s paperback covers, panels of moulded plastic and dark glass, a timetable drawn as distance against time, a pattern for each boat that works without colour, times worked out from the real orbits of the moons, and links to related cards."
+  cards: [ui.accessibility-tree-updates, ui.keyword-tooltips-in-rich-text, ui.flexbox-layout-for-3d-interfaces, ui.immediate-mode-ui, ui.minimap, ui.draining-health-bars, ui.nine-slice-scaling]
+- date: 2026-12-22
+  kind: feature
   title: "New pack: Rhythm game core"
   detail: "Six cards about playing in time with music now have a pack with an order of work and a setup prompt: scheduling on the audio clock, chip music, judging presses against the beat, call-and-response cues, grading and characters that move on the beat. The order puts one shared clock and player calibration before anything that depends on them. Five of the cards also gain leave-alone lines, written after reading the source code they cite."
   cards: [audio.lookahead-scheduling, audio.chip-music-tracker-synthesis, gameplay.rhythm-beat-judging, gameplay.call-and-response-rhythm-cues, gameplay.rhythm-grade-and-barely-tier, animation.beat-synced-character-motion]

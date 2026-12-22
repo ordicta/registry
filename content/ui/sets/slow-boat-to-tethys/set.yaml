@@ -1,0 +1,205 @@
+id: slow-boat-to-tethys
+title: Slow Boat to Tethys
+archetype: Ferry timetable strategy among Saturn's moons
+tagline: Airbrushed paperback skies, moulded cream plastic with chunky keys, and dark plum glass where four
+  small ferries draw their routes.
+style: sci-fi
+genres:
+  - strategy
+  - simulation
+platforms:
+  - pc
+era: 1980s
+view: third-person
+palette:
+  bg: "#23182B"
+  surface: "#E9DDC4"
+  ink: "#2B1F2E"
+  accent: "#F0642D"
+  danger: "#A81E3A"
+typography:
+  display: Helvetica Neue Heavy, set tight, for screen titles, names and main buttons
+  body: Helvetica Neue Medium at 20px or larger for sentences, labels and notes
+  numeric: PT Mono Bold for times, pay, distances and key labels, in amber when it sits on glass
+layout_notes:
+  - Split the interface into two materials. Cream plastic holds words and controls, and dark glass holds times
+    and measurements.
+  - Keep orange for the current choice and the main button. Red is only for warnings.
+  - Give each boat a pattern (stripes, checks, chevrons or dots) and use it on every screen in place of a
+    coloured dot.
+  - "Work out every time from one rule: boats climb or drop 10,000 km an hour between the real orbits of the
+    moons."
+  - Number the five main screens F1 to F5 and leave them in the same place at the top.
+cards:
+  - ui.accessibility-tree-updates
+  - ui.keyword-tooltips-in-rich-text
+  - ui.flexbox-layout-for-3d-interfaces
+  - ui.immediate-mode-ui
+  - ui.minimap
+  - ui.draining-health-bars
+  - ui.nine-slice-scaling
+concepts:
+  - look.silhouette
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-22
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The ferries, pilots and harbours are
+    invented. Moon sizes and distances are rounded from public figures, and weight on Enceladus is worked out
+    from its published mass and radius.
+screens:
+  - id: jobs
+    label: The Job List
+    type: quests
+    summary: Five deliveries wait for a boat. The beehives are the last one open, and the panel on the right lists
+      all four boats with an arrival time or the reason each one will not do.
+    elements:
+      - Job rows with a picture, route, deadline, pay and the livery of the boat that has it
+      - Dashed No boat label on the one open job
+      - Name tag over the ferry in the scene, with the time it leaves
+      - Four boats to choose from, three greyed with a reason in plain words
+      - A line from the pilot who would fly it
+    ux_notes:
+      - Keep unsuitable choices in the list and say why, so the player learns the rules of the fleet.
+      - Show time to spare, which is the figure people work out in their heads anyway.
+      - Put the name of the boat on the main button, so nobody confirms the wrong one.
+    cards:
+      - ui.accessibility-tree-updates
+      - ui.keyword-tooltips-in-rich-text
+      - ui.flexbox-layout-for-3d-interfaces
+    image:
+      file: jobs.43704ed96bc4.1920.webp
+      file_960: jobs.43704ed96bc4.960.webp
+      file_480: jobs.43704ed96bc4.480.webp
+      width: 1920
+      height: 1080
+      sha256: 43704ed96bc4448b38c37b3bb43af23b3418b8daba74d057aed7588c94fbbc12
+      alt: Slow Boat to Tethys job list with five deliveries on the left, a ferry harbour under Saturn in the
+        middle, and a panel choosing a boat for six beehives.
+      storage: assets
+  - id: timetable
+    label: Three Days of Boats
+    type: editor
+    summary: The timetable is a graph of distance from Saturn against time, with a line for each of four boats.
+      Quiet Margaret has been moved two and a half hours later, so the only berth at Enceladus is free when it
+      lands.
+    elements:
+      - Five harbours spaced by their true distance from Saturn
+      - Four route lines, with a key of boat names and liveries above
+      - Dotted line showing the old departure beside the new one
+      - Shaded stretch where the berth is taken
+      - Table of the old and new times, with buttons to keep or undo the change
+    ux_notes:
+      - Use a time and distance graph when vehicles share stops. Clashes show up as lines meeting at a harbour.
+      - Leave the old line on screen until the player keeps the change.
+      - Show old and new times together, even when one stays the same, so the player sees what the change is
+        worth.
+    cards:
+      - ui.immediate-mode-ui
+      - ui.minimap
+      - ui.accessibility-tree-updates
+    image:
+      file: timetable.dcc7669076ad.1920.webp
+      file_960: timetable.dcc7669076ad.960.webp
+      file_480: timetable.dcc7669076ad.480.webp
+      width: 1920
+      height: 1080
+      sha256: dcc7669076ad50bd51c9bd19c69386fcf653bbb43de2141d2788aaafc4e546f6
+      alt: Slow Boat to Tethys timetable graph with four coloured boat routes between Mimas and Rhea over three
+        days, and a panel moving a departure from 10:00 to 12:30.
+      storage: assets
+  - id: crew
+    label: The Waiting Room
+    type: party
+    summary: Four pilots stand in the harbour waiting room above a card each. The cards show boat, strengths,
+      dislikes and hours flown against a 50 hour limit, and Ines is close to it.
+    elements:
+      - Four characters lined up with their own cards
+      - Livery swatch linking each pilot to a boat
+      - Flying hours as a figure and a bar on one shared limit
+      - Striped orange bar for the pilot near the limit
+      - Notice with the hours left and two ways to deal with it
+    ux_notes:
+      - Give every pilot a dislike that matters elsewhere. The one who dislikes bees is ruled out on the job
+        list.
+      - Mark a bar near its limit with stripes as well as colour.
+      - Put the warning and the fix in the same strip.
+    cards:
+      - ui.draining-health-bars
+      - ui.accessibility-tree-updates
+      - ui.flexbox-layout-for-3d-interfaces
+    image:
+      file: crew.f0d22cf67486.1920.webp
+      file_960: crew.f0d22cf67486.960.webp
+      file_480: crew.f0d22cf67486.480.webp
+      width: 1920
+      height: 1080
+      sha256: f0d22cf674864a04c14080286588cceec52b066dcb7f9bab4f0660171f892700
+      alt: Slow Boat to Tethys crew screen with four ferry pilots in front of a window onto Saturn, a card under
+        each, and a warning that Ines has 3 h 36 left to fly.
+      storage: assets
+  - id: almanac
+    label: Harbour Almanac
+    type: codex
+    summary: A page about Enceladus, the moon where boats fill up with water. Real figures for size, orbit and
+      weight sit beside harbour notes and the boats due there.
+    elements:
+      - Six moons listed outwards from Saturn, each with a drawn disc
+      - Painting of Enceladus with ice jets under its south pole
+      - Glass panel with width, orbit, weight and berths
+      - Red warning about the safe approach
+      - List of arrivals that match the timetable
+    ux_notes:
+      - Mix facts about the world with facts the player needs today.
+      - Turn gravity into something people can feel, such as what a 70 kg person would weigh.
+      - Link an entry back to the screen where it is useful.
+    cards:
+      - ui.keyword-tooltips-in-rich-text
+      - ui.minimap
+      - ui.nine-slice-scaling
+    image:
+      file: almanac.f1ed48e52757.1920.webp
+      file_960: almanac.f1ed48e52757.960.webp
+      file_480: almanac.f1ed48e52757.480.webp
+      width: 1920
+      height: 1080
+      sha256: f1ed48e52757ebb3d64a433a28da29d8189445d6a2e3d57dd4e4abd20facdb4c
+      alt: Slow Boat to Tethys almanac page for Enceladus, with a list of six moons, a painted white moon venting
+        ice from its south pole, and a panel of facts and arrivals.
+      storage: assets
+  - id: settings
+    label: Reading Settings
+    type: settings
+    summary: Six reading and clock settings share one panel. The one in hand decides how boats are told apart, and
+      a small piece of the timetable redraws to show the result.
+    elements:
+      - Five setting groups in a column of keys
+      - Sliders with a figure beside each
+      - Moulded switches with two or three positions
+      - Orange outline and orange switch on the current row
+      - Live sample of the timetable with patterned liveries
+    ux_notes:
+      - Preview a setting on the part of the game it changes.
+      - Write what each setting does under its name, in one short line.
+      - Offer pattern, colour or both, and make both the starting choice.
+    cards:
+      - ui.accessibility-tree-updates
+      - ui.immediate-mode-ui
+      - ui.nine-slice-scaling
+    image:
+      file: settings.8df1221e1cc9.1920.webp
+      file_960: settings.8df1221e1cc9.960.webp
+      file_480: settings.8df1221e1cc9.480.webp
+      width: 1920
+      height: 1080
+      sha256: 8df1221e1cc9db3af4d8d4a0f2a003836ff79e12befd50b3463fcd69ce5ed67d
+      alt: Slow Boat to Tethys settings screen with six reading options, the choice of colour, pattern or both
+        picked out in orange, and a sample timetable in a pilot's cabin.
+      storage: assets
+strip:
+  file: strip.059cb5a6586b.160.webp
+  width: 1420
+  height: 160
+  sha256: 059cb5a6586bb970e9dc3f8ff861058f74faf42f241324d64397d154fe1deda9
+  storage: assets
