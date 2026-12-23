@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "three.js and Godot translations for menu focus, whole-number pixel scaling, stick dead zones and output dithering"
+  detail: "Four more cards now say how to reach them in three.js r187 and Godot 4.8, with every reference read at the pinned release. The notes cover what catches people out: Godot's newer way of choosing the next menu item is not the one switched on by default; its expand setting still leaves borders with whole-number scaling; building a stick vector from two get_axis calls brings back a dead zone on each axis; and three.js dithering skips backgrounds, so a gradient sky still shows bands. The earlier Godot note on nine-slice panels is also corrected: the panel stops shrinking before its corners overlap."
+  cards: [ui.directional-focus-navigation, rendering.integer-pixel-scaling, gameplay.stick-dead-zones, rendering.output-dithering, ui.nine-slice-scaling]
+- date: 2026-12-23
+  kind: feature
   title: "Two new vocabulary concepts: awkward gamepad menus and freezes while loading"
   detail: "Saying that the selection jumps to the wrong button, or that a menu does nothing until you touch the mouse, now leads to the settings behind it: a starting item, the rule that picks the next button, hand-set exceptions and a remembered column. Saying that the game freezes when a new area loads or at the first explosion leads to a work budget for each frame, smaller jobs, earlier loading and preparing graphics code before it is seen. Each comes with a check that separates the likely causes. The glossary gains entries for focus navigation and loading hitch, linked to them."
   cards: [ui.directional-focus-navigation, ui.title-screen-and-menu-flow, gameplay.stick-dead-zones, ui.accessibility-tree-updates, engine.frame-budgeted-work, engine.channel-lane-asset-streaming, tooling.frame-profiler, engine.worker-modules-with-dependencies]

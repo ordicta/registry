@@ -753,7 +753,7 @@ mappings:
     godot:
       support: built-in
       use: "NinePatchRect with the four patch_margin values for a standalone panel, or StyleBoxTexture with its texture_margin values to skin buttons and panels through a theme. Set axis_stretch_horizontal and axis_stretch_vertical to choose stretch, tile or tile fit."
-      notes: "All margins start at 0, which stretches the whole picture. Tile fit rounds to the nearest number of copies, where the card's version rounds down, so copies may be squeezed as well as stretched. Plain tile can cut the last copy short. NinePatchRect reports the two borders added together as its minimum size, so it does not shrink until the corners overlap."
+      notes: "All margins start at 0, which stretches the whole picture. Tile fit rounds to the nearest number of copies, where the card's version rounds down, so copies may be squeezed as well as stretched. Plain tile can cut the last copy short. NinePatchRect reports the two borders added together as its minimum size, so it stops shrinking before the corners overlap."
       refs:
         - { symbol: NinePatchRect.patch_margin_left, file: doc/classes/NinePatchRect.xml, match: '<member name="patch_margin_left"' }
         - { symbol: StyleBoxTexture.texture_margin_left, file: doc/classes/StyleBoxTexture.xml, match: '<member name="texture_margin_left"' }
@@ -793,3 +793,79 @@ mappings:
         - { symbol: Geometry2D.offset_polyline, file: doc/classes/Geometry2D.xml, match: '<method name="offset_polyline">' }
         - { symbol: Clipper2 call and fixed limits, file: core/math/geometry_2d.cpp, match: "InflatePaths({ polypath }, p_delta, jt, et, 2.0, clipper_precision, 0.25);" }
         - { symbol: Geometry2D.clip_polygons, file: doc/classes/Geometry2D.xml, match: '<method name="clip_polygons">' }
+  - card: ui.directional-focus-navigation
+    three:
+      support: none
+      use: "Nothing at r187 moves a selection between 3D buttons. Project the corners of each button with Vector3.project to get a screen rectangle, then score the rectangles as the card describes. If the menu is HTML over the canvas, read getBoundingClientRect and call the browser's own focus() on the winner."
+      notes: "InteractiveGroup passes pointer, mouse and XR controller events to 3D objects, but it listens for no keys or gamepads and has no idea of a focused item. After projecting, y grows upwards, so turn it over to match the card's rectangles."
+      refs:
+        - { symbol: InteractiveGroup events, file: examples/jsm/interactive/InteractiveGroup.js, match: "this.element.addEventListener( 'pointerdown', this._onPointerEvent );" }
+        - { symbol: Vector3.project, file: src/math/Vector3.js, match: "return this.applyMatrix4( camera.matrixWorldInverse ).applyMatrix4( camera.projectionMatrix );" }
+    godot:
+      support: built-in
+      use: "Control nodes do this with the ui_left, ui_right, ui_up and ui_down actions. Call grab_focus() on one item when a screen opens, set the project setting gui/common/auto_focus_strategy to Balloon, and use focus_neighbor_left, _right, _top and _bottom for the moves that come out wrong."
+      notes: "The strategy still starts on Legacy. A neighbour set by hand that cannot take focus is not a dead end: the search carries on from it. Holding the stick moves once, so write your own repeat. There is no remembered column. To test a layout, call find_valid_focus_neighbor for each side of every item."
+      refs:
+        - { symbol: auto_focus_strategy, file: doc/classes/ProjectSettings.xml, match: '<member name="gui/common/auto_focus_strategy" type="int" setter="" getter="" default="0">' }
+        - { symbol: Control.focus_neighbor_left, file: doc/classes/Control.xml, match: '<member name="focus_neighbor_left"' }
+        - { symbol: Control.grab_focus, file: doc/classes/Control.xml, match: '<method name="grab_focus">' }
+        - { symbol: Control.find_valid_focus_neighbor, file: doc/classes/Control.xml, match: '<method name="find_valid_focus_neighbor"' }
+        - { symbol: search carries on, file: scene/gui/control.cpp, match: "c = c->_get_focus_neighbor(p_side, p_count + 1);" }
+        - { symbol: one move per stick push, file: scene/main/viewport.cpp, match: 'input->is_action_just_pressed_by_event(SNAME("ui_left"), p_event)' }
+  - card: rendering.integer-pixel-scaling
+    three:
+      support: partial
+      use: "Leave the pixel ratio at 1 and call renderer.setSize(nativeWidth, nativeHeight, false), which sizes the canvas but leaves its CSS alone. Work out the whole-number scale from the card, set the CSS size to native size times scale divided by devicePixelRatio, and add image-rendering: pixelated. Give textures NearestFilter."
+      notes: "RenderPixelatedPass is a different effect: it draws at the canvas size divided by pixelSize and rounds down, so pixels are uneven unless the size divides exactly. It also adds edge lines, and a strength of 0 passed to its constructor becomes the default; set the property to 0 afterwards."
+      refs:
+        - { symbol: setSize updateStyle, file: src/renderers/WebGLRenderer.js, match: "this.setSize = function ( width, height, updateStyle = true ) {" }
+        - { symbol: NearestFilter, file: src/constants.js, match: "export const NearestFilter = 1003;" }
+        - { symbol: RenderPixelatedPass size, file: examples/jsm/postprocessing/RenderPixelatedPass.js, match: "this._renderResolution.set( ( width / this.pixelSize ) | 0, ( height / this.pixelSize ) | 0 );" }
+        - { symbol: RenderPixelatedPass edge strength, file: examples/jsm/postprocessing/RenderPixelatedPass.js, match: "this.normalEdgeStrength = options.normalEdgeStrength || 0.3;" }
+    godot:
+      support: built-in
+      use: "In the project settings under display/window/stretch, set mode to viewport and scale_mode to integer, with the native size as the viewport width and height. Set rendering/textures/canvas_textures/default_texture_filter to Nearest."
+      notes: "Scale mode starts as fractional and the texture filter as linear. The scale never goes below 1, so a window smaller than the native size cuts the picture off; set Window.min_size to prevent it. The expand aspect does not remove the borders, because the view is widened first and the scale is rounded down afterwards."
+      refs:
+        - { symbol: stretch mode, file: doc/classes/ProjectSettings.xml, match: '<member name="display/window/stretch/mode"' }
+        - { symbol: stretch scale_mode, file: doc/classes/ProjectSettings.xml, match: '<member name="display/window/stretch/scale_mode"' }
+        - { symbol: default_texture_filter, file: doc/classes/ProjectSettings.xml, match: '<member name="rendering/textures/canvas_textures/default_texture_filter"' }
+        - { symbol: whole-number scale, file: scene/main/window.cpp, match: "Size2i screen_scale = (screen_size / viewport_size).floor();" }
+        - { symbol: Window.min_size, file: doc/classes/Window.xml, match: '<member name="min_size"' }
+  - card: gameplay.stick-dead-zones
+    three:
+      support: none
+      use: "three.js does not read gamepad sticks. Take both axes from the browser's navigator.getGamepads() each frame and put them in a Vector2. If length() is at or below the dead zone d, set it to zero; otherwise call setLength(Math.min(1, (length - d) / (1 - d)))."
+      notes: "Work out the length before calling setLength, which changes the vector. Vector2.clampLength(d, 1) looks similar but is wrong here: it pushes a resting stick out to the dead-zone radius instead of to zero."
+      refs:
+        - { symbol: Vector2.setLength, file: src/math/Vector2.js, match: "return this.normalize().multiplyScalar( length );" }
+        - { symbol: Vector2.clampLength, file: src/math/Vector2.js, match: "return this.divideScalar( length || 1 ).multiplyScalar( clamp( length, min, max ) );" }
+    godot:
+      support: built-in
+      use: "Input.get_vector(negative_x, positive_x, negative_y, positive_y) is the code the card describes. Pass a fifth value to set the dead zone, for example from the player's options."
+      notes: "Without the fifth value it averages the four actions' dead zones, and new actions start at 0.2. Building the vector from two get_axis calls gives a separate dead zone on each axis, the mistake the card warns about. get_joy_axis applies none. There is no outer dead zone, so a stick that only reaches 0.95 never gives full speed."
+      refs:
+        - { symbol: Input.get_vector, file: doc/classes/Input.xml, match: '<method name="get_vector"' }
+        - { symbol: rescaling, file: core/input/input.cpp, match: "return vector * (Math::inverse_lerp(p_deadzone, 1.0f, length) / length);" }
+        - { symbol: InputMap default dead zone, file: core/input/input_map.h, match: "static constexpr float DEFAULT_DEADZONE = 0.2f;" }
+        - { symbol: dead zone per action, file: core/input/input_event.cpp, match: "*r_strength = CLAMP(Math::inverse_lerp(p_deadzone, 1.0f, jm_abs_axis_value), 0.0f, 1.0f);" }
+        - { symbol: Input.get_joy_axis, file: doc/classes/Input.xml, match: '<method name="get_joy_axis"' }
+  - card: rendering.output-dithering
+    three:
+      support: partial
+      use: "Set material.dithering = true on the built-in mesh materials (WebGLRenderer only). With post-processing, dither in your own last pass instead, after tone mapping and the colour conversion. For WebGPURenderer, the bayerDither add-on with 255 steps can go at the end of the output."
+      notes: "Backgrounds, sprites, points and MeshNormalMaterial ignore the setting, so a gradient sky still bands. OutputPass does not dither. The noise is uniform, half a level either way, and the same every frame, not the card's triangular noise. bayerDither averages about 0.17 of a step below zero, so it darkens very slightly."
+      refs:
+        - { symbol: Material.dithering, file: src/materials/Material.js, match: "this.dithering = false;" }
+        - { symbol: noise size, file: src/renderers/shaders/ShaderChunk/dithering_pars_fragment.glsl.js, match: "dither_shift_RGB = mix( 2.0 * dither_shift_RGB, -2.0 * dither_shift_RGB, grid_position );" }
+        - { symbol: applied last in the material, file: src/renderers/shaders/ShaderLib/meshphysical.glsl.js, match: "#include <dithering_fragment>" }
+        - { symbol: bayerDither, file: examples/jsm/tsl/math/Bayer.js, match: "export const bayerDither = Fn( ( [ color, steps = float( 32.0 ) ] ) => {" }
+    godot:
+      support: built-in
+      use: "Turn on the project setting rendering/anti_aliasing/quality/use_debanding, or set Viewport.use_debanding while the game runs. In Forward+ and Mobile the noise is added after tone mapping, grading and the colour conversion."
+      notes: "Off by default, and it does nothing in the Compatibility renderer. The project setting is only read at startup. 2D drawing is left out unless HDR 2D is on. The noise is uniform, half a level either way, with the time term removed, so the grain stays still instead of changing each frame as the card suggests."
+      refs:
+        - { symbol: use_debanding setting, file: doc/classes/ProjectSettings.xml, match: '<member name="rendering/anti_aliasing/quality/use_debanding"' }
+        - { symbol: Viewport.use_debanding, file: doc/classes/Viewport.xml, match: '<member name="use_debanding"' }
+        - { symbol: noise size, file: servers/rendering/renderer_rd/shaders/effects/tonemap.glsl, match: "return (dither.rgb - 0.5) / bit_alignment_diviser;" }
+        - { symbol: applied last, file: servers/rendering/renderer_rd/shaders/effects/tonemap.glsl, match: "color.rgb += screen_space_dither(gl_FragCoord.xy, 255.0);" }

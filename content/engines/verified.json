@@ -111,7 +111,18 @@
     "src/geometries/PlaneGeometry.js::uvs.push( 1 - ( iy / gridY ) );": 79,
     "src/geometries/ExtrudeGeometry.js::let bevelOffset = options.bevelOffset !== undefined ? options.bevelOffset : 0;": 94,
     "src/geometries/ExtrudeGeometry.js::const bs = bevelSize + bevelOffset;": 458,
-    "src/geometries/ExtrudeGeometry.js::if ( v_trans_lensq <= 2 ) {": 291
+    "src/geometries/ExtrudeGeometry.js::if ( v_trans_lensq <= 2 ) {": 291,
+    "examples/jsm/interactive/InteractiveGroup.js::this.element.addEventListener( 'pointerdown', this._onPointerEvent );": 146,
+    "src/renderers/WebGLRenderer.js::this.setSize = function ( width, height, updateStyle = true ) {": 673,
+    "src/constants.js::export const NearestFilter = 1003;": 573,
+    "examples/jsm/postprocessing/RenderPixelatedPass.js::this._renderResolution.set( ( width / this.pixelSize ) | 0, ( height / this.pixelSize ) | 0 );": 129,
+    "examples/jsm/postprocessing/RenderPixelatedPass.js::this.normalEdgeStrength = options.normalEdgeStrength || 0.3;": 65,
+    "src/math/Vector2.js::return this.normalize().multiplyScalar( length );": 722,
+    "src/math/Vector2.js::return this.divideScalar( length || 1 ).multiplyScalar( clamp( length, min, max ) );": 495,
+    "src/materials/Material.js::this.dithering = false;": 399,
+    "src/renderers/shaders/ShaderChunk/dithering_pars_fragment.glsl.js::dither_shift_RGB = mix( 2.0 * dither_shift_RGB, -2.0 * dither_shift_RGB, grid_position );": 13,
+    "src/renderers/shaders/ShaderLib/meshphysical.glsl.js::#include <dithering_fragment>": 232,
+    "examples/jsm/tsl/math/Bayer.js::export const bayerDither = Fn( ( [ color, steps = float( 32.0 ) ] ) => {": 63
    }
   },
   "godot": {
@@ -250,7 +261,27 @@
     "doc/classes/Geometry2D.xml::<method name=\"offset_polygon\">": 189,
     "doc/classes/Geometry2D.xml::<method name=\"offset_polyline\">": 215,
     "core/math/geometry_2d.cpp::InflatePaths({ polypath }, p_delta, jt, et, 2.0, clipper_precision, 0.25);": 355,
-    "doc/classes/Geometry2D.xml::<method name=\"clip_polygons\">": 26
+    "doc/classes/Geometry2D.xml::<method name=\"clip_polygons\">": 26,
+    "doc/classes/ProjectSettings.xml::<member name=\"gui/common/auto_focus_strategy\" type=\"int\" setter=\"\" getter=\"\" default=\"0\">": 1240,
+    "doc/classes/Control.xml::<member name=\"focus_neighbor_left\"": 1145,
+    "doc/classes/Control.xml::<method name=\"grab_focus\">": 692,
+    "doc/classes/Control.xml::<method name=\"find_valid_focus_neighbor\"": 409,
+    "scene/gui/control.cpp::c = c->_get_focus_neighbor(p_side, p_count + 1);": 3427,
+    "scene/main/viewport.cpp::input->is_action_just_pressed_by_event(SNAME(\"ui_left\"), p_event)": 2392,
+    "doc/classes/ProjectSettings.xml::<member name=\"display/window/stretch/mode\"": 1097,
+    "doc/classes/ProjectSettings.xml::<member name=\"display/window/stretch/scale_mode\"": 1106,
+    "doc/classes/ProjectSettings.xml::<member name=\"rendering/textures/canvas_textures/default_texture_filter\"": 3510,
+    "scene/main/window.cpp::Size2i screen_scale = (screen_size / viewport_size).floor();": 1438,
+    "doc/classes/Window.xml::<member name=\"min_size\"": 756,
+    "doc/classes/Input.xml::<method name=\"get_vector\"": 325,
+    "core/input/input.cpp::return vector * (Math::inverse_lerp(p_deadzone, 1.0f, length) / length);": 608,
+    "core/input/input_map.h::static constexpr float DEFAULT_DEADZONE = 0.2f;": 55,
+    "core/input/input_event.cpp::*r_strength = CLAMP(Math::inverse_lerp(p_deadzone, 1.0f, jm_abs_axis_value), 0.0f, 1.0f);": 1161,
+    "doc/classes/Input.xml::<method name=\"get_joy_axis\"": 150,
+    "doc/classes/ProjectSettings.xml::<member name=\"rendering/anti_aliasing/quality/use_debanding\"": 2913,
+    "doc/classes/Viewport.xml::<member name=\"use_debanding\"": 465,
+    "servers/rendering/renderer_rd/shaders/effects/tonemap.glsl::return (dither.rgb - 0.5) / bit_alignment_diviser;": 851,
+    "servers/rendering/renderer_rd/shaders/effects/tonemap.glsl::color.rgb += screen_space_dither(gl_FragCoord.xy, 255.0);": 951
    }
   }
  }
