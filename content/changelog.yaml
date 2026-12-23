@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New pack: Sound in a 3D world"
+  detail: "Eight cards about placing sound in a level now have an order of work and a setup prompt, seven of which no pack grouped before: the mixing graph, distance and Doppler, panning, headphone filters, voice limits, muffling, shared reverb and reverb time. The order warns about fading a sound twice, once by hand and once in the panner. The seven cards gain leave-alone lines, written after reading their source code. The mixing graph card also has a correction: in miniaudio only reading the graph is meant to be lock-free, while attaching and detaching nodes use short locks."
+  cards: [audio.node-graph-mixing, audio.distance-attenuation-doppler, audio.spatial-and-stereo-sound-panning, audio.binaural-hrtf, audio.virtual-voices, audio.biquad-filters, audio.freeverb-reverb, audio.reverb-time-estimation]
+- date: 2026-12-23
+  kind: feature
   title: "New Game UI set: Second Flush (co-op tea picking on a voxel hill)"
   detail: "Added Second Flush, a 5-screen original voxel concept about four friends picking tea on a steep hill and sending it down by single-rail cart, covering main menu, lobby, garage, wardrobe and orders screens. The lobby names the one player everyone is waiting for, a new cart part is judged against today's orders and steepest climb as well as its old numbers, the wardrobe says plainly that hats change nothing but looks, and the orders fill a drawing of the cart basket by basket."
   cards: [ui.title-screen-and-menu-flow, ui.accessibility-tree-updates, ui.nine-slice-scaling, gameplay.quest-log-and-objectives, gameplay.shop-and-stacked-bag, networking.ticket-matchmaker, networking.ping-clock-estimation, animation.paper-doll-layered-hero, rendering.palette-swap-colour-ramps, voxels.voxel-ambient-occlusion, voxels.binary-greedy-meshing, rendering.tilt-shift-miniature-blur, rendering.exponential-height-fog, ui.world-space-unit-hud]

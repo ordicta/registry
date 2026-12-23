@@ -33,7 +33,10 @@ provenance:
   written: 2026-12-13
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-13
+updated: 2026-12-23
+leave_alone:
+  - "The mono input block. The filtered result goes to a separate stereo buffer."
+  - "Loudness over distance. The effect is given a direction, not a distance, so fading with range stays with whatever already does it."
 ---
 
 ## Inputs and assumptions

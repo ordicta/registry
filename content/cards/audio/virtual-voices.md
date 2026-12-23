@@ -105,7 +105,11 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The volume the game set for each sound. Ranking uses a separate figure, that volume times the distance volume."
+  - "Voices marked as protected, which are never stopped to make room for a new sound."
+  - "Voices that miss the mixed set. They keep their slot and are not stopped unless they were set to stop when inaudible."
 ---
 
 ## Inputs and assumptions

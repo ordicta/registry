@@ -124,7 +124,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The game's positions, facings and velocities. They are read once per audio buffer and never written."
+  - "Each sound's own pitch setting. The Doppler ratio is multiplied with it when the resampling rate is set."
 ---
 
 ## Inputs and assumptions

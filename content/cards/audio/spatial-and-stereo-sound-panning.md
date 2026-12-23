@@ -55,7 +55,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: jgrebski-index-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "Sounds that play without Web Audio. The pan call returns early for them and changes nothing."
+  - "Other playing copies of a sound when one copy's id is given. Only that copy is moved."
 ---
 
 ## Inputs and assumptions

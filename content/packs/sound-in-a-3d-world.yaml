@@ -1,0 +1,13 @@
+id: sound-in-a-3d-world
+title: Sound in a 3D world
+summary: Sounds that fade with distance, come from the right direction, dull behind walls and echo in rooms, with a limit on how many are mixed at once so busy scenes stay affordable.
+cards: [audio.node-graph-mixing, audio.distance-attenuation-doppler, audio.spatial-and-stereo-sound-panning, audio.binaural-hrtf, audio.virtual-voices, audio.biquad-filters, audio.freeverb-reverb, audio.reverb-time-estimation]
+order_of_work:
+  - Lay out the mixing graph first, with a group for each kind of sound, one shared reverb input and a single output. Keep the reverb node running when nothing feeds it, or its tail stops with the last sound.
+  - Fade sounds with distance and smooth the volume changes. Add Doppler pitch only once velocities are steady, and reset them after a teleport.
+  - Add direction by panning, which suits speakers. Web Audio's 3D panner also applies its own distance and cone volume, so let either the panner or the distance step do that job, not both.
+  - Offer the head-shaped filters as a headphone setting that replaces panning for a sound. They take a direction only, so the distance step still sets the loudness.
+  - Limit how many voices are mixed as soon as every sound has a distance volume, because the ranking depends on it. Protect speech and music, and run the costly per-sound work only for the voices that are chosen.
+  - Muffle sounds behind walls with a low-pass filter on each mixed voice. Move the cutoff gradually and keep the filter's stored values when it changes. The ranking does not know a sound is muffled unless its volume is lowered too.
+  - Send voices to one shared reverb instead of giving each its own. Set the reverb to wet only, since the dry sound already reaches the output by its own path.
+  - Leave reverb time estimation until last, and skip it if hand-set rooms sound right. It needs sound traced through the level and gives a time for each frequency band, while this simple reverb has one room size and one damping value to match by ear.

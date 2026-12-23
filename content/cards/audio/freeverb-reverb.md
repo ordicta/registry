@@ -108,7 +108,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The dry sound's place between left and right. The tail is fed by both channels added together, so direction comes from the dry signal."
+  - "The game's room and zone data. The reverb only receives room size, damping, wet level, width and freeze settings."
 ---
 
 ## Inputs and assumptions

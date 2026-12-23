@@ -22,6 +22,22 @@ references:
     sha256: 877c80d50bd6add1c4116a757a72b7b5561df66b62eb6b6d5c0c7d8b573fc1da
     licence: Public domain or MIT-0
     note: Reading from the graph endpoint drives the whole pull.
+  - kind: code
+    repo: mackron/miniaudio
+    commit: 877ea4a7c2601c7b0f2a44e83dfac42e6470fea6
+    path: "miniaudio.h"
+    lines: [2425, 2428]
+    sha256: 92a7f71b80917af634bb7730184b408b53672c82c3ac36cace715c6f461a816e
+    licence: Public domain or MIT-0
+    note: "Threading - reading the graph is meant to be lock-free, while attaching, detaching and uninitialising nodes use spinlocks that the reading side does not need."
+  - kind: code
+    repo: mackron/miniaudio
+    commit: 877ea4a7c2601c7b0f2a44e83dfac42e6470fea6
+    path: "miniaudio.h"
+    lines: [2268, 2280]
+    sha256: 95712d290f5ad5e60fea1cdd55e416728124db5b56323cabe749d99082f7f531
+    licence: Public domain or MIT-0
+    note: "A node normally stops being processed when its inputs deliver nothing; this flag keeps it running, which echo-like effects need for their tail."
   - kind: doc
     title: miniaudio programming manual
     url: https://miniaud.io/docs/manual/index.html
@@ -276,7 +292,10 @@ provenance:
   written: 2026-12-13
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-14
+updated: 2026-12-23
+leave_alone:
+  - "The sounds feeding the graph. A node writes to its own output block and leaves the data behind its inputs as it was."
+  - "The audio thread's lock-free read. Adding, moving and removing nodes happens on other threads."
 ---
 
 ## Inputs and assumptions
@@ -285,7 +304,7 @@ Nodes (sources, effects, splitters, mixers) with input and output buses, a sampl
 
 ## Reference mechanism
 
-The device callback asks the graph's endpoint for N frames. The endpoint reads its inputs, which recursively read theirs; each node mixes its attached inputs and runs its process function. A per-node read guard prevents processing a node twice per block when several outputs share it. Nodes can be attached and detached with lock-free updates from other threads.
+The device callback asks the graph's endpoint for N frames. The endpoint reads its inputs, which recursively read theirs; each node mixes its attached inputs and runs its process function. A per-node read guard prevents processing a node twice per block when several outputs share it. Nodes can be attached and detached from other threads while sound plays. In miniaudio only the read is meant to be lock-free: attaching and detaching take short spinlocks that the reading side does not need, and a detach can wait until the audio thread has finished with that node.
 
 ## Data contract
 
@@ -296,11 +315,11 @@ Float PCM, interleaved, fixed channel counts per bus. Block size can vary per ca
 1. Create the graph and endpoint.
 2. Attach sources and effects.
 3. In the audio callback, read from the graph.
-4. Change routing from the game thread with atomic updates.
+4. Change routing from the game thread, never from inside the audio callback.
 
 ## Pitfalls and failure modes
 
-Never allocate or lock in the audio callback. Cycles must be forbidden or explicitly delayed.
+Never allocate or lock in the audio callback. Cycles must be forbidden or explicitly delayed. An echo or reverb node can be cut off when the sound feeding it ends, because a node with no incoming data is not processed by default; miniaudio has a continuous processing flag for this.
 
 ## Performance notes
 

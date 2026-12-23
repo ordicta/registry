@@ -78,7 +78,7 @@
   title: "Add sound and music that react to play"
   summary: "Scheduling on the audio clock, mixing graphs and 3D sound."
   cards: [audio.lookahead-scheduling, audio.adaptive-music-as-code, audio.node-graph-mixing, audio.binaural-hrtf, audio.reverb-time-estimation, audio.procedural-creature-calls]
-  packs: [living-outdoors]
+  packs: [sound-in-a-3d-world, living-outdoors]
 - id: turn-based-games
   title: "Run a turn-based or roguelike game"
   summary: "Fair turn order across speeds, field of view and generated dungeons."

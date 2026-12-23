@@ -85,7 +85,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The two stored values per channel when settings change. New coefficients replace the old ones and the filter carries on."
+  - "The sample format and channel count, which stay fixed once the filter has been created."
 ---
 
 ## Inputs and assumptions
