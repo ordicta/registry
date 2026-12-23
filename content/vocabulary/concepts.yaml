@@ -578,3 +578,64 @@ concepts:
     cards: [gameplay.attack-telegraphs, networking.lag-compensation, ai.finite-state-machine, gameplay.bullet-pattern-emitter]
     competing: The player's own controls may be too slow. If a dodge starts late, or is ignored while another move finishes, a generous warning still feels unfair.
     check: Record a hit that felt unfair and step through it frame by frame. Count the time from the first sign to the damage, then from the button press to the first movement, and draw the damage area. Short warning, late dodge and mismatched area each show up as a different one of the three.
+
+  - id: sound.hard-to-locate
+    label: Sounds that are hard to place
+    kind: sound
+    meaning: The player hears a sound but cannot say where it is. Left and right are easy because the two ears hear a difference. Front against back and above against below give almost no such difference, so plain panning cannot show them, and distance is lost if every sound arrives equally loud and clear.
+    phrases: ["I can't tell where the footsteps are coming from", "I can't tell if the gunshot was in front or behind me", "is he upstairs or downstairs, it sounds the same", "sounds seem to come from inside my head", "everything sounds the same distance away", "the audio gives no sense of direction", "a voice behind a wall is as clear as one in the room"]
+    terms: { strong: [direction, directional, spatial, positional, surround, headphones, stereo, binaural, upstairs, downstairs, footsteps, gunshot, gunshots], weak: [sound, sounds, audio, hear, behind, front, above, below, left, right, near, far, distance, muffled, room, wall, voice, coming, locate, head, ear, ears] }
+    not: ["monsters should hear my footsteps", "enemies hear me through walls", "footsteps do not match the walk animation"]
+    opposites: ["sounds the player can point to with their eyes shut", "a flat mix where every sound sits in the middle"]
+    controls:
+      - { name: placement method, unit: "panning or head filters", effect: "Panning only moves a sound between left and right. Head filters, known as HRTF, copy how a head and ears colour sound from each direction, which adds front, back and height cues on headphones." }
+      - { name: minimum distance, unit: metres, effect: "Inside it a sound stays at full volume. Set too large, near and far sounds are equally loud." }
+      - { name: rolloff factor, unit: "multiplier", range: "1 is miniaudio's default", effect: "How fast volume falls past the minimum distance. Higher values separate near from far more strongly." }
+      - { name: muffling cutoff, unit: hertz, effect: "A low-pass filter on sounds behind walls or floors. Lower cutoffs sound more closed off." }
+      - { name: reverb share, unit: "0 to 1", effect: "More echo against direct sound reads as further away. Too much blurs direction." }
+    constraints: ["Give the sound engine a single-channel recording for anything with a place in the world; a stereo recording already carries its own left and right.", "Apply head filters once. If the headphones or the system add their own surround effect on top, direction gets worse.", "Offer a setting to turn head filters off, because one set of filters does not suit every listener.", "Never make sound the only sign of something important; add a visual cue for players who cannot hear it."]
+    examples: ["With the inverse distance curve, a minimum distance of 1 m and rolloff 1, a sound 4 m away plays at a quarter of its full volume.", "Footsteps on the floor above get a low-pass filter and their own creaking-board sound, so height does not depend on head filters alone."]
+    failure_signs: ["A sound directly ahead and one directly behind are identical.", "Turning the camera does not move the sound between the ears.", "Players find an enemy by turning in circles until one ear is louder."]
+    cards: [audio.binaural-hrtf, audio.spatial-and-stereo-sound-panning, audio.distance-attenuation-doppler, audio.biquad-filters, audio.freeverb-reverb]
+    competing: The sound may be placed well and then buried. If direction is clear in a quiet room and lost in a fight, see Too many sounds at once.
+    check: Loop one footstep with everything else silent and circle it round a still listener on headphones. If left and right are wrong, the listener position or facing is at fault. If only front and back are confused, turn the head while it plays; if that settles it, the placement works and needs head filters or another cue.
+
+  - id: sound.crowded-mix
+    label: Too many sounds at once
+    kind: sound
+    meaning: In busy moments the sounds pile into a loud blur. Important ones are buried, and the total can pass the loudest level the output can carry, which cuts the tops off the waves and is heard as crackle.
+    phrases: ["battles turn into a wall of noise", "the audio crackles when lots of guns fire", "explosions drown out the dialogue", "I can't hear the important sounds in a big fight", "too many sounds playing at once", "the sound distorts when many enemies die together", "some sounds cut out when it gets busy"]
+    terms: { strong: [audio, mix, crackle, crackles, crackling, distort, distorts, distorted, distortion, clipping, drown, drowns, drowned], weak: [sounds, loud, volume, muddy, noise, busy, many, once, explosion, explosions, gunfire, guns, fight, battle, dialogue, voices, music, hear, cut, quiet, important, wall] }
+    not: ["monsters react to noise", "bright lights clip", "the image is distorted at the edges", "everything looks muddy", "the camera goes through the wall"]
+    opposites: ["a mix where the most important sound is always clear", "a thin, empty mix where big moments have no force"]
+    controls:
+      - { name: voices mixed at once, unit: "sounds", range: "16 is SoLoud's default", effect: "How many sounds are really mixed. The rest are tracked but silent. Too low and sounds drop out; too high and clutter returns." }
+      - { name: copies of one sound, unit: "sounds of the same type", effect: "A limit for each type, so twenty footsteps cannot use up the space a warning needs." }
+      - { name: ducking amount, unit: decibels, effect: "How far other groups are turned down while speech or a warning plays." }
+      - { name: group volume, unit: decibels, effect: "Sets the balance between speech, effects, music and ambience, and leaves room below the maximum for busy moments." }
+    constraints: ["Protect speech and warnings from being dropped; choosing by loudness alone favours filler.", "Turning down the master volume stops the crackle but leaves the clutter, so limit and rank the sounds first.", "Fade a sound that is dropped or brought back over a few milliseconds; a hard cut clicks."]
+    examples: ["Eight copies of one gunshot started on the same sample add up to eight times the wave height, about 18 dB louder than one.", "Speech plays through its own group, and effects and music dip while a line is spoken."]
+    failure_signs: ["The output meter sits at its maximum during fights.", "The count of mixed sounds is stuck at its limit.", "Players miss a warning in a fight that they always notice in a quiet scene."]
+    cards: [audio.virtual-voices, audio.node-graph-mixing, audio.distance-attenuation-doppler, audio.biquad-filters]
+    competing: Crackle at a moderate volume is often the audio thread running out of time, not overload. Work that waits, such as memory allocation or locks in the audio callback, causes the same noise.
+    check: Replay the same busy fight with the master volume at a quarter, applied before the output. If the crackle goes, the levels were too high. If it stays, look at the time the audio callback takes. Then mute groups one at a time to find which one hides the important sound.
+
+  - id: feel.stick-aiming
+    label: Thumbstick drift and twitchy aim
+    kind: feel
+    meaning: A controller stick that moves things when nobody touches it, ignores small pushes, or jumps when it leaves the centre. The cause is usually how the game turns the stick's raw position into movement, though a worn stick adds to it.
+    phrases: ["aiming with the stick is twitchy", "the camera drifts when I am not touching the controller", "my character walks on its own when I let go of the thumbstick", "small stick movements do nothing", "aim snaps to straight lines on a gamepad", "I can't make fine aim adjustments on a controller", "running diagonally with the stick is faster", "my controller has stick drift"]
+    terms: { strong: [stick, sticks, thumbstick, thumbsticks, joystick, gamepad, controller, analog, analogue, deadzone, twitchy], weak: [aim, aiming, drift, drifts, sensitivity, sensitive, fine, small, diagonal, diagonally, snap, snaps, crosshair, centre, center, dead, zone, creep, creeps, camera, left, right, thumb] }
+    not: ["the character sticks to the wall", "the camera trails behind too much", "the feet drift while standing on the spot", "the character controller gets stuck on steps"]
+    opposites: ["aim that follows the thumb from the gentlest push", "aim so damped that quick turns are impossible"]
+    controls:
+      - { name: dead zone radius, unit: "share of full tilt", range: "about 0.1 to 0.25", effect: "Pushes shorter than this are ignored. Larger hides more drift but wastes more of the stick's travel." }
+      - { name: dead zone shape, unit: "per axis or round", range: "round for aiming", effect: "Testing each axis alone pulls the aim onto straight lines. Testing the length of the whole push keeps every direction smooth." }
+      - { name: response curve power, unit: "exponent on push length", range: "1 is a straight line; 2 is gentler near the centre", effect: "Higher values give finer control for small pushes and leave full tilt unchanged." }
+      - { name: turn speed at full tilt, unit: "degrees per second", effect: "Sets the fastest turn. Lowering it calms the aim everywhere, including when a quick turn is needed." }
+    constraints: ["Rescale after the dead zone so output starts from zero at its edge; without this the aim jumps as the stick leaves the centre.", "Apply the curve to the length of the push, never to each axis, or diagonals bend.", "Limit the length to 1, because some sticks report corners that make diagonal movement about 41 percent faster.", "Let players change the dead zone and sensitivity; worn sticks need more."]
+    examples: ["With a round, rescaled dead zone of 0.2, a push of 0.25 gives 0.0625 instead of jumping straight to 0.25.", "The same dead zone with a power of 2 turns a half push into about 0.14 of full speed."]
+    failure_signs: ["The raw stick reading at rest lies outside the dead zone.", "A slow circle with the thumb draws a shape with flat sides or a cross.", "The slowest possible turn is already too fast to track a distant target."]
+    cards: [gameplay.stick-dead-zones, gameplay.one-euro-filter]
+    competing: Aim that is steady but arrives late is a delay, not a stick setting; look at smoothing and frame timing. Wobble from motion sensors or hand tracking needs a filter rather than a dead zone.
+    check: Show the raw stick position and the processed output side by side. If the raw value moves at rest, the dead zone is too small or the stick is worn. If raw is still but the output jumps when the thumb starts to move, the rescale is missing. If both are smooth, change the curve or the turn speed.

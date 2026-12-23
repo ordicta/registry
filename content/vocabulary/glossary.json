@@ -6038,7 +6038,8 @@
    ],
    "cards": [
     "audio.node-graph-mixing"
-   ]
+   ],
+   "concept": "sound.crowded-mix"
   },
   {
    "id": "audio-bus",
@@ -6102,7 +6103,8 @@
    "cards": [
     "audio.spatial-and-stereo-sound-panning",
     "audio.binaural-hrtf"
-   ]
+   ],
+   "concept": "sound.hard-to-locate"
   },
   {
    "id": "panning",
@@ -7547,7 +7549,8 @@
    ],
    "cards": [
     "gameplay.stick-dead-zones"
-   ]
+   ],
+   "concept": "feel.stick-aiming"
   },
   {
    "id": "input-rebinding",

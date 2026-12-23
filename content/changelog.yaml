@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "Three new vocabulary concepts: sounds that are hard to place, crowded mixes and thumbstick drift"
+  detail: "Saying that you cannot tell where footsteps come from, that a big fight turns into a wall of noise, or that the aim drifts and twitches on a controller now leads to an explanation, the settings to change with their units, a check that separates the likely causes, and the related cards. The glossary entries for spatial audio, mixer and dead zone link to them."
+  cards: [audio.binaural-hrtf, audio.spatial-and-stereo-sound-panning, audio.distance-attenuation-doppler, audio.biquad-filters, audio.freeverb-reverb, audio.virtual-voices, audio.node-graph-mixing, gameplay.stick-dead-zones, gameplay.one-euro-filter]
+- date: 2026-12-23
+  kind: feature
   title: "New Game UI set: Two Rods and a Candle (a fighting game played with shadow puppets)"
   detail: "Added Two Rods and a Candle, a 5-screen original hand-drawn concept for phones about duels between shadow puppets, covering gameplay, party, skills, dye bench and results screens. Touch controls sit in the dark wings beside the lit cloth, damage is counted in stitches on every screen, the puppet's own joints are its skill chart, a new costume colour is tested against each rival at the size the crowd sees, and the results show how close each round was."
   cards: [gameplay.motion-input-recognition, gameplay.touch-controls-edge-latch, gameplay.hit-stop-and-screen-shake, gameplay.meta-progression-unlock-tree, gameplay.squad-formation-front-and-back-rows, gameplay.seeded-replay-and-ghost, animation.cutout-rig-part-transforms, animation.paper-doll-layered-hero, rendering.palette-swap-colour-ramps, ui.draining-health-bars, ui.phase-banner-announcements, ui.nine-slice-scaling, ui.accessibility-tree-updates]
