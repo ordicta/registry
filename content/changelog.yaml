@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New Game UI set: Eight Dogs to Varrow (a sled dog race in sixteen colours)"
+  detail: "Added Eight Dogs to Varrow, a 5-screen original pixel art concept about a long winter sled race, covering team select, loadout, briefing, loading and save screens. Every pixel of picture and type sits on one 640 by 360 grid and uses the same sixteen colours. The team is chosen on a harness drawn in running order, the sled itself is the packing grid, the briefing puts the player's expected time beside the deadline, and the save screen says what will be lost before it writes over a page."
+  cards: [gameplay.squad-formation-front-and-back-rows, gameplay.rank-lines-and-skill-reach, rendering.pixel-bitmap-font, ui.accessibility-tree-updates, gameplay.shaped-inventory-polyomino-packing, gameplay.grid-inventory, gameplay.quest-log-and-objectives, rendering.palette-swap-colour-ramps, engine.channel-lane-asset-streaming, rendering.output-dithering, rendering.integer-pixel-scaling, tooling.save-slots-with-thumbnails, engine.save-load-serialization, gameplay.stamina-and-outpost-rest]
+- date: 2026-12-23
+  kind: feature
   title: "New vetted skill: Unreal character movement in C++"
   detail: "The skills list now has its first skill written only for Unreal Engine, pinned to a reviewed commit. It covers the built-in character movement component in version 5.8: floor checks, custom movement modes, moving platforms, root motion and movement that stays in step between client and server. The entry says what was compared with Epic's public guide, what could not be checked, and what its climbing example still needs before it works in multiplayer. It is linked from four cards."
   cards: [physics.character-controller, physics.virtual-character-with-stair-walking, networking.client-side-prediction, animation.root-motion-extraction]

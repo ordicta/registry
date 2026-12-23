@@ -1,0 +1,210 @@
+id: eight-dogs-to-varrow
+title: Eight Dogs to Varrow
+archetype: Long-distance sled dog race on a 16-colour home computer
+tagline: A five-leg winter race in sixteen colours, with red harness webbing, bitmap type and every shade made
+  from a dot pattern.
+style: pixel-art
+genres:
+  - racing-sports
+  - strategy
+platforms:
+  - pc
+  - handheld
+era: 1980s
+view: side-on
+palette:
+  bg: "#000011"
+  surface: "#112244"
+  ink: "#DDEEFF"
+  accent: "#FFCC88"
+  danger: "#DD3344"
+typography:
+  display: Georgia Bold drawn as a one-colour bitmap 26 pixels high, for screen titles, places and names
+  body: Tahoma drawn as a one-colour bitmap 13 pixels high, with an 11 pixel size for notes
+  numeric: Tahoma Bold bitmap figures for times, weights and team totals
+layout_notes:
+  - Work on a grid of 640 by 360 pixels shown at exactly three times the size, for pictures and type alike.
+  - Use the same sixteen colours on every screen, and make the shades between them with a fixed four by four
+    dot pattern.
+  - Run red harness webbing with a pale stitch along the top of windows and the command bar.
+  - Keep lamp yellow for the thing in hand and what it will change. Green means it is already done.
+  - Keep the main action in the same place at the bottom right, with its key named on the button.
+cards:
+  - gameplay.squad-formation-front-and-back-rows
+  - gameplay.rank-lines-and-skill-reach
+  - rendering.pixel-bitmap-font
+  - ui.accessibility-tree-updates
+  - gameplay.shaped-inventory-polyomino-packing
+  - gameplay.grid-inventory
+  - gameplay.quest-log-and-objectives
+  - rendering.palette-swap-colour-ramps
+  - engine.channel-lane-asset-streaming
+  - rendering.output-dithering
+  - rendering.integer-pixel-scaling
+  - tooling.save-slots-with-thumbnails
+  - engine.save-load-serialization
+  - gameplay.stamina-and-outpost-rest
+concepts:
+  - look.colour-banding
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-23
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The race, places, people and dogs are
+    invented. The pictures were reduced to a 16-colour palette with ordered dithering, and the interface is
+    drawn as vector pixels on the same grid.
+strip:
+  file: strip.6ccd4611b7e3.160.webp
+  width: 1420
+  height: 160
+  sha256: 6ccd4611b7e3af574ffa70bb3d2a90658c578263223596bb8e9abef5c83f2d41
+  storage: assets
+screens:
+  - id: team
+    label: Choose Your Eight
+    type: character-select
+    summary: Twelve dogs share a kennel and eight will run. Seven are in harness, and Soot is offered for the
+      empty place beside Peat, with the team totals shown before and after.
+    elements:
+      - Twelve portraits, each a different coat, with its place in harness marked in green
+      - Harness seen from above, with wheel, team, swing and lead pairs along one line
+      - Lamp yellow outline and a faded portrait in the place the chosen dog would take
+      - Biscuit dimmed, with the reason written on the portrait
+      - Pull, pace and sense in five marks for the chosen dog
+      - Team totals now and with the new dog
+    ux_notes:
+      - Draw the team in the order it runs, so the place of each member explains the job.
+      - Show what a choice does to the whole team before it is made.
+      - When someone cannot be picked, write the reason on the portrait.
+    cards:
+      - gameplay.squad-formation-front-and-back-rows
+      - gameplay.rank-lines-and-skill-reach
+      - rendering.pixel-bitmap-font
+      - ui.accessibility-tree-updates
+    image:
+      file: team.83caff4408ce.1920.webp
+      file_960: team.83caff4408ce.960.webp
+      file_480: team.83caff4408ce.480.webp
+      width: 1920
+      height: 1080
+      sha256: 83caff4408ce72922e3cd575226c03a9a9a5f314ddeecd4f7c731fb41e4280d7
+      alt: Eight Dogs to Varrow team screen in 16-colour pixel art, with twelve dog portraits on the left, a harness
+        of four pairs on the right, and black dog Soot offered for the empty wheel place.
+      storage: assets
+  - id: sled
+    label: Pack the Sled
+    type: loadout
+    summary: The sled is the bag. Kit sits in squares on its slats, a second sack of dog food hovers over the only
+      place it fits, and a list shows that food is the last thing missing.
+    elements:
+      - Sled seen from above, with a grid of ten by three squares on its bed
+      - Eight pieces of kit, each filling its own number of squares
+      - Sack held slightly above the four squares where it would land
+      - List of eight things the rules ask for, with seven ticked
+      - Weight bar with the new sack added in stripes, against a 90 kg limit
+    ux_notes:
+      - Use the real container as the grid, so front and back mean something.
+      - Keep the list of required things beside the packing, and tick it as things go in.
+      - Show the added weight on the bar before the item is placed.
+    cards:
+      - gameplay.shaped-inventory-polyomino-packing
+      - gameplay.grid-inventory
+      - ui.accessibility-tree-updates
+    image:
+      file: sled.af38728ec9fd.1920.webp
+      file_960: sled.af38728ec9fd.960.webp
+      file_480: sled.af38728ec9fd.480.webp
+      width: 1920
+      height: 1080
+      sha256: af38728ec9fd839cae4ed813f60310866b0176cfcce7b589e7698eb634285a38
+      alt: Eight Dogs to Varrow loadout screen in pixel art, with a wooden sled seen from above holding a red
+        sleeping bag, cooker, axe and lantern, and a sack of dog food held over a yellow outline.
+      storage: assets
+  - id: briefing
+    label: Before the Start
+    type: briefing
+    summary: Marshal Venn stands in the harbour with a pocket watch. Beside her are the height of the first leg,
+      the weather hour by hour, and three rules, with the one that can end the run put first.
+    elements:
+      - Marshal in a red parka, with a watch that shows ten past eight
+      - Side view of the 58 km leg, with 28 km of flat sea ice and then the climb
+      - Four weather tiles, with the 14:00 snow tile in a warning colour
+      - Rule about leaving the ice, with the time the team should be across
+      - Two shorter rules on rest and lost kit
+    ux_notes:
+      - Draw the route as a side view when climbing is what costs time.
+      - Put the player’s own expected time beside a deadline.
+      - Order rules by what they can cost, and keep each to one line.
+    cards:
+      - gameplay.quest-log-and-objectives
+      - rendering.pixel-bitmap-font
+      - rendering.palette-swap-colour-ramps
+    image:
+      file: briefing.3bb3652f2832.1920.webp
+      file_960: briefing.3bb3652f2832.960.webp
+      file_480: briefing.3bb3652f2832.480.webp
+      width: 1920
+      height: 1080
+      sha256: 3bb3652f283267b79a05f48c8522c08fb2316e250681934ef19cd877c05a9472
+      alt: Eight Dogs to Varrow briefing screen in pixel art, with a stern white-haired marshal in a red parka
+        holding a watch, and a panel with a route profile, four weather tiles and three rules.
+      storage: assets
+  - id: crossing
+    label: Low Hut to Cold Ferry
+    type: loading
+    summary: The next leg loads while the team crosses the sea ice under the aurora. A tip about lead dog Dusk
+      sits above a bar of fifty marks, thirty-one of them lit.
+    elements:
+      - The chosen eight running in four pairs, each in its own coat, with the driver standing at the back of
+        the sled
+      - Name of the leg, its length, the time and the cold in the quiet corners of the sky
+      - One tip about a dog in the player’s own team
+      - Bar of fifty marks with the figure beside it
+    ux_notes:
+      - Use loading time to say where the player is going and how far it is.
+      - Show the player’s own team in the picture, and write tips about it.
+      - Give progress as a figure as well as a bar.
+    cards:
+      - engine.channel-lane-asset-streaming
+      - rendering.output-dithering
+      - rendering.integer-pixel-scaling
+    image:
+      file: crossing.5410dcefc525.1920.webp
+      file_960: crossing.5410dcefc525.960.webp
+      file_480: crossing.5410dcefc525.480.webp
+      width: 1920
+      height: 1080
+      sha256: 5410dcefc5251fffe5ae1b1716ad83e7297c6ad6d492bbc804228b0814a51ee2
+      alt: Eight Dogs to Varrow loading screen in pixel art, with eight sled dogs in four pairs pulling a loaded
+        sled across blue sea ice under a green aurora, above a tip and a progress bar at 62 percent.
+      storage: assets
+  - id: logbook
+    label: Logbook
+    type: save-load
+    summary: Juniper rests by the stove in the hut at Cold Ferry. Three pages of the logbook are written and one
+      is blank, and the game says what will be lost before it writes over Low Hut.
+    elements:
+      - Hut at night, with a stove, a resting dog and the driver’s red parka on the wall
+      - Three saved pages with a picture, place, day, dogs and distance
+      - Marks on each distance bar for the four huts on the way
+      - Last winter’s run named in yellow, so it is not mistaken for this one
+      - Question about writing over the page, and what that changes
+    ux_notes:
+      - Say in plain words what is replaced and what it becomes.
+      - Show progress on the real route, with the stops marked.
+      - Set saves from another run apart with words as well as colour.
+    cards:
+      - tooling.save-slots-with-thumbnails
+      - engine.save-load-serialization
+      - gameplay.stamina-and-outpost-rest
+    image:
+      file: logbook.63a6e9ab7b00.1920.webp
+      file_960: logbook.63a6e9ab7b00.960.webp
+      file_480: logbook.63a6e9ab7b00.480.webp
+      width: 1920
+      height: 1080
+      sha256: 63a6e9ab7b0019a9c81dbc45bcc4309c64f67835199ea26d4cfc031cd26ac5d7
+      alt: Eight Dogs to Varrow save screen in pixel art, with a husky resting on a rug beside a glowing stove at
+        the left, and four logbook pages at the right with Low Hut selected.
+      storage: assets
