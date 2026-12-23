@@ -499,3 +499,78 @@ mappings:
         - { symbol: ReflectionProbe.blend_distance, file: doc/classes/ReflectionProbe.xml, match: '<member name="blend_distance"' }
         - { symbol: ReflectionProbe.origin_offset, file: doc/classes/ReflectionProbe.xml, match: '<member name="origin_offset"' }
         - { symbol: box projection shader, file: servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl, match: "if (reflections.data[ref_index].box_project) { //box project" }
+  - card: tooling.uv-atlas-generation
+    three:
+      support: add-on
+      use: "unwrapUVs(root, options) from three/addons/utils/unwrapUVs.js gives every mesh under root its own space in one shared atlas and writes it to uv1. Defaults: resolution 1024, padding 4 pixels, mode 'lightmap'."
+      notes: "It does not use the card's cost terms. A chart grows from its first triangle to neighbours that face a similar way, and is split in half if it stretches or overlaps. Lightmap mode only projects flat; least squares unwrapping needs mode 'normal'. It returns null when the charts do not fit, and skips instanced and batched meshes."
+      refs:
+        - { symbol: unwrapUVs, file: examples/jsm/utils/unwrapUVs.js, match: "function unwrapUVs( root, options = {} ) {" }
+        - { symbol: chart growth limit, file: examples/jsm/utils/unwrapUVs.js, match: "record.faces[ neighbor ].normal.dot( normal ) < cosine" }
+        - { symbol: least squares only in normal mode, file: examples/jsm/utils/unwrapUVs.js, match: "const conformal = solveLSCM( positions, triangles, uv );" }
+        - { symbol: packing, file: examples/jsm/utils/unwrapUVs.js, match: "const result = potpack( boxes );" }
+    godot:
+      support: built-in
+      use: "Set meshes/light_baking to Static Lightmaps in the scene's import settings to write a second UV set, with meshes/lightmap_texel_size (default 0.2) for the density. For a mesh built in code, call ArrayMesh.lightmap_unwrap(transform, texel_size)."
+      notes: "This runs xatlas, the library on the card, with its default chart costs, 1 texel of padding and 4 by 4 block alignment. Each mesh gets its own atlas. The unwrapper is compiled into editor builds only, so do this before exporting the game."
+      refs:
+        - { symbol: ResourceImporterScene light_baking, file: doc/classes/ResourceImporterScene.xml, match: '<member name="meshes/light_baking"' }
+        - { symbol: ResourceImporterScene lightmap_texel_size, file: doc/classes/ResourceImporterScene.xml, match: '<member name="meshes/lightmap_texel_size"' }
+        - { symbol: ArrayMesh.lightmap_unwrap, file: doc/classes/ArrayMesh.xml, match: '<method name="lightmap_unwrap">' }
+        - { symbol: xatlas call, file: modules/xatlas_unwrap/register_types.cpp, match: "xatlas::Generate(atlas, chart_options, pack_options);" }
+        - { symbol: editor builds only, file: modules/xatlas_unwrap/config.py, match: "return env.editor_build" }
+  - card: animation.gltf-cubic-spline-keyframes
+    three:
+      support: add-on
+      use: "Load the file with GLTFLoader and play the clip with AnimationMixer. Tracks marked CUBICSPLINE keep their tangents and are evaluated as on the card, with rotations normalised."
+      notes: "This is the code the card describes. The curve is attached to the track as a custom function, so track.getInterpolation() does not report it, and each key holds three values. GLTFExporter does recognise these tracks and writes them back as CUBICSPLINE."
+      refs:
+        - { symbol: GLTFCubicSplineInterpolant, file: examples/jsm/loaders/GLTFLoader.js, match: "class GLTFCubicSplineInterpolant extends Interpolant {" }
+        - { symbol: Hermite sum, file: examples/jsm/loaders/GLTFLoader.js, match: "result[ i ] = s0 * p0 + s1 * m0 + s2 * p1 + s3 * m1;" }
+        - { symbol: custom interpolant flag, file: examples/jsm/loaders/GLTFLoader.js, match: "track.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline = true;" }
+    godot:
+      support: partial
+      use: "The glTF importer samples these curves into evenly spaced linear keys. Raise animation/fps in the import settings (default 30) if fast motion loses its shape."
+      notes: "Position, scale and blend shape curves use the card's formula before they are sampled. Rotation curves do not: the importer turns directly from one key to the next and ignores both tangents. If a rotation looks wrong, bake it to dense keys in your 3D tool before exporting."
+      refs:
+        - { symbol: ResourceImporterScene animation/fps, file: doc/classes/ResourceImporterScene.xml, match: '<member name="animation/fps"' }
+        - { symbol: Hermite formula, file: modules/gltf/gltf_document.cpp, match: "return start * h00 + tan_start * h10 + end * h01 + tan_end * h11;" }
+        - { symbol: rotation shortcut, file: modules/gltf/gltf_document.cpp, match: "Quaternion hermite(const Quaternion start, const Quaternion tan_start" }
+  - card: animation.skeleton-retargeting
+    three:
+      support: add-on
+      use: "SkeletonUtils.retargetClip(target, source, clip, options) makes a new clip for the target; SkeletonUtils.retarget() copies one pose. Set names (target bone to source bone), hip and scale."
+      notes: "This is the code the card describes. Bones are not paired by equal names on their own: without an entry in names, or a getBoneName function, a bone stays in its bind pose. hip is the source skeleton's bone name and defaults to 'hip', so most rigs need it set."
+      refs:
+        - { symbol: retargetClip, file: examples/jsm/utils/SkeletonUtils.js, match: "function retargetClip( target, source, clip, options = {} ) {" }
+        - { symbol: retarget, file: examples/jsm/utils/SkeletonUtils.js, match: "function retarget( target, source, options = {} ) {" }
+        - { symbol: name lookup, file: examples/jsm/utils/SkeletonUtils.js, match: "return options.names[ bone.name ];" }
+        - { symbol: hip option, file: examples/jsm/utils/SkeletonUtils.js, match: "options.hip = options.hip !== undefined ? options.hip : 'hip';" }
+    godot:
+      support: built-in
+      use: "For a live copy, put a RetargetModifier3D under the source Skeleton3D, the target skeletons under that, and give it a SkeletonProfile. To share clips between imported characters, set a BoneMap on each skeleton in the import settings, which renames bones and lines up their rest poses."
+      notes: "By default it carries over each bone's change from its rest pose, not its world rotation as on the card, and scales movement by the ratio of the two skeletons' motion_scale. use_global_pose copies whole model-space poses instead, which stretches bones unless the lengths match."
+      refs:
+        - { symbol: RetargetModifier3D.profile, file: doc/classes/RetargetModifier3D.xml, match: '<member name="profile"' }
+        - { symbol: RetargetModifier3D.use_global_pose, file: doc/classes/RetargetModifier3D.xml, match: '<member name="use_global_pose"' }
+        - { symbol: motion scale ratio, file: scene/3d/retarget_modifier_3d.cpp, match: "float motion_scale_ratio = target_skeleton->get_motion_scale() / source_skeleton->get_motion_scale();" }
+        - { symbol: import rest fixer, file: editor/import/3d/post_import_plugin_skeleton_rest_fixer.cpp, match: '"None,Overwrite Axis,Use Retarget Modifier"' }
+  - card: rendering.lens-flare-occlusion
+    three:
+      support: add-on
+      use: "With WebGLRenderer, add a Lensflare to the light and call addElement(new LensflareElement(texture, size, distance, color)) for each sprite. With WebGPURenderer, use LensflareMesh from three/addons/objects/LensflareMesh.js the same way."
+      notes: "Lensflare is the code the card describes. The lensflare() node in tsl/display/LensflareNode.js is a different method: it makes ghosts from the bloom image, so every bright spot flares and there is no light to test for cover."
+      refs:
+        - { symbol: Lensflare, file: examples/jsm/objects/Lensflare.js, match: "class Lensflare extends Mesh {" }
+        - { symbol: occlusion probe, file: examples/jsm/objects/Lensflare.js, match: "const occlusionMap = new FramebufferTexture( 16, 16 );" }
+        - { symbol: LensflareMesh, file: examples/jsm/objects/LensflareMesh.js, match: "class LensflareMesh extends Mesh {" }
+        - { symbol: LensflareNode, file: examples/jsm/tsl/display/LensflareNode.js, match: "class LensflareNode extends Node {" }
+    godot:
+      support: none
+      use: "No lens flare at 4.8. Find the light on screen with Camera3D.unproject_position, skip it when is_position_behind is true, and draw the sprites along the line through the centre. For the visibility test, a CompositorEffect can add your own pass after the scene is drawn."
+      notes: "glow_map on Environment is not a flare: it multiplies the glow by a fixed picture, which gives a dirty-lens look."
+      refs:
+        - { symbol: Camera3D.unproject_position, file: doc/classes/Camera3D.xml, match: '<method name="unproject_position"' }
+        - { symbol: Camera3D.is_position_behind, file: doc/classes/Camera3D.xml, match: '<method name="is_position_behind"' }
+        - { symbol: CompositorEffect._render_callback, file: doc/classes/CompositorEffect.xml, match: '<method name="_render_callback"' }
+        - { symbol: Environment.glow_map, file: doc/classes/Environment.xml, match: '<member name="glow_map"' }

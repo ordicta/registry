@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22",
+ "checked_at": "2026-12-23",
  "engines": {
   "three": {
    "commit": "7e89746a687bb88271253698fa108b1dd59825d0",
@@ -60,7 +60,22 @@
     "src/renderers/webgl/WebGLTextures.js::_gl.generateMipmap( target );": 119,
     "src/nodes/functions/material/getParallaxCorrectNormal.js::const getParallaxCorrectNormal = /*@__PURE__*/ Fn(": 21,
     "src/nodes/functions/material/getParallaxCorrectNormal.js::const correction = min( distances.x, distances.y, distances.z ).toConst();": 31,
-    "src/materials/nodes/NodeMaterial.js::this.envNode = null;": 118
+    "src/materials/nodes/NodeMaterial.js::this.envNode = null;": 118,
+    "examples/jsm/utils/unwrapUVs.js::function unwrapUVs( root, options = {} ) {": 29,
+    "examples/jsm/utils/unwrapUVs.js::record.faces[ neighbor ].normal.dot( normal ) < cosine": 260,
+    "examples/jsm/utils/unwrapUVs.js::const conformal = solveLSCM( positions, triangles, uv );": 321,
+    "examples/jsm/utils/unwrapUVs.js::const result = potpack( boxes );": 564,
+    "examples/jsm/loaders/GLTFLoader.js::class GLTFCubicSplineInterpolant extends Interpolant {": 2181,
+    "examples/jsm/loaders/GLTFLoader.js::result[ i ] = s0 * p0 + s1 * m0 + s2 * p1 + s3 * m1;": 2241,
+    "examples/jsm/loaders/GLTFLoader.js::track.createInterpolant.isInterpolantFactoryMethodGLTFCubicSpline = true;": 4802,
+    "examples/jsm/utils/SkeletonUtils.js::function retargetClip( target, source, clip, options = {} ) {": 226,
+    "examples/jsm/utils/SkeletonUtils.js::function retarget( target, source, options = {} ) {": 39,
+    "examples/jsm/utils/SkeletonUtils.js::return options.names[ bone.name ];": 25,
+    "examples/jsm/utils/SkeletonUtils.js::options.hip = options.hip !== undefined ? options.hip : 'hip';": 49,
+    "examples/jsm/objects/Lensflare.js::class Lensflare extends Mesh {": 38,
+    "examples/jsm/objects/Lensflare.js::const occlusionMap = new FramebufferTexture( 16, 16 );": 82,
+    "examples/jsm/objects/LensflareMesh.js::class LensflareMesh extends Mesh {": 41,
+    "examples/jsm/tsl/display/LensflareNode.js::class LensflareNode extends Node {": 19
    }
   },
   "godot": {
@@ -134,7 +149,23 @@
     "doc/classes/ReflectionProbe.xml::<member name=\"box_projection\"": 29,
     "doc/classes/ReflectionProbe.xml::<member name=\"blend_distance\"": 26,
     "doc/classes/ReflectionProbe.xml::<member name=\"origin_offset\"": 54,
-    "servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl::if (reflections.data[ref_index].box_project) { //box project": 1341
+    "servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl::if (reflections.data[ref_index].box_project) { //box project": 1341,
+    "doc/classes/ResourceImporterScene.xml::<member name=\"meshes/light_baking\"": 73,
+    "doc/classes/ResourceImporterScene.xml::<member name=\"meshes/lightmap_texel_size\"": 76,
+    "doc/classes/ArrayMesh.xml::<method name=\"lightmap_unwrap\">": 104,
+    "modules/xatlas_unwrap/register_types.cpp::xatlas::Generate(atlas, chart_options, pack_options);": 142,
+    "modules/xatlas_unwrap/config.py::return env.editor_build": 2,
+    "doc/classes/ResourceImporterScene.xml::<member name=\"animation/fps\"": 18,
+    "modules/gltf/gltf_document.cpp::return start * h00 + tan_start * h10 + end * h01 + tan_end * h11;": 4996,
+    "modules/gltf/gltf_document.cpp::Quaternion hermite(const Quaternion start, const Quaternion tan_start": 5017,
+    "doc/classes/RetargetModifier3D.xml::<member name=\"profile\"": 63,
+    "doc/classes/RetargetModifier3D.xml::<member name=\"use_global_pose\"": 66,
+    "scene/3d/retarget_modifier_3d.cpp::float motion_scale_ratio = target_skeleton->get_motion_scale() / source_skeleton->get_motion_scale();": 351,
+    "editor/import/3d/post_import_plugin_skeleton_rest_fixer.cpp::\"None,Overwrite Axis,Use Retarget Modifier\"": 47,
+    "doc/classes/Camera3D.xml::<method name=\"unproject_position\"": 144,
+    "doc/classes/Camera3D.xml::<method name=\"is_position_behind\"": 57,
+    "doc/classes/CompositorEffect.xml::<method name=\"_render_callback\"": 13,
+    "doc/classes/Environment.xml::<member name=\"glow_map\"": 181
    }
   }
  }

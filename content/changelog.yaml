@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "Engine notes for four more cards: UV atlases, glTF spline keyframes, retargeting and lens flares"
+  detail: "Four cards now say how to reach their technique in three.js r187 and Godot 4.8, with links to the exact lines read. The notes include limits that are easy to miss: Godot ignores the tangents on glTF rotation curves when it imports them, its lightmap unwrapper is only in editor builds, retargeting in three.js does not pair bones by equal names on its own, and three.js needs a different lens flare class for each renderer."
+  cards: [tooling.uv-atlas-generation, animation.gltf-cubic-spline-keyframes, animation.skeleton-retargeting, rendering.lens-flare-occlusion]
+- date: 2026-12-23
+  kind: feature
   title: "New Game UI set: A Lamp for Every Wind (a desert inn with eight winds for guests)"
   detail: "Added A Lamp for Every Wind, a 5-screen original fantasy role-playing concept about keeping an inn that eight winds visit, covering dialogue, inventory, progression, shop and records screens. It has white glazed panels under a border of star and cross tiles, replies that show their cost before they are chosen, friendship laid out as an eight pointed star, coins and stock that carry over from the afternoon shop to the evening visit, and links to related cards."
   cards: [ui.typewriter-dialogue-box, gameplay.dialogue-choices-with-flags, gameplay.shop-and-stacked-bag, gameplay.meta-progression-unlock-tree, tooling.save-slots-with-thumbnails, ui.keyword-tooltips-in-rich-text, ui.nine-slice-scaling, ui.flexbox-layout-for-3d-interfaces, ui.accessibility-tree-updates]
