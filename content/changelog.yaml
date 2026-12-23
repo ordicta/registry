@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New vetted skill: Phaser 4 cameras, from the Phaser team"
+  detail: "The skills list now has the official Phaser camera skill, pinned to a reviewed commit. It covers following the player, level bounds, dead zones, fades, a HUD that does not zoom, minimaps and turning a click into a world position. The entry records which claims were compared with the engine source, and two that were off: resetting the effects does not stop a running zoom, and shake grows with the square of the zoom, so a setting that looks right at zoom 1 is four times as strong at zoom 2. It is linked from the platformer camera card and the hit-stop and screen shake card."
+  cards: [camera.platformer-camera, gameplay.hit-stop-and-screen-shake]
+- date: 2026-12-23
+  kind: feature
   title: "three.js and Godot translations for menu focus, whole-number pixel scaling, stick dead zones and output dithering"
   detail: "Four more cards now say how to reach them in three.js r187 and Godot 4.8, with every reference read at the pinned release. The notes cover what catches people out: Godot's newer way of choosing the next menu item is not the one switched on by default; its expand setting still leaves borders with whole-number scaling; building a stick vector from two get_axis calls brings back a dead zone on each axis; and three.js dithering skips backgrounds, so a gradient sky still shows bands. The earlier Godot note on nine-slice panels is also corrected: the panel stops shrinking before its corners overlap."
   cards: [ui.directional-focus-navigation, rendering.integer-pixel-scaling, gameplay.stick-dead-zones, rendering.output-dithering, ui.nine-slice-scaling]

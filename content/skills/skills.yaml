@@ -841,6 +841,37 @@ skills:
     - physics.virtual-character-with-stair-walking
     - networking.client-side-prediction
     - animation.root-motion-extraction
+  - id: phaserjs/cameras
+    name: Phaser 4 cameras (official)
+    summary: "The Phaser team's own guide to cameras in Phaser 4: following the player, level bounds, dead zones, zoom, shake and fades, a HUD that does not zoom, minimaps, and turning a click into a world position."
+    description: "Shows how to move and use the camera in a 2D Phaser 4 game. It covers smooth following, keeping the view inside the level, a box the player can move in before the camera reacts, and fading between scenes. It also shows how to give the HUD and a minimap cameras of their own. The most useful parts are the traps it names: scroll values are not the top left of the view once you zoom, starting to follow switches pixel rounding off unless you ask for it, a HUD that ignores scrolling still zooms with the main camera, and a fade covers only the camera it was started on. It leaves out how zoom makes a shake stronger, which our safety notes explain. It is written for Phaser 4.3.0."
+    kind: third-party
+    format: skill
+    engines:
+    - phaser
+    source:
+      repo: phaserjs/phaser
+      commit: f23171b8caf432b53c2600fe4bfdb40a608ea08e
+      path: skills/cameras
+      url: https://github.com/phaserjs/phaser/tree/f23171b8caf432b53c2600fe4bfdb40a608ea08e/skills/cameras
+    licence: MIT
+    maintainer: Phaser Studio (phaserjs)
+    stars: 41141
+    last_push: '2026-12-10'
+    reviewed: '2026-12-23'
+    safety: "Full read of the skill folder (one SKILL.md) at the pinned commit. The whole Phaser repository, which is the game engine itself, was pattern-scanned at this same commit for our earlier Phaser entries and was not read line by line. The skill is Markdown only: no scripts, no network calls, no credential access, no hidden characters, no instructions that override the user and no destructive commands. In the rest of the repository that scan found process launches only in the engine's own build and benchmark scripts, which the skill does not use. The README advertises an npx command that fetches the latest skills; use the pinned copy below to get exactly what we reviewed. We compared these claims with the engine source at the same commit, and they matched: follow arguments and defaults, follow speed scaled by frame time, pixel rounding being reset, following paused during a pan, effect defaults and what force does, removing cameras, which cameras a resize changes, the limit of 32 cameras for ignore, groups against layers and containers, and screen to world conversion. We did not run the examples. Two statements are off. It says resetFX stops every effect, but the code leaves a running zoomTo alone. It says shake strength is a fraction of the camera size, which holds only at zoom 1: the code multiplies the offset by the zoom and then applies it inside the zoomed view, so the movement on screen grows with the square of the zoom. At zoom 2 the default of 0.05 can move the picture by a fifth of the camera's size, so divide the strength by the zoom squared. Three gaps to plan for, found by reading the source. A shake keeps full strength until it stops, with no fade, and draws from Math.random, so it will not repeat in a replay. The shake is part of the matrix that getWorldPoint uses, so a click during a shake lands slightly off. And calling setDeadzone with a size while the camera is following moves the view straight to the target, so set it at the start and not in the middle of play. The skill links to sibling skills in the same folder of the repository, which this entry does not cover. Listed on the platformer camera card for locked, smooth and dead-zone following inside level bounds in Phaser; it does not cover levelling out only on landing. Listed on the hit-stop and screen shake card for Phaser's built-in shake and flash; it does not cover hit-stop, or shake in a chosen direction."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .claude/skills && cp -r /tmp/phaser/skills/cameras .claude/skills/
+    - label: Cursor or Codex (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .agents/skills && cp -r /tmp/phaser/skills/cameras .agents/skills/
+    cards:
+    - camera.platformer-camera
+    - gameplay.hit-stop-and-screen-shake
 rejected:
   - name: "openai/skills playwright (curated)"
     url: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright
