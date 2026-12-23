@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New goal: Make a farming and crafting game"
+  detail: "Twelve cards now cover a cosy farming game from the first field to the morning save; the farming, crafting, timing bar, weather and notification cards were in no goal or pack before. The bag comes early because the parts have to share it: the cited farming code keeps its own counts of seeds and crops, so point it at the same bag the shop and the crafting bench use. The cited crafting code hands over the result without asking whether there is room, so check for space before taking the ingredients. Rain is decided by the farm at dawn, and the weather effect only draws it. Dawn can change many plots at once, so redraw the cached field once after the whole update, and save after that update, so that loading does not grow the crops twice."
+  cards: [procedural.rule-based-autotiling, rendering.cached-tile-layer-redraw, gameplay.shop-and-stacked-bag, procedural.pcg-random, gameplay.farming-plots-and-seasons, gameplay.crafting-recipes-and-discovery, gameplay.timing-bar-skill-check, rendering.layered-weather-particles, gameplay.dialogue-choices-with-flags, gameplay.quest-log-and-objectives, ui.toast-notifications-stack, tooling.save-slots-with-thumbnails]
+- date: 2026-12-23
+  kind: feature
   title: "New vetted skill: Phaser 4 cameras, from the Phaser team"
   detail: "The skills list now has the official Phaser camera skill, pinned to a reviewed commit. It covers following the player, level bounds, dead zones, fades, a HUD that does not zoom, minimaps and turning a click into a world position. The entry records which claims were compared with the engine source, and two that were off: resetting the effects does not stop a running zoom, and shake grows with the square of the zoom, so a setting that looks right at zoom 1 is four times as strong at zoom 2. It is linked from the platformer camera card and the hit-stop and screen shake card."
   cards: [camera.platformer-camera, gameplay.hit-stop-and-screen-shake]

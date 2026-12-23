@@ -104,6 +104,11 @@
   summary: "Card battles strung into a run that is different every time: draw and spend cards against enemies that show their next move, pick a reward, choose a route, then carry unlocks into the next attempt."
   cards: [procedural.pcg-random, gameplay.deck-building-card-battle, ui.keyword-tooltips-in-rich-text, animation.easing-functions, gameplay.floating-damage-numbers, ui.draining-health-bars, gameplay.upgrade-draft, procedural.branching-run-map, gameplay.shop-and-stacked-bag, tooling.save-slots-with-thumbnails, gameplay.meta-progression-unlock-tree, tooling.headless-balance-bots]
   packs: []
+- id: farming-and-crafting-game
+  title: "Make a farming and crafting game"
+  summary: "A cosy farm that runs on days: lay out the land, keep one bag that every system shares, grow crops that move on at dawn, craft from the harvest, fish with a timing bar, talk to neighbours and fill their orders, then save as each new day begins."
+  cards: [procedural.rule-based-autotiling, rendering.cached-tile-layer-redraw, gameplay.shop-and-stacked-bag, procedural.pcg-random, gameplay.farming-plots-and-seasons, gameplay.crafting-recipes-and-discovery, gameplay.timing-bar-skill-check, rendering.layered-weather-particles, gameplay.dialogue-choices-with-flags, gameplay.quest-log-and-objectives, ui.toast-notifications-stack, tooling.save-slots-with-thumbnails]
+  packs: [story-and-systems]
 - id: story-scenes
   title: "Tell a story with dialogue, choices and cutscenes"
   summary: "Story scenes for an adventure or role-playing game: pick one of three ways to run conversations, remember what the player chose, save it, then type out the lines beside a talking face, stage scenes in the world, let passers-by speak while play goes on and track the quests that follow."
