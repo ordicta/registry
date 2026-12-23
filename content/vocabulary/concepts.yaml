@@ -679,3 +679,43 @@ concepts:
     cards: [rendering.weighted-blended-oit, rendering.hashed-alpha-testing, rendering.draw-call-sort-keys]
     competing: Solid surfaces that flash through each other are short of depth precision; see Surfaces flickering through each other. A hard line where smoke meets the floor is not an ordering fault either; it needs a soft fade near the surface.
     check: Make the suspect materials solid. If the order becomes right, it was a blending fault. Return them to blended with depth writing off. If missing objects come back, depth writing was hiding them; if the order still flips as you circle the scene, sorting is at fault.
+
+  - id: feel.ignored-presses
+    label: Button presses that are ignored
+    kind: feel
+    meaning: The player presses a button and nothing happens, though they are sure they pressed it. Either the press never reached the game's rules, because it was read at the wrong moment, or it arrived and was refused, because the character was a fraction too early, too late or still busy with another move.
+    phrases: ["the game eats my inputs", "my button presses are ignored", "the jump button only works sometimes", "I pressed attack and nothing happened", "quick taps are missed on my phone", "special moves refuse to come out", "it drops inputs during combos"]
+    terms: { strong: [button, buttons, press, presses, pressed, pressing, input, inputs, tap, taps, keypress, register, registers, registered], weak: [mobile, phone, touchscreen, quickly, ignored, ignores, ignore, eats, eaten, missed, misses, dropped, drops, unresponsive, sometimes, nothing, jump, attack, dodge, combo, combos, key, keys, early, quick, twice] }
+    not: ["the button looks ugly", "let players change the buttons", "show a button prompt on screen", "the button is in the wrong place"]
+    opposites: ["every press does something, or shows why it did not", "a button that keeps acting after it is released"]
+    controls:
+      - { name: press latch, unit: "on or off", range: on, effect: "Keeps a press until the next game step has seen it, so a tap that starts and ends between two steps still counts." }
+      - { name: early-press buffer, unit: seconds, range: "about 0.1 to start", effect: "Remembers a press made slightly too soon, such as a jump just before landing, and uses it when it becomes possible." }
+      - { name: late-press grace, unit: seconds, range: "about 0.1 to start", effect: "Still allows a jump just after walking off a ledge." }
+      - { name: motion window, unit: "game steps", effect: "How long the player has to finish a sequence such as a quarter circle. If it is too short, a motion entered a little slowly does nothing." }
+    constraints: ["Use each stored press once, then clear it, or one tap causes two actions.", "Let a stored press expire. A jump that fires long after the button was pressed feels worse than a missed one.", "Set the times in seconds or fixed game steps, not in drawn frames, so they are the same on every screen."]
+    examples: ["With 60 game steps and 144 drawn frames a second, 84 of those frames run no step. A press flag that lasts one drawn frame, checked only in the step, is lost whenever it falls on one of them.", "Celeste allows a jump for 0.1 s after leaving a ledge."]
+    failure_signs: ["Presses go missing more often on a faster screen.", "Holding the button works but a quick tap does not.", "Jumps fail only just before landing or just after a ledge."]
+    cards: [gameplay.touch-controls-edge-latch, gameplay.platformer-game-feel, gameplay.motion-input-recognition, tooling.fixed-timestep]
+    competing: An action that always happens, but late, is delay rather than a lost press. An action that starts with no sound or movement to show it can also seem ignored. If one key fails only while certain others are held, suspect the keyboard.
+    check: Log every press three times, when the device reports it, when a game step sees it and when an action uses it, then tap 50 times. Missing between the first two means it was read at the wrong moment, so add a latch. Seen by the step but unused means the rules refused it, so log the reason and consider a buffer or grace time.
+
+  - id: feel.lost-player
+    label: Players who cannot tell where to go
+    kind: feel
+    meaning: Players wander, turn back or stop because they do not know what the goal is, where it is, or which opening leads to it. These are three separate gaps, and each has its own remedy.
+    phrases: ["players get lost in my level", "testers walk straight past the exit", "players miss the exit", "nobody knows where to go next", "people keep going in circles", "it is hard to find the next objective", "players wander off the wrong way", "the quest marker points the wrong way"]
+    terms: { strong: [lost, wander, wandering, objective, objectives, waypoint, waypoints, signposting, wayfinding, exit, minimap], weak: [marker, markers, arrow, compass, map, quest, goal, goals, level, find, next, wrong, direction, directions, circles, backtrack, backtracking, landmark, landmarks, testers, maze, confusing] }
+    not: ["my save file was lost", "the enemy gets lost behind walls", "the connection was lost", "units wander into walls", "exit to the main menu"]
+    opposites: ["a clear next step from anywhere", "led by the hand, with nothing left to discover"]
+    controls:
+      - { name: goal reminder, unit: "always, on request or never", effect: "Shows the current step in words, for players who forgot or missed what they were told." }
+      - { name: marker visibility, unit: "in view, at the edge or both", effect: "An icon over the goal shows where it is. An arrow at the screen edge covers the times it is out of view." }
+      - { name: help delay, unit: "seconds without progress", effect: "Holds the marker back until a player has been stuck for a while, which leaves room to explore first." }
+      - { name: map reveal radius, unit: metres, effect: "How much of the map each step uncovers. The covered part shows where the player has not been." }
+    constraints: ["Try the level itself first: light the way on, give each area its own landmark, and let players glimpse the goal early.", "A marker shows a direction, not a route. If a wall or a long detour is in between, mark the next door instead of the final goal.", "Do not rely on colour alone to show the way.", "Test with people who have never seen the level. Its designer cannot get lost in it."]
+    examples: ["A tower seen from the start, hidden on the way and seen again closer up confirms the player is on course.", "The marker sits on the gate until it opens, then moves to the room beyond."]
+    failure_signs: ["Several testers turn back at the same junction.", "Testers open the map or quest log again and again without moving on.", "The arrow flips sides when the goal is behind the camera."]
+    cards: [ui.off-screen-objective-markers, ui.minimap, gameplay.quest-log-and-objectives]
+    competing: Players who know the way but cannot get through have a different problem, such as a jump that is too hard or a door that does not look usable. If computer-controlled characters are the ones going astray, see Finding a way around obstacles.
+    check: When a new tester stops, ask what they are trying to do and where they think it is. If they cannot name the goal, fix the wording or the reminder. If they name it but not the place, add a landmark, map or marker. If they point the right way but miss the opening, fix its light, shape or framing.

@@ -741,7 +741,8 @@
    ],
    "cards": [
     "gameplay.quest-log-and-objectives"
-   ]
+   ],
+   "concept": "feel.lost-player"
   },
   {
    "id": "quest",
@@ -955,7 +956,8 @@
    "cards": [
     "gameplay.platformer-game-feel",
     "gameplay.motion-input-recognition"
-   ]
+   ],
+   "concept": "feel.ignored-presses"
   },
   {
    "id": "coyote-time",

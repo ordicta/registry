@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: feature
+  title: "Two new vocabulary concepts: ignored button presses and players who get lost"
+  detail: "Saying that the game eats inputs or that the jump button only works sometimes now leads to the settings behind it: holding a press until a game step has seen it, a short buffer for early presses, and a grace time for late ones. Saying that players get lost or walk past the exit leads to goal reminders, edge-of-screen markers and maps, with a reminder to try light and landmarks first. Each comes with a check that separates the likely causes. The glossary entries for input buffering and objective link to them."
+  cards: [gameplay.touch-controls-edge-latch, gameplay.platformer-game-feel, gameplay.motion-input-recognition, tooling.fixed-timestep, ui.off-screen-objective-markers, ui.minimap, gameplay.quest-log-and-objectives]
+- date: 2026-12-23
   kind: cards
   title: "New card: Off-screen objective markers"
   detail: "How to keep a marker on a goal while it is in view and pin an arrow to the edge of the screen when it is not, read from an MIT-licensed Unity package and Godot's waypoint demo. It covers the usual mistake, where a goal behind the camera sends the arrow to the opposite side, and a way to get the direction without dividing by distance. It also compares two answers for goals behind the player, gives worked positions to test against, and records two quirks in the Godot demo: a jump at the side edges and corner arrows that never turn diagonal."
