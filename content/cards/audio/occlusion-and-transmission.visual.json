@@ -1,0 +1,35 @@
+{
+  "id": "audio.occlusion-and-transmission",
+  "generator": "content/cards/audio/occlusion-and-transmission.visual.ts",
+  "generator_sha256": "a4c1452cf1441aae05c5bdd9eff01700e44d9cda9ea4e3207052d0f1258d5525",
+  "seed": 1,
+  "params": {
+    "points": 32,
+    "radiusMetres": 1,
+    "surfaces": 2,
+    "wallA": "0.5 / 0.2 / 0.05",
+    "wallB": "0.4 / 0.1 / 0.02"
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 12,
+  "stillAt": 0.352,
+  "alt": "A floor plan seen from above. A radio stands in the left room, and a wall with a doorway separates it from the room on the right. The floor is coloured by how loud the middle frequencies stay: bright where the radio is in plain sight through the doorway, darker in a band beside it, and darkest behind the walls. Lines run from a listener in the right room to points around the radio, some reaching it and some stopped by the wall. A side panel shows the share of points seen and the loss in low, middle and high frequencies.",
+  "domain": "audio",
+  "hero": {
+    "file": "occlusion-and-transmission.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 53066
+  },
+  "thumb": {
+    "file": "occlusion-and-transmission.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 17870
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 2.4
+  }
+}
