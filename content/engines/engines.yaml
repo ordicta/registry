@@ -574,3 +574,77 @@ mappings:
         - { symbol: Camera3D.is_position_behind, file: doc/classes/Camera3D.xml, match: '<method name="is_position_behind"' }
         - { symbol: CompositorEffect._render_callback, file: doc/classes/CompositorEffect.xml, match: '<method name="_render_callback"' }
         - { symbol: Environment.glow_map, file: doc/classes/Environment.xml, match: '<member name="glow_map"' }
+  - card: engine.half-float-packing
+    three:
+      support: built-in
+      use: "DataUtils.toHalfFloat(value) and DataUtils.fromHalfFloat(bits) convert one number. For vertex data use Float16BufferAttribute; for textures and render targets set type to HalfFloatType."
+      notes: "It differs from the card in three ways: spare mantissa bits are cut off, not rounded; values beyond 65504 are clamped to 65504 with a warning, not turned into infinity; and tiny values survive as denormals. The Float16BufferAttribute constructor does not convert, so give it numbers that are already half bits, or fill it with setX, setXY and so on, which do."
+      refs:
+        - { symbol: DataUtils.toHalfFloat, file: src/extras/DataUtils.js, match: "static toHalfFloat( val ) {" }
+        - { symbol: clamp to range, file: src/extras/DataUtils.js, match: "val = clamp( val, - 65504, 65504 );" }
+        - { symbol: Float16BufferAttribute, file: src/core/BufferAttribute.js, match: "class Float16BufferAttribute extends BufferAttribute {" }
+        - { symbol: HalfFloatType, file: src/constants.js, match: "export const HalfFloatType = 1016;" }
+    godot:
+      support: built-in
+      use: "PackedByteArray.encode_half(byte_offset, value) and decode_half(byte_offset) convert one number. Mesh custom channels take the bytes as ARRAY_CUSTOM_RG_HALF or ARRAY_CUSTOM_RGBA_HALF, and Image has half formats from FORMAT_RH to FORMAT_RGBAH."
+      notes: "Spare mantissa bits are cut off, not rounded as on the card, so 65520 becomes 65504 and infinity starts at 65536. Values too small for a normal half become plain zero and lose their sign, though decode_half does read denormals written by other tools."
+      refs:
+        - { symbol: PackedByteArray.encode_half, file: doc/classes/PackedByteArray.xml, match: '<method name="encode_half"' }
+        - { symbol: PackedByteArray.decode_half, file: doc/classes/PackedByteArray.xml, match: '<method name="decode_half"' }
+        - { symbol: Mesh.ARRAY_CUSTOM_RGBA_HALF, file: doc/classes/Mesh.xml, match: '<constant name="ARRAY_CUSTOM_RGBA_HALF"' }
+        - { symbol: Image.FORMAT_RGBAH, file: doc/classes/Image.xml, match: '<constant name="FORMAT_RGBAH"' }
+        - { symbol: small values to zero, file: core/math/math_funcs.h, match: "hf = 0; //denormals do not work for 3D, convert to zero" }
+  - card: geometry.sutherland-hodgman-clipping
+    three:
+      support: partial
+      use: "No general polygon clipper at r187. DecalGeometry from the add-ons cuts a mesh's triangles against the six sides of a box, one side at a time, and returns the trimmed mesh."
+      notes: "Its clipping function is private and handles triangles only, splitting a cut triangle in two where the card would keep one four-sided outline. To clip your own polygons, follow the card and use Plane.distanceToPoint for the side test."
+      refs:
+        - { symbol: DecalGeometry clipGeometry, file: examples/jsm/geometries/DecalGeometry.js, match: "function clipGeometry( inVertices, plane ) {" }
+        - { symbol: first box side, file: examples/jsm/geometries/DecalGeometry.js, match: "decalVertices = clipGeometry( decalVertices, plane.set( 1, 0, 0 ) );" }
+        - { symbol: Plane.distanceToPoint, file: src/math/Plane.js, match: "distanceToPoint( point ) {" }
+    godot:
+      support: built-in
+      use: "Geometry3D.clip_polygon(points, plane) cuts a 3D polygon against one plane. For a convex clipping shape, call it once per side and stop when the result is empty. In 2D, Geometry2D.intersect_polygons does the whole job."
+      notes: "It keeps the side behind the plane, the opposite of the card, so point each normal out of the clipping shape. Corners within a small distance of the plane count as on it and are kept, where the card's code drops them. intersect_polygons uses a different method and returns a list, so a concave shape can come back as separate pieces."
+      refs:
+        - { symbol: Geometry3D.clip_polygon, file: doc/classes/Geometry3D.xml, match: '<method name="clip_polygon"' }
+        - { symbol: side test, file: core/math/geometry_3d.h, match: "if (dist < (real_t)-CMP_POINT_IN_PLANE_EPSILON) {" }
+        - { symbol: Geometry2D.intersect_polygons, file: doc/classes/Geometry2D.xml, match: '<method name="intersect_polygons"' }
+  - card: rendering.reoriented-normal-blending
+    three:
+      support: none
+      use: "Built-in materials read one tangent-space normalMap and r187 has no function for merging two. With WebGPURenderer, sample both maps in a node material, apply the card's formula, and set normalNode = normalMap(result)."
+      notes: "normalMap() expects texture-style values from 0 to 1 and unpacks them itself, so multiply the blended normal by 0.5 and add 0.5 before passing it in. With WebGLRenderer, patch the normal_fragment_maps shader chunk through onBeforeCompile and blend into mapN before it is multiplied by the tangent frame."
+      refs:
+        - { symbol: normalMap() unpacking, file: src/nodes/display/NormalMapNode.js, match: "let normalMap = this.node.mul( 2.0 ).sub( 1.0 );" }
+        - { symbol: NodeMaterial.normalNode, file: src/materials/nodes/NodeMaterial.js, match: "this.normalNode = null;" }
+        - { symbol: WebGL normal map chunk, file: src/renderers/shaders/ShaderChunk/normal_fragment_maps.glsl.js, match: "normal = normalize( tbn * mapN );" }
+    godot:
+      support: partial
+      use: "BaseMaterial3D has a detail layer: turn on detail_enabled and set detail_normal. For the card's result, write a spatial shader that samples both maps, blends them, and assigns the result to NORMAL_MAP."
+      notes: "The detail layer mixes the two texture values by the alpha of detail_albedo and by detail_mask. At full strength the detail replaces the base bumps, and halfway it averages them, which is the flattening the card avoids. NORMAL_MAP takes values from 0 to 1 and only its red and green are used, so pack the blended normal with times 0.5 plus 0.5."
+      refs:
+        - { symbol: BaseMaterial3D.detail_normal, file: doc/classes/BaseMaterial3D.xml, match: '<member name="detail_normal"' }
+        - { symbol: detail mix by alpha, file: scene/resources/material.cpp, match: "vec3 detail_norm = mix(NORMAL_MAP, detail_norm_tex.rgb, detail_tex.a);" }
+        - { symbol: detail mix by mask, file: scene/resources/material.cpp, match: "NORMAL_MAP = mix(NORMAL_MAP, detail_norm, detail_mask_tex.r);" }
+        - { symbol: NORMAL_MAP z rebuilt, file: servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl, match: "normal_map.z = sqrt(max(0.0, 1.0 - dot(normal_map.xy, normal_map.xy)));" }
+  - card: animation.weighted-clip-crossfade
+    three:
+      support: built-in
+      use: "Call play() on the new action, then oldAction.crossFadeTo(newAction, seconds, warp). Set warp to true to match the speeds of looping clips of different lengths, such as a walk and a run."
+      notes: "This is the code the card describes. Each fade starts from full or zero weight, not from the current value, so starting a second crossfade before the first has finished can make the pose jump."
+      refs:
+        - { symbol: AnimationAction.crossFadeTo, file: src/animation/AnimationAction.js, match: "crossFadeTo( fadeInAction, duration, warp = false ) {" }
+        - { symbol: fade out starts at 1, file: src/animation/AnimationAction.js, match: "return this._scheduleFading( duration, 1, 0 );" }
+        - { symbol: speed warp, file: src/animation/AnimationAction.js, match: "fadeOutAction.warp( 1.0, startEndRatio, duration );" }
+    godot:
+      support: built-in
+      use: "AnimationPlayer.play(name, custom_blend) fades from the current clip over custom_blend seconds. set_blend_time stores a time for a pair of clips, and playback_default_blend_time covers the rest; it starts at 0, which is a hard cut. In an AnimationTree, use AnimationNodeTransition with xfade_time, and xfade_curve for an eased fade."
+      notes: "A fade that is interrupted carries on from the weight the clip had at that moment. Neither route has the card's speed warp. For walk and run cycles of different lengths, use an AnimationNodeBlendSpace1D with sync_mode set to SYNC_MODE_CYCLIC_MUTABLE."
+      refs:
+        - { symbol: AnimationPlayer.play, file: doc/classes/AnimationPlayer.xml, match: '<method name="play"' }
+        - { symbol: AnimationPlayer.playback_default_blend_time, file: doc/classes/AnimationPlayer.xml, match: '<member name="playback_default_blend_time"' }
+        - { symbol: interrupted fade, file: scene/animation/animation_player.cpp, match: "b.blend_left = get_current_blend_amount();" }
+        - { symbol: AnimationNodeTransition.xfade_time, file: doc/classes/AnimationNodeTransition.xml, match: '<member name="xfade_time"' }
+        - { symbol: SYNC_MODE_CYCLIC_MUTABLE, file: doc/classes/AnimationNodeBlendSpace1D.xml, match: '<constant name="SYNC_MODE_CYCLIC_MUTABLE"' }

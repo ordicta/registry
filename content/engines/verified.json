@@ -75,7 +75,20 @@
     "examples/jsm/objects/Lensflare.js::class Lensflare extends Mesh {": 38,
     "examples/jsm/objects/Lensflare.js::const occlusionMap = new FramebufferTexture( 16, 16 );": 82,
     "examples/jsm/objects/LensflareMesh.js::class LensflareMesh extends Mesh {": 41,
-    "examples/jsm/tsl/display/LensflareNode.js::class LensflareNode extends Node {": 19
+    "examples/jsm/tsl/display/LensflareNode.js::class LensflareNode extends Node {": 19,
+    "src/extras/DataUtils.js::static toHalfFloat( val ) {": 192,
+    "src/extras/DataUtils.js::val = clamp( val, - 65504, 65504 );": 154,
+    "src/core/BufferAttribute.js::class Float16BufferAttribute extends BufferAttribute {": 898,
+    "src/constants.js::export const HalfFloatType = 1016;": 691,
+    "examples/jsm/geometries/DecalGeometry.js::function clipGeometry( inVertices, plane ) {": 209,
+    "examples/jsm/geometries/DecalGeometry.js::decalVertices = clipGeometry( decalVertices, plane.set( 1, 0, 0 ) );": 151,
+    "src/math/Plane.js::distanceToPoint( point ) {": 175,
+    "src/nodes/display/NormalMapNode.js::let normalMap = this.node.mul( 2.0 ).sub( 1.0 );": 76,
+    "src/materials/nodes/NodeMaterial.js::this.normalNode = null;": 166,
+    "src/renderers/shaders/ShaderChunk/normal_fragment_maps.glsl.js::normal = normalize( tbn * mapN );": 33,
+    "src/animation/AnimationAction.js::crossFadeTo( fadeInAction, duration, warp = false ) {": 369,
+    "src/animation/AnimationAction.js::return this._scheduleFading( duration, 1, 0 );": 321,
+    "src/animation/AnimationAction.js::fadeOutAction.warp( 1.0, startEndRatio, duration );": 351
    }
   },
   "godot": {
@@ -165,7 +178,24 @@
     "doc/classes/Camera3D.xml::<method name=\"unproject_position\"": 144,
     "doc/classes/Camera3D.xml::<method name=\"is_position_behind\"": 57,
     "doc/classes/CompositorEffect.xml::<method name=\"_render_callback\"": 13,
-    "doc/classes/Environment.xml::<member name=\"glow_map\"": 181
+    "doc/classes/Environment.xml::<member name=\"glow_map\"": 181,
+    "doc/classes/PackedByteArray.xml::<method name=\"encode_half\"": 251,
+    "doc/classes/PackedByteArray.xml::<method name=\"decode_half\"": 130,
+    "doc/classes/Mesh.xml::<constant name=\"ARRAY_CUSTOM_RGBA_HALF\"": 274,
+    "doc/classes/Image.xml::<constant name=\"FORMAT_RGBAH\"": 708,
+    "core/math/math_funcs.h::hf = 0; //denormals do not work for 3D, convert to zero": 807,
+    "doc/classes/Geometry3D.xml::<method name=\"clip_polygon\"": 40,
+    "core/math/geometry_3d.h::if (dist < (real_t)-CMP_POINT_IN_PLANE_EPSILON) {": 502,
+    "doc/classes/Geometry2D.xml::<method name=\"intersect_polygons\"": 94,
+    "doc/classes/BaseMaterial3D.xml::<member name=\"detail_normal\"": 179,
+    "scene/resources/material.cpp::vec3 detail_norm = mix(NORMAL_MAP, detail_norm_tex.rgb, detail_tex.a);": 2047,
+    "scene/resources/material.cpp::NORMAL_MAP = mix(NORMAL_MAP, detail_norm, detail_mask_tex.r);": 2048,
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl::normal_map.z = sqrt(max(0.0, 1.0 - dot(normal_map.xy, normal_map.xy)));": 1442,
+    "doc/classes/AnimationPlayer.xml::<method name=\"play\"": 120,
+    "doc/classes/AnimationPlayer.xml::<member name=\"playback_default_blend_time\"": 332,
+    "scene/animation/animation_player.cpp::b.blend_left = get_current_blend_amount();": 503,
+    "doc/classes/AnimationNodeTransition.xml::<member name=\"xfade_time\"": 112,
+    "doc/classes/AnimationNodeBlendSpace1D.xml::<constant name=\"SYNC_MODE_CYCLIC_MUTABLE\"": 154
    }
   }
  }

@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "three.js and Godot translations for four more cards"
+  detail: "Half-precision floats, polygon clipping, layered detail normals and animation crossfades now say how to reach them in three.js r187 and Godot 4.8, with every reference read at the pinned release. The notes cover what catches people out: both engines cut off spare bits when packing half floats where the card rounds, Godot's clip_polygon keeps the opposite side of the plane from the card, its detail normal layer mixes the two maps so the base bumps fade, and starting a second three.js crossfade too early can make a pose jump."
+  cards: [engine.half-float-packing, geometry.sutherland-hodgman-clipping, rendering.reoriented-normal-blending, animation.weighted-clip-crossfade]
+- date: 2026-12-23
+  kind: feature
   title: "Three new vocabulary concepts: sounds that are hard to place, crowded mixes and thumbstick drift"
   detail: "Saying that you cannot tell where footsteps come from, that a big fight turns into a wall of noise, or that the aim drifts and twitches on a controller now leads to an explanation, the settings to change with their units, a check that separates the likely causes, and the related cards. The glossary entries for spatial audio, mixer and dead zone link to them."
   cards: [audio.binaural-hrtf, audio.spatial-and-stereo-sound-panning, audio.distance-attenuation-doppler, audio.biquad-filters, audio.freeverb-reverb, audio.virtual-voices, audio.node-graph-mixing, gameplay.stick-dead-zones, gameplay.one-euro-filter]
