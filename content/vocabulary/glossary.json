@@ -4702,7 +4702,8 @@
    "definition": "Drawing text from textures that store distances to glyph edges, so text stays sharp at any size.",
    "related": [
     "signed-distance-field",
-    "user-interface"
+    "user-interface",
+    "text-scaling"
    ],
    "cards": [
     "rendering.sdf-text",
@@ -6168,7 +6169,8 @@
    "definition": "The echoes and decay of sound in a space, which make rooms, caves and halls sound different.",
    "related": [
     "reverb-time",
-    "audio-engine"
+    "audio-engine",
+    "occlusion"
    ],
    "cards": [
     "audio.freeverb-reverb"
@@ -6231,9 +6233,13 @@
    "definition": "Muffling sound blocked by walls or objects.",
    "related": [
     "filter",
-    "spatial-audio"
+    "spatial-audio",
+    "reverb"
    ],
-   "cards": []
+   "cards": [
+    "audio.occlusion-and-transmission"
+   ],
+   "concept": "sound.through-walls"
   },
   {
    "id": "adaptive-music",
@@ -9597,7 +9603,8 @@
    "definition": "Text showing dialogue, and for captions also important sounds, with options for size and background.",
    "related": [
     "accessibility",
-    "voice-acting"
+    "voice-acting",
+    "text-scaling"
    ],
    "cards": []
   },
@@ -9645,9 +9652,14 @@
    "definition": "Letting players increase text size and contrast for readability.",
    "related": [
     "accessibility",
-    "user-interface"
+    "user-interface",
+    "sdf-text",
+    "subtitles"
    ],
-   "cards": []
+   "cards": [
+    "rendering.sdf-text"
+   ],
+   "concept": "look.unreadable-text"
   },
   {
    "id": "motion-sickness-options",

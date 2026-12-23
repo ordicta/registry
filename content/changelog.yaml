@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: feature
+  title: "Two new vocabulary concepts: sounds that ignore walls, and text that is hard to read"
+  detail: "Saying that a radio in the next room is as loud as one beside you, or that a sound cuts out behind a pillar, now leads to the settings behind it: how much of the sound is in sight, what each wall lets through, and how smoothly the change is made. Saying that text is blurry or too small leads to its height on screen, a size option for players, and the resolution and font image it is drawn from, with the minimum sizes from Microsoft's accessibility guideline. Each comes with a check that separates the likely causes. The glossary entries for audio occlusion and text size options link to them."
+  cards: [audio.occlusion-and-transmission, audio.biquad-filters, audio.freeverb-reverb, audio.distance-attenuation-doppler, rendering.sdf-text, rendering.pixel-bitmap-font, rendering.integer-pixel-scaling, tooling.adaptive-resolution-governor]
+- date: 2026-12-23
   kind: cards
   title: "New card: Sound occlusion, or muffling what is behind a wall"
   detail: "How to make a radio in the next room sound as if it is in the next room, read from Steam Audio and Resonance Audio. It counts how much of the sound the listener has a clear line to, asks the walls what they let through in three frequency bands, and turns both into a volume and a filter that change without clicks. It records two surprises found with a port of the code: a soft edge can still jump by 6 dB when the wall covers the centre of the sound, and allowing more surfaces can count one wall one and a half times."
