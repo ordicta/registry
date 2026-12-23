@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New pack: Scrolling shooter"
+  detail: "Nine cards for building a 2D shoot-'em-up now have an order of work and a setup prompt: fixed steps, touch controls, a layered backdrop, enemy formations, bullet patterns, a collision grid, hit pauses, particles and replays. The order covers where these parts meet, such as testing a bullet along the path it covered, keeping unseeded particles out of a replay, and what an escaped enemy does to a formation bonus. Six cards that no pack grouped before gain leave-alone lines, written after reading their source code."
+  cards: [tooling.fixed-timestep, gameplay.touch-controls-edge-latch, rendering.seamless-parallax-backdrop-layers, gameplay.enemy-formations-on-timed-paths, gameplay.bullet-pattern-emitter, physics.spatial-hash-grid, gameplay.hit-stop-and-screen-shake, rendering.particle-system-emitters, gameplay.seeded-replay-and-ghost]
+- date: 2026-12-23
+  kind: feature
   title: "New goal: Give the game shadows that look right"
   detail: "Eight shadow cards now sit under one goal, seven of which no goal or pack covered before. It starts with cascaded maps for the sun and the bias settings that clear striped self-shadowing, then adds cube maps for lamps and torches. For soft edges a game normally picks one of two: a blur that widens with distance from the caster, or a cheap even blur that can leak light where casters overlap. Contact shadows come after that, because they restore the fine detail that bias removes. The last two cards stand apart: a soft ground shadow for scenes that mostly hold still, and wall shadows for 2D games."
   cards: [rendering.cascaded-shadow-maps, rendering.shadow-bias-normal-offset, rendering.point-light-cube-shadows, rendering.percentage-closer-soft-shadows, rendering.variance-shadow-maps, rendering.screen-space-contact-shadows, lighting.accumulative-soft-shadow-plane, lighting.dynamic-2d-lights-soft-shadows]

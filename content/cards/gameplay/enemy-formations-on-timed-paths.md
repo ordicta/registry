@@ -55,7 +55,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The bullets. This module decides when an enemy fires, and the bullet module moves the bullets and tests them against the player."
+  - "Enemy positions between steps. They are worked out again from age every step, so a push written straight into the position is lost."
 ---
 
 ## Inputs and assumptions

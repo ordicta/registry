@@ -63,7 +63,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The game's own key handling. In event mode a real key press passes through untouched; only a very quick key-up may be held back and sent again after the next step."
+  - "The action map. On-screen buttons send the key codes the game already uses, so its rules need no touch version."
 ---
 
 ## Inputs and assumptions

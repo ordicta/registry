@@ -55,7 +55,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The game's own step and rules. The module only passes on the input for a step, live or recorded."
+  - "The game state, which is read to make a short hash and never written by the check."
 ---
 
 ## Inputs and assumptions

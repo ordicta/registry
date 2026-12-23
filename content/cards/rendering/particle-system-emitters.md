@@ -111,7 +111,10 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: jgrebski-index-2026-12-14
-updated: 2026-12-14
+updated: 2026-12-23
+leave_alone:
+  - "The game's seeded random numbers. Burst chances use the ordinary Math.random, so particles cannot be part of a state that must replay exactly."
+  - "Particles that are still alive when emission ends. They play out their remaining life before the system is removed."
 ---
 
 ## Inputs and assumptions

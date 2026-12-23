@@ -54,7 +54,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The camera. Its position is read for each draw, and any idle sway is added to a copy."
+  - "The layer images while scrolling. Movement only changes the offset at which each finished image is repeated."
 ---
 
 ## Inputs and assumptions

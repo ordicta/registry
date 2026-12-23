@@ -1,0 +1,14 @@
+id: scrolling-shooter
+title: Scrolling shooter
+summary: A 2D shoot-'em-up with a layered moving backdrop, enemies that arrive in formation, dense but survivable bullet patterns, hits that land with weight, controls that work on a phone, and runs that can be replayed.
+cards: [tooling.fixed-timestep, gameplay.touch-controls-edge-latch, rendering.seamless-parallax-backdrop-layers, gameplay.enemy-formations-on-timed-paths, gameplay.bullet-pattern-emitter, physics.spatial-hash-grid, gameplay.hit-stop-and-screen-shake, rendering.particle-system-emitters, gameplay.seeded-replay-and-ghost]
+order_of_work:
+  - Run the game in fixed steps from the start. Enemy paths, bullet timers, hit pauses and replays all count on every step being the same length.
+  - Get the ship moving from one set of actions fed by touch, keys and gamepad. Tell the controls each time the game steps, so a quick tap on the bomb button is not lost between two steps.
+  - Put the layered backdrop behind the ship and draw it first. It only reads the camera, so it can be tuned at any time. The generated layers repeat sideways, so a game that scrolls upwards needs them built to repeat vertically instead.
+  - Bring enemies in as groups whose position depends only on their age. Settle early whether an enemy that flies off the screen still counts towards the group bonus. In the cited code it does not, and the bonus needs every member shot down.
+  - Give the enemies bullet patterns once their paths are right, because each burst starts from where the enemy is at that moment. Keep the hit circle smaller than the drawn bullet. The safe-gap check tests one pattern at a time, so crossfire from several enemies still has to be played.
+  - Add the grid when the player's shots and the enemies are both numerous. Enemy bullets against one ship need only a distance test each, made along the path covered in the step so fast bullets cannot jump past.
+  - Add hit pauses and shake after hits are reported once each. Save the long pause for losing a life or felling a boss, since a stream of small kills would otherwise make the game stutter. Nothing in the world moves during a pause, bullets included.
+  - Use particles for sparks and explosions only. The cited system rolls burst chances with ordinary unseeded random numbers, so bullets that can hurt the player belong in the pattern step and particles stay out of the saved state.
+  - Finish with replays, which show whether the earlier steps are repeatable. Seed the jitter in paths and bullets, record input on every step, and treat steps skipped by a hit pause the same way when recording and when playing back.

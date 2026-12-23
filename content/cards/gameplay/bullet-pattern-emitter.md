@@ -63,7 +63,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The player's position and hit circle, which are read through a callback and never written."
+  - "Lives, damage and brief invulnerability. The module asks whether the player can be hit, reports the hit, and leaves the outcome to the game."
 ---
 
 ## Inputs and assumptions
