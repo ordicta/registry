@@ -1661,7 +1661,8 @@
    "definition": "A grid of small images (tiles) used to build 2D levels.",
    "related": [
     "autotiling",
-    "tileset"
+    "tileset",
+    "seam"
    ],
    "cards": [
     "rendering.cached-tile-layer-redraw",
@@ -3754,11 +3755,30 @@
    "definition": "A texture that packs many smaller images together so they can share one material.",
    "related": [
     "sprite-sheet",
-    "batching"
+    "batching",
+    "seam"
    ],
    "cards": [
     "tooling.rectangle-packing"
    ]
+  },
+  {
+   "id": "seam",
+   "term": "Seam",
+   "category": "rendering",
+   "definition": "A visible line or slit where two tiles, terrain pieces or meshes should join. Common causes are edges that miss whole pixels, colour picked up from a neighbouring image, and pieces with different levels of detail.",
+   "related": [
+    "tilemap",
+    "texture-atlas",
+    "lod",
+    "transvoxel"
+   ],
+   "cards": [
+    "terrain.cdlod-quadtree",
+    "procedural.transvoxel",
+    "tooling.rectangle-packing"
+   ],
+   "concept": "look.gaps-and-seams"
   },
   {
    "id": "pixel-art",
@@ -3814,7 +3834,8 @@
     "terrain-rendering",
     "voxel-lod",
     "distant-detail",
-    "view-distance-cost"
+    "view-distance-cost",
+    "seam"
    ],
    "cards": [
     "rendering.instanced-lod-selection",
@@ -9933,7 +9954,8 @@
    ],
    "cards": [
     "ai.orca-collision-avoidance"
-   ]
+   ],
+   "concept": "behaviour.overlapping-crowd"
   },
   {
    "id": "perception",
@@ -10301,7 +10323,8 @@
    "definition": "A way of joining marching cubes meshes at different levels of detail without cracks.",
    "related": [
     "marching-cubes",
-    "voxel-lod"
+    "voxel-lod",
+    "seam"
    ],
    "cards": [
     "procedural.transvoxel"

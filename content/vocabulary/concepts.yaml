@@ -847,3 +847,46 @@ concepts:
     cards: [networking.ticket-matchmaker, gameplay.team-skill-ratings, gameplay.glicko-2-skill-ratings, tooling.headless-balance-bots]
     competing: If the ratings were close and one side still wins easily, the game may turn a small early lead into a certain win, or one map side or character may be too strong. Better matchmaking cannot fix either.
     check: Log the predicted chance, the wait and the score of each match, then group matches by predicted chance. If the uneven games were predicted, narrow the search or slow the widening. If the predictions are wrong, fix the ratings. If they are right on average but even matches still end in routs, look at how the game treats an early lead.
+
+  - id: look.gaps-and-seams
+    label: Gaps and lines between pieces
+    kind: look
+    meaning: Thin lines or slits where two tiles, terrain pieces or blocks should join. In 2D the usual causes are tiles landing between screen pixels, or a tile's edge picking up colour from its neighbour in the tile sheet. In 3D the usual cause is two pieces with different amounts of detail whose edges do not follow the same line.
+    phrases: ["there are thin lines between my tiles", "I can see gaps in the floor when the camera moves", "cracks open up between terrain chunks", "the sky shows through slits in the ground", "a coloured line flashes along the edge of a tile", "you can see where two pieces of land join", "seams appear when I zoom the map", "holes along the border of a detailed area"]
+    terms: { strong: [seam, seams, gap, gaps, crack, cracks, slit, slits, bleeding, tile, tiles, tilemap], weak: [line, lines, between, thin, chunk, chunks, border, borders, edge, edges, join, joins, hole, holes, terrain, ground, floor, map, patch, patches, block, blocks, sky, zoom, camera, coloured, neighbour, visible, tileset, atlas, planet, meet] }
+    not: ["the same tile repeats across the floor", "the gap is too wide to jump", "enemies slip through gaps in the wall", "blood and bleeding effects", "add cracks to old stone", "there is a gap of silence between tracks", "which tile should go next to this one"]
+    opposites: ["one unbroken surface", "a grid drawn on purpose, with even lines"]
+    controls:
+      - { name: camera and tile rounding, unit: "screen pixels", range: "whole numbers", effect: "Round the final camera position and zoom so tile edges land on whole pixels. Neighbours then share an edge exactly." }
+      - { name: tile border, unit: "pixels copied outward per side", range: "1 or 2 without smaller copies; more with them", effect: "Repeats each tile's edge pixels around it in the sheet, so a slightly misplaced read finds the same colour." }
+      - { name: smaller texture copies, unit: "levels used", effect: "Each level halves the border. Use fewer levels, or a wider border, when lines appear only from far away." }
+      - { name: detail step between neighbours, unit: levels, range: "1 at most", effect: "Joining methods for terrain and voxels are built for one step. A jump of two leaves holes they cannot close." }
+      - { name: skirt depth, unit: metres, effect: "Hangs a strip of ground down from each piece's edge to hide slits. It must be deeper than the largest mismatch." }
+    constraints: ["Work out shared edges from one formula or one stored value. Two pieces that each compute the edge their own way will differ slightly.", "Keep neighbour data in the border of each voxel chunk before building its mesh.", "Overlapping tiles a little hides a gap, but shows as a darker or brighter line on see-through tiles."]
+    examples: ["A 16 pixel tile at 1.3 times zoom is 20.8 pixels wide, so its edges fall at a different fraction of a pixel each time.", "A 4 pixel border is only 1 pixel wide in the quarter-size copy of the sheet.", "A coarse edge runs straight from 10 m to 14 m, so its middle is at 12 m. If the detailed side has a point at 13 m there, a 1 m slit opens."]
+    failure_signs: ["Lines come and go as the camera moves or zooms, and vanish at whole-number zoom.", "The line has the colour of another tile in the sheet.", "Slits follow the boundary between near and far detail and move with the camera."]
+    cards: [rendering.integer-pixel-scaling, rendering.cached-tile-layer-redraw, tooling.rectangle-packing, terrain.cdlod-quadtree, procedural.transvoxel, terrain.cube-sphere-planet-patches, voxels.binary-greedy-meshing]
+    gap: No card covers copying tile edges outward or building skirts step by step. The packing card covers leaving room between images, and the terrain cards cover joining levels of detail.
+    competing: If the pieces meet exactly but the light changes across the join, the fault is in the surface directions, not the shape. Work those out from the shared height function or from overlapping border points.
+    check: Fill every piece with one plain colour and make the background bright pink. If pink shows, there is a real gap, so fix positions or the join between detail levels. If the lines vanish, the tile image was being read past its edge, so add a border. If the join shows only once lighting is on, compare the surface directions on both sides.
+
+  - id: behaviour.overlapping-crowd
+    label: Characters bunching into one blob
+    kind: behaviour
+    meaning: A group walks into the same spot until its members stand inside each other, or jostles there without settling. Each one follows a sensible route to the same point, and nothing makes them keep their distance or tells them that the place is already full.
+    phrases: ["enemies overlap into one blob", "my units all stand on the same spot", "zombies stack inside each other", "the soldiers clump together when they arrive", "the crowd jostles forever and never settles", "ten monsters look like one because they bunch up", "units push each other around the rally point", "followers walk through one another"]
+    terms: { strong: [overlap, overlaps, overlapping, blob, clump, clumps, clumping, bunch, bunched, bunching, jostle, jostling, crowding], weak: [crowd, crowds, enemy, enemies, unit, units, zombies, monsters, soldiers, villagers, followers, group, swarm, horde, stack, stacked, stacking, together, inside, each, other, another, same, spot, point, stand, arrive, settle, push, pushing, through, space, apart, separate, pile, piled, piles, merge, merged, mass, top] }
+    not: ["sounds overlap and turn to noise", "text overlaps the button", "stacked crates wobble and fall", "the windows overlap on screen", "critical hits come in clumps", "enemies are hard to tell apart from the background", "grass grows in clumps"]
+    opposites: ["a loose ring with everyone visible", "tight ranks that hold their shape"]
+    controls:
+      - { name: personal radius, unit: metres, effect: "The space each character claims. Match it to the body's width; larger values make a looser crowd that needs wider doors." }
+      - { name: separation strength, unit: "share of the steering limit", effect: "How firmly close neighbours push apart. Too weak and bodies merge; too strong and the group trembles." }
+      - { name: look-ahead time, unit: seconds, effect: "For avoidance that predicts collisions. Short means late, sharp swerves; long makes characters give way early." }
+      - { name: arrival radius, unit: metres, effect: "How near counts as arrived. Grow it with the size of the group, or the last ones push forever." }
+      - { name: places around the target, unit: "count", effect: "Gives each character its own spot in a ring or formation, so they never want the same point." }
+    constraints: ["Look up neighbours through a grid. Checking every pair among 1,000 characters is 499,500 checks a step.", "Read everyone's old positions, then write the new ones, so the result does not depend on who moves first.", "Keep the pushing from moving a character through a wall or off the walkable area.", "Handle two characters at exactly the same point; there is no direction to push, so pick one by a fixed rule."]
+    examples: ["Forty characters of 0.5 m radius, packed to about 80% of the floor, fill a circle about 3.5 m in radius. An arrival radius of 1 m can never hold them.", "Two avoiding characters who meet exactly head-on can stop face to face; a tiny sideways offset lets them pass."]
+    failure_signs: ["A group of ten looks like two or three from the game camera.", "Characters at the target keep a walking animation while going nowhere.", "One area attack hits the whole group every time."]
+    cards: [ai.orca-collision-avoidance, ai.steering-behaviours, ai.boids-flocking, physics.spatial-hash-grid, ai.flow-field-pathfinding, gameplay.horde-survival-auto-weapons]
+    competing: If they jam at a door rather than at the target, the route is too narrow for the group, and no amount of pushing apart will help. If they are spaced well but still read as one mass, the outlines are the problem; see Silhouette.
+    check: Draw each character's circle and its target point, then send twenty to one place. If the circles overlap on the way, add separation or avoidance. If they overlap only at the end, give them separate places or a larger arrival radius. If the circles never touch but the models do, the radius is smaller than the body.

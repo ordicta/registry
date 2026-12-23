@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: feature
+  title: "Two new vocabulary concepts: gaps between pieces, and crowds that merge into a blob"
+  detail: "Saying that thin lines show between tiles, or that cracks open between terrain chunks, now leads to the settings behind it: whole-pixel positions, a copied border around each tile, and one step of detail at most between neighbours. A test with plain colours on a pink background tells a real gap from a tile image read past its edge. Saying that enemies overlap into one blob leads to personal space, look-ahead time, an arrival radius that grows with the group, and separate places around the target. The first entry says plainly that no card covers copied tile borders or terrain skirts step by step yet. The glossary gains the term seam, and its entry for local avoidance links to the crowd concept."
+  cards: [rendering.integer-pixel-scaling, rendering.cached-tile-layer-redraw, tooling.rectangle-packing, terrain.cdlod-quadtree, procedural.transvoxel, terrain.cube-sphere-planet-patches, voxels.binary-greedy-meshing, ai.orca-collision-avoidance, ai.steering-behaviours, ai.boids-flocking, physics.spatial-hash-grid, ai.flow-field-pathfinding, gameplay.horde-survival-auto-weapons]
+- date: 2026-12-23
   kind: cards
   title: "New card: Rising chance, for luck that feels fair"
   detail: "How to end long droughts without changing the odds, read from Go, JavaScript and Rust versions. Each miss raises the next chance by a small step and a win resets it. At a listed 5%, players who see nothing in 60 tries fall from about 1 in 22 to 1 in 1,900. The card shows where it goes wrong: clearing the count every fight lowers the real rate, using the listed chance as the step nearly doubles a 25% chance, and one library's table makes a 0.1% drop three times too common. The vocabulary entry on luck that feels rigged now links to it."
