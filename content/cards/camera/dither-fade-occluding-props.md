@@ -55,7 +55,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "Collision and line of sight. Fading changes how a prop is drawn, and the prop stays solid."
+  - "The camera's position, which is settled before the fade is worked out."
 ---
 
 ## Inputs and assumptions

@@ -83,7 +83,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The navmesh. The corridor stores references to its polygons and queries it, but never edits it."
+  - "The choice of goal. The corridor follows a target it is given and does not decide where the agent should go."
 ---
 
 ## Inputs and assumptions

@@ -228,7 +228,10 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: blueprintbin-pointers
-updated: 2026-12-14
+updated: 2026-12-23
+leave_alone:
+  - "The map. Sound costs are looked up from the tiles, and working out a volume does not change them."
+  - "The noise value of the player's action, which hearing scales by distance and breed but does not set."
 ---
 
 ## Inputs and assumptions

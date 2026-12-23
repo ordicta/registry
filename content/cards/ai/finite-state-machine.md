@@ -105,7 +105,10 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-14
+updated: 2026-12-23
+leave_alone:
+  - "The owner's data. The machine hands the owner to each hook and does not read or change its data itself."
+  - "The order of a change: exit the old state, then enter the new one. Set-up and clean-up code relies on it."
 ---
 
 ## Inputs and assumptions

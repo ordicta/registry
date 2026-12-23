@@ -1,0 +1,14 @@
+id: stealth-guards
+title: Stealth guards that see, hear and search
+summary: Guards that walk a patrol, notice the player by sight and sound, go to look, raise the alarm and give up again, with the music and camera support a sneaking game needs.
+cards: [ai.navmesh-building, ai.navmesh-pathfinding, ai.navmesh-path-corridor, ai.steering-behaviours, ai.stealth-vision-cones, ai.monster-senses, ai.finite-state-machine, audio.adaptive-music-as-code, camera.dither-fade-occluding-props]
+order_of_work:
+  - Build the navmesh from the level, using the guard's radius and climb height. Check that every doorway on a patrol route survived, because cells that are too large close narrow gaps.
+  - Find a route between two patrol points and draw it. The same query later takes a guard to a noise, to the last place the player was seen and back to the post.
+  - Keep each route as a corridor, so a guard who is nudged off the line carries on without a full new search. Plan again when the goal jumps somewhere else, such as from a patrol point to a noise.
+  - Move the guard with steering, using arrive at the last corner so it stops at its post. Pass the steered position through the corridor and use the position it returns, since steering alone knows nothing about walls.
+  - Add sight next. The cited module walks its own guards in straight lines, so give it each guard's position from the steps above and let it handle only looking and suspicion. It draws the cone at full range even when cover shortens what the guard can see, so show the player when cover is working.
+  - Add hearing with a path cost, so walls and closed doors muffle a noise. The cited sight module has its own noise call, but that one uses a plain radius and passes through walls. The hearing card's alertness is counted in turns, so rescale it for real time and feed it into the same suspicion meter instead of keeping two.
+  - Give each guard state its behaviour with the state machine. Let the suspicion meter alone decide when the state changes, and have the machine follow it. Going back to the previous state remembers only one step, so return to patrol by name after a search.
+  - Tie the music to the highest state among the guards. Layers change on a musical boundary, which can be a moment late, so play a separate sound straight away when a guard spots the player.
+  - Fade walls and pillars that hide the player from a third-person camera. This only changes the picture. A faded pillar must still block the guards' sight, or the player loses cover they can see they are behind.

@@ -63,7 +63,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: game-dna-2026-12-15
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The walls, cover and player position, which are only read to work out what a guard can see."
+  - "What an alert leads to. The module reports state changes and calls for help, and the game decides the consequences."
 ---
 
 ## Inputs and assumptions

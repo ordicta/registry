@@ -136,7 +136,10 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-14
+updated: 2026-12-23
+leave_alone:
+  - "Route planning. Steering heads for the points it is given and does not find a way round walls."
+  - "The order of the behaviours. Forces are added in that order until the force limit is used up, so reordering changes which one wins."
 ---
 
 ## Inputs and assumptions
