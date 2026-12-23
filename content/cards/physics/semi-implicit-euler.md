@@ -80,6 +80,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-15
+leave_alone:
+  - "Contact and joint solving, which runs between the velocity update and the position update."
+  - "The step length. The integrator is handed a fixed sub-step and must not stretch it to match the frame."
+  - "Mass and inertia, which it only reads. Bodies with no inverse mass get no gravity."
 ---
 
 ## Inputs and assumptions

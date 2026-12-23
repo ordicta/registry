@@ -76,6 +76,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-15
+leave_alone:
+  - "The impulse calculation for each contact. Colouring changes only the order and grouping."
+  - "Static and kinematic bodies, which the solver never writes to from any thread."
+  - "Islands and sleeping, which are tracked separately from colours."
 ---
 
 ## Inputs and assumptions

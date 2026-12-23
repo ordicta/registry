@@ -58,7 +58,7 @@
   title: "Make things collide, stack and bend"
   summary: "Broad phase, exact contact tests, solvers and soft constraints."
   cards: [physics.spatial-hash-grid, physics.sweep-and-prune, physics.dynamic-aabb-tree, physics.gjk-closest-point, physics.separating-axis-test, physics.time-of-impact, physics.contact-solver, physics.xpbd-distance-constraints, physics.mesh-fracture, physics.sph-particle-fluid, physics.traffic-collision-handoff, physics.wave-probe-buoyancy, gameplay.plate-armour-penetration, physics.cross-platform-deterministic-math, physics.physics-worker-transfer-buffers]
-  packs: []
+  packs: [rigid-body-engine]
 - id: controls-that-feel-good
   title: "Make a character or vehicle nice to control"
   summary: "Movement that does not stick to walls, cars that grip and cameras that cooperate."

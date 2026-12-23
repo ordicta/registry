@@ -108,6 +108,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Body positions and velocities. The query returns a fraction of the step, and the caller moves the body."
+  - "Collision response such as bouncing and friction, which stays with the contact solver."
+  - "Pairs that already overlap at the start of the step, which ordinary contacts handle."
 ---
 
 ## Inputs and assumptions

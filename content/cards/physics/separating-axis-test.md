@@ -78,6 +78,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Both polygons and their transforms. The test reads them and returns a manifold."
+  - "Body velocities and any push apart. The solver decides how to respond to the contact."
+  - "The broad phase, which has already chosen the pair."
 ---
 
 ## Inputs and assumptions

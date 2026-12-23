@@ -145,6 +145,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Contact and joint solving. Sleeping only chooses which groups are handed to the solver."
+  - "The position and rotation of a sleeping body, which stay exactly as they were when it stopped."
+  - "Static bodies, which belong to no island and never join two groups together."
 ---
 
 ## Inputs and assumptions

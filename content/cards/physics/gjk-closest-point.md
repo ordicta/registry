@@ -37,6 +37,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "Both shapes, which it reads only by asking for their furthest point in a direction."
+  - "Penetration depth. For overlapping shapes it reports the overlap, and another method has to measure how deep it is."
 ---
 
 ## Inputs and assumptions

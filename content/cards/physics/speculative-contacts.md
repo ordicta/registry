@@ -100,6 +100,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-15
+leave_alone:
+  - "The rule that a contact can only push. The accumulated normal impulse still never goes below zero."
+  - "Friction, which stays limited by the accumulated normal impulse."
+  - "Game events. A point that was never pressed has a gap and no impulse, so it is not a hit."
 ---
 
 ## Inputs and assumptions

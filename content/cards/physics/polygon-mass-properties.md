@@ -87,6 +87,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-15
+leave_alone:
+  - "Shape vertices, winding and density. The integration reads them and returns mass, centre and inertia."
+  - "The body's position and rotation. Recomputing the centre of mass moves the balance point, never the shapes themselves."
+  - "Static and kinematic bodies, whose inverse mass and inverse inertia stay zero."
 ---
 
 ## Inputs and assumptions
