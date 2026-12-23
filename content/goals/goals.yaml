@@ -34,6 +34,11 @@
   summary: "Shadows, bounced light, ambient occlusion and many lights at once."
   cards: [rendering.cascaded-shadow-maps, rendering.clustered-light-culling, lighting.ddgi-probes, lighting.voxel-cone-tracing, lighting.restir, rendering.screen-space-ambient-occlusion, rendering.screen-space-reflections, rendering.pbr-brdf, lighting.radiance-cascades, rendering.reflection-denoising]
   packs: [lighting-at-scale]
+- id: shadows
+  title: "Give the game shadows that look right"
+  summary: "Shadows for the sun, for lamps and for 2D scenes: get a stable shadow map, clear the stripes without making objects float, choose one way to soften the edges, then put back the small dark line where things touch the ground."
+  cards: [rendering.cascaded-shadow-maps, rendering.shadow-bias-normal-offset, rendering.point-light-cube-shadows, rendering.percentage-closer-soft-shadows, rendering.variance-shadow-maps, rendering.screen-space-contact-shadows, lighting.accumulative-soft-shadow-plane, lighting.dynamic-2d-lights-soft-shadows]
+  packs: [lighting-at-scale]
 - id: image-quality
   title: "Make the final image clean and sharp"
   summary: "Anti-aliasing, upscaling, tone mapping and post effects."

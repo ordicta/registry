@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New goal: Give the game shadows that look right"
+  detail: "Eight shadow cards now sit under one goal, seven of which no goal or pack covered before. It starts with cascaded maps for the sun and the bias settings that clear striped self-shadowing, then adds cube maps for lamps and torches. For soft edges a game normally picks one of two: a blur that widens with distance from the caster, or a cheap even blur that can leak light where casters overlap. Contact shadows come after that, because they restore the fine detail that bias removes. The last two cards stand apart: a soft ground shadow for scenes that mostly hold still, and wall shadows for 2D games."
+  cards: [rendering.cascaded-shadow-maps, rendering.shadow-bias-normal-offset, rendering.point-light-cube-shadows, rendering.percentage-closer-soft-shadows, rendering.variance-shadow-maps, rendering.screen-space-contact-shadows, lighting.accumulative-soft-shadow-plane, lighting.dynamic-2d-lights-soft-shadows]
+- date: 2026-12-23
+  kind: feature
   title: "New vetted skill: Phaser 4 lighting, from the Phaser team"
   detail: "The skills list now has the official Phaser lighting skill, pinned to a reviewed commit. It covers lit sprites and tile maps, normal maps, torch and flashlight cones, self-shadowing and cheap glows, with the traps that leave a scene black. The entry records which claims were compared with the engine source, and one thing the skill leaves out: walls do not block these lights, so a game that needs wall shadows must add them. It is linked from two cards."
   cards: [rendering.normal-mapped-sprite-lighting, lighting.dynamic-2d-lights-soft-shadows]
