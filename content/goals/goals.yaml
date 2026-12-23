@@ -83,7 +83,7 @@
   title: "Make online play feel instant"
   summary: "Reliable messages over UDP, prediction, interpolation and rollback."
   cards: [networking.reliable-udp, networking.client-side-prediction, networking.snapshot-interpolation, networking.rollback, tooling.fixed-timestep, networking.deterministic-lockstep, networking.lag-compensation, networking.interest-management, networking.state-replication, physics.cross-platform-deterministic-math, networking.webrtc-mesh-signalling, networking.ticket-matchmaker, networking.token-routed-udp-relay]
-  packs: [multiplayer-core, rollback-versus, authoritative-server, rts-lockstep]
+  packs: [multiplayer-core, rollback-versus, authoritative-server, rts-lockstep, ranked-play]
 - id: sound
   title: "Add sound and music that react to play"
   summary: "Scheduling on the audio clock, mixing graphs and 3D sound."

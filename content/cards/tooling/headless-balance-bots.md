@@ -79,6 +79,10 @@ provenance:
   review: unreviewed
   seed: blueprintbin-pointers
 updated: 2026-12-14
+leave_alone:
+  - "The game's rules, costs and wave lists. A bot acts through the world's own build, upgrade and cast calls, and only reports."
+  - "Drawing and sound. A run builds and steps the game world without them."
+  - "The fixed time step. Bots decide every half second of game time and never change how the world advances."
 ---
 
 ## Inputs and assumptions

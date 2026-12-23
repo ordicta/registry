@@ -96,6 +96,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-15
+leave_alone:
+  - "Both machines' clocks. The client keeps an estimate of the difference and never sets either one."
+  - "Slow motion and pausing. Pings use unscaled time, so changing the game's speed must not affect them."
+  - "The reliable message channel. Pings and replies use the unreliable one."
 ---
 
 ## Inputs and assumptions
