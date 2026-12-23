@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: cards
+  title: "New card: Skill ratings for team games and free-for-alls"
+  detail: "How to rate each player when only the team's result is known, read from the TypeScript and Python versions of OpenSkill. It reads the finishing order as a series of picks and gives most of the change to the players it knows least about. A port of the method matches the project's own expected values. It also showed what to watch for: friends who never play apart share one rating, a favourite can win and still slip down the leaderboard, and nearly equal contribution weights are stretched until one teammate gains twice as much as the other."
+  cards: [gameplay.team-skill-ratings]
+- date: 2026-12-23
   kind: feature
   title: "New pack: Materials lit by their surroundings"
   detail: "Eight cards now have an order of work and a setup prompt for surfaces that respond to lamps, sky and the room around them: the shading function, lamp falloff, tangents, layered normal maps, steadier highlights, soft surrounding light, blurred reflections and room probes. The order covers where the parts meet. The roughness that is widened to stop sparkling has to reach the reflections as well as the lamps. The nine-number soft light needs dividing by pi, while the diffuse map from the Khronos sampler already includes that step. The Khronos and Godot sources turn roughness into blur by different rules, so filtering and reading have to agree. Two checks in an all-white room, one with a matte ball and one with a metal ball, catch most mistakes. All eight cards gain leave-alone lines, written after reading their source code, and none of them was in a pack before. The goal for realistic lighting now links to the pack."

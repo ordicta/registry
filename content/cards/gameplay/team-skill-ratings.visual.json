@@ -1,0 +1,36 @@
+{
+  "id": "gameplay.team-skill-ratings",
+  "generator": "content/cards/gameplay/team-skill-ratings.visual.ts",
+  "generator_sha256": "12e7fdb6f49c5bc8330a9678a9cfb999c8d9cc3cda08dc443761f8cb2b325b97",
+  "seed": 3,
+  "params": {
+    "players": 60,
+    "teamSize": 3,
+    "gamesPerPlayer": 160,
+    "beta": 4.1667,
+    "tau": 0.0833,
+    "luck": 9
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Left, a chart of four players' skill ratings over 160 three-against-three games, each inside a shaded band one uncertainty wide on either side, with a dashed line for each hidden true skill. A strong solo player climbs from 25 to a little above their dashed line and a weak solo player falls to near theirs. Two friends who always queue together have dashed lines far apart, yet share one rating line that settles between them. Right, a scatter of rated against true skill for all 60 players: most dots lie close to the diagonal, and the two friends sit level with each other, one above it and one below.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "team-skill-ratings.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 76008
+  },
+  "thumb": {
+    "file": "team-skill-ratings.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 25836
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}
