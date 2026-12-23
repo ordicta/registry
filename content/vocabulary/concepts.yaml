@@ -616,7 +616,7 @@ concepts:
     constraints: ["Protect speech and warnings from being dropped; choosing by loudness alone favours filler.", "Turning down the master volume stops the crackle but leaves the clutter, so limit and rank the sounds first.", "Fade a sound that is dropped or brought back over a few milliseconds; a hard cut clicks."]
     examples: ["Eight copies of one gunshot started on the same sample add up to eight times the wave height, about 18 dB louder than one.", "Speech plays through its own group, and effects and music dip while a line is spoken."]
     failure_signs: ["The output meter sits at its maximum during fights.", "The count of mixed sounds is stuck at its limit.", "Players miss a warning in a fight that they always notice in a quiet scene."]
-    cards: [audio.virtual-voices, audio.node-graph-mixing, audio.distance-attenuation-doppler, audio.biquad-filters]
+    cards: [audio.virtual-voices, audio.sidechain-ducking, audio.node-graph-mixing, audio.distance-attenuation-doppler, audio.biquad-filters]
     competing: Crackle at a moderate volume is often the audio thread running out of time, not overload. Work that waits, such as memory allocation or locks in the audio callback, causes the same noise.
     check: Replay the same busy fight with the master volume at a quarter, applied before the output. If the crackle goes, the levels were too high. If it stays, look at the time the audio callback takes. Then mute groups one at a time to find which one hides the important sound.
 

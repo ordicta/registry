@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: cards
+  title: "New card: Sidechain ducking"
+  detail: "How to make music step back while someone speaks and return afterwards, read from the compressor in Godot 4.8 and the one in the Kira audio library. It covers measuring speech, choosing a depth, and setting the release so the music does not jump up between words. It also records behaviour in Godot that is easy to miss: the reduction is about twice what the ratio suggests, attack is set in microseconds, and the order of the buses decides whether muted speech still lowers the music. The vocabulary entry for crowded mixes links to it."
+  cards: [audio.sidechain-ducking]
+- date: 2026-12-23
   kind: feature
   title: "New pack: Scrolling shooter"
   detail: "Nine cards for building a 2D shoot-'em-up now have an order of work and a setup prompt: fixed steps, touch controls, a layered backdrop, enemy formations, bullet patterns, a collision grid, hit pauses, particles and replays. The order covers where these parts meet, such as testing a bullet along the path it covered, keeping unseeded particles out of a replay, and what an escaped enemy does to a formation bonus. Six cards that no pack grouped before gain leave-alone lines, written after reading their source code."

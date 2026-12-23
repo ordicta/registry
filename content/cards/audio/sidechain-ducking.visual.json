@@ -1,0 +1,37 @@
+{
+  "id": "audio.sidechain-ducking",
+  "generator": "content/cards/audio/sidechain-ducking.visual.ts",
+  "generator_sha256": "bd6c1e598f92bd2a6d6dc0214c9a753f13669a0c304bf0139c05467b342373ad",
+  "seed": 11,
+  "params": {
+    "sampleRate": 8000,
+    "seconds": 8,
+    "thresholdDb": -30,
+    "ratio": 4,
+    "attackMs": 20,
+    "slowReleaseMs": 600,
+    "fastReleaseMs": 80
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Three stacked strips sharing one time axis. The top strip shows two spoken phrases as clusters of short bursts with silence before, between and after. The middle strip shows a music waveform: a faint outline marks its original size, and the solid shape inside shrinks during each phrase and swells back afterwards. The bottom strip plots how far the music is turned down. A slow-release curve drops once per phrase and recovers gently, while a fast-release curve jumps up and down between words.",
+  "domain": "audio",
+  "hero": {
+    "file": "sidechain-ducking.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 75944
+  },
+  "thumb": {
+    "file": "sidechain-ducking.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 26784
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}
