@@ -639,3 +639,43 @@ concepts:
     cards: [gameplay.stick-dead-zones, gameplay.one-euro-filter]
     competing: Aim that is steady but arrives late is a delay, not a stick setting; look at smoothing and frame timing. Wobble from motion sensors or hand tracking needs a filter rather than a dead zone.
     check: Show the raw stick position and the processed output side by side. If the raw value moves at rest, the dead zone is too small or the stick is worn. If raw is still but the output jumps when the thumb starts to move, the rescale is missing. If both are smooth, change the curve or the turn speed.
+
+  - id: look.uneven-pixels
+    label: Pixel art that is blurry, uneven or shimmering
+    kind: look
+    meaning: Pixel art should show every drawn pixel as a sharp square of the same size. It goes wrong when the picture is enlarged by a fraction, smoothed while it is enlarged, or drawn at positions that fall between pixels, so squares blur, differ in width or ripple as the view moves.
+    phrases: ["my pixel art looks blurry", "some pixels are wider than others", "sprites shimmer when the camera moves", "the pixel art wobbles while scrolling", "pixels change size when I resize the window", "my sprites look smudged when scaled up", "pixel art is crisp on my monitor but soft on a laptop"]
+    terms: { strong: [pixel, pixels, pixelart, pixelated, sprite, sprites], weak: [art, blurry, soft, smudged, crisp, sharp, uneven, size, sizes, wide, wider, shimmer, shimmers, wobble, wobbles, ripple, scroll, scrolling, scale, scaled, scaling, resize, stretched, window, retro, resolution, different] }
+    not: ["stair steps on the edges of 3D models", "too many pixels to draw each frame", "sprites draw in the wrong order"]
+    opposites: ["every pixel an equal, sharp square", "smooth high-resolution art with no visible pixels"]
+    controls:
+      - { name: enlargement, unit: "screen pixels per drawn pixel", range: "whole numbers", effect: "A whole number keeps all squares equal. At 4.27, some drawn pixels cover 4 screen pixels and others 5." }
+      - { name: texture filtering, unit: "nearest or smooth", range: "nearest for whole-number enlargement", effect: "Nearest copies one colour and stays sharp. Smooth filtering mixes neighbours and blurs the squares." }
+      - { name: position rounding, unit: "drawn pixels", range: "whole pixels when drawing", effect: "Rounding where the camera and sprites are drawn stops the art from landing between pixels." }
+      - { name: canvas size, unit: "drawn pixels", effect: "Choose one that divides evenly into common screens. 320 by 180 fits 1920 by 1080 exactly 6 times." }
+    constraints: ["Count in real device pixels. On a high-density screen, a whole number in page or window units may not be a whole number on the display.", "Round only the drawn position and keep the exact position for movement, or slow movement stalls.", "Draw all art at one pixel size; rotating or scaling a single sprite breaks the shared grid.", "Accept a border around the picture when the window is not an exact multiple, or show more of the level."]
+    examples: ["A 320 by 180 game in a 1366 by 768 window is drawn 4 times larger, at 1280 by 720, with a border.", "The game is drawn to a small canvas first, and only that finished picture is enlarged."]
+    failure_signs: ["In a zoomed screenshot, a one-pixel checkerboard has columns of two different widths.", "The picture is sharp at one window size and wrong at the next.", "Sprites are steady while the camera is still and ripple only when it moves slowly."]
+    cards: [rendering.integer-pixel-scaling, rendering.pixel-bitmap-font, camera.platformer-camera]
+    competing: A sprite that jumps back and forth by a whole pixel against the background is a rounding mismatch, often because the camera and the sprite are rounded separately or updated at different times. For uneven movement of the whole picture, see Stutter.
+    check: Show a one-pixel checkerboard and zoom into a screenshot with the camera still. Grey or blended squares mean smoothing is on; squares of two widths mean the enlargement is a fraction. If the still picture is perfect, move the camera slowly; trouble that appears only then comes from positions between pixels.
+
+  - id: look.transparency-order
+    label: See-through things drawn in the wrong order
+    kind: look
+    meaning: Glass, smoke, leaves or water appear in front of things that are nearer, or vanish behind one another. Blending a see-through surface needs whatever is behind it to be drawn first, and engines usually sort whole objects by one point each, which fails when objects are large, overlap or cross.
+    phrases: ["the glass shows in front of objects that are closer", "transparent objects draw in the wrong order", "smoke disappears behind the window", "I can see the back of the model through the front", "leaves vanish behind other leaves", "transparent things pop in front of each other when I turn the camera", "water hides the particles behind it"]
+    terms: { strong: [transparent, transparency, translucent, translucency, glass, alpha, opacity], weak: [order, sort, sorting, sorted, front, behind, wrong, draw, draws, drawn, window, windows, smoke, leaf, leaves, hair, vanish, vanishes, disappear, disappears, through, closer, overlap, particles, pop, back] }
+    not: ["the window loses focus", "the glass should shatter", "the water does not look transparent enough", "enemies see me through glass"]
+    opposites: ["layers that stack the same way from every angle", "everything solid, with nothing showing through"]
+    controls:
+      - { name: transparency mode, unit: "solid, cut-out or blended", effect: "Solid and cut-out surfaces write depth, so the graphics card orders them by itself. Only blended ones depend on drawing order." }
+      - { name: cut-out threshold, unit: "alpha from 0 to 1", range: "often 0.5", effect: "Pixels below it are dropped and the rest are solid. Suits leaves and fences, not smoke or tinted glass." }
+      - { name: sorting point, unit: "metres of offset", effect: "Moves the point used to rank an object by distance, which settles a pair that is always sorted the wrong way." }
+      - { name: depth writing, unit: "on or off", range: "usually off for blended surfaces", effect: "When a blended surface writes depth, anything behind it that is drawn later is missing." }
+    constraints: ["Draw solid things first, then blended ones from far to near.", "Split a large see-through mesh into parts that can be sorted, because one point cannot rank a mesh that surrounds or crosses another.", "Do not mark a whole model as blended because one small part is see-through; give that part its own material.", "Order-free blending gets coverage right but only estimates the colour mix, so check it with strongly coloured layers."]
+    examples: ["Two half-opaque panes, red in front of blue: the right order gives half red and a quarter blue, and the wrong order swaps them.", "A tree uses cut-out leaves, while the smoke beside it stays blended and sorted."]
+    failure_signs: ["The fault flips suddenly as the camera moves past a certain angle.", "Making the material solid cures it at once.", "Parts of one model show through its own front."]
+    cards: [rendering.weighted-blended-oit, rendering.hashed-alpha-testing, rendering.draw-call-sort-keys]
+    competing: Solid surfaces that flash through each other are short of depth precision; see Surfaces flickering through each other. A hard line where smoke meets the floor is not an ordering fault either; it needs a soft fade near the surface.
+    check: Make the suspect materials solid. If the order becomes right, it was a blending fault. Return them to blended with depth writing off. If missing objects come back, depth writing was hiding them; if the order still flips as you circle the scene, sorting is at fault.

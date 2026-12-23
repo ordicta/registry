@@ -3614,7 +3614,8 @@
    ],
    "cards": [
     "rendering.weighted-blended-oit"
-   ]
+   ],
+   "concept": "look.transparency-order"
   },
   {
    "id": "alpha-blending",
@@ -3765,7 +3766,8 @@
    "cards": [
     "rendering.integer-pixel-scaling",
     "tooling.pixel-perfect-strokes"
-   ]
+   ],
+   "concept": "look.uneven-pixels"
   },
   {
    "id": "integer-scaling",

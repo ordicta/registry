@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: feature
+  title: "Two new vocabulary concepts: uneven pixel art and see-through things in the wrong order"
+  detail: "Saying that pixel art looks blurry, that some pixels are wider than others, or that sprites shimmer as the camera moves now leads to the settings behind it: whole-number enlargement, texture filtering and position rounding. Saying that glass shows in front of nearer objects or that leaves vanish behind other leaves leads to transparency modes, sorting points and depth writing. Each comes with a check that separates the likely causes and links to related cards. The glossary entries for pixel art and transparency link to them."
+  cards: [rendering.integer-pixel-scaling, rendering.pixel-bitmap-font, camera.platformer-camera, rendering.weighted-blended-oit, rendering.hashed-alpha-testing, rendering.draw-call-sort-keys]
+- date: 2026-12-23
   kind: cards
   title: "New card: Sidechain ducking"
   detail: "How to make music step back while someone speaks and return afterwards, read from the compressor in Godot 4.8 and the one in the Kira audio library. It covers measuring speech, choosing a depth, and setting the release so the music does not jump up between words. It also records behaviour in Godot that is easy to miss: the reduction is about twice what the ratio suggests, attack is set in microseconds, and the order of the buses decides whether muted speech still lowers the music. The vocabulary entry for crowded mixes links to it."
