@@ -109,6 +109,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-15
+leave_alone:
+  - "Direct light from lamps, which keeps its own shading function and is added separately."
+  - "The source environment map. Filtering writes a new set of blurred levels."
+  - "The lookup table when the environment changes. It depends only on view angle and roughness."
 ---
 
 ## Inputs and assumptions

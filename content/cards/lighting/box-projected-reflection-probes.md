@@ -66,6 +66,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-15
+leave_alone:
+  - "The surface normal and the reflected direction used outside the probe. Only the probe's own lookup direction is corrected."
+  - "The probe's blurred levels and the rule that picks one from roughness. Box projection changes neither."
+  - "The ambient lookup along the normal, which the cited code leaves without box projection."
 ---
 
 ## Inputs and assumptions

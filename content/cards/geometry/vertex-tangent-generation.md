@@ -51,6 +51,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Vertex positions, normals and texture coordinates, which are only read."
+  - "Tangents that were supplied with a mesh and match the tool that baked its normal map."
 ---
 
 ## Inputs and assumptions

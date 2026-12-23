@@ -74,6 +74,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "Mirror-like and glossy reflections, which these nine coefficients cannot describe."
+  - "The captured cube map or environment, which projection only reads."
+  - "Direct light from lamps, which is added separately."
 ---
 
 ## Inputs and assumptions

@@ -54,6 +54,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-13
+leave_alone:
+  - "Light intensity, distance falloff and shadowing. The function shades with the light it is given."
+  - "The artist's perceptual roughness value. Square it inside the shading code and leave the stored material alone."
 ---
 
 ## Inputs and assumptions

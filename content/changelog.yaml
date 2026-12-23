@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New pack: Materials lit by their surroundings"
+  detail: "Eight cards now have an order of work and a setup prompt for surfaces that respond to lamps, sky and the room around them: the shading function, lamp falloff, tangents, layered normal maps, steadier highlights, soft surrounding light, blurred reflections and room probes. The order covers where the parts meet. The roughness that is widened to stop sparkling has to reach the reflections as well as the lamps. The nine-number soft light needs dividing by pi, while the diffuse map from the Khronos sampler already includes that step. The Khronos and Godot sources turn roughness into blur by different rules, so filtering and reading have to agree. Two checks in an all-white room, one with a matte ball and one with a metal ball, catch most mistakes. All eight cards gain leave-alone lines, written after reading their source code, and none of them was in a pack before. The goal for realistic lighting now links to the pack."
+  cards: [rendering.pbr-brdf, lighting.windowed-light-falloff, geometry.vertex-tangent-generation, rendering.reoriented-normal-blending, rendering.specular-antialiasing, lighting.spherical-harmonics-irradiance, lighting.split-sum-ibl, lighting.box-projected-reflection-probes]
+- date: 2026-12-23
+  kind: feature
   title: "New vetted skill: Phaser 4 keyboard, mouse, touch and gamepad input"
   detail: "The Phaser team's own guide to clicks, dragging, touch, mouse lock, keys and gamepads is now listed, pinned and checked against the engine source. Our notes add what it leaves out: a tap that starts and ends between two frames is never seen by JustDown; each stick axis has a separate dead zone that makes slow diagonals snap straight; an unplugged gamepad keeps its last values; and trigger events fire only when the trigger is fully pressed. It is linked from the cards on thumbstick dead zones and touch controls."
   cards: [gameplay.stick-dead-zones, gameplay.touch-controls-edge-latch]

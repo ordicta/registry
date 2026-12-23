@@ -76,6 +76,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-14
+leave_alone:
+  - "The shading normal and any normal map. The filter only measures the geometric normal and changes roughness."
+  - "The roughness stored in the material. The widened value exists for the current pixel only."
+  - "Edge anti-aliasing, which handles a different problem and is still needed."
 ---
 
 ## Inputs and assumptions

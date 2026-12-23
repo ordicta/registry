@@ -82,6 +82,10 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-15
+leave_alone:
+  - "The light's colour and intensity settings. The falloff is a separate factor multiplied into them."
+  - "The surface shading function, which receives light that has already been dimmed."
+  - "The cone edge of a spot light, which is a separate factor from distance."
 ---
 
 ## Inputs and assumptions

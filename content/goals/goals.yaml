@@ -33,7 +33,7 @@
   title: "Light scenes the way real light behaves"
   summary: "Shadows, bounced light, ambient occlusion and many lights at once."
   cards: [rendering.cascaded-shadow-maps, rendering.clustered-light-culling, lighting.ddgi-probes, lighting.voxel-cone-tracing, lighting.restir, rendering.screen-space-ambient-occlusion, rendering.screen-space-reflections, rendering.pbr-brdf, lighting.radiance-cascades, rendering.reflection-denoising]
-  packs: [lighting-at-scale]
+  packs: [lighting-at-scale, materials-and-environment-light]
 - id: shadows
   title: "Give the game shadows that look right"
   summary: "Shadows for the sun, for lamps and for 2D scenes: get a stable shadow map, clear the stripes without making objects float, choose one way to soften the edges, then put back the small dark line where things touch the ground."

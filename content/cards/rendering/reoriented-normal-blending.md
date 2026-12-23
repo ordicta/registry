@@ -54,6 +54,9 @@ provenance:
   review: unreviewed
   seed: open-source-survey-2026-12-13
 updated: 2026-12-15
+leave_alone:
+  - "The two source normal maps, which are only read. The blend happens per pixel."
+  - "The tangent frame. Both inputs and the result stay in tangent space, and the usual transform to world space follows."
 ---
 
 ## Inputs and assumptions
