@@ -142,7 +142,26 @@
     "examples/jsm/controls/OrbitControls.js::this.keys = { LEFT: 'ArrowLeft', UP: 'ArrowUp', RIGHT: 'ArrowRight', BOTTOM: 'ArrowDown' };": 344,
     "examples/jsm/controls/TrackballControls.js::this.keys = [ 'KeyA' /*A*/, 'KeyS' /*S*/, 'KeyD' /*D*/ ];": 200,
     "examples/jsm/controls/FlyControls.js::switch ( event.code ) {": 220,
-    "examples/jsm/controls/FirstPersonControls.js::switch ( event.code ) {": 460
+    "examples/jsm/controls/FirstPersonControls.js::switch ( event.code ) {": 460,
+    "examples/jsm/physics/RapierPhysics.js::@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs": 3,
+    "examples/physics_rapier_character_controller.html::characterController = physics.world.createCharacterController( 0.01 );": 176,
+    "examples/physics_rapier_character_controller.html::characterController.setApplyImpulsesToDynamicBodies( true );": 177,
+    "examples/physics_rapier_character_controller.html::characterController.computeColliderMovement( player.userData.collider, moveVector );": 224,
+    "examples/physics_rapier_character_controller.html::player.userData.collider.setTranslation( position );": 234,
+    "examples/jsm/tsl/math/Bayer.js::export const bayer16 = Fn( ( [ uv ] ) => {": 22,
+    "src/materials/nodes/NodeMaterial.js::bool( this.maskNode ).not().discard();": 829,
+    "src/materials/nodes/NodeMaterial.js::this.maskShadowNode = null;": 238,
+    "examples/webgpu_tsl_occlusion_dither.html::const threshold = bayer16( screenCoordinate.div( ditherScale ) ).r.mul( 255 / 256 );": 119,
+    "examples/webgpu_tsl_occlusion_dither.html::const coneRadius = radius.mul( progress.mul( 0.75 ).add( 0.25 ) );": 108,
+    "src/renderers/shaders/ShaderChunk/alphahash_fragment.glsl.js::if ( diffuseColor.a < getAlphaHashThreshold( vPosition ) ) discard;": 4,
+    "examples/webgpu_deferred.html::position: vec4( positionView, metalness ),": 163,
+    "examples/webgpu_deferred.html::opaquePass.lighting.enabled = false;": 168,
+    "examples/webgpu_deferred.html::[ positionView, opaquePositionView ],": 202,
+    "examples/webgpu_deferred.html::pass( scene, camera, { depthTexture: opaqueDepthTexture, autoClearDepth: false } );": 219,
+    "src/nodes/display/PassNode.js::setMRT( mrt ) {": 606,
+    "src/nodes/display/PassNode.js::{ type: HalfFloatType, ...options, }": 253,
+    "src/nodes/core/OverrideContextNode.js::export function overrideNodes( overrides, flowNode = null, shaderStage = null ) {": 115,
+    "examples/jsm/lighting/ClusteredLighting.js::export class ClusteredLighting extends Lighting {": 19
    }
   },
   "godot": {
@@ -327,7 +346,25 @@
     "core/input/input_map.cpp::if (device == ALL_DEVICES || device == p_event->get_device()) {": 153,
     "core/input/input_map.h::static constexpr int ALL_DEVICES = -1;": 47,
     "core/input/input_event.cpp::match = keycode == key->keycode;": 579,
-    "doc/classes/Viewport.xml::<method name=\"set_input_as_handled\">": 285
+    "doc/classes/Viewport.xml::<method name=\"set_input_as_handled\">": 285,
+    "doc/classes/CharacterBody3D.xml::<method name=\"move_and_slide\">": 132,
+    "doc/classes/CharacterBody3D.xml::<member name=\"floor_snap_length\"": 154,
+    "scene/3d/physics/character_body_3d.cpp::PS3DT::MotionParameters parameters(get_global_transform(), -up_direction * length, margin);": 467,
+    "scene/3d/physics/character_body_3d.cpp::if (collision_state.floor || !p_was_on_floor || p_vel_dir_facing_up) {": 496,
+    "doc/classes/CharacterBody3D.xml::<method name=\"get_slide_collision\">": 76,
+    "doc/classes/PhysicsBody3D.xml::<method name=\"test_move\"": 72,
+    "doc/classes/SeparationRayShape3D.xml::<class name=\"SeparationRayShape3D\"": 2,
+    "doc/classes/BaseMaterial3D.xml::<constant name=\"DISTANCE_FADE_OBJECT_DITHER\"": 858,
+    "doc/classes/BaseMaterial3D.xml::<constant name=\"DISTANCE_FADE_PIXEL_DITHER\"": 855,
+    "scene/resources/material.cpp::float fade = clamp(smoothstep(distance_fade_min, distance_fade_max, fade_distance), 0.0, 1.0);": 1866,
+    "scene/resources/material.cpp::if (fade < 0.001 || fade < fract(magic.z * fract(dot(FRAGCOORD.xy, magic.xy)))) {": 1868,
+    "doc/classes/GeometryInstance3D.xml::<method name=\"set_instance_shader_parameter\">": 20,
+    "servers/rendering/shader_types.cpp::built_ins[\"IN_SHADOW_PASS\"]": 83,
+    "doc/classes/GeometryInstance3D.xml::<member name=\"transparency\"": 69,
+    "doc/classes/ProjectSettings.xml::<member name=\"rendering/renderer/rendering_method\" type=\"String\"": 3335,
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl::uint mask = cluster_buffer.data[cluster_omni_offset + i];": 566,
+    "doc/classes/ProjectSettings.xml::<member name=\"rendering/limits/cluster_builder/max_clustered_elements\"": 3247,
+    "doc/classes/CompositorEffect.xml::<member name=\"needs_normal_roughness\"": 53
    }
   }
  }

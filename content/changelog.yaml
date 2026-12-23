@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "three.js and Godot translations for walking up stairs, fading props in front of the hero, and deferred shading"
+  detail: "Three more cards now say how to reach them in three.js r187 and Godot 4.8, read from the source at the pinned releases and not run. The notes cover what catches people out: the official three.js character example turns on neither stairs nor floor snapping; Godot's floor snap only pulls down, so climbing steps is still yours to write; Godot's distance fade does not know whether the hero is behind the prop; and Godot has no deferred renderer, though its Forward+ clusters serve the same need for many lights. In three.js, deferred shading is a set of parts to join, shown in an official example that leaves out emissive light and ambient occlusion."
+  cards: [physics.virtual-character-with-stair-walking, camera.dither-fade-occluding-props, rendering.deferred-shading]
+- date: 2026-12-23
+  kind: feature
   title: "Two new vocabulary concepts: luck that feels rigged, and one-sided matches"
   detail: "Saying that fifty chests held no rare sword, or that a 90% shot missed twice in a row, now leads to the settings behind it: a chance that rises after each failure, a guaranteed win, a shuffled bag, and a count of 100,000 rolls that shows whether the odds are broken or only streaky. Saying that a team gets stomped every match leads to the skill range, how fast it widens, how a group of friends is rated, and a log that separates a loose search from wrong ratings. The luck entry says plainly that no card covers the rising chance or the bag in code yet. The glossary entries for pseudo-random distribution and matchmaking link to the new concepts, and the one for skill rating gains its two cards."
   cards: [procedural.alias-method-sampling, gameplay.loot-drops-with-rarity-beams, procedural.pcg-random, gameplay.upgrade-draft, ui.combat-forecast-window, networking.ticket-matchmaker, gameplay.team-skill-ratings, gameplay.glicko-2-skill-ratings, tooling.headless-balance-bots]

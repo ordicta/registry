@@ -960,3 +960,74 @@ mappings:
         - { symbol: ALL_DEVICES, file: core/input/input_map.h, match: "static constexpr int ALL_DEVICES = -1;" }
         - { symbol: keycode before position, file: core/input/input_event.cpp, match: "match = keycode == key->keycode;" }
         - { symbol: Viewport.set_input_as_handled, file: doc/classes/Viewport.xml, match: '<method name="set_input_as_handled">' }
+  - card: physics.virtual-character-with-stair-walking
+    three:
+      support: partial
+      use: "Load Rapier through the RapierPhysics add-on and call physics.world.createCharacterController(gap). Each step, pass the wanted move to computeColliderMovement, read computedMovement() and add it to the collider's position yourself. Rapier has the card's extras too: enableAutostep for stairs, enableSnapToGround for floors, and computedGrounded() for the ground state."
+      notes: "The controller belongs to Rapier, not three.js. The official example turns on neither stairs nor floor snapping, and applies no gravity, so copying it gives a character that does neither. Pushing is opt-in: call setApplyImpulsesToDynamicBodies(true) and set a character mass."
+      refs:
+        - { symbol: Rapier version loaded, file: examples/jsm/physics/RapierPhysics.js, match: "@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs" }
+        - { symbol: createCharacterController, file: examples/physics_rapier_character_controller.html, match: "characterController = physics.world.createCharacterController( 0.01 );" }
+        - { symbol: pushing switched on, file: examples/physics_rapier_character_controller.html, match: "characterController.setApplyImpulsesToDynamicBodies( true );" }
+        - { symbol: computeColliderMovement, file: examples/physics_rapier_character_controller.html, match: "characterController.computeColliderMovement( player.userData.collider, moveVector );" }
+        - { symbol: position set by hand, file: examples/physics_rapier_character_controller.html, match: "player.userData.collider.setTranslation( position );" }
+    godot:
+      support: partial
+      use: "CharacterBody3D with move_and_slide covers velocity, sliding, slopes (floor_max_angle) and sticking to floors (floor_snap_length). Stairs are yours to add: use test_move to try up by the step height, forward, then down, and keep the result only if it lands on a floor you can walk on. A ramp-shaped collider over the stairs avoids the code."
+      notes: "Floor snap only pulls down, and only if the last move began on a floor and is not rising. At its default of 0.1 m, taller steps are left by falling. The body's own code applies no push to rigid bodies: loop over get_slide_collision and apply impulses yourself. A SeparationRayShape3D can lift a character onto a step at once, but does not check the space above."
+      refs:
+        - { symbol: CharacterBody3D.move_and_slide, file: doc/classes/CharacterBody3D.xml, match: '<method name="move_and_slide">' }
+        - { symbol: CharacterBody3D.floor_snap_length, file: doc/classes/CharacterBody3D.xml, match: '<member name="floor_snap_length"' }
+        - { symbol: snap goes down, file: scene/3d/physics/character_body_3d.cpp, match: "PS3DT::MotionParameters parameters(get_global_transform(), -up_direction * length, margin);" }
+        - { symbol: when the snap is skipped, file: scene/3d/physics/character_body_3d.cpp, match: "if (collision_state.floor || !p_was_on_floor || p_vel_dir_facing_up) {" }
+        - { symbol: CharacterBody3D.get_slide_collision, file: doc/classes/CharacterBody3D.xml, match: '<method name="get_slide_collision">' }
+        - { symbol: PhysicsBody3D.test_move, file: doc/classes/PhysicsBody3D.xml, match: '<method name="test_move"' }
+        - { symbol: SeparationRayShape3D, file: doc/classes/SeparationRayShape3D.xml, match: '<class name="SeparationRayShape3D"' }
+  - card: camera.dither-fade-occluding-props
+    three:
+      support: partial
+      use: "With WebGPURenderer, set a node material's maskNode to a test of the bayer16 add-on pattern against a coverage uniform, and maskShadowNode to true so shadows stay whole. Ease the uniform per prop as the card says. With WebGLRenderer, set alphaHash to true, leave transparent off and ease opacity: the material still discards pixels and needs no sorting."
+      notes: "The official occlusion example cuts a soft cone around the line from camera to hero, per pixel, with no easing over time and no per-prop test. Multiply the pattern by 255/256, or a full fade leaves stray pixels. alphaHash uses random noise fixed to the object, not an ordered pattern, so it looks grainier. Props that share a material fade together."
+      refs:
+        - { symbol: bayer16, file: examples/jsm/tsl/math/Bayer.js, match: "export const bayer16 = Fn( ( [ uv ] ) => {" }
+        - { symbol: maskNode discards, file: src/materials/nodes/NodeMaterial.js, match: "bool( this.maskNode ).not().discard();" }
+        - { symbol: maskShadowNode, file: src/materials/nodes/NodeMaterial.js, match: "this.maskShadowNode = null;" }
+        - { symbol: pattern range, file: examples/webgpu_tsl_occlusion_dither.html, match: "const threshold = bayer16( screenCoordinate.div( ditherScale ) ).r.mul( 255 / 256 );" }
+        - { symbol: occlusion cone, file: examples/webgpu_tsl_occlusion_dither.html, match: "const coneRadius = radius.mul( progress.mul( 0.75 ).add( 0.25 ) );" }
+        - { symbol: Material.alphaHash, file: src/materials/Material.js, match: "this.alphaHash = false;" }
+        - { symbol: alphaHash discard, file: src/renderers/shaders/ShaderChunk/alphahash_fragment.glsl.js, match: "if ( diffuseColor.a < getAlphaHashThreshold( vPosition ) ) discard;" }
+    godot:
+      support: partial
+      use: "For props close to the camera, set distance_fade_mode to Object Dither or Pixel Dither, with the minimum distance below the maximum. For props that hide the hero, write a spatial shader with an instance uniform for coverage, discard by a pattern on FRAGCOORD, and ease the value from script with set_instance_shader_parameter."
+      notes: "Distance fade knows only the distance to the camera, not whether the hero is behind, and does not ease over time. Its pattern is interleaved gradient noise, not an ordered grid. In your own shader, skip the discard when IN_SHADOW_PASS is true to keep the shadow. GeometryInstance3D.transparency is no substitute: it uses the sorted transparent pass, and only in Forward+."
+      refs:
+        - { symbol: DISTANCE_FADE_OBJECT_DITHER, file: doc/classes/BaseMaterial3D.xml, match: '<constant name="DISTANCE_FADE_OBJECT_DITHER"' }
+        - { symbol: DISTANCE_FADE_PIXEL_DITHER, file: doc/classes/BaseMaterial3D.xml, match: '<constant name="DISTANCE_FADE_PIXEL_DITHER"' }
+        - { symbol: fade from distance only, file: scene/resources/material.cpp, match: "float fade = clamp(smoothstep(distance_fade_min, distance_fade_max, fade_distance), 0.0, 1.0);" }
+        - { symbol: dither pattern, file: scene/resources/material.cpp, match: "if (fade < 0.001 || fade < fract(magic.z * fract(dot(FRAGCOORD.xy, magic.xy)))) {" }
+        - { symbol: set_instance_shader_parameter, file: doc/classes/GeometryInstance3D.xml, match: '<method name="set_instance_shader_parameter">' }
+        - { symbol: IN_SHADOW_PASS, file: servers/rendering/shader_types.cpp, match: 'built_ins["IN_SHADOW_PASS"]' }
+        - { symbol: GeometryInstance3D.transparency, file: doc/classes/GeometryInstance3D.xml, match: '<member name="transparency"' }
+  - card: rendering.deferred-shading
+    three:
+      support: partial
+      use: "WebGPURenderer has the parts, not a switch. Draw opaque objects in a pass() with lighting off and setMRT writing colour, normal with roughness, and position with metalness. Light them once on a full-screen QuadMesh whose material reads those textures through overrideNodes, then draw transparent objects in a third pass that shares the depth. The webgpu_deferred example shows it all."
+      notes: "The example stores no emissive or ambient occlusion, so add outputs if you need them. Pass targets default to 16-bit floats: its three come to 24 bytes a pixel plus depth, against 16 in the card, partly because it stores position instead of rebuilding it. One material model lights everything. If many lights is the only reason, try the ClusteredLighting add-on first."
+      refs:
+        - { symbol: G-buffer layout, file: examples/webgpu_deferred.html, match: "position: vec4( positionView, metalness )," }
+        - { symbol: lighting off in the first pass, file: examples/webgpu_deferred.html, match: "opaquePass.lighting.enabled = false;" }
+        - { symbol: stored values replace the inputs, file: examples/webgpu_deferred.html, match: "[ positionView, opaquePositionView ]," }
+        - { symbol: shared depth for transparent objects, file: examples/webgpu_deferred.html, match: "pass( scene, camera, { depthTexture: opaqueDepthTexture, autoClearDepth: false } );" }
+        - { symbol: PassNode.setMRT, file: src/nodes/display/PassNode.js, match: "setMRT( mrt ) {" }
+        - { symbol: 16-bit float targets, file: src/nodes/display/PassNode.js, match: "{ type: HalfFloatType, ...options, }" }
+        - { symbol: overrideNodes, file: src/nodes/core/OverrideContextNode.js, match: "export function overrideNodes( overrides, flowNode = null, shaderStage = null ) {" }
+        - { symbol: ClusteredLighting, file: examples/jsm/lighting/ClusteredLighting.js, match: "export class ClusteredLighting extends Lighting {" }
+    godot:
+      support: none
+      use: "Godot's three renderers (Forward+, Mobile and Compatibility) all shade while they draw. For many lights, use Forward+: it sorts lights into clusters, so each pixel only visits the ones near it. For effects that need surface data, a CompositorEffect with needs_normal_roughness can read normals and roughness from the depth pass."
+      notes: "That buffer holds no base colour or metalness, so it cannot light the scene on its own. Forward+ draws at most 512 clustered items in view by default, and decals and reflection probes count as well as lights; past that, some vanish. Raise max_clustered_elements, or turn on distance fade for small lights."
+      refs:
+        - { symbol: rendering_method, file: doc/classes/ProjectSettings.xml, match: '<member name="rendering/renderer/rendering_method" type="String"' }
+        - { symbol: per-pixel cluster lookup, file: servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl, match: "uint mask = cluster_buffer.data[cluster_omni_offset + i];" }
+        - { symbol: max_clustered_elements, file: doc/classes/ProjectSettings.xml, match: '<member name="rendering/limits/cluster_builder/max_clustered_elements"' }
+        - { symbol: CompositorEffect.needs_normal_roughness, file: doc/classes/CompositorEffect.xml, match: '<member name="needs_normal_roughness"' }
