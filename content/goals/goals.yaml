@@ -104,6 +104,11 @@
   summary: "Card battles strung into a run that is different every time: draw and spend cards against enemies that show their next move, pick a reward, choose a route, then carry unlocks into the next attempt."
   cards: [procedural.pcg-random, gameplay.deck-building-card-battle, ui.keyword-tooltips-in-rich-text, animation.easing-functions, gameplay.floating-damage-numbers, ui.draining-health-bars, gameplay.upgrade-draft, procedural.branching-run-map, gameplay.shop-and-stacked-bag, tooling.save-slots-with-thumbnails, gameplay.meta-progression-unlock-tree, tooling.headless-balance-bots]
   packs: []
+- id: horde-survival-game
+  title: "Make a horde survival game"
+  summary: "One hero, weapons that fire by themselves and hundreds of enemies: fix the step and the seed, make neighbour searches cheap, spawn the horde just out of sight, warn before big attacks, offer upgrades, keep hits readable and mixed in a crowd, then carry unlocks into the next run and let bots check the balance."
+  cards: [tooling.fixed-timestep, procedural.pcg-random, physics.spatial-hash-grid, gameplay.horde-survival-auto-weapons, gameplay.touch-controls-edge-latch, gameplay.attack-telegraphs, gameplay.upgrade-draft, gameplay.floating-damage-numbers, gameplay.hit-stop-and-screen-shake, rendering.dissolve-defeat-effects, audio.virtual-voices, gameplay.meta-progression-unlock-tree, tooling.headless-balance-bots]
+  packs: []
 - id: farming-and-crafting-game
   title: "Make a farming and crafting game"
   summary: "A cosy farm that runs on days: lay out the land, keep one bag that every system shares, grow crops that move on at dawn, craft from the harvest, fish with a timing bar, talk to neighbours and fill their orders, then save as each new day begins."

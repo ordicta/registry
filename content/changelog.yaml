@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New goal: Make a horde survival game"
+  detail: "Thirteen cards now cover a game where you only steer while weapons fire by themselves at hundreds of enemies. Six of them were in no goal before, among them the horde card itself, attack warnings, hit pauses and sound voice limits. The order follows the pinned source code. The enemy grid is built twice in each step, once before enemies push apart and once before weapons look for targets. That code already deals its own level-up choices, so use either those or the upgrade draft card, not both. One big gem can raise several levels, so queue the choices and show them one at a time. When the gem pool is full, a new gem's value is added to one already on the ground, so no experience is lost. Keep hit pauses for bosses and hits on the hero, because kills arrive so often that pausing for each would stall the game. Save the detailed dissolve for large enemies, since it works through a sprite pixel by pixel."
+  cards: [tooling.fixed-timestep, procedural.pcg-random, physics.spatial-hash-grid, gameplay.horde-survival-auto-weapons, gameplay.touch-controls-edge-latch, gameplay.attack-telegraphs, gameplay.upgrade-draft, gameplay.floating-damage-numbers, gameplay.hit-stop-and-screen-shake, rendering.dissolve-defeat-effects, audio.virtual-voices, gameplay.meta-progression-unlock-tree, tooling.headless-balance-bots]
+- date: 2026-12-23
+  kind: feature
   title: "New vetted skill: Phaser 4 screen scaling and responsive layout"
   detail: "The Phaser team's own guide to scale modes, resizing, whole-number pixel art, fullscreen and rotation is now listed, pinned and checked against the engine source. Our notes add what it gets wrong or leaves out: its FIT recipe for whole-number scaling fails when the window has the same proportions as the game, so 320 by 240 in a 1024 by 768 window is scaled by 3.2; its largest zoom counts CSS pixels, which are not whole screen pixels at 150% display scaling; and a game in a fixed-size box does not grow in fullscreen on its own. It is linked from the card on whole-number pixel scaling."
   cards: [rendering.integer-pixel-scaling]
