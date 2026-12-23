@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "three.js and Godot translations for sounds behind walls, the fixed timestep, two-bone IK and changing controls"
+  detail: "Four more cards now say how to reach them in three.js r187 and Godot 4.8, read from the source at the pinned releases and not run. The notes cover what catches people out: Godot's own treble filter hardly touches a sound that is still loud; its limit of eight physics ticks a frame makes a fast tick rate slow the game down sooner; its two-bone solver does nothing without a pole node; a gamepad button captured for rebinding works on one controller until its device is changed; and the three.js physics add-ons step by measured time, not by a fixed amount."
+  cards: [audio.occlusion-and-transmission, tooling.fixed-timestep, animation.two-bone-ik, gameplay.input-rebinding]
+- date: 2026-12-23
+  kind: feature
   title: "Two new vocabulary concepts: sounds that ignore walls, and text that is hard to read"
   detail: "Saying that a radio in the next room is as loud as one beside you, or that a sound cuts out behind a pillar, now leads to the settings behind it: how much of the sound is in sight, what each wall lets through, and how smoothly the change is made. Saying that text is blurry or too small leads to its height on screen, a size option for players, and the resolution and font image it is drawn from, with the minimum sizes from Microsoft's accessibility guideline. Each comes with a check that separates the likely causes. The glossary entries for audio occlusion and text size options link to them."
   cards: [audio.occlusion-and-transmission, audio.biquad-filters, audio.freeverb-reverb, audio.distance-attenuation-doppler, rendering.sdf-text, rendering.pixel-bitmap-font, rendering.integer-pixel-scaling, tooling.adaptive-resolution-governor]

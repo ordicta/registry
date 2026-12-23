@@ -869,3 +869,94 @@ mappings:
         - { symbol: Viewport.use_debanding, file: doc/classes/Viewport.xml, match: '<member name="use_debanding"' }
         - { symbol: noise size, file: servers/rendering/renderer_rd/shaders/effects/tonemap.glsl, match: "return (dither.rgb - 0.5) / bit_alignment_diviser;" }
         - { symbol: applied last, file: servers/rendering/renderer_rd/shaders/effects/tonemap.glsl, match: "color.rgb += screen_space_dither(gl_FragCoord.xy, 255.0);" }
+  - card: audio.occlusion-and-transmission
+    three:
+      support: partial
+      use: "Nothing tests for walls, but the parts are here. Aim a Raycaster from the listener at the PositionalAudio, set far to the distance between them, and multiply the three values of every wall hit. Give the sound three BiquadFilterNodes with setFilters (low shelf at 800 Hz, peak, high shelf at 8 kHz), put the loudest band in setVolume, and ease each filter's gain with setTargetAtTime."
+      notes: "Set the filters once and change only their gains, because setFilters unplugs and reconnects a playing sound. By default a ray reports only faces turned towards it, so a closed wall is hit once: leave out the card's square root. setVolume eases over about 10 ms, which hides clicks but still sounds like a switch, so smooth the value yourself as well."
+      refs:
+        - { symbol: Audio.setFilters, file: src/audio/Audio.js, match: "setFilters( value ) {" }
+        - { symbol: Audio.setVolume easing, file: src/audio/Audio.js, match: "this.gain.gain.setTargetAtTime( value, this.context.currentTime, 0.01 );" }
+        - { symbol: Raycaster.intersectObjects, file: src/core/Raycaster.js, match: "intersectObjects( objects, recursive = true, intersects = [] ) {" }
+        - { symbol: front faces only, file: src/objects/Mesh.js, match: "intersect = ray.intersectTriangle( pA, pB, pC, ( material.side === FrontSide ), point );" }
+        - { symbol: Material.side default, file: src/materials/Material.js, match: "this.side = FrontSide;" }
+    godot:
+      support: partial
+      use: "AudioStreamPlayer3D does not look for walls. In _physics_process, call intersect_ray from the listener to the sound. For the small version of the card, lower volume_db and attenuation_filter_cutoff_hz on that player when something is in the way. For three separate bands, play the sound on its own audio bus with an equaliser effect."
+      notes: "The built-in filter cuts treble by attenuation_filter_db times (1 - level), so a sound that is still loud is barely muffled. Volume and filter changes are eased within one mix buffer; add slower smoothing of your own. A ray stops at the first body: to count more walls, add each one hit to exclude and cast again. Each body then counts once, so leave out the card's square root."
+      refs:
+        - { symbol: attenuation_filter_cutoff_hz, file: doc/classes/AudioStreamPlayer3D.xml, match: '<member name="attenuation_filter_cutoff_hz"' }
+        - { symbol: treble cut follows level, file: scene/3d/audio_stream_player_3d.cpp, match: "float db_att = (1.0 - MIN(1.0, multiplier)) * attenuation_filter_db;" }
+        - { symbol: volume eased in the mix, file: servers/audio/audio_server.cpp, match: "AudioFrame vol = p_vol_final * lerp_param + (1 - lerp_param) * p_vol_start;" }
+        - { symbol: PhysicsDirectSpaceState3D.intersect_ray, file: doc/classes/PhysicsDirectSpaceState3D.xml, match: '<method name="intersect_ray">' }
+        - { symbol: PhysicsRayQueryParameters3D.exclude, file: doc/classes/PhysicsRayQueryParameters3D.xml, match: '<member name="exclude"' }
+        - { symbol: AudioServer.add_bus_effect, file: doc/classes/AudioServer.xml, match: '<method name="add_bus_effect">' }
+  - card: tooling.fixed-timestep
+    three:
+      support: none
+      use: "three.js has a clock but no fixed step. Call timer.update() once a frame, clamp getDelta() to 0.25 s, add it to your own accumulator and run the card's loop. Keep the previous and current position and rotation of each moving object, and set the mesh from them with Vector3.lerpVectors and Quaternion.slerpQuaternions."
+      notes: "Timer does not limit a long frame. timer.connect(document) only removes the time spent in a hidden tab, so keep the clamp. The Rapier and Jolt add-ons are not fixed-step: a setInterval aims for 60 updates a second and each one advances by the time measured, up to 1/30 s. Call the physics library from your own loop if results must repeat."
+      refs:
+        - { symbol: Timer.getDelta, file: src/core/Timer.js, match: "return this._delta / 1000;" }
+        - { symbol: Timer hidden tab, file: src/core/Timer.js, match: "if ( this._document.hidden === false ) this.reset();" }
+        - { symbol: Rapier add-on step, file: examples/jsm/physics/RapierPhysics.js, match: "world.timestep = Math.min( timer.getDelta(), 1 / 30 );" }
+        - { symbol: Jolt add-on step, file: examples/jsm/physics/JoltPhysics.js, match: "deltaTime = Math.min( deltaTime, 1.0 / 30.0 );" }
+        - { symbol: Vector3.lerpVectors, file: src/math/Vector3.js, match: "lerpVectors( v1, v2, alpha ) {" }
+        - { symbol: Quaternion.slerpQuaternions, file: src/math/Quaternion.js, match: "slerpQuaternions( qa, qb, t ) {" }
+    godot:
+      support: built-in
+      use: "Put game logic in _physics_process, which runs physics/common/physics_ticks_per_second times a second (60 by default). Turn on physics/common/physics_interpolation to draw the blend between the last two ticks. For your own blending, Engine.get_physics_interpolation_fraction() is the card's alpha."
+      notes: "Interpolation starts off. After a teleport, call reset_physics_interpolation or the object streaks across. The limit is 8 ticks a frame, not a time: at 240 ticks a second the game slows down below 30 fps unless you raise it. The jitter fix (0.5 by default) can move a tick to a neighbouring frame; set it to 0 for networked games. Interpolation turns it off."
+      refs:
+        - { symbol: physics_ticks_per_second, file: doc/classes/ProjectSettings.xml, match: '<member name="physics/common/physics_ticks_per_second"' }
+        - { symbol: physics_interpolation, file: doc/classes/ProjectSettings.xml, match: '<member name="physics/common/physics_interpolation"' }
+        - { symbol: Engine.get_physics_interpolation_fraction, file: doc/classes/Engine.xml, match: '<method name="get_physics_interpolation_fraction"' }
+        - { symbol: time over the limit is dropped, file: main/main.cpp, match: "process_step -= (advance.physics_steps - max_physics_steps) * physics_step;" }
+        - { symbol: accumulator, file: main/main_timer_sync.cpp, match: "ret.physics_steps = std::floor(time_accum * p_physics_ticks_per_second);" }
+        - { symbol: physics_jitter_fix, file: doc/classes/ProjectSettings.xml, match: '<member name="physics/common/physics_jitter_fix"' }
+        - { symbol: Node.reset_physics_interpolation, file: doc/classes/Node.xml, match: '<method name="reset_physics_interpolation">' }
+  - card: animation.two-bone-ik
+    three:
+      support: partial
+      use: "The CCDIKSolver add-on bends a limb of a SkinnedMesh towards a target by repeated small turns, not with the card's exact triangle. List the links from the lower bone up, raise iteration above its default of 1, and use blendFactor as the weight. For the exact answer, port the card's steps with Quaternion.setFromAxisAngle for the middle joint and setFromUnitVectors for the start joint."
+      notes: "The target has to be a bone of the same skeleton. There is no pole vector, softening or reached flag, so the bend side comes from the pose you start with. A limitation axis throws away any other rotation the joint had, including its rest pose. The solver reads world matrices without refreshing them: run the mixer, then updateMatrixWorld, then the solver."
+      refs:
+        - { symbol: CCDIKSolver, file: examples/jsm/animation/CCDIKSolver.js, match: "class CCDIKSolver {" }
+        - { symbol: iteration default, file: examples/jsm/animation/CCDIKSolver.js, match: "const iteration = ik.iteration !== undefined ? ik.iteration : 1;" }
+        - { symbol: target is a bone, file: examples/jsm/animation/CCDIKSolver.js, match: "const target = bones[ ik.target ];" }
+        - { symbol: limitation replaces rotation, file: examples/jsm/animation/CCDIKSolver.js, match: "link.quaternion.set( limitation.x * c2," }
+        - { symbol: Quaternion.setFromAxisAngle, file: src/math/Quaternion.js, match: "setFromAxisAngle( axis, angle ) {" }
+        - { symbol: Quaternion.setFromUnitVectors, file: src/math/Quaternion.js, match: "setFromUnitVectors( vFrom, vTo ) {" }
+    godot:
+      support: built-in
+      use: "Add a TwoBoneIK3D node under the Skeleton3D, set its root, middle and end bones, and give it a target node and a pole node. It solves the same triangle as the card, by crossing two circles. The influence property is the card's weight."
+      notes: "Without a pole node it does nothing. The pole is a position, not a direction: keep it well off the line from root to target. There is no softening, so the knee still snaps at full reach; pull the target in with the card's formula first. No reached flag either. It turns only the root and middle bones, so a foot tilts with the shin until you level it."
+      refs:
+        - { symbol: TwoBoneIK3D, file: doc/classes/TwoBoneIK3D.xml, match: '<class name="TwoBoneIK3D"' }
+        - { symbol: target and pole required, file: scene/3d/two_bone_ik_3d.cpp, match: "if (!target || !pole || !tb_settings[i]->is_valid()) {" }
+        - { symbol: straight at full reach, file: scene/3d/two_bone_ik_3d.cpp, match: "if (rd_len_sq >= p_setting->cached_length_sq) {" }
+        - { symbol: circle intersection, file: scene/3d/two_bone_ik_3d.cpp, match: "double a = (l_chain * l_chain + r_root * r_root - r_mid * r_mid) / (2.0 * l_chain);" }
+        - { symbol: SkeletonModifier3D.influence, file: doc/classes/SkeletonModifier3D.xml, match: '<member name="influence"' }
+  - card: gameplay.input-rebinding
+    three:
+      support: none
+      use: "three.js has no actions or bindings. Keep your own table from action to code, listen for one keydown while the prompt is open, and store event.code, which names the place on the keyboard and not the letter. For gamepads, compare navigator.getGamepads() with a copy taken when the prompt opened. Save only the changed entries."
+      notes: "Camera controls have their own keys. OrbitControls and TrackballControls read theirs from a keys property that you can fill from your table. FlyControls and FirstPersonControls have fixed keys in the code, so a player cannot change them without your own version."
+      refs:
+        - { symbol: OrbitControls.keys, file: examples/jsm/controls/OrbitControls.js, match: "this.keys = { LEFT: 'ArrowLeft', UP: 'ArrowUp', RIGHT: 'ArrowRight', BOTTOM: 'ArrowDown' };" }
+        - { symbol: TrackballControls.keys, file: examples/jsm/controls/TrackballControls.js, match: "this.keys = [ 'KeyA' /*A*/, 'KeyS' /*S*/, 'KeyD' /*D*/ ];" }
+        - { symbol: FlyControls fixed keys, file: examples/jsm/controls/FlyControls.js, match: "switch ( event.code ) {" }
+        - { symbol: FirstPersonControls fixed keys, file: examples/jsm/controls/FirstPersonControls.js, match: "switch ( event.code ) {" }
+    godot:
+      support: partial
+      use: "InputMap can change bindings while the game runs, but the prompt is yours to write. Catch the next event in _input, call set_input_as_handled so the menu does not react, then swap it in with action_erase_event and action_add_event. Use event_is_action with exact_match on to find an action that already has it. Save the changed events to your own file, and call load_from_project_settings to reset them all."
+      notes: "A captured gamepad event only matches the controller it came from: set its device to -1 for any controller. A captured key is compared by keycode first, so clear keycode and keep physical_keycode if the position matters. Shift or Ctrl held at the time becomes part of the binding. Nothing filters a resting stick, so take the card's starting snapshot."
+      refs:
+        - { symbol: InputMap.action_add_event, file: doc/classes/InputMap.xml, match: '<method name="action_add_event">' }
+        - { symbol: InputMap.action_erase_event, file: doc/classes/InputMap.xml, match: '<method name="action_erase_event">' }
+        - { symbol: InputMap.load_from_project_settings, file: doc/classes/InputMap.xml, match: '<method name="load_from_project_settings">' }
+        - { symbol: InputMap.event_is_action, file: doc/classes/InputMap.xml, match: '<method name="event_is_action"' }
+        - { symbol: device check, file: core/input/input_map.cpp, match: "if (device == ALL_DEVICES || device == p_event->get_device()) {" }
+        - { symbol: ALL_DEVICES, file: core/input/input_map.h, match: "static constexpr int ALL_DEVICES = -1;" }
+        - { symbol: keycode before position, file: core/input/input_event.cpp, match: "match = keycode == key->keycode;" }
+        - { symbol: Viewport.set_input_as_handled, file: doc/classes/Viewport.xml, match: '<method name="set_input_as_handled">' }
