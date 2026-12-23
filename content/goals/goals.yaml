@@ -119,6 +119,11 @@
   summary: "Pack images into atlases and render text that stays sharp at any size."
   cards: [tooling.rectangle-packing, rendering.sdf-text, ui.accessibility-tree-updates, tooling.pixel-perfect-strokes, procedural.genome-driven-pixel-creatures]
   packs: [sprites-and-text]
+- id: pixel-art-game
+  title: "Make a pixel-art game that stays sharp"
+  summary: "A 2D game where every drawn pixel stays an equal, sharp square: fix a small canvas and enlarge it by whole numbers, build levels and backdrops on that grid, recolour and pack the sprites, light the scene, then draw text and panels to match."
+  cards: [rendering.integer-pixel-scaling, camera.platformer-camera, procedural.rule-based-autotiling, rendering.cached-tile-layer-redraw, rendering.seamless-parallax-backdrop-layers, rendering.palette-swap-colour-ramps, tooling.rectangle-packing, rendering.sprite-stacked-props, rendering.normal-mapped-sprite-lighting, lighting.dynamic-2d-lights-soft-shadows, rendering.pixel-bitmap-font, ui.nine-slice-scaling, rendering.webgl-post-overlay-for-2d-canvas]
+  packs: [sprites-and-text]
 - id: shader-effects
   title: "Write shader effects that look striking"
   summary: "Ray marching, distance fields and screen-space tricks, with compiled shader examples."

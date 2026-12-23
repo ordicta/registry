@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New goal: Make a pixel-art game that stays sharp"
+  detail: "Thirteen cards now cover a 2D pixel-art game from the empty canvas to the finished picture; eight of them were in no goal or pack before. The canvas size and its whole-number enlargement come first, because everything else is drawn on that grid. The camera follows: its smooth modes give positions between pixels, so round where things are drawn and keep the exact position for movement. Recolour sprites before packing them, so the variants share the atlas. Light the scene before drawing the interface, or leave the interface out of the light, so it stays readable. Size tiled panels to a whole number of repeats, because the card's method stretches the middle to fit. The effects overlay is optional and comes last; it has to line up exactly with the enlarged canvas."
+  cards: [rendering.integer-pixel-scaling, camera.platformer-camera, procedural.rule-based-autotiling, rendering.cached-tile-layer-redraw, rendering.seamless-parallax-backdrop-layers, rendering.palette-swap-colour-ramps, tooling.rectangle-packing, rendering.sprite-stacked-props, rendering.normal-mapped-sprite-lighting, lighting.dynamic-2d-lights-soft-shadows, rendering.pixel-bitmap-font, ui.nine-slice-scaling, rendering.webgl-post-overlay-for-2d-canvas]
+- date: 2026-12-23
+  kind: feature
   title: "New vetted skill: Phaser 4 Arcade Physics, from the Phaser team"
   detail: "The skills list now has the official Phaser Arcade Physics skill, pinned to a reviewed commit. It covers ground checks, one-way and moving platforms, bullet pools, tile collision and collision categories. The entry records which claims were compared with the engine source. It also notes what the skill misses: fast bodies can skip thin walls, tiles ignore an overlap deeper than 16 pixels unless you change the setting, and the time scale does nothing once the fixed step is turned off. It is linked from the platformer game feel card."
   cards: [gameplay.platformer-game-feel]
