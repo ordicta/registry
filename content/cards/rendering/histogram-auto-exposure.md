@@ -88,7 +88,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The HDR frame, which is only measured. The result changes the exposure used later by tone mapping, not the pixels."
+  - "The camera's own exposure. The correction is stored separately and kept within set limits around it."
 ---
 
 ## Inputs and assumptions

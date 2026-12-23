@@ -1,0 +1,13 @@
+id: cinematic-finish
+title: Cinematic finish for the final image
+summary: The passes between a lit HDR frame and the screen, in an order that works, covering steady edges, exposure that adapts like an eye, motion blur, glow, focus, a filmic curve, a colour grade and smooth gradients.
+cards: [rendering.temporal-antialiasing, rendering.histogram-auto-exposure, rendering.per-pixel-motion-blur, rendering.mip-chain-bloom, rendering.depth-of-field-hexagonal-bokeh, rendering.agx-tone-mapping, rendering.lut-colour-grading, rendering.output-dithering]
+order_of_work:
+  - Keep the frame in 16-bit float buffers all the way to the last pass, then settle the edges with temporal anti-aliasing. It needs a motion vector for every moving object, and the motion blur step reuses the same buffer, so check those vectors now.
+  - Meter the scene before glow or tone mapping changes it, and leave the interface out of the measurement. The cited meter gives its correction in stops, while the cited tone curve multiplies by a plain number, so convert with two to the power of the stops.
+  - Add motion blur before the glow, so that a bright streak glows along its length. Pixels that moved less than one pixel keep their colour, which protects the edges from the first step. The strength depends on frame rate, so tune it at the rate the game will ship at.
+  - Add bloom while the colours are still HDR. If the exposure correction is applied at the tone curve, as in the cited engine, a bloom threshold does not follow it. Test the glow in both a dark room and full sun.
+  - Put depth of field after bloom and before the tone curve, so highlights are still bright when they spread. Keep it for cutscenes, photo modes and aiming if players need to see the whole scene. Give the sky a maximum depth if it blurs too much.
+  - Fit the result to the display with the AgX curve. The cited meter places the average scene brightness at 1.0, but this curve is built around a middle grey of 0.18, so start with about minus 2.5 stops of exposure compensation and adjust by eye.
+  - Grade with a lookup table once the colours are between 0 and 1, and feed it the encoding it was made for. Run a table that changes nothing first. If the picture shifts, the fault is in the lookup and not in the artist's grade.
+  - Dither last, after the grade and the conversion to the display's encoding, just before the frame is rounded to 8 bits. It cannot repair bands made earlier by an 8-bit buffer or table, so look for those first if a sky still shows steps.

@@ -71,7 +71,10 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-14
+updated: 2026-12-23
+leave_alone:
+  - "Alpha, which is carried over from the input. The table only supplies red, green and blue."
+  - "The stored table. Fading a grade in or out changes the mix with the ungraded colour, not the entries."
 ---
 
 ## Inputs and assumptions

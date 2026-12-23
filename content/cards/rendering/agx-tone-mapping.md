@@ -66,7 +66,10 @@ provenance:
   written: 2026-12-15
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-15
+updated: 2026-12-23
+leave_alone:
+  - "The display's transfer curve. This function returns linear colour, and the renderer's output stage still has to encode it."
+  - "The log range and the contrast curve, which belong together. Change the exposure to brighten or darken the picture."
 ---
 
 ## Inputs and assumptions

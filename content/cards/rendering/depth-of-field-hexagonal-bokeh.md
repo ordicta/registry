@@ -140,7 +140,10 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-14
+updated: 2026-12-23
+leave_alone:
+  - "The depth buffer, which is only read to work out how wide each pixel's blur should be."
+  - "Colour at the focal distance. The blur size there is zero, so the hexagonal mode returns the pixel's own colour."
 ---
 
 ## Inputs and assumptions

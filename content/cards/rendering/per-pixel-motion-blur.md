@@ -80,7 +80,10 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-14
+updated: 2026-12-23
+leave_alone:
+  - "The motion vectors and depth, which are only read. Wrong vectors have to be fixed in the pass that writes them."
+  - "Pixels that moved less than one pixel. They keep their original colour so that anti-aliasing is not undone."
 ---
 
 ## Inputs and assumptions

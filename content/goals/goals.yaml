@@ -43,7 +43,7 @@
   title: "Make the final image clean and sharp"
   summary: "Anti-aliasing, upscaling, tone mapping and post effects."
   cards: [rendering.temporal-antialiasing, rendering.fxaa, rendering.upscaling-reactive-mask, rendering.aces-filmic-tone-mapping, rendering.mip-chain-bloom, rendering.dual-kawase-blur, rendering.edge-adaptive-upscaling, rendering.toon-shading-outlines, rendering.gaussian-splat-rasterizer, rendering.software-strand-hair, rendering.reflection-denoising, rendering.perceptual-downscaling]
-  packs: []
+  packs: [cinematic-finish]
 - id: frame-budget
   title: "Draw far more without missing the frame"
   summary: "Cull what cannot be seen, let the GPU build its own draws and keep memory and threads busy."

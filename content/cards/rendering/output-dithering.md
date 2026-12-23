@@ -102,7 +102,10 @@ provenance:
   written: 2026-12-14
   review: unreviewed
   seed: open-source-survey-2026-12-13
-updated: 2026-12-14
+updated: 2026-12-23
+leave_alone:
+  - "Tone mapping, grading and display encoding, which must all be finished before the noise is added."
+  - "The noise size, which is set for an 8-bit target. Change it only when the output's bit depth changes."
 ---
 
 ## Inputs and assumptions
