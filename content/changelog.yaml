@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New Game UI set: White by Sunday (a salt pan puzzle over one week of sun)"
+  detail: "Added White by Sunday, a 5-screen original minimalist puzzle concept about running seawater through salt pans before Sunday's rain, covering week select, gameplay, pause, codex and replay screens. Every pool shows its suns left as a number as well as a colour, the chosen move is previewed on the board, pause offers whole mornings to go back to, and the week shown was solved by a search, so its count of ten turns is the real minimum."
+  cards: [gameplay.level-select-path-reveal, gameplay.single-step-undo, gameplay.time-rewind, gameplay.seeded-replay-and-ghost, gameplay.crate-push-puzzle-rules, gameplay.pull-the-pin-rescue-puzzle, gameplay.touch-controls-edge-latch, tooling.save-slots-with-thumbnails, tooling.camera-capture-hooks, ui.title-screen-and-menu-flow, ui.flexbox-layout-for-3d-interfaces, ui.accessibility-tree-updates]
+- date: 2026-12-23
+  kind: feature
   title: "Engine notes for four more cards: UV atlases, glTF spline keyframes, retargeting and lens flares"
   detail: "Four cards now say how to reach their technique in three.js r187 and Godot 4.8, with links to the exact lines read. The notes include limits that are easy to miss: Godot ignores the tangents on glTF rotation curves when it imports them, its lightmap unwrapper is only in editor builds, retargeting in three.js does not pair bones by equal names on its own, and three.js needs a different lens flare class for each renderer."
   cards: [tooling.uv-atlas-generation, animation.gltf-cubic-spline-keyframes, animation.skeleton-retargeting, rendering.lens-flare-occlusion]

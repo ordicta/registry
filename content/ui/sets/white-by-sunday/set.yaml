@@ -1,0 +1,207 @@
+id: white-by-sunday
+title: White by Sunday
+archetype: Salt pan puzzle played over one week of sun
+tagline: Pans of coloured brine seen from straight above, one plain typeface on salt white, and a single coral
+  red for the next move.
+style: minimalist
+genres:
+  - puzzle-casual
+platforms:
+  - mobile
+  - handheld
+  - nintendo
+era: 2010s
+view: top-down
+palette:
+  bg: "#F4F2ED"
+  surface: "#FBFAF6"
+  ink: "#20323B"
+  accent: "#C9502F"
+  danger: "#2F5F86"
+typography:
+  display: Avenir Next Medium, large and set slightly tight, for the day, the shore and each screen title
+  body: Avenir Next Medium at 20px or larger for sentences, rows and labels
+  numeric: Avenir Next Medium with equal-width figures for suns left, turns and weeks
+layout_notes:
+  - Let the board be the picture. Colour belongs to the brine, and the interface stays white and ink.
+  - Keep coral red for one thing on each screen, the choice in hand and the button that acts on it.
+  - Put a number on every pool of brine, so the game can be read without telling the colours apart.
+  - Use the small salt cone for one idea only, a pan or a week that has turned white.
+  - Separate rows with one thin line and open space, with no boxes or panels.
+cards:
+  - gameplay.level-select-path-reveal
+  - gameplay.single-step-undo
+  - gameplay.time-rewind
+  - gameplay.seeded-replay-and-ghost
+  - gameplay.crate-push-puzzle-rules
+  - gameplay.pull-the-pin-rescue-puzzle
+  - gameplay.touch-controls-edge-latch
+  - tooling.save-slots-with-thumbnails
+  - tooling.camera-capture-hooks
+  - ui.title-screen-and-menu-flow
+  - ui.flexbox-layout-for-3d-interfaces
+  - ui.accessibility-tree-updates
+concepts: []
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-23
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The shores and the rules are invented. Week 9
+    was solved by a small search, which found that ten gate turns is the fewest. Brine colours follow
+    photographs of real salt ponds.
+strip:
+  file: strip.d932143a5020.160.webp
+  width: 1420
+  height: 160
+  sha256: d932143a50208c24ab55cfff62596dbd1095dba834df5db8fe0d4328dfd80dd8
+  storage: assets
+screens:
+  - id: weeks
+    label: Low Bank
+    type: mode-select
+    summary: Twelve weeks on the first shore, each shown as a small plan of its own pans. Eight are white, week 9
+      is under way, and three are still outlines with a padlock.
+    elements:
+      - Aerial picture of the shore down the left side
+      - Twelve small plans in three rows of four, each with its own arrangement of pans
+      - Turns taken under each finished week, with a salt cone where no fewer are possible
+      - Week 9 ringed in coral red with the day it was left on
+      - One main button that carries on with week 9
+    ux_notes:
+      - Draw each level as its real board, so players find one again by its shape.
+      - Name the exact place the main button returns to.
+      - Keep locked levels visible as outlines, which shows the length of the road without giving the puzzle
+        away.
+    cards:
+      - gameplay.level-select-path-reveal
+      - tooling.save-slots-with-thumbnails
+      - ui.flexbox-layout-for-3d-interfaces
+    image:
+      file: weeks.30bc16796255.1920.webp
+      file_960: weeks.30bc16796255.960.webp
+      file_480: weeks.30bc16796255.480.webp
+      width: 1920
+      height: 1080
+      sha256: 30bc1679625519d3efd87020aa840603ba462b8043904d11796243d6eed10570
+      alt: White by Sunday week select with an aerial view of coloured salt pans on the left and twelve small pan
+        plans on the right, eight finished, one ringed in red and three locked.
+      storage: assets
+  - id: play
+    label: Wednesday
+    type: gameplay
+    summary: Nine pans lie inland from the sea. The rose brine has one sun left, and the chosen gate would run it
+      into an empty salt pan, where a faint tint and an outlined number show the result.
+    elements:
+      - Number on each pool for the suns it needs before it turns white
+      - Dotted edge and cone outline on the four salt pans
+      - White arrows on gates that can turn now, and a bare plank on gates that cannot
+      - Coral red gate for the current choice, with a preview in the pan it leads to
+      - Week in seven marks that ends in rain, with turns left today and turns used
+      - Short warning about the one pan that cannot wait
+    ux_notes:
+      - Show the result of a move on the board before the player commits to it.
+      - Mark moves that are possible now, so nobody has to test each gate.
+      - Say what goes wrong and by when, in one warning at a time.
+    cards:
+      - gameplay.pull-the-pin-rescue-puzzle
+      - gameplay.crate-push-puzzle-rules
+      - gameplay.single-step-undo
+      - gameplay.touch-controls-edge-latch
+      - ui.accessibility-tree-updates
+    image:
+      file: play.200c5d80eb40.1920.webp
+      file_960: play.200c5d80eb40.960.webp
+      file_480: play.200c5d80eb40.480.webp
+      width: 1920
+      height: 1080
+      sha256: 200c5d80eb40a3f49bfcafbdd1b6d51ba74d531ebaedcb84932ad742dcf5b82b
+      alt: White by Sunday puzzle board seen from above, with four pools of green, ochre and rose brine, five empty
+        clay pans, a red gate arrow, and a side column headed Wednesday.
+      storage: assets
+  - id: pause
+    label: Paused
+    type: pause
+    summary: A salt rake rests on white salt while the week waits. Three small boards show each morning so far,
+      and each says how many turns going back would undo.
+    elements:
+      - Main button to carry on, set above everything else
+      - Boards for Monday, Tuesday and Wednesday morning as they really stood
+      - Count of turns undone under each morning
+      - Rows for the colour guide, settings and leaving
+      - Note that the week is kept as it is when the player leaves
+    ux_notes:
+      - Let players step back to a day they recognise instead of pressing undo many times.
+      - State the cost of going back before it is chosen.
+      - Say that progress is kept right where the player decides to leave.
+    cards:
+      - gameplay.time-rewind
+      - ui.title-screen-and-menu-flow
+      - tooling.save-slots-with-thumbnails
+    image:
+      file: pause.a904b939ba6e.1920.webp
+      file_960: pause.a904b939ba6e.960.webp
+      file_480: pause.a904b939ba6e.480.webp
+      width: 1920
+      height: 1080
+      sha256: a904b939ba6ebafe96bf6a9ce4e17fc7bd87bdc0206a574f07e388ba1b3ae9b5
+      alt: White by Sunday pause screen with a wooden salt rake on white salt at the left, and at the right a red
+        Carry on button, three small boards for past mornings and three menu rows.
+      storage: assets
+  - id: colours
+    label: What the Colours Mean
+    type: codex
+    summary: Six strips of brine run from the sea to white salt in the order the sun changes them. Coral is open,
+      with what to do next and a note about real salt pans.
+    elements:
+      - Six full-height strips in order, each filled with its own brine
+      - Large number of suns left on each strip, and a salt cone on the last
+      - Sun mark on every border, because one day of sun moves the brine one strip along
+      - Open strip with a plain rule for play and a fact about real brine
+    ux_notes:
+      - Teach a sequence by laying it out in order, edge to edge.
+      - Give every colour a name and a number as well.
+      - Keep the rule for play apart from the background fact.
+    cards:
+      - ui.accessibility-tree-updates
+      - ui.flexbox-layout-for-3d-interfaces
+    image:
+      file: colours.01359179f8ae.1920.webp
+      file_960: colours.01359179f8ae.960.webp
+      file_480: colours.01359179f8ae.480.webp
+      width: 1920
+      height: 1080
+      sha256: 01359179f8ae24c8b6e71e7a5d2a73eb76f1d3df83fc2913e21f4612616d22e3
+      alt: White by Sunday colour guide with six vertical strips of water running from grey blue sea through green,
+        ochre, coral and rose to white salt, with the coral strip open and explained.
+      storage: assets
+  - id: replay
+    label: White by Sunday
+    type: photo-mode
+    summary: The finished week can be watched again a day at a time. Saturday evening is on show with four white
+      pans and the two gates that turned that day, beside controls for the replay and the picture.
+    elements:
+      - Large board as it stood on Saturday evening
+      - Dark arrows on the gates that turned that day
+      - Six small boards from Monday to Saturday, each with its number of turns
+      - Switches for the gates and the suns left, and three speeds
+      - Buttons to save a picture and to go on to week 10
+    ux_notes:
+      - Build the timeline from small pictures of the board, so any moment can be found by eye.
+      - Let players hide marks on the board before they save a picture.
+      - Offer the next level beside the replay, and wait for the player to choose it.
+    cards:
+      - gameplay.seeded-replay-and-ghost
+      - tooling.camera-capture-hooks
+      - gameplay.time-rewind
+      - ui.flexbox-layout-for-3d-interfaces
+    image:
+      file: replay.0ce2d7fbe40c.1920.webp
+      file_960: replay.0ce2d7fbe40c.960.webp
+      file_480: replay.0ce2d7fbe40c.480.webp
+      width: 1920
+      height: 1080
+      sha256: 0ce2d7fbe40c6b40c92c27832d55b08acf6652d1acbd6541123a97dd3b5c93bc
+      alt: White by Sunday replay screen with a large board of four white salt pans and five empty ones, six small
+        daily boards along the bottom, and replay switches at the right.
+      storage: assets
