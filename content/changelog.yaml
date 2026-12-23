@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: cards
+  title: "New card: Glicko-2 skill ratings with uncertainty"
+  detail: "The matchmaker card says how to group players by skill; this one says where the skill number comes from. Each player keeps a rating, how unsure it is, and how erratic their results have been, so newcomers move quickly and settled players slowly. It is written from the Scala code in the Lichess chess library, the Java port that code is based on, and the author's own paper, whose worked example is one of the test vectors. It warns about rating one game at a time, about players who stop playing, and about using the method for teams."
+  cards: [gameplay.glicko-2-skill-ratings]
+- date: 2026-12-23
   kind: feature
   title: "New Game UI set: No Landing Today (three lighthouse keepers and a late relief boat)"
   detail: "Added No Landing Today, a 5-screen original realistic concept for VR about lighthouse keepers waiting for a relief boat, covering dialogue, inventory, workbench, comfort settings and progression screens. Every screen is a real surface seen from above. The stores are measured in days against the day the boat may try, lost radio words show as static with a way to ask again, a kite is judged by the winds it can fly in, the settings draw the player's reach on the table, and the log ticks off each night the light has burned."

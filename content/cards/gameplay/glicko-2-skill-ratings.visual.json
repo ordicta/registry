@@ -1,0 +1,34 @@
+{
+  "id": "gameplay.glicko-2-skill-ratings",
+  "generator": "content/cards/gameplay/glicko-2-skill-ratings.visual.ts",
+  "generator_sha256": "ae89ba7493698bc4519b9f210478319101baaa0d17810fd1fb95e716be5c602d",
+  "seed": 11,
+  "params": {
+    "players": 160,
+    "periods": 48,
+    "gamesStartedPerPeriod": 6,
+    "tau": 0.5
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "A chart of three players' ratings over 48 rating periods, each drawn as a line inside a shaded band two deviations wide on either side, with a dashed line for the hidden true skill. All three bands start very wide at 1500 and narrow within a few periods. The top player's line stays near its dashed line. The middle player stops playing for 16 periods, and the band swells steadily until they return. The bottom player's true skill jumps halfway through and the rating climbs to it over the following periods.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "glicko-2-skill-ratings.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 68760
+  },
+  "thumb": {
+    "file": "glicko-2-skill-ratings.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 23768
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}
