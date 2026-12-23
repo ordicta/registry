@@ -1,4 +1,9 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
+- date: 2026-12-23
+  kind: feature
+  title: "New Game UI set: A Lamp for Every Wind (a desert inn with eight winds for guests)"
+  detail: "Added A Lamp for Every Wind, a 5-screen original fantasy role-playing concept about keeping an inn that eight winds visit, covering dialogue, inventory, progression, shop and records screens. It has white glazed panels under a border of star and cross tiles, replies that show their cost before they are chosen, friendship laid out as an eight pointed star, coins and stock that carry over from the afternoon shop to the evening visit, and links to related cards."
+  cards: [ui.typewriter-dialogue-box, gameplay.dialogue-choices-with-flags, gameplay.shop-and-stacked-bag, gameplay.meta-progression-unlock-tree, tooling.save-slots-with-thumbnails, ui.keyword-tooltips-in-rich-text, ui.nine-slice-scaling, ui.flexbox-layout-for-3d-interfaces, ui.accessibility-tree-updates]
 - date: 2026-12-22
   kind: feature
   title: "Three new vocabulary concepts: collapsing stacks, shaking far from the centre and unfair attacks"

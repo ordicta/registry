@@ -1,0 +1,203 @@
+id: a-lamp-for-every-wind
+title: A Lamp for Every Wind
+archetype: Desert inn role-playing game with eight winds for guests
+tagline: White glazed panels inked in cobalt, turquoise and gold star tiles along the top, and saffron
+  lamplight for the choice in hand.
+style: fantasy
+genres:
+  - rpg
+  - simulation
+platforms:
+  - pc
+  - playstation
+era: 2000s
+view: first-person
+palette:
+  bg: "#0F1B3D"
+  surface: "#F1F4EF"
+  ink: "#172A63"
+  accent: "#F2A32C"
+  danger: "#A3242F"
+typography:
+  display: Cochin Bold for titles, names, buttons and speech
+  body: Seravek Medium at 20px or larger for sentences, labels and notes
+  numeric: Seravek Bold for prices, nights, guests and coins
+layout_notes:
+  - Build borders from one pattern. Gold stars and turquoise crosses fill the top bar and the head of each
+    panel.
+  - Keep saffron for the current choice and the main button. Pomegranate red marks cups shared and warnings.
+  - Count friendship in tea glasses and star tiles, filled when earned, so it reads without colour.
+  - Carry the same day through every screen. Sherbet bought in the afternoon is what the player pours at dusk.
+  - Give each screen one panel for the thing in hand, always on the right, with its main button in saffron.
+cards:
+  - ui.typewriter-dialogue-box
+  - gameplay.dialogue-choices-with-flags
+  - ui.keyword-tooltips-in-rich-text
+  - gameplay.shop-and-stacked-bag
+  - ui.nine-slice-scaling
+  - ui.accessibility-tree-updates
+  - gameplay.meta-progression-unlock-tree
+  - ui.flexbox-layout-for-3d-interfaces
+  - tooling.save-slots-with-thumbnails
+concepts:
+  - look.silhouette
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-23
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The inn, the winds and the people are
+    invented. The star and cross border was drawn for this set after looking at photographs of medieval
+    Iranian wall tiles.
+screens:
+  - id: gate
+    label: The Kiln at the Gate
+    type: dialogue
+    summary: The hot south wind stoops in the gateway and asks why the door is open. Four replies each say what
+      they may lead to, and a gauge shows how warm the courtyard gets while he stays.
+    elements:
+      - Name plate and one short line of speech in large type on a white glazed panel
+      - Four numbered replies, each with its likely result or its cost underneath
+      - Locked reply that says what it needs and what the player has
+      - Guest card with tea glasses for friendship, known likes and one dislike still to learn
+      - Courtyard temperature bar with a mark where guests start to leave
+    ux_notes:
+      - Show the cost of a reply before it is chosen, with the number the player holds.
+      - Leave a locked reply in the list so the player learns what would open it.
+      - Put the pressure of the scene in one gauge with a marked limit.
+    cards:
+      - ui.typewriter-dialogue-box
+      - gameplay.dialogue-choices-with-flags
+      - ui.keyword-tooltips-in-rich-text
+    image:
+      file: gate.cba0f10355d6.1920.webp
+      file_960: gate.cba0f10355d6.960.webp
+      file_480: gate.cba0f10355d6.480.webp
+      width: 1920
+      height: 1080
+      sha256: cba0f10355d6c97f51397a4a42f1eacaab2d6d6c7004d13f1863fa1f31b6f526
+      alt: A Lamp for Every Wind dialogue with a giant spirit of sand and embers in a tiled gateway at dusk, a guest
+        card on the left, and four numbered replies at the lower right.
+      storage: assets
+  - id: lamps
+    label: The Lamp Shelf
+    type: inventory
+    summary: Eight wall niches hold a lamp for each wind. Six burn, two are still dark, and the ember lamp is open
+      on the right with its use, its oil and three hooks to hang it from.
+    elements:
+      - Two rows of four niches in the order of the compass, each lamp with a shape of its own
+      - Oil drawn as six blocks under each lit lamp
+      - Tags on the lamps that already hang at the gate and in the kitchen
+      - Dark niches with a padlock for the two winds not met yet
+      - Detail panel with one main button to hang the lamp and one to refill it
+    ux_notes:
+      - Show the empty places in a collection, so the player sees how much is left to find.
+      - Say what a refill will do on the button itself.
+      - List what already hangs on each hook before the player swaps it.
+    cards:
+      - gameplay.shop-and-stacked-bag
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: lamps.2fd46b45e86f.1920.webp
+      file_960: lamps.2fd46b45e86f.960.webp
+      file_480: lamps.2fd46b45e86f.480.webp
+      width: 1920
+      height: 1080
+      sha256: 2fd46b45e86fa79fef838974cb7916e087bb344012840b96703e786f97295f78
+      alt: A Lamp for Every Wind inventory with eight lantern niches in two rows, two of them dark and locked, and a
+        panel for the ember lamp showing oil for two of six nights.
+      storage: assets
+  - id: winds
+    label: Eight Winds
+    type: progression
+    summary: Friendship with each wind climbs outwards from an eight pointed star, one small tile for each cup of
+      tea shared. The panel lists five gifts from the Kiln and what the next one takes.
+    elements:
+      - Eight portraits set at their compass points around a central star
+      - Five star tiles on each arm, red when a cup has been shared
+      - Total of cups shared in the middle of the star
+      - Five gifts in order, with the next one framed in saffron
+      - Plain note on how to earn the next gift, and a button that goes there
+    ux_notes:
+      - Use a layout from the world of the game. Here the compass gives every wind its place.
+      - Name the next step and where to do it beside the reward.
+      - Mark earned steps with a filled shape as well as a colour.
+    cards:
+      - gameplay.meta-progression-unlock-tree
+      - ui.accessibility-tree-updates
+      - ui.keyword-tooltips-in-rich-text
+    image:
+      file: winds.f8670ac900c5.1920.webp
+      file_960: winds.f8670ac900c5.960.webp
+      file_480: winds.f8670ac900c5.480.webp
+      width: 1920
+      height: 1080
+      sha256: f8670ac900c54fe0a52dd00740e0e6364153ae9fcdb375c5a9423a34284874db
+      alt: A Lamp for Every Wind progression screen with eight wind portraits around an eight pointed star over a
+        courtyard at night, and a panel of five gifts from the Kiln.
+      storage: assets
+  - id: bazaar
+    label: Dilara's Stall
+    type: shop
+    summary: A shopping list of eight goods with price, stock at home and amount to buy. Purse and storeroom
+      totals update at the bottom, and the pomegranate sherbet is marked as something the Kiln likes.
+    elements:
+      - Eight goods, each with a picture and one line on what it is for
+      - Stock at home beside the amount to buy
+      - Plus and minus buttons on each row
+      - Rug that costs too much, with how many coins short it is after the basket
+      - Footer with basket total, coins left, storeroom space and one buy button
+    ux_notes:
+      - Put the number already owned beside the number to buy.
+      - Work out the shortfall from what is left after the basket, not from the full purse.
+      - Tie goods to people the player knows, so a shop also gives hints.
+    cards:
+      - gameplay.shop-and-stacked-bag
+      - ui.flexbox-layout-for-3d-interfaces
+      - ui.accessibility-tree-updates
+    image:
+      file: bazaar.164eedb598e3.1920.webp
+      file_960: bazaar.164eedb598e3.960.webp
+      file_480: bazaar.164eedb598e3.480.webp
+      width: 1920
+      height: 1080
+      sha256: 164eedb598e32c53e090922b8aa2ee450766c78d063e9c08a6f5d63071b2460f
+      alt: A Lamp for Every Wind shop with a smiling merchant in a saffron headscarf on the left and a white panel
+        of eight goods, prices and amounts on the right, with a basket total of 94.
+      storage: assets
+  - id: book
+    label: The Guest Book
+    type: records
+    summary: An open guest book keeps the record of forty nights. The left page ranks the six busiest nights, and
+      the right page has totals, a chart of the last ten nights and three house records.
+    elements:
+      - Ranked table with night, wind, guests and coins
+      - Three ways to sort, with guests chosen
+      - Line under the table with the count needed to enter it tonight
+      - Bar chart of the last ten nights with a figure on every bar
+      - House records in plain words
+    ux_notes:
+      - Compare players with their own past before anyone else.
+      - Tell the player what score would reach the table while there is still time to earn it.
+      - Print the figure on each bar, so nobody has to read it off an axis.
+    cards:
+      - tooling.save-slots-with-thumbnails
+      - ui.accessibility-tree-updates
+      - ui.nine-slice-scaling
+    image:
+      file: book.35689131b0fb.1920.webp
+      file_960: book.35689131b0fb.960.webp
+      file_480: book.35689131b0fb.480.webp
+      width: 1920
+      height: 1080
+      sha256: 35689131b0fbd7668be7ecacb5b9440b6c9a1b6549c406c57d75a02a85b7cde0
+      alt: A Lamp for Every Wind guest book lying open on a desk, with a table of the six best nights on the left
+        page and totals and a bar chart of recent guests on the right page.
+      storage: assets
+strip:
+  file: strip.fb0209890db4.160.webp
+  width: 1420
+  height: 160
+  sha256: fb0209890db447a97e7275d2dd344a32a297501ed5bfa59c9309bd7aa8f9ae6f
+  storage: assets
