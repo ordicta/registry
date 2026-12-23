@@ -88,7 +88,21 @@
     "src/renderers/shaders/ShaderChunk/normal_fragment_maps.glsl.js::normal = normalize( tbn * mapN );": 33,
     "src/animation/AnimationAction.js::crossFadeTo( fadeInAction, duration, warp = false ) {": 369,
     "src/animation/AnimationAction.js::return this._scheduleFading( duration, 1, 0 );": 321,
-    "src/animation/AnimationAction.js::fadeOutAction.warp( 1.0, startEndRatio, duration );": 351
+    "src/animation/AnimationAction.js::fadeOutAction.warp( 1.0, startEndRatio, duration );": 351,
+    "src/audio/AudioAnalyser.js::audio.getOutput().connect( this.analyser );": 53,
+    "src/audio/Audio.js::setFilter( filter ) {": 579,
+    "src/audio/Audio.js::this.gain.gain.setTargetAtTime( value, this.context.currentTime, 0.01 );": 733,
+    "src/audio/PositionalAudio.js::return this.panner;": 86,
+    "src/lights/PointLight.js::constructor( color, intensity, distance = 0, decay = 2 ) {": 29,
+    "src/renderers/shaders/ShaderChunk/lights_pars_begin.glsl.js::distanceFalloff *= pow2( saturate( 1.0 - pow4( lightDistance / cutoffDistance ) ) );": 65,
+    "src/nodes/lighting/LightUtils.js::distanceFalloff.mul( lightDistance.div( cutoffDistance ).pow4().oneMinus().clamp().pow2() ),": 21,
+    "src/materials/MeshMatcapMaterial.js::this.matcap = null;": 66,
+    "src/renderers/shaders/ShaderLib/meshmatcap.glsl.js::vec2 uv = vec2( dot( x, normal ), dot( y, normal ) ) * 0.495 + 0.5;": 90,
+    "src/nodes/utils/MatcapUV.js::export const matcapUV = /*@__PURE__*/ Fn( () => {": 15,
+    "src/lights/LightShadow.js::this.normalBias = 0;": 74,
+    "src/lights/LightShadow.js::this.bias = 0;": 53,
+    "src/renderers/shaders/ShaderChunk/shadowmap_vertex.glsl.js::shadowWorldPosition = worldPosition + vec4( shadowWorldNormal * directionalLightShadows[ i ].shadowNormalBias, 0 );": 35,
+    "src/renderers/webgl/WebGLShadowMap.js::const shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };": 51
    }
   },
   "godot": {
@@ -195,7 +209,24 @@
     "doc/classes/AnimationPlayer.xml::<member name=\"playback_default_blend_time\"": 332,
     "scene/animation/animation_player.cpp::b.blend_left = get_current_blend_amount();": 503,
     "doc/classes/AnimationNodeTransition.xml::<member name=\"xfade_time\"": 112,
-    "doc/classes/AnimationNodeBlendSpace1D.xml::<constant name=\"SYNC_MODE_CYCLIC_MUTABLE\"": 154
+    "doc/classes/AnimationNodeBlendSpace1D.xml::<constant name=\"SYNC_MODE_CYCLIC_MUTABLE\"": 154,
+    "doc/classes/AudioEffectCompressor.xml::<member name=\"sidechain\"": 35,
+    "doc/classes/AudioEffectCompressor.xml::<member name=\"threshold\"": 38,
+    "servers/audio/effects/audio_effect_compressor.cpp::float overdb = 2.08136898f * Math::linear_to_db(peak / threshold);": 69,
+    "servers/audio/audio_server.cpp::for (int i = buses.size() - 1; i >= 0; i--) {": 331,
+    "doc/classes/OmniLight3D.xml::<member name=\"omni_attenuation\"": 17,
+    "doc/classes/OmniLight3D.xml::<member name=\"omni_range\"": 23,
+    "doc/classes/SpotLight3D.xml::<member name=\"spot_attenuation\"": 28,
+    "servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl::return half(nd * pow(max(distance, 0.0001), -decay));": 463,
+    "servers/rendering/shader_types.cpp::functions[\"fragment\"].built_ins[\"NORMAL\"] = ShaderLanguage::TYPE_VEC3;": 141,
+    "servers/rendering/shader_types.cpp::functions[\"fragment\"].built_ins[\"VIEW\"]": 144,
+    "servers/rendering/shader_types.cpp::modes.push_back({ PNAME(\"unshaded\") });": 247,
+    "servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl::normal = normalize(mix(normal, tangent * normal_map.x + binormal * normal_map.y + normal * normal_map.z, normal_map_depth));": 1446,
+    "doc/classes/Light3D.xml::<member name=\"shadow_normal_bias\"": 131,
+    "doc/classes/Light3D.xml::<member name=\"shadow_bias\"": 113,
+    "servers/rendering/renderer_rd/storage_rd/light_storage.cpp::light_data.shadow_normal_bias[j] = light->param[RSE::LIGHT_PARAM_SHADOW_NORMAL_BIAS] * light_instance->shadow_transform[j].shadow_texel_size;": 851,
+    "servers/rendering/renderer_rd/storage_rd/light_storage.cpp::light_data.shadow_bias = light->param[RSE::LIGHT_PARAM_SHADOW_BIAS] / 100.0;": 1185,
+    "scene/3d/light_3d.cpp::set_param(PARAM_SHADOW_BIAS, 0.03);": 716
    }
   }
  }

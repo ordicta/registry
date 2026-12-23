@@ -648,3 +648,78 @@ mappings:
         - { symbol: interrupted fade, file: scene/animation/animation_player.cpp, match: "b.blend_left = get_current_blend_amount();" }
         - { symbol: AnimationNodeTransition.xfade_time, file: doc/classes/AnimationNodeTransition.xml, match: '<member name="xfade_time"' }
         - { symbol: SYNC_MODE_CYCLIC_MUTABLE, file: doc/classes/AnimationNodeBlendSpace1D.xml, match: '<constant name="SYNC_MODE_CYCLIC_MUTABLE"' }
+  - card: audio.sidechain-ducking
+    three:
+      support: none
+      use: "Audio has a volume and a filter slot, but nothing in r187 listens to one sound to turn down another. Put new AudioAnalyser(speech) on the speech, work out its peak each frame, and drive a gain node of your own, added with music.setFilter(gainNode)."
+      notes: "Ducking with music.setVolume would overwrite the player's volume, and its 0.01 second time constant is fixed. getAverageFrequency is not a peak, so read samples from analyser.analyser. On a plain Audio the analyser listens after the volume, so muted speech stops the ducking; on a PositionalAudio it listens before, so muted speech still ducks."
+      refs:
+        - { symbol: AudioAnalyser tap, file: src/audio/AudioAnalyser.js, match: "audio.getOutput().connect( this.analyser );" }
+        - { symbol: Audio.setFilter, file: src/audio/Audio.js, match: "setFilter( filter ) {" }
+        - { symbol: setVolume time constant, file: src/audio/Audio.js, match: "this.gain.gain.setTargetAtTime( value, this.context.currentTime, 0.01 );" }
+        - { symbol: PositionalAudio output, file: src/audio/PositionalAudio.js, match: "return this.panner;" }
+    godot:
+      support: built-in
+      use: "Play speech and music on separate buses, add an AudioEffectCompressor to the music bus, and set its sidechain to the name of the speech bus."
+      notes: "Lower the threshold first: it starts at 0 dB, which normal speech never reaches. The reduction is about twice what the ratio suggests, and attack is in microseconds. A sidechain name that matches no bus makes the compressor listen to the music itself. A speech bus with a higher index than the music is heard after its own volume, one with a lower index before it."
+      refs:
+        - { symbol: AudioEffectCompressor.sidechain, file: doc/classes/AudioEffectCompressor.xml, match: '<member name="sidechain"' }
+        - { symbol: AudioEffectCompressor.threshold, file: doc/classes/AudioEffectCompressor.xml, match: '<member name="threshold"' }
+        - { symbol: extra factor, file: servers/audio/effects/audio_effect_compressor.cpp, match: "float overdb = 2.08136898f * Math::linear_to_db(peak / threshold);" }
+        - { symbol: bus order, file: servers/audio/audio_server.cpp, match: "for (int i = buses.size() - 1; i >= 0; i--) {" }
+  - card: lighting.windowed-light-falloff
+    three:
+      support: built-in
+      use: "Set distance on a PointLight or SpotLight to the range you want and leave decay at 2. WebGLRenderer and WebGPURenderer use the same formula."
+      notes: "This is the code the card describes. distance starts at 0, which means no window and no limit, so set it on every light that should have an edge. Brightness very close to the light stops rising at 100 times the intensity."
+      refs:
+        - { symbol: PointLight defaults, file: src/lights/PointLight.js, match: "constructor( color, intensity, distance = 0, decay = 2 ) {" }
+        - { symbol: window (WebGL), file: src/renderers/shaders/ShaderChunk/lights_pars_begin.glsl.js, match: "distanceFalloff *= pow2( saturate( 1.0 - pow4( lightDistance / cutoffDistance ) ) );" }
+        - { symbol: window (WebGPU), file: src/nodes/lighting/LightUtils.js, match: "distanceFalloff.mul( lightDistance.div( cutoffDistance ).pow4().oneMinus().clamp().pow2() )," }
+    godot:
+      support: built-in
+      use: "OmniLight3D omni_range and omni_attenuation, or SpotLight3D spot_range and spot_attenuation. Set the attenuation to 2 for inverse-square falloff."
+      notes: "Attenuation starts at 1, not 2, so a new light fades more gently than the card's formula. The range is always on, starts at 5 and ignores the node's scale. For lights far from the camera, distance_fade_enabled is a separate fade that removes the whole light."
+      refs:
+        - { symbol: OmniLight3D.omni_attenuation, file: doc/classes/OmniLight3D.xml, match: '<member name="omni_attenuation"' }
+        - { symbol: OmniLight3D.omni_range, file: doc/classes/OmniLight3D.xml, match: '<member name="omni_range"' }
+        - { symbol: SpotLight3D.spot_attenuation, file: doc/classes/SpotLight3D.xml, match: '<member name="spot_attenuation"' }
+        - { symbol: falloff formula, file: servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl, match: "return half(nd * pow(max(distance, 0.0001), -decay));" }
+  - card: rendering.matcap-shading
+    three:
+      support: built-in
+      use: "MeshMatcapMaterial with matcap set to the picture. With WebGPURenderer, MeshMatcapNodeMaterial does the same, and the matcapUV node gives the lookup position for use in your own material."
+      notes: "This is the code the card describes. Set the picture's colorSpace yourself, normally SRGBColorSpace for a PNG or JPEG. The material casts shadows but never receives them, and with no picture set it shows a grey ramp."
+      refs:
+        - { symbol: MeshMatcapMaterial.matcap, file: src/materials/MeshMatcapMaterial.js, match: "this.matcap = null;" }
+        - { symbol: lookup, file: src/renderers/shaders/ShaderLib/meshmatcap.glsl.js, match: "vec2 uv = vec2( dot( x, normal ), dot( y, normal ) ) * 0.495 + 0.5;" }
+        - { symbol: matcapUV, file: src/nodes/utils/MatcapUV.js, match: "export const matcapUV = /*@__PURE__*/ Fn( () => {" }
+    godot:
+      support: none
+      use: "No matcap material at 4.8. Write a spatial shader with render_mode unshaded: build the card's two axes from VIEW, project NORMAL onto them, sample the picture there and assign the colour to ALBEDO."
+      notes: "NORMAL and VIEW in fragment() are already in view space, as the card needs. Turn the vertical coordinate over (1 minus v), because Godot reads pictures from the top down, and mark the picture source_color. Writing NORMAL_MAP does not change the NORMAL you read, since the engine applies it after your code, so combine a normal map with TANGENT, BINORMAL and NORMAL yourself."
+      refs:
+        - { symbol: fragment NORMAL, file: servers/rendering/shader_types.cpp, match: 'functions["fragment"].built_ins["NORMAL"] = ShaderLanguage::TYPE_VEC3;' }
+        - { symbol: fragment VIEW, file: servers/rendering/shader_types.cpp, match: 'functions["fragment"].built_ins["VIEW"]' }
+        - { symbol: unshaded, file: servers/rendering/shader_types.cpp, match: 'modes.push_back({ PNAME("unshaded") });' }
+        - { symbol: normal map applied later, file: servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl, match: "normal = normalize(mix(normal, tangent * normal_map.x + binormal * normal_map.y + normal * normal_map.z, normal_map_depth));" }
+  - card: rendering.shadow-bias-normal-offset
+    three:
+      support: built-in
+      use: "light.shadow.normalBias moves the lookup along the surface normal and light.shadow.bias shifts the compared depth. Both start at 0. Raise normalBias first, then try a very small negative bias, around -0.0001."
+      notes: "normalBias is in world units, not shadow texels, so tune it again whenever the shadow camera or map size changes. A negative bias removes stripes and a positive one adds them, with or without a reversed depth buffer. One-sided materials cast from their back faces unless shadowSide says otherwise, which hides some acne on closed shapes; VSMShadowMap does not do this."
+      refs:
+        - { symbol: LightShadow.normalBias, file: src/lights/LightShadow.js, match: "this.normalBias = 0;" }
+        - { symbol: LightShadow.bias, file: src/lights/LightShadow.js, match: "this.bias = 0;" }
+        - { symbol: normal offset, file: src/renderers/shaders/ShaderChunk/shadowmap_vertex.glsl.js, match: "shadowWorldPosition = worldPosition + vec4( shadowWorldNormal * directionalLightShadows[ i ].shadowNormalBias, 0 );" }
+        - { symbol: casting side, file: src/renderers/webgl/WebGLShadowMap.js, match: "const shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };" }
+    godot:
+      support: built-in
+      use: "Light3D shadow_normal_bias and shadow_bias. Raise the normal bias before the depth bias."
+      notes: "The normal bias is multiplied by the shadow texel size, so it holds up when the map size or cascade changes. Do not copy values between light types: depth bias is divided by 100 for directional and spot lights but not omni lights. Starting values differ too: normal bias is 2 on a DirectionalLight3D and 1 on the others; depth bias is 0.03 on a SpotLight3D and 0.1 on directional and omni lights."
+      refs:
+        - { symbol: Light3D.shadow_normal_bias, file: doc/classes/Light3D.xml, match: '<member name="shadow_normal_bias"' }
+        - { symbol: Light3D.shadow_bias, file: doc/classes/Light3D.xml, match: '<member name="shadow_bias"' }
+        - { symbol: texel scaling, file: servers/rendering/renderer_rd/storage_rd/light_storage.cpp, match: "light_data.shadow_normal_bias[j] = light->param[RSE::LIGHT_PARAM_SHADOW_NORMAL_BIAS] * light_instance->shadow_transform[j].shadow_texel_size;" }
+        - { symbol: spot depth bias, file: servers/rendering/renderer_rd/storage_rd/light_storage.cpp, match: "light_data.shadow_bias = light->param[RSE::LIGHT_PARAM_SHADOW_BIAS] / 100.0;" }
+        - { symbol: spot starting value, file: scene/3d/light_3d.cpp, match: "set_param(PARAM_SHADOW_BIAS, 0.03);" }

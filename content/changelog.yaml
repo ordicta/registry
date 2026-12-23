@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "three.js and Godot translations for ducking, light falloff, matcaps and shadow bias"
+  detail: "Four more cards now say how to reach them in three.js r187 and Godot 4.8, with every reference read at the pinned release. The notes cover what catches people out: a Godot compressor's threshold starts at 0 dB, so speech never triggers it until you lower it; Godot lights start with a gentler falloff than inverse square; three.js lights have no range until you set one; Godot has no matcap material, and a normal map does not reach a shader that imitates one; and Godot scales shadow depth bias differently for each type of light, so values cannot be copied between them."
+  cards: [audio.sidechain-ducking, lighting.windowed-light-falloff, rendering.matcap-shading, rendering.shadow-bias-normal-offset]
+- date: 2026-12-23
+  kind: feature
   title: "Two new vocabulary concepts: uneven pixel art and see-through things in the wrong order"
   detail: "Saying that pixel art looks blurry, that some pixels are wider than others, or that sprites shimmer as the camera moves now leads to the settings behind it: whole-number enlargement, texture filtering and position rounding. Saying that glass shows in front of nearer objects or that leaves vanish behind other leaves leads to transparency modes, sorting points and depth writing. Each comes with a check that separates the likely causes and links to related cards. The glossary entries for pixel art and transparency link to them."
   cards: [rendering.integer-pixel-scaling, rendering.pixel-bitmap-font, camera.platformer-camera, rendering.weighted-blended-oit, rendering.hashed-alpha-testing, rendering.draw-call-sort-keys]
