@@ -1,0 +1,221 @@
+id: second-flush
+title: Second Flush
+archetype: Co-op tea picking platformer on a terraced voxel hill
+tagline: Sunlit terraces built from small cubes, deep tea-green slabs with stepped corners, lettering stacked
+  from blocks, and persimmon orange for the current choice.
+style: voxel
+genres:
+  - platformer
+  - sandbox-party
+platforms:
+  - xbox
+  - nintendo
+  - pc
+era: 2010s
+view: third-person
+palette:
+  bg: "#0F2A24"
+  surface: "#183F35"
+  ink: "#FBF6DF"
+  accent: "#FF7A3D"
+  danger: "#FFC53D"
+typography:
+  display: Block lettering drawn for this set on a five by seven grid, each cell a cube with a lit top and a
+    shaded side
+  body: Signika Regular at 20px or larger for sentences and row labels, Signika Bold for names and buttons
+  numeric: Signika Bold for coppers, baskets, degrees and player counts
+layout_notes:
+  - Cut every panel corner in 8px steps, with a lighter top edge and a darker bottom edge, so the interface
+    looks built from the same cubes as the hill.
+  - Keep persimmon orange for the current choice and the button that acts on it. The cart shares the colour
+    because the whole game is about filling it.
+  - Draw icons on a twelve by twelve grid of squares so they match the block lettering at any size.
+  - Carry the same numbers between screens. The orders add up to seven baskets, the old tray holds six, and
+    the new one holds eight.
+  - Leave the person, cart or hill in the middle clear, and put panels over wall, mist or planks.
+cards:
+  - ui.title-screen-and-menu-flow
+  - ui.accessibility-tree-updates
+  - ui.nine-slice-scaling
+  - gameplay.quest-log-and-objectives
+  - gameplay.shop-and-stacked-bag
+  - networking.ticket-matchmaker
+  - networking.ping-clock-estimation
+  - animation.paper-doll-layered-hero
+  - rendering.palette-swap-colour-ramps
+  - voxels.voxel-ambient-occlusion
+  - voxels.binary-greedy-meshing
+  - rendering.tilt-shift-miniature-blur
+  - rendering.exponential-height-fog
+  - ui.world-space-unit-hud
+concepts:
+  - look.toy-like
+  - look.depth
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-23
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The hill, people and rules are invented. The
+    cart follows photographs of real single-rail farm carts, which climb steep fields on a toothed beam.
+screens:
+  - id: main-menu
+    label: Title and Main Menu
+    type: main-menu
+    summary: A cargo cart climbs a single rail between tea terraces at sunrise. The game's name is stacked from
+      cubes above a short menu, and a weather card says how long the hill will stay dry today.
+    elements:
+      - Two-line title drawn as cubes, cream over orange, each with a lit top and shaded side
+      - Continue as the wide first choice, with the day and the hill it goes back to
+      - Five quieter choices below, one showing how many friends are online
+      - Weather card with a sun until noon, rain after it and what each means for the player
+      - Key prompts drawn as small cream key caps
+    ux_notes:
+      - Say what Continue will load on the button itself, so nobody has to open it to find out.
+      - Make the chosen row wider as well as orange, so the choice still shows without colour.
+      - Put today's conditions on the menu when they change how the player will start.
+    cards:
+      - ui.title-screen-and-menu-flow
+      - rendering.exponential-height-fog
+      - voxels.voxel-ambient-occlusion
+      - ui.accessibility-tree-updates
+    image:
+      file: main-menu.e5a049ce0c95.1920.webp
+      file_960: main-menu.e5a049ce0c95.960.webp
+      file_480: main-menu.e5a049ce0c95.480.webp
+      width: 1920
+      height: 1080
+      sha256: e5a049ce0c959108b9a177831b3faa05c93119a6d6d47453826f3c2659f7ceeb
+      alt: Second Flush main menu with a cube-built title over a sunrise tea hill, an orange Continue button, five
+        more choices, and a weather card at the lower right.
+      storage: assets
+  - id: lobby
+    label: Who Is Working Lobby
+    type: lobby
+    summary: Four players stand in a row on the station platform, each with a card at their feet for name,
+      connection and job. Three are ready, and the bar at the top names the one still choosing.
+    elements:
+      - Four characters in very different hats and coats, with their faces left clear
+      - Orange You tag above the local player and a crown beside the host's name
+      - Card for each player with their character and connection time, or This sofa for someone in the same
+        room
+      - Job strip with an icon, the job name and a tick once ready
+      - Ready bar at the top with four squares, a count and the name of the player everyone is waiting for
+      - Join code made of a word and two digits, with a copy key beside it
+    ux_notes:
+      - Name the person who is holding things up and say what they still have to do.
+      - Use a join code that can be read aloud, with a real word and few digits.
+      - Show ready with a tick and a word as well as a lighter strip.
+    cards:
+      - networking.ticket-matchmaker
+      - networking.ping-clock-estimation
+      - ui.world-space-unit-hud
+      - ui.accessibility-tree-updates
+    image:
+      file: lobby.5162c9e5cb1d.1920.webp
+      file_960: lobby.5162c9e5cb1d.960.webp
+      file_480: lobby.5162c9e5cb1d.480.webp
+      width: 1920
+      height: 1080
+      sha256: 5162c9e5cb1d04e6fb7144186c03c2fb9227e6f1461f66987ec553695bd60e0d
+      alt: Second Flush lobby with four voxel characters on a wooden platform, a card under each showing name and
+        job, three marked Ready, and a join code at the top right.
+      storage: assets
+  - id: garage
+    label: Cart Shed
+    type: garage
+    summary: The cart stands on its rail in a lamplit workshop. Four fitted parts are listed on the left, and the
+      panel on the right compares a deeper tray with the one fitted now.
+    elements:
+      - Four part rows with a voxel picture, the part name and what is fitted now
+      - Cart raised on its single rail, so the part being changed is in plain view
+      - Three comparison lines, each with the old value, the new value and a bar of twenty blocks
+      - Green blocks for what is gained and orange striped blocks for what is lost
+      - Two ticked checks against today's orders and the steepest climb
+      - Purse at the top, coppers left after fitting, and the price on the button
+    ux_notes:
+      - Test a new part against the job in hand as well as against the old part. A smaller climb figure
+        matters less once 34 degrees is ticked.
+      - Show gains and losses with different patterns, so the bars work without colour.
+      - Show what will be left in the purse beside the price.
+    cards:
+      - gameplay.shop-and-stacked-bag
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: garage.edf9e68b2014.1920.webp
+      file_960: garage.edf9e68b2014.960.webp
+      file_480: garage.edf9e68b2014.480.webp
+      width: 1920
+      height: 1080
+      sha256: edf9e68b201438599d79724f37905b45c46ff583f208d8f193fdb9fd3b215eba
+      alt: Second Flush cart shed with an orange rail cart under warm lamps, four parts listed on the left, and a
+        panel comparing a Deep tray on capacity, climb and speed.
+      storage: assets
+  - id: customize
+    label: Wardrobe
+    type: customize
+    summary: Wren stands on a wooden block in window light while the player picks a hat. Eight hats sit in a grid
+      with their price or state, straw dyes run below, and a card describes the hat being worn.
+    elements:
+      - Tabs for hat, apron, basket and scarf
+      - Eight voxel hats, each a different shape, with Wearing, Owned, a price or a season below
+      - Orange frame and tick on the hat being worn, and a padlock on the one not yet open
+      - Eight dye blocks with the current one framed in cream and named
+      - Card for the chosen hat with where it came from and a line saying it changes looks only
+    ux_notes:
+      - Say plainly when an item changes nothing but looks, so nobody feels they must buy it.
+      - Keep the character large and unobstructed, because the result matters more than the grid.
+      - Name the chosen dye in words beside the swatches.
+    cards:
+      - animation.paper-doll-layered-hero
+      - rendering.palette-swap-colour-ramps
+      - gameplay.shop-and-stacked-bag
+      - ui.accessibility-tree-updates
+    image:
+      file: customize.1a7b2f377c36.1920.webp
+      file_960: customize.1a7b2f377c36.960.webp
+      file_480: customize.1a7b2f377c36.480.webp
+      width: 1920
+      height: 1080
+      sha256: 1a7b2f377c3615502552cf1fc44ceb41c98fe5485605a18e7429169f7aa844ec
+      alt: Second Flush wardrobe with a voxel tea picker in a straw hat at the centre, a grid of eight hats and
+        eight dyes on the left, and a Straw hat card on the right.
+      storage: assets
+  - id: quests
+    label: Today's Orders
+    type: quests
+    summary: The whole hill is shown as a model with three lettered pins on the jetty, tea house and shrine. The
+      panel lists the same three orders and shows how their baskets fill the cart.
+    elements:
+      - Terraced hill seen from above, with the rail running from the jetty to the tea house on top and the
+        cart halfway up
+      - Three pins with a letter and a place name, the chosen one in orange
+      - Order rows with the matching letter, the place, basket count, deadline and pay
+      - Total pay for the day at the top of the panel
+      - Cart drawn as eight spaces, seven of them filled with the letter of the order they belong to
+    ux_notes:
+      - Use the same letter on the pin, the row and the baskets, so all three can be matched without colour.
+      - Turn a capacity limit into a picture. One empty space says more than seven out of eight.
+      - Say Any time when an order has no deadline, so the gap does not look like a mistake.
+    cards:
+      - gameplay.quest-log-and-objectives
+      - rendering.tilt-shift-miniature-blur
+      - voxels.binary-greedy-meshing
+      - ui.accessibility-tree-updates
+    image:
+      file: quests.900d9b8bfad5.1920.webp
+      file_960: quests.900d9b8bfad5.960.webp
+      file_480: quests.900d9b8bfad5.480.webp
+      width: 1920
+      height: 1080
+      sha256: 900d9b8bfad52db4e91d9fb883dbe09972f03c1df386ed393d3cdc70d5e70905
+      alt: Second Flush orders screen with a terraced voxel hill carrying pins A, B and C, and a panel listing three
+        orders above a cart load of seven out of eight baskets.
+      storage: assets
+strip:
+  file: strip.2d26c204ee73.160.webp
+  width: 1420
+  height: 160
+  sha256: 2d26c204ee737a31b335d5b54779ffbad8c6ae8b58c05991c391eaddd9951fb8
+  storage: assets

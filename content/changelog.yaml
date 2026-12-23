@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New Game UI set: Second Flush (co-op tea picking on a voxel hill)"
+  detail: "Added Second Flush, a 5-screen original voxel concept about four friends picking tea on a steep hill and sending it down by single-rail cart, covering main menu, lobby, garage, wardrobe and orders screens. The lobby names the one player everyone is waiting for, a new cart part is judged against today's orders and steepest climb as well as its old numbers, the wardrobe says plainly that hats change nothing but looks, and the orders fill a drawing of the cart basket by basket."
+  cards: [ui.title-screen-and-menu-flow, ui.accessibility-tree-updates, ui.nine-slice-scaling, gameplay.quest-log-and-objectives, gameplay.shop-and-stacked-bag, networking.ticket-matchmaker, networking.ping-clock-estimation, animation.paper-doll-layered-hero, rendering.palette-swap-colour-ramps, voxels.voxel-ambient-occlusion, voxels.binary-greedy-meshing, rendering.tilt-shift-miniature-blur, rendering.exponential-height-fog, ui.world-space-unit-hud]
+- date: 2026-12-23
+  kind: feature
   title: "New goal: Tell a story with dialogue, choices and cutscenes"
   detail: "Ten cards for story scenes now sit under one goal, eight of which no goal covered before. It starts with three ways to run a conversation, of which a game needs only one: plain script data with flags, a compiled story, or bytecode in a virtual machine. Saving comes next, because flags and lines already seen have to survive a reload. After that come the typed dialogue box, talking portraits, explained keywords, cutscenes staged in the world, speech bubbles and the quest log."
   cards: [gameplay.dialogue-choices-with-flags, gameplay.dialogue-scripting, gameplay.dialogue-bytecode-virtual-machine, engine.save-load-serialization, ui.typewriter-dialogue-box, ui.talking-portraits-lip-sync, ui.keyword-tooltips-in-rich-text, animation.scripted-cutscene-staging, ui.world-space-speech-bubbles, gameplay.quest-log-and-objectives]
