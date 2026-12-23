@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: cards
+  title: "New card: Rising chance, for luck that feels fair"
+  detail: "How to end long droughts without changing the odds, read from Go, JavaScript and Rust versions. Each miss raises the next chance by a small step and a win resets it. At a listed 5%, players who see nothing in 60 tries fall from about 1 in 22 to 1 in 1,900. The card shows where it goes wrong: clearing the count every fight lowers the real rate, using the listed chance as the step nearly doubles a 25% chance, and one library's table makes a 0.1% drop three times too common. The vocabulary entry on luck that feels rigged now links to it."
+  cards: [gameplay.rising-chance-bad-luck-protection]
+- date: 2026-12-23
   kind: feature
   title: "New pack: Ranked play and fair matches"
   detail: "Six cards now have an order of work and a setup prompt for competitive modes: ratings for duels and for teams, trial runs with bots, ping measurement, the matchmaker and the relay to the match server. The two rating cards were in no pack or goal before. The steps cover where the parts meet, read from the pinned source code. A ticket for a fixed match size searches only once, so waiting longer does not widen its range. The check that both sides accept each other is off by default. The matchmaker counts players but does not form teams, so three pairs can fill a three-against-three match that cannot be split without separating friends. The match token lasts 30 seconds, while the relay token has to last the whole match. The cards on bot testing and ping gain leave-alone lines, and the online play goal links to the pack."

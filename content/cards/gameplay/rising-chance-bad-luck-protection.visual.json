@@ -1,0 +1,34 @@
+{
+  "id": "gameplay.rising-chance-bad-luck-protection",
+  "generator": "content/cards/gameplay/rising-chance-bad-luck-protection.visual.ts",
+  "generator_sha256": "6ceca30028f936d2326610a803a208de0e033c1204b91565c50ba3a3d5138cd7",
+  "seed": 11,
+  "params": {
+    "listedChance": 0.25,
+    "players": 14,
+    "triesShown": 60,
+    "waitsCounted": 200000
+  },
+  "illustrative": true,
+  "animated": false,
+  "seconds": null,
+  "stillAt": 0.6,
+  "alt": "Two panels compare a plain 25% roll, left, with a rising chance that averages 25%, right. At the top of each, 14 rows of 60 small squares show the tries of 14 players, with wins lit. On the left the wins clump and the longest run without a win, outlined, is long. On the right the wins are spread more evenly and the longest run is much shorter. Below, bars count how many tries each win took: the left bars are tallest at one try and trail off, with a last bar for 19 or more, while the right bars rise to a peak at three tries and stop by twelve.",
+  "domain": "gameplay",
+  "hero": {
+    "file": "rising-chance-bad-luck-protection.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 79906
+  },
+  "thumb": {
+    "file": "rising-chance-bad-luck-protection.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 30266
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.4
+  }
+}

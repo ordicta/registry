@@ -2075,7 +2075,9 @@
     "probability",
     "pity-timer"
    ],
-   "cards": [],
+   "cards": [
+    "gameplay.rising-chance-bad-luck-protection"
+   ],
    "concept": "feel.rigged-luck"
   },
   {
