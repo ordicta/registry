@@ -102,7 +102,16 @@
     "src/lights/LightShadow.js::this.normalBias = 0;": 74,
     "src/lights/LightShadow.js::this.bias = 0;": 53,
     "src/renderers/shaders/ShaderChunk/shadowmap_vertex.glsl.js::shadowWorldPosition = worldPosition + vec4( shadowWorldNormal * directionalLightShadows[ i ].shadowNormalBias, 0 );": 35,
-    "src/renderers/webgl/WebGLShadowMap.js::const shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };": 51
+    "src/renderers/webgl/WebGLShadowMap.js::const shadowSide = { [ FrontSide ]: BackSide, [ BackSide ]: FrontSide, [ DoubleSide ]: DoubleSide };": 51,
+    "src/math/Vector3.js::return this.applyMatrix4( camera.matrixWorldInverse ).applyMatrix4( camera.projectionMatrix );": 501,
+    "examples/jsm/renderers/CSS2DRenderer.js::const visible = ( _vector.z >= - 1 && _vector.z <= 1 ) && ( object.layers.test( camera.layers ) === true );": 240,
+    "src/cameras/Camera.js::this.matrixWorldInverse.copy( this.matrixWorld ).invert();": 122,
+    "src/geometries/PlaneGeometry.js::constructor( width = 1, height = 1, widthSegments = 1, heightSegments = 1 ) {": 27,
+    "src/geometries/PlaneGeometry.js::vertices.push( x, - y, 0 );": 74,
+    "src/geometries/PlaneGeometry.js::uvs.push( 1 - ( iy / gridY ) );": 79,
+    "src/geometries/ExtrudeGeometry.js::let bevelOffset = options.bevelOffset !== undefined ? options.bevelOffset : 0;": 94,
+    "src/geometries/ExtrudeGeometry.js::const bs = bevelSize + bevelOffset;": 458,
+    "src/geometries/ExtrudeGeometry.js::if ( v_trans_lensq <= 2 ) {": 291
    }
   },
   "godot": {
@@ -226,7 +235,22 @@
     "doc/classes/Light3D.xml::<member name=\"shadow_bias\"": 113,
     "servers/rendering/renderer_rd/storage_rd/light_storage.cpp::light_data.shadow_normal_bias[j] = light->param[RSE::LIGHT_PARAM_SHADOW_NORMAL_BIAS] * light_instance->shadow_transform[j].shadow_texel_size;": 851,
     "servers/rendering/renderer_rd/storage_rd/light_storage.cpp::light_data.shadow_bias = light->param[RSE::LIGHT_PARAM_SHADOW_BIAS] / 100.0;": 1185,
-    "scene/3d/light_3d.cpp::set_param(PARAM_SHADOW_BIAS, 0.03);": 716
+    "scene/3d/light_3d.cpp::set_param(PARAM_SHADOW_BIAS, 0.03);": 716,
+    "scene/3d/camera_3d.cpp::return eyedir.dot(p_pos - t.origin) < _near;": 465,
+    "scene/3d/camera_3d.cpp::const float SOME_HIGH_VALUE = 100000.0f;": 523,
+    "doc/classes/NinePatchRect.xml::<member name=\"patch_margin_left\"": 42,
+    "doc/classes/StyleBoxTexture.xml::<member name=\"texture_margin_left\"": 95,
+    "doc/classes/NinePatchRect.xml::<constant name=\"AXIS_STRETCH_MODE_TILE_FIT\"": 72,
+    "servers/rendering/renderer_rd/shaders/canvas.glsl::float scale = max(1.0, floor(src_area / max(dst_area, 0.0000001) + 0.5));": 460,
+    "scene/gui/nine_patch_rect.cpp::return Size2(margin[SIDE_LEFT] + margin[SIDE_RIGHT], margin[SIDE_TOP] + margin[SIDE_BOTTOM]);": 56,
+    "doc/classes/NavigationPathQueryParameters3D.xml::<constant name=\"PATH_POSTPROCESSING_CORRIDORFUNNEL\"": 67,
+    "scene/3d/navigation/navigation_agent_3d.cpp::if (origin.distance_to(p) >= path_max_distance) {": 833,
+    "scene/3d/navigation/navigation_agent_3d.cpp::if (NavigationServer3D::get_singleton()->agent_is_map_changed(agent)) {": 819,
+    "doc/classes/NavigationServer3D.xml::<method name=\"map_get_closest_point\"": 538,
+    "doc/classes/Geometry2D.xml::<method name=\"offset_polygon\">": 189,
+    "doc/classes/Geometry2D.xml::<method name=\"offset_polyline\">": 215,
+    "core/math/geometry_2d.cpp::InflatePaths({ polypath }, p_delta, jt, et, 2.0, clipper_precision, 0.25);": 355,
+    "doc/classes/Geometry2D.xml::<method name=\"clip_polygons\">": 26
    }
   }
  }

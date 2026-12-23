@@ -723,3 +723,73 @@ mappings:
         - { symbol: texel scaling, file: servers/rendering/renderer_rd/storage_rd/light_storage.cpp, match: "light_data.shadow_normal_bias[j] = light->param[RSE::LIGHT_PARAM_SHADOW_NORMAL_BIAS] * light_instance->shadow_transform[j].shadow_texel_size;" }
         - { symbol: spot depth bias, file: servers/rendering/renderer_rd/storage_rd/light_storage.cpp, match: "light_data.shadow_bias = light->param[RSE::LIGHT_PARAM_SHADOW_BIAS] / 100.0;" }
         - { symbol: spot starting value, file: scene/3d/light_3d.cpp, match: "set_param(PARAM_SHADOW_BIAS, 0.03);" }
+  - card: ui.off-screen-objective-markers
+    three:
+      support: partial
+      use: "Vector3.project(camera) gives the on-screen position, and CSS2DRenderer keeps an HTML marker over a goal while it is in view. For the edge arrow, copy the goal and apply camera.matrixWorldInverse: x is right, y is up and a negative z is in front."
+      notes: "CSS2DRenderer hides a label once its goal is behind the camera or beyond the far plane, so it never pins one to the edge. project does not say that a goal is behind; it returns a mirrored point. The inverse matrix is refreshed when the camera's world matrix updates, so call camera.updateMatrixWorld() first if markers move before the render."
+      refs:
+        - { symbol: Vector3.project, file: src/math/Vector3.js, match: "return this.applyMatrix4( camera.matrixWorldInverse ).applyMatrix4( camera.projectionMatrix );" }
+        - { symbol: CSS2DRenderer visibility, file: examples/jsm/renderers/CSS2DRenderer.js, match: "const visible = ( _vector.z >= - 1 && _vector.z <= 1 ) && ( object.layers.test( camera.layers ) === true );" }
+        - { symbol: Camera.matrixWorldInverse, file: src/cameras/Camera.js, match: "this.matrixWorldInverse.copy( this.matrixWorld ).invert();" }
+    godot:
+      support: partial
+      use: "Camera3D.unproject_position gives the marker position while the goal is in view, and is_position_behind says when it is not in front. The edge position and arrow are yours to write: use camera.to_local(goal), where x is right, y is up and a negative z is in front."
+      notes: "Turn y over before drawing, because 2D coordinates grow downwards. unproject_position gives no warning for a goal behind the camera, and is_position_behind also counts anything closer than the near plane. A goal level with the camera comes back 100,000 pixels off centre, so do not feed that into an animation."
+      refs:
+        - { symbol: Camera3D.unproject_position, file: doc/classes/Camera3D.xml, match: '<method name="unproject_position"' }
+        - { symbol: Camera3D.is_position_behind, file: doc/classes/Camera3D.xml, match: '<method name="is_position_behind"' }
+        - { symbol: near plane counts as behind, file: scene/3d/camera_3d.cpp, match: "return eyedir.dot(p_pos - t.origin) < _near;" }
+        - { symbol: goal level with the camera, file: scene/3d/camera_3d.cpp, match: "const float SOME_HIGH_VALUE = 100000.0f;" }
+  - card: ui.nine-slice-scaling
+    three:
+      support: none
+      use: "No nine-slice object at r187. Start from PlaneGeometry(width, height, 3, 3), whose 16 points already form the grid, then move the inner rows and columns to the border sizes and set their texture coordinates to the card's cut lines."
+      notes: "Points are stored row by row from the top left, with v starting at 1. On resize, rewrite the positions and leave the texture coordinates alone; setting scale on the mesh would stretch the corners. If the interface is HTML over the canvas, the browser's own CSS border-image already does nine-slice."
+      refs:
+        - { symbol: PlaneGeometry, file: src/geometries/PlaneGeometry.js, match: "constructor( width = 1, height = 1, widthSegments = 1, heightSegments = 1 ) {" }
+        - { symbol: row order, file: src/geometries/PlaneGeometry.js, match: "vertices.push( x, - y, 0 );" }
+        - { symbol: v starts at 1, file: src/geometries/PlaneGeometry.js, match: "uvs.push( 1 - ( iy / gridY ) );" }
+    godot:
+      support: built-in
+      use: "NinePatchRect with the four patch_margin values for a standalone panel, or StyleBoxTexture with its texture_margin values to skin buttons and panels through a theme. Set axis_stretch_horizontal and axis_stretch_vertical to choose stretch, tile or tile fit."
+      notes: "All margins start at 0, which stretches the whole picture. Tile fit rounds to the nearest number of copies, where the card's version rounds down, so copies may be squeezed as well as stretched. Plain tile can cut the last copy short. NinePatchRect reports the two borders added together as its minimum size, so it does not shrink until the corners overlap."
+      refs:
+        - { symbol: NinePatchRect.patch_margin_left, file: doc/classes/NinePatchRect.xml, match: '<member name="patch_margin_left"' }
+        - { symbol: StyleBoxTexture.texture_margin_left, file: doc/classes/StyleBoxTexture.xml, match: '<member name="texture_margin_left"' }
+        - { symbol: AXIS_STRETCH_MODE_TILE_FIT, file: doc/classes/NinePatchRect.xml, match: '<constant name="AXIS_STRETCH_MODE_TILE_FIT"' }
+        - { symbol: tile fit rounding, file: servers/rendering/renderer_rd/shaders/canvas.glsl, match: "float scale = max(1.0, floor(src_area / max(dst_area, 0.0000001) + 0.5));" }
+        - { symbol: minimum size, file: scene/gui/nine_patch_rect.cpp, match: "return Size2(margin[SIDE_LEFT] + margin[SIDE_RIGHT], margin[SIDE_TOP] + margin[SIDE_BOTTOM]);" }
+  - card: ai.navmesh-path-corridor
+    three:
+      support: none
+      use: "three.js is a renderer and has no navigation mesh or path following; build the corridor from the card or use a separate navigation library."
+      refs: []
+    godot:
+      support: partial
+      use: "NavigationAgent3D finds a full path, straightens it with the funnel method and hands out one point at a time through get_next_path_position(). It keeps a list of points, not a corridor that is repaired as the agent moves."
+      notes: "There is no local repair: straying path_max_distance (5 by default) from the path, setting target_position, or any change to the navigation map causes a full new search. For a moving target, set the position on a timer rather than every frame. The agent does not hold the body on the mesh either; use NavigationServer3D.map_get_closest_point or collision for that."
+      refs:
+        - { symbol: NavigationAgent3D.get_next_path_position, file: doc/classes/NavigationAgent3D.xml, match: '<method name="get_next_path_position">' }
+        - { symbol: PATH_POSTPROCESSING_CORRIDORFUNNEL, file: doc/classes/NavigationPathQueryParameters3D.xml, match: '<constant name="PATH_POSTPROCESSING_CORRIDORFUNNEL"' }
+        - { symbol: search again after straying, file: scene/3d/navigation/navigation_agent_3d.cpp, match: "if (origin.distance_to(p) >= path_max_distance) {" }
+        - { symbol: search again after a map change, file: scene/3d/navigation/navigation_agent_3d.cpp, match: "if (NavigationServer3D::get_singleton()->agent_is_map_changed(agent)) {" }
+        - { symbol: NavigationServer3D.map_get_closest_point, file: doc/classes/NavigationServer3D.xml, match: '<method name="map_get_closest_point"' }
+  - card: geometry.polygon-offsetting
+    three:
+      support: partial
+      use: "ExtrudeGeometry can grow or shrink a Shape as it builds a solid: set bevelOffset to the distance, with bevelSize, bevelThickness and bevelSegments all 0 for straight walls. Holes move the opposite way if they are wound opposite to the outline; only an anticlockwise outline gets its holes corrected for you."
+      notes: "bevelOffset is ignored when bevelEnabled is false. Corners move at most about 1.41 times the distance, so edges beside a corner sharper than 90 degrees end up too close. Nothing removes overlaps, so shrinking past a narrow part gives a crossed shape. You get a mesh, not an outline; for an exact outline use the card's method."
+      refs:
+        - { symbol: bevelOffset, file: src/geometries/ExtrudeGeometry.js, match: "let bevelOffset = options.bevelOffset !== undefined ? options.bevelOffset : 0;" }
+        - { symbol: outline shift, file: src/geometries/ExtrudeGeometry.js, match: "const bs = bevelSize + bevelOffset;" }
+        - { symbol: corner limit, file: src/geometries/ExtrudeGeometry.js, match: "if ( v_trans_lensq <= 2 ) {" }
+    godot:
+      support: built-in
+      use: "Geometry2D.offset_polygon(polygon, delta, join_type) for closed shapes and offset_polyline for open lines. Both call Clipper2, the library the card describes, and return a list because one shape can split into several."
+      notes: "Round joins allow an error of 0.25 units, which suits pixels but not metres: at a distance of 0.5 a right-angled corner becomes one straight cut. Scale points and distance up, then scale the result down. The miter limit is fixed at 2. The call takes one outline at a time, so offset a hole by the opposite amount and cut it out with clip_polygons."
+      refs:
+        - { symbol: Geometry2D.offset_polygon, file: doc/classes/Geometry2D.xml, match: '<method name="offset_polygon">' }
+        - { symbol: Geometry2D.offset_polyline, file: doc/classes/Geometry2D.xml, match: '<method name="offset_polyline">' }
+        - { symbol: Clipper2 call and fixed limits, file: core/math/geometry_2d.cpp, match: "InflatePaths({ polypath }, p_delta, jt, et, 2.0, clipper_precision, 0.25);" }
+        - { symbol: Geometry2D.clip_polygons, file: doc/classes/Geometry2D.xml, match: '<method name="clip_polygons">' }
