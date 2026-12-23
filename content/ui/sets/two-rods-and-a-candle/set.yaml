@@ -1,0 +1,220 @@
+id: two-rods-and-a-candle
+title: Two Rods and a Candle
+archetype: Touch-screen fighting game played with shadow puppets behind a lit cloth
+tagline: Dyed hide puppets on lamplit linen, panels edged with rows of lit slits, and one deep green for the
+  current choice while a candle counts down each round.
+style: hand-drawn-2d
+genres:
+  - fighting
+  - rpg
+platforms:
+  - mobile
+  - handheld
+era: 1990s
+view: side-on
+palette:
+  bg: "#170C07"
+  surface: "#4A2614"
+  ink: "#FFEFCB"
+  accent: "#14775F"
+  danger: "#A62A1E"
+typography:
+  display: Phosphate Inline capitals for titles and puppet names, whose cut line repeats the slits in the hide
+  body: Seravek Medium and Bold at 23px or larger, so text holds up on a small screen
+  numeric: Seravek Extra Bold for prices, purse and the round timer
+layout_notes:
+  - Place the touch controls in the dark wings beside the cloth, so thumbs rest outside the fight.
+  - Edge every panel with a dashed row of lit slits, like light through punched hide. The same line divides
+    sections inside a panel.
+  - Keep green for the current choice and the main button. Warm lamplight fills the rest, so green is found at
+    once.
+  - Count damage in stitches everywhere. The fight, the move list, the trunk and the results all use the same
+    twenty.
+  - Draw puppets on white and multiply them over the lit cloth, so the lamp shows through their dyes and
+    punched holes.
+  - Clear the scenery behind a puppet, because two layers of dye on top of each other turn to mud.
+cards:
+  - gameplay.motion-input-recognition
+  - gameplay.touch-controls-edge-latch
+  - gameplay.hit-stop-and-screen-shake
+  - gameplay.meta-progression-unlock-tree
+  - gameplay.squad-formation-front-and-back-rows
+  - gameplay.seeded-replay-and-ghost
+  - animation.cutout-rig-part-transforms
+  - animation.paper-doll-layered-hero
+  - rendering.palette-swap-colour-ramps
+  - ui.draining-health-bars
+  - ui.phase-banner-announcements
+  - ui.nine-slice-scaling
+  - ui.accessibility-tree-updates
+concepts:
+  - look.silhouette
+  - feel.weak-hits
+  - feel.unfair-attacks
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-23
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The puppets, troupe, village and rules are
+    invented. The jointed, dyed and punched hide follows real shadow theatre craft.
+screens:
+  - id: gameplay
+    label: Duel on the Bridge
+    type: gameplay
+    summary: Captain Tansy's sword lands on Baron Puddock's arm in the deciding round. The three stitches it cut
+      show red in the rival's bar, and a candle above the cloth has 34 seconds left.
+    elements:
+      - Two life bars of twenty stitches, emptying from the middle of the screen outwards, with the count
+        written beside each
+      - Three small candles by each name for the round won, the round lost and the round being played
+      - Large candle with the seconds left, set in the gap between the bars
+      - Red tag naming the damage of the last hit in stitches
+      - Movement ring in the left wing, with the pressed direction lit
+      - Strike, Guard and Leap buttons in the right wing, with Strike largest and green
+      - Crowd meter of five lamps, repeated as a ring of five parts around the dimmed Flourish button
+    ux_notes:
+      - Keep recent damage visible in the bar for a moment, so a player can see what one hit cost.
+      - Show how close a locked move is on its own button as well as on the meter.
+      - Give the most used button the largest target and the easiest reach for the thumb.
+    cards:
+      - gameplay.touch-controls-edge-latch
+      - gameplay.hit-stop-and-screen-shake
+      - ui.draining-health-bars
+      - animation.cutout-rig-part-transforms
+      - ui.accessibility-tree-updates
+    image:
+      file: gameplay.64f7a0247b0d.1920.webp
+      file_960: gameplay.64f7a0247b0d.960.webp
+      file_480: gameplay.64f7a0247b0d.480.webp
+      width: 1920
+      height: 1080
+      sha256: 64f7a0247b0d09560a024b0215ca2f20d2e764fab07939b367ea618b4a4f72b0
+      alt: A goat puppet with a sword strikes a toad puppet on a painted bridge, on a lamplit cloth with life bars
+        above and touch controls at the sides.
+      storage: assets
+  - id: party
+    label: The Puppet Trunk
+    type: party
+    summary: Six puppets hang on lit cloths while the player fills tonight's three duels. Mother Reed is picked
+      for the last one, where her long pole meets a rival with almost no reach.
+    elements:
+      - Six cards with the whole puppet, its name and its weapon
+      - Duel numbers on the two puppets already placed
+      - Dimmed card with a needle for the puppet that is mending, and the day it returns
+      - Three traits in five lamps each, and the stitching left before the duel
+      - Tonight's three pairs, facing each other, with the trait that favours the player
+      - Button that names both the puppet and the duel
+    ux_notes:
+      - Show the rivals beside the roster, so a choice is made against something.
+      - Say why a puppet is unavailable and when it will be back.
+      - Name the one trait that matters in each pair, instead of asking the player to compare them all.
+    cards:
+      - gameplay.squad-formation-front-and-back-rows
+      - ui.nine-slice-scaling
+      - ui.accessibility-tree-updates
+    image:
+      file: party.a1660062b98e.1920.webp
+      file_960: party.a1660062b98e.960.webp
+      file_480: party.a1660062b98e.480.webp
+      width: 1920
+      height: 1080
+      sha256: a1660062b98ec3e25916c3102b39bfda70f534c0c57e10124fbd7f203e4a6d5a
+      alt: Six shadow puppet cards with a heron chosen in green, beside a panel listing her traits and three paired
+        duels for tonight.
+      storage: assets
+  - id: skills
+    label: Knots and Moves
+    type: skills
+    summary: The puppet is its own skill chart. Six numbered joints match six moves in the list, and two arcs on
+      the cloth compare the sword's reach now with its reach after the next knot.
+    elements:
+      - Numbered markers on the joints, filled when tied, green when chosen and dashed when locked
+      - Solid arc for reach now and dashed green arc for reach with the new knot
+      - Move list with the joint, the directions to press and a tick, a price or what is needed first
+      - Before and after values for stitches cut, reach and time left open after a miss
+      - Price on the button, with the purse beside it
+    ux_notes:
+      - Put the skill on the part of the body that performs it, so its place helps the player remember it.
+      - Preview reach on the figure, where it can be judged by eye.
+      - List what a stronger move makes worse. Here a miss leaves the player open for longer.
+    cards:
+      - gameplay.meta-progression-unlock-tree
+      - gameplay.motion-input-recognition
+      - animation.cutout-rig-part-transforms
+      - ui.accessibility-tree-updates
+    image:
+      file: skills.ba323874b328.1920.webp
+      file_960: skills.ba323874b328.960.webp
+      file_480: skills.ba323874b328.480.webp
+      width: 1920
+      height: 1080
+      sha256: ba323874b328e3a21b07e9d31804950bd7f676b81e5e6d8f02d66c62ce6c732d
+      alt: A goat puppet on a lit cloth with six numbered joints and two reach arcs, beside a list of six moves with
+        Long thrust chosen in green.
+      storage: assets
+  - id: customize
+    label: The Dye Bench
+    type: customize
+    summary: Captain Tansy's tunic is tried in madder red before paying. Three small views from the back row test
+      the new colour against each rival, and one warns that the two would look too alike.
+    elements:
+      - Full puppet on a lit frame, wearing the dye being tried
+      - Tabs for tunic, trim and boots
+      - Six swatches of hide named after dyes, with a tick on the choice and a note on the one worn now
+      - Three small pairings with rivals, each marked with a tick or a warning sign and words
+      - Two buttons, one with the price and one that keeps the old colour
+    ux_notes:
+      - Test a costume colour at the size players will see it in a fight.
+      - Warn when two fighters would be hard to tell apart, but leave the choice to the player.
+      - Name colours in words, so the swatches do not depend on colour vision.
+    cards:
+      - rendering.palette-swap-colour-ramps
+      - animation.paper-doll-layered-hero
+      - ui.accessibility-tree-updates
+    image:
+      file: customize.8c558c3ab813.1920.webp
+      file_960: customize.8c558c3ab813.960.webp
+      file_480: customize.8c558c3ab813.480.webp
+      width: 1920
+      height: 1080
+      sha256: 8c558c3ab813cf963b7dc262da52b5a8b5a102242d9477312650d42fabdd46c1
+      alt: A dye panel with six hide swatches and three small rival pairings, beside a goat puppet in a red tunic on
+        a lit frame.
+      storage: assets
+  - id: results
+    label: Tansy Wins the Duel
+    type: results
+    summary: The toad puppet lies on its back while coins land below the cloth. The panel shows each of the three
+      rounds by stitches left, then adds up what the crowd threw in the hat.
+    elements:
+      - Green banner naming the winner
+      - Three rounds with a lit candle for a win, a dark one for a loss, and the winner's stitches left
+      - Three earnings lines that show how each was worked out
+      - Total for the night and the purse it leads to
+      - Next duel with both names, above the button that starts it
+      - Smaller button to watch the duel again
+    ux_notes:
+      - Show how close each round was, which a score of two to one hides.
+      - Write the sum in the line itself, so the player learns what earns more.
+      - Put the next opponent beside the button that starts the next duel.
+    cards:
+      - ui.phase-banner-announcements
+      - gameplay.seeded-replay-and-ghost
+      - ui.accessibility-tree-updates
+    image:
+      file: results.4944a01308d6.1920.webp
+      file_960: results.4944a01308d6.960.webp
+      file_480: results.4944a01308d6.480.webp
+      width: 1920
+      height: 1080
+      sha256: 4944a01308d678ccde1500c0177ad389af283be90741a117fe6d362551fbb4cc
+      alt: A goat puppet stands over a fallen toad puppet on a lit cloth with coins below, beside a panel of three
+        rounds and earnings.
+      storage: assets
+strip:
+  file: strip.12652bf909d4.160.webp
+  width: 1420
+  height: 160
+  sha256: 12652bf909d457633dd2cd832a808ac51ba5ca4eed9454f8c6efa50518a05843
+  storage: assets
