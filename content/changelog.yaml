@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: cards
+  title: "New card: Off-screen objective markers"
+  detail: "How to keep a marker on a goal while it is in view and pin an arrow to the edge of the screen when it is not, read from an MIT-licensed Unity package and Godot's waypoint demo. It covers the usual mistake, where a goal behind the camera sends the arrow to the opposite side, and a way to get the direction without dividing by distance. It also compares two answers for goals behind the player, gives worked positions to test against, and records two quirks in the Godot demo: a jump at the side edges and corner arrows that never turn diagonal."
+  cards: [ui.off-screen-objective-markers]
+- date: 2026-12-23
   kind: feature
   title: "New pack: Cinematic finish for the final image"
   detail: "Eight cards for the passes between a lit HDR frame and the screen now have an order of work and a setup prompt: temporal anti-aliasing, automatic exposure, motion blur, bloom, depth of field, AgX tone mapping, a lookup-table grade and dithering. The order covers where these parts meet: the exposure meter answers in stops while the tone curve wants a multiplier, the two disagree about where average brightness belongs, and a bloom threshold may not follow the exposure. Six cards that no pack grouped before gain leave-alone lines, written after reading their source code. The goal for a clean, sharp final image now links to the pack."
