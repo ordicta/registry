@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New vetted skill: Phaser 4 lighting, from the Phaser team"
+  detail: "The skills list now has the official Phaser lighting skill, pinned to a reviewed commit. It covers lit sprites and tile maps, normal maps, torch and flashlight cones, self-shadowing and cheap glows, with the traps that leave a scene black. The entry records which claims were compared with the engine source, and one thing the skill leaves out: walls do not block these lights, so a game that needs wall shadows must add them. It is linked from two cards."
+  cards: [rendering.normal-mapped-sprite-lighting, lighting.dynamic-2d-lights-soft-shadows]
+- date: 2026-12-23
+  kind: feature
   title: "three.js and Godot translations for four more cards"
   detail: "Half-precision floats, polygon clipping, layered detail normals and animation crossfades now say how to reach them in three.js r187 and Godot 4.8, with every reference read at the pinned release. The notes cover what catches people out: both engines cut off spare bits when packing half floats where the card rounds, Godot's clip_polygon keeps the opposite side of the plane from the card, its detail normal layer mixes the two maps so the base bumps fade, and starting a second three.js crossfade too early can make a pose jump."
   cards: [engine.half-float-packing, geometry.sutherland-hodgman-clipping, rendering.reoriented-normal-blending, animation.weighted-clip-crossfade]

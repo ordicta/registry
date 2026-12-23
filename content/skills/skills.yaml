@@ -717,6 +717,37 @@ skills:
     - rendering.cached-tile-layer-redraw
     - procedural.rule-based-autotiling
     - camera.platformer-camera
+  - id: phaserjs/lighting
+    name: Phaser 4 lighting (official)
+    summary: "The Phaser team's own guide to lights in Phaser 4: lit sprites and tile maps, normal maps, torches and flashlight cones, self-shadowing, cheap glows and reflections from a panorama."
+    description: "Shows how to light a 2D scene in Phaser 4, where the Light2D pipeline from version 3 no longer exists. It covers switching lights on, choosing how dark the unlit parts are, and marking which objects take light. It also covers loading a normal map beside a texture, and aiming a cone for a torch or headlight. Its list of traps is the most useful part: lit objects turn black if the scene's lights are off, the number of lights is fixed when the game starts, a light raised as high as its radius lights nothing, and a point light is only a glow that brightens no other object. One thing it does not say is that walls do not block these lights. It is written for Phaser 4.3.0 and needs WebGL."
+    kind: third-party
+    format: skill
+    engines:
+    - phaser
+    source:
+      repo: phaserjs/phaser
+      commit: f23171b8caf432b53c2600fe4bfdb40a608ea08e
+      path: skills/lighting
+      url: https://github.com/phaserjs/phaser/tree/f23171b8caf432b53c2600fe4bfdb40a608ea08e/skills/lighting
+    licence: MIT
+    maintainer: Phaser Studio (phaserjs)
+    stars: 41133
+    last_push: '2026-12-10'
+    reviewed: '2026-12-23'
+    safety: "Full read of the skill folder (one SKILL.md) at the pinned commit, plus a pattern scan of the whole Phaser repository, which is the game engine itself and was not read line by line. The skill is Markdown only: no scripts, no network calls, no credential access, no hidden characters, no instructions that override the user and no destructive commands. In the rest of the repository the scan found process launches only in the engine's own build and benchmark scripts, which the skill does not use. The README advertises an npx command that fetches the latest skills; use the pinned copy below to get exactly what we reviewed. We compared these claims with the engine source at the same commit, and they matched: the arguments and defaults for lights, cones and point lights, the default ambient colour, which lights are kept when there are too many, the light limit being compiled into the shader, the height rule, the self-shadow defaults, the list of objects that can be lit, and lit objects not sharing a batch across textures. We did not run the examples. One gap to plan for, found by reading the shader: a light fades with distance and cone angle only, and nothing in it tests for walls, so a torch or a guard's cone shines straight through them. Self-shadowing shades a texture's own bumps and does not cast shadows onto other objects. One small mismatch: the skill says the game-wide self-shadow setting covers every lit object, but the code that draws a SpriteGPULayer reads only the layer's own setting, so turn it on there with setSelfShadow. The skill links to sibling skills in the same folder of the repository, which this entry does not cover. Listed on the normal-mapped sprite card because it shows how to load a normal map and light it; it does not derive one from the sprite. Listed on the 2D lights card for coloured lights, cones and ambient level in Phaser; it does not cover shadows cast by walls."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .claude/skills && cp -r /tmp/phaser/skills/lighting .claude/skills/
+    - label: Cursor or Codex (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .agents/skills && cp -r /tmp/phaser/skills/lighting .agents/skills/
+    cards:
+    - rendering.normal-mapped-sprite-lighting
+    - lighting.dynamic-2d-lights-soft-shadows
   - id: quodsoler/ue-character-movement
     name: Unreal character movement (ue-character-movement)
     summary: "Unreal Engine C++ guide to the built-in character movement component: walking, falling and floor checks, adding your own movement mode such as climbing, moving platforms, root motion, and movement that stays in step between client and server."
