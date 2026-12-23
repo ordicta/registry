@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: feature
+  title: "Two new vocabulary concepts: luck that feels rigged, and one-sided matches"
+  detail: "Saying that fifty chests held no rare sword, or that a 90% shot missed twice in a row, now leads to the settings behind it: a chance that rises after each failure, a guaranteed win, a shuffled bag, and a count of 100,000 rolls that shows whether the odds are broken or only streaky. Saying that a team gets stomped every match leads to the skill range, how fast it widens, how a group of friends is rated, and a log that separates a loose search from wrong ratings. The luck entry says plainly that no card covers the rising chance or the bag in code yet. The glossary entries for pseudo-random distribution and matchmaking link to the new concepts, and the one for skill rating gains its two cards."
+  cards: [procedural.alias-method-sampling, gameplay.loot-drops-with-rarity-beams, procedural.pcg-random, gameplay.upgrade-draft, ui.combat-forecast-window, networking.ticket-matchmaker, gameplay.team-skill-ratings, gameplay.glicko-2-skill-ratings, tooling.headless-balance-bots]
+- date: 2026-12-23
   kind: cards
   title: "New card: Skill ratings for team games and free-for-alls"
   detail: "How to rate each player when only the team's result is known, read from the TypeScript and Python versions of OpenSkill. It reads the finishing order as a series of picks and gives most of the change to the players it knows least about. A port of the method matches the project's own expected values. It also showed what to watch for: friends who never play apart share one rating, a favourite can win and still slip down the leaderboard, and nearly equal contribution weights are stretched until one teammate gains twice as much as the other."

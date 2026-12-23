@@ -2075,7 +2075,8 @@
     "probability",
     "pity-timer"
    ],
-   "cards": []
+   "cards": [],
+   "concept": "feel.rigged-luck"
   },
   {
    "id": "pity-timer",
@@ -6802,7 +6803,8 @@
    ],
    "cards": [
     "networking.ticket-matchmaker"
-   ]
+   ],
+   "concept": "feel.lopsided-matches"
   },
   {
    "id": "skill-rating",
@@ -6812,7 +6814,10 @@
    "related": [
     "matchmaking"
    ],
-   "cards": []
+   "cards": [
+    "gameplay.glicko-2-skill-ratings",
+    "gameplay.team-skill-ratings"
+   ]
   },
   {
    "id": "lobby",
