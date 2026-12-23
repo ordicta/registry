@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New vetted skill: Phaser 4 keyboard, mouse, touch and gamepad input"
+  detail: "The Phaser team's own guide to clicks, dragging, touch, mouse lock, keys and gamepads is now listed, pinned and checked against the engine source. Our notes add what it leaves out: a tap that starts and ends between two frames is never seen by JustDown; each stick axis has a separate dead zone that makes slow diagonals snap straight; an unplugged gamepad keeps its last values; and trigger events fire only when the trigger is fully pressed. It is linked from the cards on thumbstick dead zones and touch controls."
+  cards: [gameplay.stick-dead-zones, gameplay.touch-controls-edge-latch]
+- date: 2026-12-23
+  kind: feature
   title: "three.js and Godot translations for sounds behind walls, the fixed timestep, two-bone IK and changing controls"
   detail: "Four more cards now say how to reach them in three.js r187 and Godot 4.8, read from the source at the pinned releases and not run. The notes cover what catches people out: Godot's own treble filter hardly touches a sound that is still loud; its limit of eight physics ticks a frame makes a fast tick rate slow the game down sooner; its two-bone solver does nothing without a pole node; a gamepad button captured for rebinding works on one controller until its device is changed; and the three.js physics add-ons step by measured time, not by a fixed amount."
   cards: [audio.occlusion-and-transmission, tooling.fixed-timestep, animation.two-bone-ik, gameplay.input-rebinding]

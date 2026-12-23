@@ -872,6 +872,37 @@ skills:
     cards:
     - camera.platformer-camera
     - gameplay.hit-stop-and-screen-shake
+  - id: phaserjs/input-keyboard-mouse-touch
+    name: Phaser 4 keyboard, mouse, touch and gamepad input (official)
+    summary: "The Phaser team's own guide to player input in Phaser 4: clickable objects, dragging and dropping, two-finger touch, mouse lock, held and tapped keys, key sequences and gamepads."
+    description: "Shows how to read the player's mouse, fingers, keyboard and gamepad in Phaser 4. It covers making a picture or a group of objects clickable, dragging a card onto a target, locking the mouse for aiming, and moving with the arrows or WASD. One table lists every pointer event with its arguments. The most useful parts are the traps it names: a key the game has claimed can no longer be typed into a text box on the page, and stays claimed after the scene ends; a sequence written with names such as UP matches the letter U; a pointer's world position can come from another scene's camera; and fullscreen has to be asked for when a touch ends, not when it starts. It leaves out three things a finished game needs, which our safety notes explain: very quick taps, sticks that need a round dead zone, and a gamepad that is unplugged. It is written for Phaser 4.3.0."
+    kind: third-party
+    format: skill
+    engines:
+    - phaser
+    source:
+      repo: phaserjs/phaser
+      commit: f23171b8caf432b53c2600fe4bfdb40a608ea08e
+      path: skills/input-keyboard-mouse-touch
+      url: https://github.com/phaserjs/phaser/tree/f23171b8caf432b53c2600fe4bfdb40a608ea08e/skills/input-keyboard-mouse-touch
+    licence: MIT
+    maintainer: Phaser Studio (phaserjs)
+    stars: 41142
+    last_push: '2026-12-10'
+    reviewed: '2026-12-23'
+    safety: "Full read of the skill folder (one SKILL.md) at the pinned commit. The whole Phaser repository, which is the game engine itself, was pattern-scanned at this same commit for our earlier Phaser entries and was not read line by line. The skill is Markdown only: no scripts, no network calls, no credential access, no hidden characters, no instructions that override the user and no destructive commands. In the rest of the repository that scan found process launches only in the engine's own build and benchmark scripts, which the skill does not use. The README advertises an npx command that fetches the latest skills; use the pinned copy below to get exactly what we reviewed. We compared these claims with the engine source at the same commit, and they matched: pointer event order and arguments, the limit of ten touches, drag and drop values, where the mouse lock event is sent, the locked pointer keeping its position, key capture and repeat, key sequences, and gamepad names and events. We did not run the examples. One statement is off. It says JustDown is true once per press, but releasing the key clears the flag, so a tap that starts and ends between two frames is never seen. Listen for the key's own DOWN event where a missed tap matters. Four gaps to plan for, found by reading the source. Each stick axis has its own dead zone of 0.1, with no rescaling, so slow diagonal movement snaps to a straight line and speed jumps from nothing to a tenth; call setAxisThreshold(0) and apply a round dead zone yourself. When a gamepad is unplugged its last values stay, so a character can keep walking; listen for DISCONNECTED, which the skill does not mention, and stop there. The gamepad button events count a trigger as pressed only at its full value of 1, so read L2 and R2 as numbers and choose your own point. And keys are matched by the letter they type, not by their place on the keyboard, so WASD is awkward on a French layout; offer other keys. The skill links to sibling skills in the same folder of the repository, which this entry does not cover. Listed on the thumbstick dead zone card because it shows how to read sticks and change the threshold in Phaser; it does not cover a round or rescaled dead zone. Listed on the touch controls card for tracking several fingers and for reading keys and gamepads in Phaser; it does not cover on-screen sticks and buttons, or holding a quick tap until the next step."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .claude/skills && cp -r /tmp/phaser/skills/input-keyboard-mouse-touch .claude/skills/
+    - label: Cursor or Codex (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .agents/skills && cp -r /tmp/phaser/skills/input-keyboard-mouse-touch .agents/skills/
+    cards:
+    - gameplay.stick-dead-zones
+    - gameplay.touch-controls-edge-latch
 rejected:
   - name: "openai/skills playwright (curated)"
     url: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright
