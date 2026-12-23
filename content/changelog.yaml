@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New vetted skill: Phaser 4 screen scaling and responsive layout"
+  detail: "The Phaser team's own guide to scale modes, resizing, whole-number pixel art, fullscreen and rotation is now listed, pinned and checked against the engine source. Our notes add what it gets wrong or leaves out: its FIT recipe for whole-number scaling fails when the window has the same proportions as the game, so 320 by 240 in a 1024 by 768 window is scaled by 3.2; its largest zoom counts CSS pixels, which are not whole screen pixels at 150% display scaling; and a game in a fixed-size box does not grow in fullscreen on its own. It is linked from the card on whole-number pixel scaling."
+  cards: [rendering.integer-pixel-scaling]
+- date: 2026-12-23
+  kind: feature
   title: "three.js and Godot translations for walking up stairs, fading props in front of the hero, and deferred shading"
   detail: "Three more cards now say how to reach them in three.js r187 and Godot 4.8, read from the source at the pinned releases and not run. The notes cover what catches people out: the official three.js character example turns on neither stairs nor floor snapping; Godot's floor snap only pulls down, so climbing steps is still yours to write; Godot's distance fade does not know whether the hero is behind the prop; and Godot has no deferred renderer, though its Forward+ clusters serve the same need for many lights. In three.js, deferred shading is a set of parts to join, shown in an official example that leaves out emissive light and ambient occlusion."
   cards: [physics.virtual-character-with-stair-walking, camera.dither-fade-occluding-props, rendering.deferred-shading]

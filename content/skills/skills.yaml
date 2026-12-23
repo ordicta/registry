@@ -903,6 +903,36 @@ skills:
     cards:
     - gameplay.stick-dead-zones
     - gameplay.touch-controls-edge-latch
+  - id: phaserjs/scale-and-responsive
+    name: Phaser 4 screen scaling and responsive layout (official)
+    summary: "The Phaser team's own guide to fitting a Phaser 4 game to any window or phone: scale modes, moving the HUD after a resize, whole-number pixel-art scaling, fullscreen and rotation."
+    description: "Shows how a Phaser 4 game fills the space it is given. One table compares the seven scale modes by what happens to the game size and to the canvas, which makes it easy to choose between black bars, a cropped picture and a wider view. It then covers keeping a score in the corner when the window changes, scaling pixel art by whole numbers, fullscreen buttons, a message asking the player to turn the phone, and canvases rotated with CSS. The most useful parts are the traps it names: a resize listener outlives its scene and is added again on each restart; resizing every camera by hand makes a minimap fill the screen; the landscape test is false when the phone is held the other way up; and a container with no height leaves pixel art at its smallest size. Its second pixel-art recipe has a fault, and it leaves out Windows display scaling and phone notches; our safety notes explain both. It is written for Phaser 4.3.0."
+    kind: third-party
+    format: skill
+    engines:
+    - phaser
+    source:
+      repo: phaserjs/phaser
+      commit: f23171b8caf432b53c2600fe4bfdb40a608ea08e
+      path: skills/scale-and-responsive
+      url: https://github.com/phaserjs/phaser/tree/f23171b8caf432b53c2600fe4bfdb40a608ea08e/skills/scale-and-responsive
+    licence: MIT
+    maintainer: Phaser Studio (phaserjs)
+    stars: 41143
+    last_push: '2026-12-10'
+    reviewed: '2026-12-23'
+    safety: "Full read of the skill folder (one SKILL.md) at the pinned commit. The whole Phaser repository, which is the game engine itself, was pattern-scanned at this same commit for our earlier Phaser entries and was not read line by line. The skill is Markdown only: no scripts, no network calls, no credential access, no instructions that override the user and no destructive commands. In the rest of the repository that scan found process launches only in the engine's own build and benchmark scripts, which the skill does not use. The README advertises an npx command that fetches the latest skills; use the pinned copy below to get exactly what we reviewed. We compared the skill with the engine source at the same commit. These claims matched: the mode numbers and what each mode resizes, the resize event and its arguments, how cameras follow a resize, the highest-zoom calculation, the 500 ms check of the container, the fullscreen and orientation events, and the handling of CSS transforms. We did not run the examples. One recipe is wrong in a common case. To keep FIT but scale in whole steps, the skill sets snap and min to the game size. The engine skips snapping when the space has exactly the same proportions as the game, so a 320 by 240 game in a 1024 by 768 window is scaled by 3.2, not 3, and its pixels come out uneven. We found this by reading the source and confirmed the numbers with our own port of the arithmetic. The skill's first recipe, NONE with MAX_ZOOM, does not have this fault. Four gaps to plan for. MAX_ZOOM counts CSS pixels, not the pixels of the screen, so with Windows display scaling at 150% a zoom of 3 gives 4.5 screen pixels for each game pixel; choose the whole number from the window size times devicePixelRatio, then divide it by devicePixelRatio and pass that to setZoom. MAX_ZOOM is never below 1, so a window smaller than the game cuts the picture off. In fullscreen the engine still measures the original container, so a game in a fixed-size box on a page stays that size with empty space around it unless fullscreenTarget is set to the container and the container is styled to grow. And nothing covers the notch and rounded corners of phones, so keep buttons inside the CSS safe area yourself. One small correction: zoom is not quite ignored outside NONE, because at start-up it also multiplies the min and max sizes. The skill links to sibling skills in the same folder of the repository, which this entry does not cover. Listed on the whole-number pixel scaling card because it shows how to get that result in Phaser; the card also covers screen pixels and small windows, which the skill does not."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .claude/skills && cp -r /tmp/phaser/skills/scale-and-responsive .claude/skills/
+    - label: Cursor or Codex (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .agents/skills && cp -r /tmp/phaser/skills/scale-and-responsive .agents/skills/
+    cards:
+    - rendering.integer-pixel-scaling
 rejected:
   - name: "openai/skills playwright (curated)"
     url: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright
