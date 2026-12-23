@@ -94,6 +94,11 @@
   summary: "Card battles strung into a run that is different every time: draw and spend cards against enemies that show their next move, pick a reward, choose a route, then carry unlocks into the next attempt."
   cards: [procedural.pcg-random, gameplay.deck-building-card-battle, ui.keyword-tooltips-in-rich-text, animation.easing-functions, gameplay.floating-damage-numbers, ui.draining-health-bars, gameplay.upgrade-draft, procedural.branching-run-map, gameplay.shop-and-stacked-bag, tooling.save-slots-with-thumbnails, gameplay.meta-progression-unlock-tree, tooling.headless-balance-bots]
   packs: []
+- id: story-scenes
+  title: "Tell a story with dialogue, choices and cutscenes"
+  summary: "Story scenes for an adventure or role-playing game: pick one of three ways to run conversations, remember what the player chose, save it, then type out the lines beside a talking face, stage scenes in the world, let passers-by speak while play goes on and track the quests that follow."
+  cards: [gameplay.dialogue-choices-with-flags, gameplay.dialogue-scripting, gameplay.dialogue-bytecode-virtual-machine, engine.save-load-serialization, ui.typewriter-dialogue-box, ui.talking-portraits-lip-sync, ui.keyword-tooltips-in-rich-text, animation.scripted-cutscene-staging, ui.world-space-speech-bubbles, gameplay.quest-log-and-objectives]
+  packs: [story-and-systems]
 - id: engine-foundations
   title: "Lay down the core of an engine"
   summary: "A stable update loop, data layout for entities, threads and memory."

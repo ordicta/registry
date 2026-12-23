@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New goal: Tell a story with dialogue, choices and cutscenes"
+  detail: "Ten cards for story scenes now sit under one goal, eight of which no goal covered before. It starts with three ways to run a conversation, of which a game needs only one: plain script data with flags, a compiled story, or bytecode in a virtual machine. Saving comes next, because flags and lines already seen have to survive a reload. After that come the typed dialogue box, talking portraits, explained keywords, cutscenes staged in the world, speech bubbles and the quest log."
+  cards: [gameplay.dialogue-choices-with-flags, gameplay.dialogue-scripting, gameplay.dialogue-bytecode-virtual-machine, engine.save-load-serialization, ui.typewriter-dialogue-box, ui.talking-portraits-lip-sync, ui.keyword-tooltips-in-rich-text, animation.scripted-cutscene-staging, ui.world-space-speech-bubbles, gameplay.quest-log-and-objectives]
+- date: 2026-12-23
+  kind: feature
   title: "New Game UI set: Eight Dogs to Varrow (a sled dog race in sixteen colours)"
   detail: "Added Eight Dogs to Varrow, a 5-screen original pixel art concept about a long winter sled race, covering team select, loadout, briefing, loading and save screens. Every pixel of picture and type sits on one 640 by 360 grid and uses the same sixteen colours. The team is chosen on a harness drawn in running order, the sled itself is the packing grid, the briefing puts the player's expected time beside the deadline, and the save screen says what will be lost before it writes over a page."
   cards: [gameplay.squad-formation-front-and-back-rows, gameplay.rank-lines-and-skill-reach, rendering.pixel-bitmap-font, ui.accessibility-tree-updates, gameplay.shaped-inventory-polyomino-packing, gameplay.grid-inventory, gameplay.quest-log-and-objectives, rendering.palette-swap-colour-ramps, engine.channel-lane-asset-streaming, rendering.output-dithering, rendering.integer-pixel-scaling, tooling.save-slots-with-thumbnails, engine.save-load-serialization, gameplay.stamina-and-outpost-rest]
