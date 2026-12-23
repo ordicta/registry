@@ -719,3 +719,45 @@ concepts:
     cards: [ui.off-screen-objective-markers, ui.minimap, gameplay.quest-log-and-objectives]
     competing: Players who know the way but cannot get through have a different problem, such as a jump that is too hard or a door that does not look usable. If computer-controlled characters are the ones going astray, see Finding a way around obstacles.
     check: When a new tester stops, ask what they are trying to do and where they think it is. If they cannot name the goal, fix the wording or the reminder. If they name it but not the place, add a landmark, map or marker. If they point the right way but miss the opening, fix its light, shape or framing.
+
+  - id: feel.menu-navigation
+    label: Menus that are awkward without a mouse
+    kind: feel
+    meaning: Moving through a menu with a gamepad or arrow keys goes somewhere the player did not expect, stops dead, or leaves no sign of what is selected. A mouse points straight at a button, but these players depend on the game to choose the next one and to show it.
+    phrases: ["menus are awkward on a gamepad", "the selection jumps to the wrong button", "I can't reach some menu buttons with the d-pad", "pressing right in the inventory goes to the wrong slot", "the menu does nothing until I touch the mouse", "I can't tell which button is selected", "the highlight disappears when a popup opens", "arrow keys do not work in the settings menu"]
+    terms: { strong: [menu, menus, dpad, focus, focused, selection, selected, popup, dialog, submenu], weak: [button, buttons, gamepad, controller, keyboard, arrow, keys, highlight, highlighted, cursor, slot, slots, inventory, settings, tab, tabs, navigate, navigation, wrong, jumps, skips, reach, mouse, awkward, clunky, confusing, pad] }
+    not: ["the menu looks ugly", "the camera is out of focus", "the background should be out of focus", "music keeps playing in the menu", "exit to the main menu", "the window loses focus"]
+    opposites: ["every press lands where the eye expects", "a menu that can only be used by pointing"]
+    controls:
+      - { name: starting item, unit: "one item per screen", effect: "The item that is selected when a screen or popup opens. Without one, direction presses have nowhere to start from." }
+      - { name: scoring rule, unit: "how candidates are ranked", effect: "Decides which button wins for a pressed direction. Rules made for rows suit lists and grids; a growing circle copes better with scattered buttons." }
+      - { name: hand-set neighbour, unit: "item per direction", effect: "Overrides the automatic choice for one move, or blocks it. Best kept for the few moves that come out wrong." }
+      - { name: remembered column, unit: "screen position", effect: "Returns the player to the column they came from after crossing a wide button." }
+      - { name: repeat delay, unit: milliseconds, effect: "The wait before a held direction starts repeating. Too short and one push skips an item; too long and lengthy lists drag." }
+    constraints: ["While a popup is open, only its own items may be selected. When it closes, go back to the item that opened it.", "If the selected item is hidden, disabled or removed, select another at once.", "Show the selection with more than a change of colour, such as a border or a larger size, and check it against every background.", "Moving the selection must not press the button it lands on."]
+    examples: ["Three buttons sit above one wide button. Going down from the third and up again can land on the second; a remembered column brings the player back to the third.", "A pause menu opens with Continue already selected, so the first press of Down goes to the next item."]
+    failure_signs: ["The first direction press on a new screen does nothing.", "At least one button can only be reached with the mouse.", "The highlight moves around in the menu behind an open popup.", "Players press a direction, pause, then press the opposite one to undo it."]
+    cards: [ui.directional-focus-navigation, ui.title-screen-and-menu-flow, gameplay.stick-dead-zones, ui.accessibility-tree-updates]
+    competing: A selection that creeps or skips by itself points to the stick, not the menu; see Thumbstick drift and twitchy aim. If the right item is selected but confirm does nothing, see Button presses that are ignored.
+    check: Unplug the mouse and, from every item on the screen, press all four directions while logging where the selection goes. If the log shows no selected item, fix the starting item or whatever removed it. If it moves to the wrong place, fix the scoring or set that neighbour by hand. If the log is right but testers are lost, the highlight is too faint.
+
+  - id: performance.loading-freezes
+    label: Freezes when something new appears
+    kind: performance
+    meaning: The game runs smoothly, then stops for a moment when a new area, enemy or effect arrives. Work that was put off until it was needed, such as reading files, building objects or preparing graphics code, all lands in a single frame.
+    phrases: ["the game freezes when a new area loads", "it hangs for a second when I open a door", "the first explosion causes a long pause", "it freezes the first time an enemy spawns", "the game locks up while loading the next level", "there is a freeze when I walk into a new room", "the loading screen animation freezes", "a big frame spike when new chunks load"]
+    terms: { strong: [freeze, freezes, freezing, froze, hang, hangs, loading, loads, preload, spike, spikes], weak: [load, pause, pauses, hitch, hitches, stutter, stutters, first, new, area, room, level, spawn, spawns, chunk, chunks, second, moment, explosion, effect, shader, shaders, compile, compiling, streaming, lock, locks, long, big] }
+    not: ["a freeze spell that stops enemies", "freeze the action for a moment on impact", "the loading screen looks dull", "a rope that hangs from the ceiling", "save and load the game", "spikes that hurt the player"]
+    opposites: ["new places and effects arrive without a skipped frame", "a long loading screen that hides all the work"]
+    controls:
+      - { name: work budget, unit: "milliseconds per frame", range: "4 to 10 in the cited code while play is visible", effect: "How much preparation may run in one frame. Higher finishes sooner but leaves less time for the game." }
+      - { name: job size, unit: milliseconds, effect: "The longest piece of work that cannot be interrupted. A job longer than the budget still causes a freeze." }
+      - { name: loading distance, unit: "metres ahead of the player", effect: "Starts work earlier, so it can be spread over more frames. Costs memory." }
+      - { name: warm-up, unit: "on or off", effect: "Prepares graphics code and textures before they are first seen, by drawing each thing once where nobody can see it." }
+      - { name: loading lanes, unit: "files at once", effect: "How many background reads run together. More fills a fast disk; too many delays the file needed next." }
+    constraints: ["Reading a file in the background is only half the job. Unpacking it and building objects on the main thread can still freeze the game.", "Warm up with the same output format the real scene uses, or the prepared graphics code goes unused.", "Test the first run as well as later ones. Graphics drivers keep prepared code, so a second run can hide the fault."]
+    examples: ["At 60 frames a second a frame lasts about 16.7 ms, so one 80 ms job on the main thread holds the picture for about five frames.", "400 jobs of 0.5 ms take 200 ms in one go. With a budget of 4 ms a frame they spread over 50 frames, a little under a second at 60 frames a second."]
+    failure_signs: ["The frame time graph is flat except for one tall spike at a doorway or a first explosion.", "An effect freezes the game once and never again in that session.", "The spinner on the loading screen stops turning."]
+    cards: [engine.frame-budgeted-work, engine.channel-lane-asset-streaming, tooling.frame-profiler, engine.worker-modules-with-dependencies]
+    competing: Small hitches at a steady rhythm, with nothing new on screen, are more likely memory clean-up or uneven frame timing; see Stutter and uneven motion. A brief stop on every hit may be a deliberate effect.
+    check: Record frame times and do the same thing twice in one session. If only the first time freezes, preparation on first use is the likely cause, so warm it up earlier. If it freezes every time, look in the profiler for file reading or object building in that frame, then move it to the background or split it.

@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: feature
+  title: "Two new vocabulary concepts: awkward gamepad menus and freezes while loading"
+  detail: "Saying that the selection jumps to the wrong button, or that a menu does nothing until you touch the mouse, now leads to the settings behind it: a starting item, the rule that picks the next button, hand-set exceptions and a remembered column. Saying that the game freezes when a new area loads or at the first explosion leads to a work budget for each frame, smaller jobs, earlier loading and preparing graphics code before it is seen. Each comes with a check that separates the likely causes. The glossary gains entries for focus navigation and loading hitch, linked to them."
+  cards: [ui.directional-focus-navigation, ui.title-screen-and-menu-flow, gameplay.stick-dead-zones, ui.accessibility-tree-updates, engine.frame-budgeted-work, engine.channel-lane-asset-streaming, tooling.frame-profiler, engine.worker-modules-with-dependencies]
+- date: 2026-12-23
   kind: cards
   title: "New card: Directional focus navigation for menus"
   detail: "How a menu decides which button gets focus when the player presses a direction on a gamepad or keyboard, read from Godot, Bevy and Dear ImGui. It compares three ways of scoring the candidates: a circle that grows until it touches a button, the gap between edges with a penalty for being out of line, and a box distance made for rows. All three agree on a tidy grid and disagree on a scattered screen, and the card gives a ten-button layout that shows it. It also covers remembering the player's column when a wide button is in the way, hand-set exceptions, and checking that every button can be reached."

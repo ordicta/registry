@@ -1526,7 +1526,8 @@
     "streaming",
     "open-world",
     "asset-streaming",
-    "voxel-streaming"
+    "voxel-streaming",
+    "loading-hitch"
    ],
    "cards": [
     "terrain.map-tile-streaming",
@@ -4687,7 +4688,8 @@
    "definition": "Turning shader source into GPU code. Doing it during play can cause hitches, so engines often compile ahead or cache results.",
    "related": [
     "shader-variant",
-    "stutter"
+    "stutter",
+    "loading-hitch"
    ],
    "cards": [
     "rendering.keyword-patched-built-in-materials"
@@ -7508,7 +7510,8 @@
    "definition": "Spreading heavy work over several frames within a time budget to avoid hitches.",
    "related": [
     "frame-budget",
-    "stutter"
+    "stutter",
+    "loading-hitch"
    ],
    "cards": [
     "engine.frame-budgeted-work"
@@ -7663,7 +7666,8 @@
     "frame-time",
     "shader-compilation",
     "garbage-collection",
-    "frame-budgeted-work"
+    "frame-budgeted-work",
+    "loading-hitch"
    ],
    "cards": [
     "tooling.duplicate-frame-suppression"
@@ -9568,7 +9572,8 @@
     "screen-reader",
     "narrated-menus",
     "photosensitivity",
-    "user-interface"
+    "user-interface",
+    "focus-navigation"
    ],
    "cards": [
     "ui.accessibility-tree-updates"
@@ -9688,7 +9693,8 @@
    "definition": "Reading menu items aloud as focus moves, helping blind and low-vision players.",
    "related": [
     "screen-reader",
-    "accessibility"
+    "accessibility",
+    "focus-navigation"
    ],
    "cards": []
   },
@@ -10506,7 +10512,8 @@
     "safe-area",
     "text-scaling",
     "screen-reader",
-    "visual-hierarchy"
+    "visual-hierarchy",
+    "focus-navigation"
    ],
    "cards": [
     "ui.immediate-mode-ui",
@@ -11037,6 +11044,38 @@
     "terrain.drainage-graph-erosion"
    ],
    "concept": "behaviour.terrain-carving"
+  },
+  {
+   "id": "focus-navigation",
+   "term": "Focus navigation",
+   "category": "rendering",
+   "definition": "Moving a highlight from one menu item to the next with a gamepad or keyboard. The highlighted item is the one that reacts to confirm.",
+   "related": [
+    "user-interface",
+    "accessibility",
+    "narrated-menus"
+   ],
+   "cards": [
+    "ui.directional-focus-navigation"
+   ],
+   "concept": "feel.menu-navigation"
+  },
+  {
+   "id": "loading-hitch",
+   "term": "Loading hitch",
+   "category": "engine",
+   "definition": "A short freeze when something new is read, built or prepared for drawing in the middle of play.",
+   "related": [
+    "stutter",
+    "shader-compilation",
+    "frame-budgeted-work",
+    "level-streaming"
+   ],
+   "cards": [
+    "engine.frame-budgeted-work",
+    "engine.channel-lane-asset-streaming"
+   ],
+   "concept": "performance.loading-freezes"
   },
   {
    "id": "engagement",
