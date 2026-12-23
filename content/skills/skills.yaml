@@ -717,6 +717,39 @@ skills:
     - rendering.cached-tile-layer-redraw
     - procedural.rule-based-autotiling
     - camera.platformer-camera
+  - id: quodsoler/ue-character-movement
+    name: Unreal character movement (ue-character-movement)
+    summary: "Unreal Engine C++ guide to the built-in character movement component: walking, falling and floor checks, adding your own movement mode such as climbing, moving platforms, root motion, and movement that stays in step between client and server."
+    description: "A reference for changing how a character moves in Unreal without breaking multiplayer. It explains which function runs for each movement mode, how the floor is found, and how steps and slopes are handled. It then shows where a new mode fits, what each saved move must record so that a server correction can be replayed, and how to send more than the four spare flag bits. It also covers launches and dashes made with root motion sources, gravity in any direction, and walking on the navigation mesh. A table lists older calls that version 5.8 replaced, which is useful because agents often write the old ones. It is written for Unreal Engine 5.8 and does not teach the newer Mover plugin."
+    kind: third-party
+    format: skill
+    engines:
+    - unreal
+    source:
+      repo: quodsoler/unreal-engine-skills
+      commit: f3742d7b688690810df369802b90430324e380b9
+      path: skills/ue-character-movement
+      url: https://github.com/quodsoler/unreal-engine-skills/tree/f3742d7b688690810df369802b90430324e380b9/skills/ue-character-movement
+    licence: MIT
+    maintainer: quodsoler
+    stars: 526
+    last_push: '2026-09-28'
+    reviewed: '2026-12-23'
+    safety: "Full read of the skill folder (SKILL.md and two reference files) at the pinned commit, plus a pattern scan of the other 30 skills in the repository, which this entry does not cover and which we did not read line by line. The repository is Markdown only: no scripts, no shell commands in any skill, no network calls, no credential access, no hidden characters and no text that overrides the user. The skill reads an optional project notes file, .agents/ue-project-context.md, if you have one. The README also offers npx installers that follow the latest version; use the pinned copy below to get exactly what we reviewed. We compared the main flow with Epic's public guide to networked character movement (the 5.9 edition), and it matched on how each mode is dispatched, how custom modes reach Blueprint, what saved moves are for, the packed movement calls and root motion sources. We could not check individual signatures, default values or the list of 5.8 replacements against the engine source, which is not public, and we did not compile the examples. One gap to plan for, found by reading: the climbing example switches mode only on the machine that starts the climb. The server receives the climb flag and wall direction, but no code shown makes it enter the mode or check that the wall is there, so a multiplayer game must add both. Listed on the character controller and stair-walking cards because it covers sweeps, slopes, step height and floor checks in Unreal's own controller. Listed on the client-side prediction card because it shows how to add your own state to Unreal's saved moves and replay. Listed on the root motion card for how extracted motion drives a networked character; it does not cover extracting it from a clip."
+    audit:
+      files: 3
+      scripts: None. One SKILL.md and two Markdown reference files.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code (pinned copy)
+      command: git clone https://github.com/quodsoler/unreal-engine-skills /tmp/unreal-engine-skills && git -C /tmp/unreal-engine-skills checkout f3742d7b6886 && mkdir -p .claude/skills && cp -r /tmp/unreal-engine-skills/skills/ue-character-movement .claude/skills/
+    - label: Cursor or Codex (pinned copy)
+      command: git clone https://github.com/quodsoler/unreal-engine-skills /tmp/unreal-engine-skills && git -C /tmp/unreal-engine-skills checkout f3742d7b6886 && mkdir -p .agents/skills && cp -r /tmp/unreal-engine-skills/skills/ue-character-movement .agents/skills/
+    cards:
+    - physics.character-controller
+    - physics.virtual-character-with-stair-walking
+    - networking.client-side-prediction
+    - animation.root-motion-extraction
 rejected:
   - name: "openai/skills playwright (curated)"
     url: https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright

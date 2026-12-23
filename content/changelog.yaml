@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New vetted skill: Unreal character movement in C++"
+  detail: "The skills list now has its first skill written only for Unreal Engine, pinned to a reviewed commit. It covers the built-in character movement component in version 5.8: floor checks, custom movement modes, moving platforms, root motion and movement that stays in step between client and server. The entry says what was compared with Epic's public guide, what could not be checked, and what its climbing example still needs before it works in multiplayer. It is linked from four cards."
+  cards: [physics.character-controller, physics.virtual-character-with-stair-walking, networking.client-side-prediction, animation.root-motion-extraction]
+- date: 2026-12-23
+  kind: feature
   title: "New Game UI set: White by Sunday (a salt pan puzzle over one week of sun)"
   detail: "Added White by Sunday, a 5-screen original minimalist puzzle concept about running seawater through salt pans before Sunday's rain, covering week select, gameplay, pause, codex and replay screens. Every pool shows its suns left as a number as well as a colour, the chosen move is previewed on the board, pause offers whole mornings to go back to, a salt cone marks weeks done in the fewest turns, and the week shown was solved by a search, so its count of ten turns is the real minimum."
   cards: [gameplay.level-select-path-reveal, gameplay.single-step-undo, gameplay.time-rewind, gameplay.seeded-replay-and-ghost, gameplay.crate-push-puzzle-rules, gameplay.pull-the-pin-rescue-puzzle, gameplay.touch-controls-edge-latch, tooling.save-slots-with-thumbnails, tooling.camera-capture-hooks, ui.title-screen-and-menu-flow, ui.flexbox-layout-for-3d-interfaces, ui.accessibility-tree-updates]
