@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New vetted skill: Phaser 4 Arcade Physics, from the Phaser team"
+  detail: "The skills list now has the official Phaser Arcade Physics skill, pinned to a reviewed commit. It covers ground checks, one-way and moving platforms, bullet pools, tile collision and collision categories. The entry records which claims were compared with the engine source. It also notes what the skill misses: fast bodies can skip thin walls, tiles ignore an overlap deeper than 16 pixels unless you change the setting, and the time scale does nothing once the fixed step is turned off. It is linked from the platformer game feel card."
+  cards: [gameplay.platformer-game-feel]
+- date: 2026-12-23
+  kind: feature
   title: "three.js and Godot translations for objective markers, nine-slice panels, path corridors and polygon offsetting"
   detail: "Four more cards now say how to reach them in three.js r187 and Godot 4.8, with every reference read at the pinned release. The notes cover what catches people out: neither engine pins a marker to the screen edge for you; Godot's tile fit rounds to the nearest number of copies, so a pattern can be squeezed as well as stretched; Godot's navigation agent searches for a whole new path each time its target is set; Godot's round corners allow an error of a quarter of a unit, which is too coarse for shapes measured in metres; and growing a shape in three.js holds back corners sharper than a right angle."
   cards: [ui.off-screen-objective-markers, ui.nine-slice-scaling, ai.navmesh-path-corridor, geometry.polygon-offsetting]

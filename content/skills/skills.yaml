@@ -778,6 +778,36 @@ skills:
       command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .agents/skills && cp -r /tmp/phaser/skills/particles .agents/skills/
     cards:
     - rendering.particle-system-emitters
+  - id: phaserjs/physics-arcade
+    name: Phaser 4 Arcade Physics (official)
+    summary: "The Phaser team's own guide to Arcade Physics in Phaser 4: jumping and ground checks, one-way and moving platforms, bullet pools, pickups, tile collision, collision categories and world bounds."
+    description: "Shows how to use Phaser 4's simple built-in physics, where every body is an upright box or a circle. It covers moving and fixed bodies, the difference between colliding and only overlapping, platforms you can jump up through, lifts that carry the player, pools of reusable bullets, and collision with tile maps. The most useful parts are the traps it names: a touching flag can be set by a coin as well as by the floor, a physics group overwrites settings made on a body before it joined, an overlap with a tile map reports empty tiles too, and giving a body its own collision category stops it hitting everything left on the default. It leaves out fast movement: nothing warns that a quick bullet or a long fall can pass through a wall or floor. It is written for Phaser 4.3.0. For stacked or tumbling objects, Phaser's separate Matter physics fits better."
+    kind: third-party
+    format: skill
+    engines:
+    - phaser
+    source:
+      repo: phaserjs/phaser
+      commit: f23171b8caf432b53c2600fe4bfdb40a608ea08e
+      path: skills/physics-arcade
+      url: https://github.com/phaserjs/phaser/tree/f23171b8caf432b53c2600fe4bfdb40a608ea08e/skills/physics-arcade
+    licence: MIT
+    maintainer: Phaser Studio (phaserjs)
+    stars: 41138
+    last_push: '2026-12-10'
+    reviewed: '2026-12-23'
+    safety: "Full read of the skill folder (one SKILL.md) at the pinned commit. The whole Phaser repository, which is the game engine itself, was pattern-scanned at this same commit for our earlier Phaser entries and was not read line by line. The skill is Markdown only: no scripts, no network calls, no credential access, no hidden characters, no instructions that override the user and no destructive commands. In the rest of the repository that scan found process launches only in the engine's own build and benchmark scripts, which the skill does not use. The README advertises an npx command that fetches the latest skills; use the pinned copy below to get exactly what we reviewed. We compared these claims with the engine source at the same commit, and they matched: which contacts set blocked and touching, callback order and what a process callback may return, drag and damping, pushable and immovable bodies, how lifts carry riders, physics group defaults and removal, which tiles an overlap reports, the default categories and masks, wrapping, and the step rate and time scale settings. We did not run the examples. One detail is slightly off: it says the contact flags reset at the start of each physics step, but the code resets them once per frame, so on a slow frame that runs several steps they add up. Three gaps to plan for, found by reading the source. Collision is only checked where a body ends each step, so a body that travels further in one step than the wall is thick can skip it. Tiles have a second limit: an overlap deeper than 16 pixels is ignored by default, which a body can reach above 960 pixels a second at 60 steps a second. The quick start has a gravity of 900 and sets no top speed, so a fall of a little over a second gets there; cap the fall speed, raise the step rate or raise tileBias. And timeScale has no effect once fixedStep is false, which the skill suggests for fast displays without saying so. The skill links to sibling skills in the same folder of the repository, which this entry does not cover. Listed on the platformer game feel card because it covers the ground check, jump and platforms that such a character needs in Phaser; it does not cover late or early jump forgiveness, variable jump height or corner correction."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .claude/skills && cp -r /tmp/phaser/skills/physics-arcade .claude/skills/
+    - label: Cursor or Codex (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .agents/skills && cp -r /tmp/phaser/skills/physics-arcade .agents/skills/
+    cards:
+    - gameplay.platformer-game-feel
   - id: quodsoler/ue-character-movement
     name: Unreal character movement (ue-character-movement)
     summary: "Unreal Engine C++ guide to the built-in character movement component: walking, falling and floor checks, adding your own movement mode such as climbing, moving platforms, root motion, and movement that stays in step between client and server."
