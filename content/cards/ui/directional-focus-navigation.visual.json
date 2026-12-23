@@ -1,0 +1,32 @@
+{
+  "id": "ui.directional-focus-navigation",
+  "generator": "content/cards/ui/directional-focus-navigation.visual.ts",
+  "generator_sha256": "525623bd04986586fd435ce09a2e266d228e7256d761f9446f325089f7fa8b32",
+  "seed": 1,
+  "params": {
+    "buttons": 10,
+    "presses": 9
+  },
+  "illustrative": true,
+  "animated": true,
+  "seconds": 14,
+  "stillAt": 0.066,
+  "alt": "Ten buttons of different sizes scattered over a dark menu screen. The Tent button has focus and Right has been pressed. A pink circle has grown from the middle of its right side until it touches the Map button, which becomes the target. Two dashed lines lead from the same point to other buttons, Fire and Bag, which two different scoring rules would have chosen. A side panel lists the circle's diameter for the three nearest candidates and the choice each rule makes.",
+  "domain": "ui",
+  "hero": {
+    "file": "directional-focus-navigation.visual.webp",
+    "width": 1440,
+    "height": 810,
+    "bytes": 42776
+  },
+  "thumb": {
+    "file": "directional-focus-navigation.visual.thumb.webp",
+    "width": 640,
+    "height": 360,
+    "bytes": 15488
+  },
+  "timings_ms": {
+    "setup": 0,
+    "live_frame_480x270": 0.1
+  }
+}

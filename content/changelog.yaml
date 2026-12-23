@@ -1,5 +1,10 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
+  kind: cards
+  title: "New card: Directional focus navigation for menus"
+  detail: "How a menu decides which button gets focus when the player presses a direction on a gamepad or keyboard, read from Godot, Bevy and Dear ImGui. It compares three ways of scoring the candidates: a circle that grows until it touches a button, the gap between edges with a penalty for being out of line, and a box distance made for rows. All three agree on a tidy grid and disagree on a scattered screen, and the card gives a ten-button layout that shows it. It also covers remembering the player's column when a wide button is in the way, hand-set exceptions, and checking that every button can be reached."
+  cards: [ui.directional-focus-navigation]
+- date: 2026-12-23
   kind: feature
   title: "New pack: Stealth guards that see, hear and search"
   detail: "Nine cards for a sneaking game now have an order of work and a setup prompt: navmesh, routes, path corridors, steering, vision cones, hearing, a state machine, music that follows the tension, and fading props that hide the player. The order covers where these parts meet: the cited vision module walks guards in straight lines and lets noise through walls, so routes and muffled sound come from other cards; sight and hearing should fill one suspicion meter; and a pillar the camera fades must still hide the player from guards. Six cards that no pack grouped before gain leave-alone lines, written after reading their source code. The goal for believable enemies now links to the pack."
