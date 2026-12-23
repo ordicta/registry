@@ -1,0 +1,218 @@
+id: no-landing-today
+title: No Landing Today
+archetype: Lighthouse survival at arm's reach, played at a table in VR
+tagline: Lamplit tables seen from straight above, ledger paper with a red margin, and signal-flag blue for the
+  current choice while the relief boat stays away.
+style: realistic
+genres:
+  - shooter-survival
+  - simulation
+platforms:
+  - vr
+  - playstation
+  - pc
+era: 2020s
+view: top-down
+palette:
+  bg: "#0D1513"
+  surface: "#EFE5CC"
+  ink: "#1B2728"
+  accent: "#1F4FA3"
+  danger: "#A3211A"
+typography:
+  display: Gill Sans Bold for titles, names and buttons, a British face from the years the story is set in
+  body: Gill Sans at 20px or larger for labels and sentences, with Baskerville for anything spoken aloud
+  numeric: Gill Sans Bold for days, weights, distances and night counts
+layout_notes:
+  - Put every screen on a real surface seen from above, such as a kitchen table, a bench, a desk or a book, so
+    the player leans over the interface instead of facing a floating wall.
+  - Keep flag blue for the current choice, ticks and the main action. It is the only cold colour in a warm
+    lamplit scene, so it is found at once.
+  - Cut the right end of main buttons and chosen rows into a swallowtail, like a signal flag, so they differ
+    in shape as well as colour.
+  - Use one small blue square with a white middle for the relief boat wherever it is mentioned.
+  - Give paper panels a red double margin on the left and keep headings, rows and buttons on the same line
+    beside it.
+  - Carry facts between screens. The shore station names Thursday, and the stores chart measures every tin and
+    sack against that day.
+cards:
+  - gameplay.grid-inventory
+  - gameplay.crafting-recipes-and-discovery
+  - gameplay.dialogue-choices-with-flags
+  - gameplay.meta-progression-unlock-tree
+  - gameplay.stamina-and-outpost-rest
+  - gameplay.one-euro-filter
+  - gameplay.input-rebinding
+  - audio.biquad-filters
+  - ui.flexbox-layout-for-3d-interfaces
+  - ui.world-space-unit-hud
+  - ui.accessibility-tree-updates
+  - rendering.sdf-text
+concepts:
+  - look.depth
+  - look.surface-finish
+licence: CC-BY-4.0
+provenance:
+  author: Ordicta
+  created: 2026-12-23
+  generator: FLUX 3 Image Klein art with HTML and CSS interface
+  notes: Original concept made for the Ordicta Subsystem Registry. The rock, people, shore station and rules are
+    invented. Late relief boats and fishing by kite were part of real keepers' lives.
+screens:
+  - id: dialogue
+    label: Morning Call by Wireless
+    type: dialogue
+    summary: The shore station calls over a crackling wireless to say the boat turned back. Two lost words show as
+      scribbles of static, and three replies each say what will follow before one is chosen.
+    elements:
+      - Wireless set, headset and mug on a dark desk, left clear above the panels
+      - Speech panel with the station, the speaker's name and a five-bar signal meter
+      - Lost words drawn as short lines of static at the place they were spoken
+      - Prompt to ask for the lost words again, with a count of how many are missing
+      - Three numbered replies, each with its result below, the chosen one in blue with a swallowtail end
+    ux_notes:
+      - Show what was missed as well as what was heard, and offer a way to hear it again.
+      - Say the odds of a risky reply in words and a number, as well as in red.
+      - Set spoken lines in a different typeface from results, so the player never confuses the two.
+    cards:
+      - gameplay.dialogue-choices-with-flags
+      - audio.biquad-filters
+      - ui.accessibility-tree-updates
+    image:
+      file: dialogue.bd907cecfa9d.1920.webp
+      file_960: dialogue.bd907cecfa9d.960.webp
+      file_480: dialogue.bd907cecfa9d.480.webp
+      width: 1920
+      height: 1080
+      sha256: bd907cecfa9dd29102f481a70e6ecbcc39784d74f0a0b32c66614d05db3a61ac
+      alt: An old wireless set on a lamplit desk above a paper panel with a shore station message and three numbered
+        replies, the first in blue.
+      storage: assets
+  - id: inventory
+    label: Stores on the Kitchen Table
+    type: inventory
+    summary: Everything the three keepers have left is set out on the table with a tag on each pile. The panel
+      turns the amounts into days and draws a line on Thursday, when the boat may try again.
+    elements:
+      - Eight groups of stores in two rows, each with a name and amount on a paper tag
+      - Blue tag on the chosen potatoes, matching the shaded row in the chart
+      - Bars showing days left, sorted with the shortest first
+      - Blue line for the day the boat may try, with the one item that falls short in striped red
+      - Three ration choices showing the daily amount and how long it lasts
+      - Plain sentence giving the last day and what a half ration costs the keepers
+    ux_notes:
+      - Turn pounds, gallons and tins into days, because days are what the player has to survive.
+      - Draw the target on the chart, so a shortage shows before any number is read.
+      - State the cost of rationing beside the gain, before the button is pressed.
+    cards:
+      - gameplay.grid-inventory
+      - gameplay.stamina-and-outpost-rest
+      - ui.world-space-unit-hud
+      - ui.accessibility-tree-updates
+    image:
+      file: inventory.fad5e32ecc45.1920.webp
+      file_960: inventory.fad5e32ecc45.960.webp
+      file_480: inventory.fad5e32ecc45.480.webp
+      width: 1920
+      height: 1080
+      sha256: fad5e32ecc45baa810057777ce789d3fca0e9e5584dd0593d5bd04154090c9fa
+      alt: Tins, flour, potatoes, tea, water, paraffin and coal on a wooden table with paper tags, beside a Stores
+        panel charting days left for each.
+      storage: assets
+  - id: crafting
+    label: Workbench Fishing Kite
+    type: shop
+    summary: A brown paper kite lies on the bench with its four parts numbered. The panel lists what it needs,
+      shows the winds it can fly in, and says what it will bring to the table.
+    elements:
+      - Kite seen from above with four numbered labels and leader lines to each part
+      - Needs list with the same four numbers, the amount used, the stock and a tick
+      - Wind scale from 0 to 12 with the safe range filled and markers for today and tomorrow
+      - Expected catch and the tinned meat it saves each day
+      - Finish time set against lighting up, and the two hours of work on the button
+    ux_notes:
+      - Use the same numbers on the object and in the list, so each part can be found by sight.
+      - Show when an item will be useful as well as whether it can be made. Today's wind is too strong.
+      - Put the time cost on the button when time is what the player is short of.
+    cards:
+      - gameplay.crafting-recipes-and-discovery
+      - ui.world-space-unit-hud
+      - ui.accessibility-tree-updates
+    image:
+      file: crafting.05783da0fa87.1920.webp
+      file_960: crafting.05783da0fa87.960.webp
+      file_480: crafting.05783da0fa87.480.webp
+      width: 1920
+      height: 1080
+      sha256: 05783da0fa87d144a26c5a6b0d01e83eea0bf0796bede6c36a7b3c0b6b5cf56f
+      alt: A diamond kite of brown paper and bamboo on a dark workbench with four numbered parts, beside a Fishing
+        kite panel with materials and a wind scale.
+      storage: assets
+  - id: settings
+    label: Comfort and Reach Settings
+    type: settings
+    summary: The table shows the player's own reach as a shaded arc from the chair. Three things beyond it have
+      arrows to where they will move, and the panel holds seven comfort settings.
+    elements:
+      - Shaded area for the farthest stretch and a dashed line for easy reach, both marked in centimetres
+      - Arrows from the lamp, log and mug to blue markers inside the arc
+      - Four tabs, with Comfort open
+      - Seven rows, each with a short plain explanation, for position, table height, stretch, moving things
+        closer, strong hand, shaking and reading size
+      - Sample line that changes size with the reading size setting
+      - Button to measure the player's stretch again, with the gesture described above it
+    ux_notes:
+      - Preview a reach setting on the play space itself, because a number in centimetres means little alone.
+      - Measure the player's reach and let them adjust the result by hand.
+      - When shaking is turned off, show the same event another way, so no information is lost.
+    cards:
+      - gameplay.one-euro-filter
+      - gameplay.input-rebinding
+      - ui.flexbox-layout-for-3d-interfaces
+      - rendering.sdf-text
+      - ui.accessibility-tree-updates
+    image:
+      file: settings.fdbda91fde8f.1920.webp
+      file_960: settings.fdbda91fde8f.960.webp
+      file_480: settings.fdbda91fde8f.480.webp
+      width: 1920
+      height: 1080
+      sha256: fdbda91fde8f37c4b3938f76cd31799542af0f6ac77b932b13fd824f2451d59f
+      alt: A round table from above with a shaded reach arc and arrows bringing a lamp, book and mug closer, beside
+        a Comfort settings panel.
+      storage: assets
+  - id: progression
+    label: Keeper's Log
+    type: progression
+    summary: The left page of the log ticks off forty nights the light has burned, with the nine nights since
+      relief was due shaded. The right page shows the skills those nights have opened.
+    elements:
+      - Calendar of six weeks with a pen tick for each night kept and tonight in blue
+      - Relief boat mark on the day it was due, and a red tint on each night after it
+      - Column of six skills, each with the night it opens and what it changes
+      - Ticks on four learned skills and a solid line joining them
+      - Next skill on a blue flag with a bar at 40 of 42 and two nights to go
+      - Dashed ring and dotted line for the skill still to come
+    ux_notes:
+      - Tie progress to something the player did every day, and show each of those days.
+      - Say how far away the next skill is in nights, which the player can count.
+      - Mark learned, next and later skills by shape as well as colour.
+    cards:
+      - gameplay.meta-progression-unlock-tree
+      - ui.accessibility-tree-updates
+    image:
+      file: progression.f1c048ee0265.1920.webp
+      file_960: progression.f1c048ee0265.960.webp
+      file_480: progression.f1c048ee0265.480.webp
+      width: 1920
+      height: 1080
+      sha256: f1c048ee02655d22a77eb5537f7b9ad7b530616ac61d6be8f92c638c929bd047
+      alt: An open log book by lamplight with a calendar of ticked nights on the left page and a column of six
+        skills on the right, Read the glass in blue.
+      storage: assets
+strip:
+  file: strip.6d39dc757570.160.webp
+  width: 1420
+  height: 160
+  sha256: 6d39dc7575707f243147f3a0d546ae60f89c4ffb6f42c7216c0899def6970fc9
+  storage: assets

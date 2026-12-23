@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New Game UI set: No Landing Today (three lighthouse keepers and a late relief boat)"
+  detail: "Added No Landing Today, a 5-screen original realistic concept for VR about lighthouse keepers waiting for a relief boat, covering dialogue, inventory, workbench, comfort settings and progression screens. Every screen is a real surface seen from above. The stores are measured in days against the day the boat may try, lost radio words show as static with a way to ask again, a kite is judged by the winds it can fly in, the settings draw the player's reach on the table, and the log ticks off each night the light has burned."
+  cards: [gameplay.grid-inventory, gameplay.crafting-recipes-and-discovery, gameplay.dialogue-choices-with-flags, gameplay.meta-progression-unlock-tree, gameplay.stamina-and-outpost-rest, gameplay.one-euro-filter, gameplay.input-rebinding, audio.biquad-filters, ui.flexbox-layout-for-3d-interfaces, ui.world-space-unit-hud, ui.accessibility-tree-updates, rendering.sdf-text]
+- date: 2026-12-23
+  kind: feature
   title: "New pack: Sound in a 3D world"
   detail: "Eight cards about placing sound in a level now have an order of work and a setup prompt, seven of which no pack grouped before: the mixing graph, distance and Doppler, panning, headphone filters, voice limits, muffling, shared reverb and reverb time. The order warns about fading a sound twice, once by hand and once in the panner. The seven cards gain leave-alone lines, written after reading their source code. The mixing graph card also has a correction: in miniaudio only reading the graph is meant to be lock-free, while attaching and detaching nodes use short locks."
   cards: [audio.node-graph-mixing, audio.distance-attenuation-doppler, audio.spatial-and-stereo-sound-panning, audio.binaural-hrtf, audio.virtual-voices, audio.biquad-filters, audio.freeverb-reverb, audio.reverb-time-estimation]
