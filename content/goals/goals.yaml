@@ -49,6 +49,11 @@
   summary: "Cull what cannot be seen, let the GPU build its own draws and keep memory and threads busy."
   cards: [rendering.frustum-culling, rendering.two-pass-occlusion-culling, rendering.gpu-driven-indirect-draws, rendering.visibility-buffer, geometry.meshlet-building, geometry.mesh-simplification, tooling.job-system, engine.offset-allocator, rendering.octahedral-impostors, rendering.draw-call-sort-keys, tooling.frame-profiler, rendering.frame-graph, rendering.multi-draw-batching, engine.gpu-radix-sort, tooling.duplicate-frame-suppression, rendering.edge-adaptive-upscaling, geometry.cluster-lod-dag, engine.frame-budgeted-work, tooling.adaptive-resolution-governor, tooling.scripted-flythrough-benchmark, engine.channel-lane-asset-streaming, atmosphere.temporal-cloud-reprojection, physics.physics-worker-transfer-buffers, voxels.clipbox-lod-streaming]
   packs: [frame-budget]
+- id: model-preparation
+  title: "Get 3D models ready to ship in a game"
+  summary: "The steps between an exported model and one that loads quickly and draws cheaply: settle its texture coordinates and tangents, merge duplicate vertices, make simpler versions for distance, reorder the triangles, then add collision shapes and compressed textures."
+  cards: [tooling.uv-atlas-generation, geometry.vertex-tangent-generation, tooling.gltf-vertex-welding, geometry.mesh-simplification, geometry.vertex-cache-optimization, geometry.overdraw-optimization, geometry.shadow-index-buffer, geometry.mesh-compression-edgebreaker, geometry.approximate-convex-decomposition, rendering.bc1-block-compression, rendering.instanced-lod-selection]
+  packs: [frame-budget]
 - id: collisions-and-physics
   title: "Make things collide, stack and bend"
   summary: "Broad phase, exact contact tests, solvers and soft constraints."

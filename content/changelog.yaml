@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New goal: Get 3D models ready to ship in a game"
+  detail: "Eleven cards now cover the work between an exported model and one a game can load and draw cheaply; most were in no goal or pack before. The order matters. A lightmap layout and tangents can both split vertices, so they come before duplicates are merged, and merging comes before simplifying, which can stall on a mesh full of duplicates. Each level of detail is then reordered for vertex reuse and after that for less overdraw, and the index buffer for shadows is built last because it depends on the final vertex data. Edgebreaker compression is a choice for small downloads: it can disturb the triangle order, so check drawing speed after decoding. Collision hulls and texture compression are separate jobs that can run alongside."
+  cards: [tooling.uv-atlas-generation, geometry.vertex-tangent-generation, tooling.gltf-vertex-welding, geometry.mesh-simplification, geometry.vertex-cache-optimization, geometry.overdraw-optimization, geometry.shadow-index-buffer, geometry.mesh-compression-edgebreaker, geometry.approximate-convex-decomposition, rendering.bc1-block-compression, rendering.instanced-lod-selection]
+- date: 2026-12-23
+  kind: feature
   title: "New vetted skill: Phaser 4 particles, from the Phaser team"
   detail: "The skills list now has the official Phaser particles skill, pinned to a reviewed commit. It covers bursts, trails, rain and confetti, values that change over a particle's life, spawn and kill areas, and custom forces. The entry records which claims were compared with the engine source. It also notes what the skill misses: the default stream emits once per frame, so faster screens get more particles; the random values are not seeded; and one warning about updating an emitter's settings no longer applies. It is linked from the particle systems card."
   cards: [rendering.particle-system-emitters]
