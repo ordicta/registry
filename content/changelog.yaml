@@ -1,6 +1,11 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
 - date: 2026-12-23
   kind: feature
+  title: "New vetted skill: Phaser 4 particles, from the Phaser team"
+  detail: "The skills list now has the official Phaser particles skill, pinned to a reviewed commit. It covers bursts, trails, rain and confetti, values that change over a particle's life, spawn and kill areas, and custom forces. The entry records which claims were compared with the engine source. It also notes what the skill misses: the default stream emits once per frame, so faster screens get more particles; the random values are not seeded; and one warning about updating an emitter's settings no longer applies. It is linked from the particle systems card."
+  cards: [rendering.particle-system-emitters]
+- date: 2026-12-23
+  kind: feature
   title: "three.js and Godot translations for ducking, light falloff, matcaps and shadow bias"
   detail: "Four more cards now say how to reach them in three.js r187 and Godot 4.8, with every reference read at the pinned release. The notes cover what catches people out: a Godot compressor's threshold starts at 0 dB, so speech never triggers it until you lower it; Godot lights start with a gentler falloff than inverse square; three.js lights have no range until you set one; Godot has no matcap material, and a normal map does not reach a shader that imitates one; and Godot scales shadow depth bias differently for each type of light, so values cannot be copied between them."
   cards: [audio.sidechain-ducking, lighting.windowed-light-falloff, rendering.matcap-shading, rendering.shadow-bias-normal-offset]

@@ -748,6 +748,36 @@ skills:
     cards:
     - rendering.normal-mapped-sprite-lighting
     - lighting.dynamic-2d-lights-soft-shadows
+  - id: phaserjs/particles
+    name: Phaser 4 particles (official)
+    summary: "The Phaser team's own guide to particle effects in Phaser 4: explosions, trails, rain and confetti, values that change over a particle's life, spawn and kill areas, gravity wells and custom forces."
+    description: "Shows how to build 2D particle effects in Phaser 4, where one call makes an emitter and the separate manager from older versions is gone. It covers steady streams and single bursts, sizes and colours that change as a particle ages, trails that stay behind a moving ship, areas where particles appear or die, and custom forces such as wind. Its notes on coordinates are the most useful part: burst positions and gravity wells are measured from the emitter, but kill areas and bounds are measured in the world, and moving an emitter drags its live particles along. It leaves out two things: the default stream emits once per frame, so faster screens get more particles, and Phaser's seeded random numbers do not control particles. It is written for Phaser 4.3.0; tints and colours need WebGL."
+    kind: third-party
+    format: skill
+    engines:
+    - phaser
+    source:
+      repo: phaserjs/phaser
+      commit: f23171b8caf432b53c2600fe4bfdb40a608ea08e
+      path: skills/particles
+      url: https://github.com/phaserjs/phaser/tree/f23171b8caf432b53c2600fe4bfdb40a608ea08e/skills/particles
+    licence: MIT
+    maintainer: Phaser Studio (phaserjs)
+    stars: 41136
+    last_push: '2026-12-10'
+    reviewed: '2026-12-23'
+    safety: "Full read of the skill folder (one SKILL.md) at the pinned commit. The whole Phaser repository, which is the game engine itself, was pattern-scanned at this same commit for our earlier Phaser entries and was not read line by line. The skill is Markdown only: no scripts, no network calls, no credential access, no hidden characters, no instructions that override the user and no destructive commands. In the rest of the repository that scan found process launches only in the engine's own build and benchmark scripts, which the skill does not use. The README advertises an npx command that fetches the latest skills; use the pinned copy below to get exactly what we reviewed. We compared these claims with the engine source at the same commit, and they matched: the value formats and what each callback receives, the defaults for rate, quantity, lifespan, speed and gravity wells, which positions are relative to the emitter and which are in the world, how the two particle limits differ, when the complete event fires, which shapes work as spawn areas, sorting, and the Canvas renderer ignoring tints. We did not run the examples. One warning in the skill is out of date: it says updateConfig adds the config's zones and bounds a second time, but the code at this commit removes the earlier ones first, so its workaround is harmless and not needed. Three gaps to plan for, found by reading the source. The default frequency of 0 emits on every game step, so a 144 Hz screen gets over twice the particles of a 60 Hz one; set a frequency in milliseconds when the density matters. Random values come from Math.random and not Phaser's seeded generator, so particles will not repeat in a replay. And stop(true) does nothing on an emitter that is not emitting, so clear a burst made with emitting: false by calling killAll. The skill links to sibling skills in the same folder of the repository, which this entry does not cover. Listed on the particle systems card because it covers emission, bursts and change over life in Phaser; it does not explain how to write a particle system yourself."
+    audit:
+      files: 1
+      scripts: None. One SKILL.md.
+      permissions: None beyond the agent writing code in your project.
+    install:
+    - label: Claude Code (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .claude/skills && cp -r /tmp/phaser/skills/particles .claude/skills/
+    - label: Cursor or Codex (pinned copy)
+      command: git clone https://github.com/phaserjs/phaser /tmp/phaser && git -C /tmp/phaser checkout f23171b8caf4 && mkdir -p .agents/skills && cp -r /tmp/phaser/skills/particles .agents/skills/
+    cards:
+    - rendering.particle-system-emitters
   - id: quodsoler/ue-character-movement
     name: Unreal character movement (ue-character-movement)
     summary: "Unreal Engine C++ guide to the built-in character movement component: walking, falling and floor checks, adding your own movement mode such as climbing, moving platforms, root motion, and movement that stays in step between client and server."
