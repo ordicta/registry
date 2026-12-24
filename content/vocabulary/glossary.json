@@ -3672,7 +3672,8 @@
    ],
    "cards": [
     "rendering.soft-particles-depth-fade"
-   ]
+   ],
+   "concept": "look.hard-cut-effects"
   },
   {
    "id": "particle-system",
@@ -6101,7 +6102,8 @@
    "definition": "One playing instance of a sound. Engines limit the number of voices and steal the least important ones when the limit is reached.",
    "related": [
     "voice-stealing",
-    "audio-engine"
+    "audio-engine",
+    "audio-click"
    ],
    "cards": [
     "audio.virtual-voices"
@@ -6327,7 +6329,8 @@
     "foley",
     "audio-engine",
     "procedural-audio",
-    "audio-direction"
+    "audio-direction",
+    "audio-click"
    ],
    "cards": [
     "audio.procedural-sfx-synthesis"
@@ -6454,9 +6457,26 @@
    "definition": "Distortion when a signal exceeds the maximum level.",
    "related": [
     "loudness",
-    "mixer"
+    "mixer",
+    "audio-click"
    ],
    "cards": []
+  },
+  {
+   "id": "audio-click",
+   "term": "Audio click",
+   "category": "audio",
+   "definition": "A short tick heard when a sound wave jumps suddenly, usually because it was started, stopped or looped without a short fade. Also called a pop.",
+   "related": [
+    "audio-clipping",
+    "voice",
+    "sfx"
+   ],
+   "cards": [
+    "audio.procedural-sfx-synthesis",
+    "audio.virtual-voices"
+   ],
+   "concept": "sound.clicks-and-pops"
   },
   {
    "id": "multiplayer",

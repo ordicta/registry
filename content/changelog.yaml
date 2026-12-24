@@ -1,4 +1,9 @@
 # Curated changelog notes. Fields: date, kind (cards, feature, recheck, audit, fix), title, optional detail and cards.
+- date: 2026-12-24
+  kind: feature
+  title: "Two new vocabulary concepts: smoke cut off in a straight line, and clicks when a sound stops"
+  detail: "Saying that smoke has a hard line where it meets the floor now leads to the settings behind it: how far from a surface a puff starts to thin, a separate fade near the camera, and the height it starts at. Saying that a sound clicks when it stops or loops leads to short fades, matched loop ends and volume changes spread over time. Each entry has a quick test that separates it from a similar fault: wrong drawing order for smoke, and overload in busy scenes for sound. The second entry says plainly that no card covers fades and loop joins on their own yet. The glossary gains the term audio click, and its entry for soft particles links to the smoke concept."
+  cards: [rendering.soft-particles-depth-fade, rendering.camera-facing-billboard-sprites, rendering.particle-system-emitters, rendering.froxel-volumetric-fog, rendering.depth-aware-bilateral-upsampling, audio.procedural-sfx-synthesis, audio.virtual-voices, audio.occlusion-and-transmission, audio.binaural-hrtf, audio.chip-music-tracker-synthesis, audio.spatial-and-stereo-sound-panning]
 - date: 2026-12-23
   kind: feature
   title: "Two new vocabulary concepts: gaps between pieces, and crowds that merge into a blob"
